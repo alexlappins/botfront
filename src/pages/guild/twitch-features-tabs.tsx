@@ -465,46 +465,18 @@ export function EventAlertsTab({ guildId }: { guildId: string }) {
             {row.format === "card" && premium && (
               <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3 space-y-2">
                 <p className="text-xs font-medium text-white/70">{t("twitchFeat.alerts.card")}</p>
+                {/* Just the picture: the old canvas overlay froze GIFs on their
+                    first frame, so the image now ships as an attachment (правки §8). */}
                 <ImageUploadField
-                  value={row.cardConfig?.backgroundUrl ?? null}
+                  value={row.cardConfig?.imageUrl ?? row.cardConfig?.backgroundUrl ?? null}
                   onChange={(url) =>
                     void updateEventAlert(guildId, type, {
-                      cardConfig: { ...(row.cardConfig ?? {}), backgroundUrl: url ?? undefined },
+                      cardConfig: { imageUrl: url ?? undefined },
                     }).then(load)
                   }
                 />
-                <div className="flex items-center gap-3 flex-wrap">
-                  <label className="text-xs text-white/50 inline-flex items-center gap-2">
-                    {t("twitchFeat.alerts.textColor")}
-                    <input
-                      type="color"
-                      defaultValue={row.cardConfig?.textColor ?? "#ffffff"}
-                      onBlur={(e) =>
-                        void updateEventAlert(guildId, type, {
-                          cardConfig: { ...(row.cardConfig ?? {}), textColor: e.target.value },
-                        })
-                      }
-                    />
-                  </label>
-                  <Select
-                    value={row.cardConfig?.font ?? "sans-serif"}
-                    onValueChange={(v) =>
-                      void updateEventAlert(guildId, type, {
-                        cardConfig: { ...(row.cardConfig ?? {}), font: v },
-                      }).then(load)
-                    }
-                  >
-                    <SelectTrigger className="w-[150px] rounded-lg bg-white/[0.04] border-white/10">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {["sans-serif", "serif", "monospace"].map((f) => (
-                        <SelectItem key={f} value={f}>
-                          {f}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <p className="text-[10px] text-white/40">{t("twitchFeat.alerts.cardHint")}</p>
                   <button
                     type="button"
                     onClick={() => void copyCardToAll(guildId, type).then(load)}

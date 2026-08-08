@@ -54,6 +54,10 @@ const DEFAULT_TEXT: ImageTextBlock = {
  * in owner-admin template builder). When `previewGuildId` + `previewKind`
  * are set, fetches a live PNG preview from the server.
  */
+/** Discord's unboosted attachment ceiling (правки §6). */
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024
+const ALLOWED_IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif']
+
 export function ImageControls({
   previewGuildId,
   previewKind,
@@ -147,6 +151,13 @@ export function ImageControls({
     setUploading(true)
     setUploadError(null)
     try {
+      // Discord caps attachments at 8MB for unboosted servers (правки §6).
+      if (file.size > MAX_IMAGE_BYTES) {
+        throw new Error(t("welcome.editor.image.tooLarge"))
+      }
+      if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+        throw new Error(t("welcome.editor.image.badType"))
+      }
       const { url } = await uploadFile(file)
       patch({ backgroundImageUrl: url })
     } catch (e) {
@@ -272,7 +283,29 @@ export function ImageControls({
                     </button>
                   )}
                 </div>
+                {/* URL is accepted too — owners often paste a CDN link when
+                    building a store template (правки §6). */}
+                <input
+                  type="url"
+                  value={bgUrl ?? ""}
+                  onChange={(e) => patch({ backgroundImageUrl: e.target.value.trim() || null })}
+                  placeholder="https://example.com/welcome.gif"
+                  className="w-full rounded-lg bg-black/40 border border-white/10 text-xs text-white px-3 py-2 outline-none focus:border-violet-500/60"
+                />
+                <p className="text-[10px] text-white/40">{t("welcome.editor.image.formats")}</p>
                 {uploadError && <p className="text-xs text-red-300">{uploadError}</p>}
+                {bgUrl && (
+                  <div className="rounded-lg overflow-hidden border border-white/10 bg-black/40">
+                    <img
+                      src={bgUrl}
+                      alt=""
+                      className="max-h-32 w-full object-contain"
+                      onError={(e) => {
+                        ;(e.currentTarget as HTMLImageElement).style.display = "none"
+                      }}
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </Section>

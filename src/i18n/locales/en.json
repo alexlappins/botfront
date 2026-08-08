@@ -369,7 +369,10 @@
         "fieldStroke": "Stroke, px",
         "fieldColor": "Color",
         "fieldStrokeColor": "Stroke color",
-        "contentIsName": "(content = {{var}})"
+        "contentIsName": "(content = {{var}})",
+        "tooLarge": "Image is larger than 8 MB",
+        "badType": "Use PNG, JPG, WebP or GIF",
+        "formats": "PNG, JPG, WebP or GIF · up to 8 MB · upload a file or paste a URL"
       }
     },
     "defaults": {
@@ -444,7 +447,21 @@
       "save": "Save",
       "saved": "Saved",
       "saveError": "Save error",
-      "previewLabel": "Preview (approximation of Discord view)"
+      "previewLabel": "Preview (approximation of Discord view)",
+      "fmt": {
+        "text": "Text",
+        "embed": "Embed",
+        "image": "Image / GIF"
+      },
+      "premiumOnly": "Premium feature",
+      "autoFields": "Auto fields (used when the custom embed is empty)",
+      "imageField": "Image or GIF",
+      "imageHint": "PNG, JPG, WebP, GIF or MP4. Sent as an attachment so GIFs animate. Max size follows your server's boost tier.",
+      "imageRequired": "Upload an image or GIF first",
+      "fallbackNote": "Default embed — used when the custom embed above is empty.",
+      "offlineEnabled": "Notify when the stream ends",
+      "offlineTemplate": "Offline message",
+      "offlinePlaceholder": "{streamer} has ended the stream."
     },
     "variables": {
       "streamer": "Streamer name",
@@ -1114,7 +1131,7 @@
       "fmt": {
         "text": "Text",
         "embed": "Embed",
-        "card": "Image Card"
+        "card": "Image / GIF"
       },
       "template": "Message template",
       "templatePh": "Leave empty for the default",
@@ -1122,7 +1139,8 @@
       "testSent": "Test alert sent!",
       "card": "Image Card settings",
       "textColor": "Text color",
-      "copyAll": "Copy card settings to all events"
+      "copyAll": "Copy card settings to all events",
+      "cardHint": "Sent as an attachment — GIFs animate. Alert text goes in the message above the picture."
     },
     "schedule": {
       "title": "Schedule Sync",
@@ -1191,8 +1209,8 @@
       "pending": "retention available after 14 days"
     },
     "emojis": {
-      "title": "Top Emojis · This Week",
-      "empty": "No reactions this week yet."
+      "title": "Top Emojis",
+      "empty": "No reactions yet."
     },
     "members": {
       "title": "Top Active Members",
@@ -1208,7 +1226,35 @@
       "kick": "**{{user}}** was kicked by {{by}}",
       "ban": "**{{user}}** was banned by {{by}}",
       "timeout": "**{{user}}** was timed out",
-      "generic": "{{kind}}"
+      "generic": "{{kind}}",
+      "someone": "someone",
+      "tpl": {
+        "member_join": "{{user}} joined",
+        "member_leave": "{{user}} left the server",
+        "member_kick": "{{user}} kicked by {{by}}",
+        "ban_add": "{{user}} banned by {{by}}",
+        "member_warn": "{{user}} warned by {{by}}",
+        "timeout": "{{user}} timed out by {{by}}",
+        "timeout_remove": "Timeout removed from {{user}}",
+        "message_delete": "Message by {{user}} in #{{channel}} deleted by {{by}}",
+        "message_delete_self": "{{user}} deleted their message in #{{channel}}",
+        "message_edit": "{{user}} edited a message in #{{channel}}",
+        "channel_create": "Channel #{{channel}} created by {{by}}",
+        "channel_delete": "Channel #{{channel}} deleted by {{by}}",
+        "level_up": "{{user}} reached level {{level}}",
+        "boost_add": "{{user}} boosted the server",
+        "reaction_spike": "Reaction spike in #{{channel}}",
+        "stream_online": "{{user}} went live on Twitch",
+        "stream_offline": "{{user}} stream ended"
+      },
+      "sfx": {
+        "via": "via {{code}}",
+        "reason": "reason: {{reason}}",
+        "warn": "warn {{n}}/{{max}}",
+        "duration": "was live for {{duration}}",
+        "boostLevel": "Now Level {{level}}",
+        "spike": "+{{count}} in {{minutes}}min"
+      }
     }
   },
   "templateButtons": {

@@ -369,7 +369,10 @@
         "fieldStroke": "Обводка, px",
         "fieldColor": "Цвет",
         "fieldStrokeColor": "Цвет обводки",
-        "contentIsName": "(контент = {{var}})"
+        "contentIsName": "(контент = {{var}})",
+        "tooLarge": "Картинка больше 8 МБ",
+        "badType": "Используйте PNG, JPG, WebP или GIF",
+        "formats": "PNG, JPG, WebP или GIF · до 8 МБ · загрузите файл или вставьте ссылку"
       }
     },
     "defaults": {
@@ -444,7 +447,21 @@
       "save": "Сохранить",
       "saved": "Сохранено",
       "saveError": "Ошибка сохранения",
-      "previewLabel": "Превью (приблизительный вид в Discord)"
+      "previewLabel": "Превью (приблизительный вид в Discord)",
+      "fmt": {
+        "text": "Текст",
+        "embed": "Эмбед",
+        "image": "Картинка / GIF"
+      },
+      "premiumOnly": "Премиум-функция",
+      "autoFields": "Авто-поля (используются, когда свой эмбед пустой)",
+      "imageField": "Картинка или GIF",
+      "imageHint": "PNG, JPG, WebP, GIF или MP4. Отправляется вложением, поэтому гифки анимируются. Лимит размера зависит от уровня буста сервера.",
+      "imageRequired": "Сначала загрузите картинку или GIF",
+      "fallbackNote": "Дефолтный эмбед — используется, когда свой эмбед выше пустой.",
+      "offlineEnabled": "Уведомлять об окончании стрима",
+      "offlineTemplate": "Сообщение об окончании",
+      "offlinePlaceholder": "{streamer} завершил стрим."
     },
     "variables": {
       "streamer": "Имя стримера",
@@ -1114,7 +1131,7 @@
       "fmt": {
         "text": "Текст",
         "embed": "Embed",
-        "card": "Image Card"
+        "card": "Картинка / GIF"
       },
       "template": "Шаблон сообщения",
       "templatePh": "Пусто = дефолтный текст",
@@ -1122,7 +1139,8 @@
       "testSent": "Тестовый алерт отправлен!",
       "card": "Настройки Image Card",
       "textColor": "Цвет текста",
-      "copyAll": "Копировать настройки на все события"
+      "copyAll": "Копировать настройки на все события",
+      "cardHint": "Отправляется вложением — гифки анимируются. Текст алерта идёт сообщением над картинкой."
     },
     "schedule": {
       "title": "Синхронизация расписания",
@@ -1191,8 +1209,8 @@
       "pending": "retention появится через 14 дней"
     },
     "emojis": {
-      "title": "Топ эмодзи · за неделю",
-      "empty": "Реакций за неделю пока нет."
+      "title": "Топ эмодзи",
+      "empty": "Реакций пока нет."
     },
     "members": {
       "title": "Самые активные",
@@ -1208,7 +1226,35 @@
       "kick": "**{{user}}** кикнут ({{by}})",
       "ban": "**{{user}}** забанен ({{by}})",
       "timeout": "**{{user}}** получил таймаут",
-      "generic": "{{kind}}"
+      "generic": "{{kind}}",
+      "someone": "кто-то",
+      "tpl": {
+        "member_join": "{{user}} присоединился",
+        "member_leave": "{{user}} покинул сервер",
+        "member_kick": "{{user}} кикнут — {{by}}",
+        "ban_add": "{{user}} забанен — {{by}}",
+        "member_warn": "{{user}} получил предупреждение от {{by}}",
+        "timeout": "{{user}} получил таймаут от {{by}}",
+        "timeout_remove": "Таймаут снят с {{user}}",
+        "message_delete": "Сообщение {{user}} в #{{channel}} удалил {{by}}",
+        "message_delete_self": "{{user}} удалил своё сообщение в #{{channel}}",
+        "message_edit": "{{user}} отредактировал сообщение в #{{channel}}",
+        "channel_create": "Канал #{{channel}} создал {{by}}",
+        "channel_delete": "Канал #{{channel}} удалил {{by}}",
+        "level_up": "{{user}} достиг уровня {{level}}",
+        "boost_add": "{{user}} забустил сервер",
+        "reaction_spike": "Всплеск реакций в #{{channel}}",
+        "stream_online": "{{user}} начал стрим на Twitch",
+        "stream_offline": "Стрим {{user}} завершён"
+      },
+      "sfx": {
+        "via": "по инвайту {{code}}",
+        "reason": "причина: {{reason}}",
+        "warn": "предупреждение {{n}}/{{max}}",
+        "duration": "был в эфире {{duration}}",
+        "boostLevel": "теперь уровень {{level}}",
+        "spike": "+{{count}} за {{minutes}} мин"
+      }
     }
   },
   "templateButtons": {

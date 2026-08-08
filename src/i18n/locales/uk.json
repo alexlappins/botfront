@@ -369,7 +369,10 @@
         "fieldStroke": "Обведення, px",
         "fieldColor": "Колір",
         "fieldStrokeColor": "Колір обведення",
-        "contentIsName": "(контент = {{var}})"
+        "contentIsName": "(контент = {{var}})",
+        "tooLarge": "Картинка більша за 8 МБ",
+        "badType": "Використовуйте PNG, JPG, WebP або GIF",
+        "formats": "PNG, JPG, WebP або GIF · до 8 МБ · завантажте файл або вставте посилання"
       }
     },
     "defaults": {
@@ -444,7 +447,21 @@
       "save": "Зберегти",
       "saved": "Збережено",
       "saveError": "Помилка збереження",
-      "previewLabel": "Прев'ю (приблизний вигляд у Discord)"
+      "previewLabel": "Прев'ю (приблизний вигляд у Discord)",
+      "fmt": {
+        "text": "Текст",
+        "embed": "Ембед",
+        "image": "Картинка / GIF"
+      },
+      "premiumOnly": "Преміум-функція",
+      "autoFields": "Авто-поля (використовуються, коли власний ембед порожній)",
+      "imageField": "Картинка або GIF",
+      "imageHint": "PNG, JPG, WebP, GIF або MP4. Надсилається вкладенням, тому гіфки анімуються. Ліміт розміру залежить від рівня бусту сервера.",
+      "imageRequired": "Спершу завантажте картинку або GIF",
+      "fallbackNote": "Дефолтний ембед — використовується, коли власний ембед вище порожній.",
+      "offlineEnabled": "Сповіщати про завершення стріму",
+      "offlineTemplate": "Повідомлення про завершення",
+      "offlinePlaceholder": "{streamer} завершив стрім."
     },
     "variables": {
       "streamer": "Ім'я стримера",
@@ -1114,7 +1131,7 @@
       "fmt": {
         "text": "Текст",
         "embed": "Embed",
-        "card": "Image Card"
+        "card": "Картинка / GIF"
       },
       "template": "Шаблон повідомлення",
       "templatePh": "Порожньо = дефолтний текст",
@@ -1122,7 +1139,8 @@
       "testSent": "Тестовий алерт надіслано!",
       "card": "Налаштування Image Card",
       "textColor": "Колір тексту",
-      "copyAll": "Копіювати налаштування на всі події"
+      "copyAll": "Копіювати налаштування на всі події",
+      "cardHint": "Надсилається вкладенням — гіфки анімуються. Текст алерту йде повідомленням над картинкою."
     },
     "schedule": {
       "title": "Синхронізація розкладу",
@@ -1191,8 +1209,8 @@
       "pending": "retention зʼявиться через 14 днів"
     },
     "emojis": {
-      "title": "Топ емодзі · за тиждень",
-      "empty": "Реакцій за тиждень поки немає."
+      "title": "Топ емодзі",
+      "empty": "Реакцій поки немає."
     },
     "members": {
       "title": "Найактивніші",
@@ -1208,7 +1226,35 @@
       "kick": "**{{user}}** кікнутий ({{by}})",
       "ban": "**{{user}}** забанений ({{by}})",
       "timeout": "**{{user}}** отримав таймаут",
-      "generic": "{{kind}}"
+      "generic": "{{kind}}",
+      "someone": "хтось",
+      "tpl": {
+        "member_join": "{{user}} приєднався",
+        "member_leave": "{{user}} покинув сервер",
+        "member_kick": "{{user}} кікнутий — {{by}}",
+        "ban_add": "{{user}} забанений — {{by}}",
+        "member_warn": "{{user}} отримав попередження від {{by}}",
+        "timeout": "{{user}} отримав тайм-аут від {{by}}",
+        "timeout_remove": "Тайм-аут знято з {{user}}",
+        "message_delete": "Повідомлення {{user}} у #{{channel}} видалив {{by}}",
+        "message_delete_self": "{{user}} видалив своє повідомлення у #{{channel}}",
+        "message_edit": "{{user}} відредагував повідомлення у #{{channel}}",
+        "channel_create": "Канал #{{channel}} створив {{by}}",
+        "channel_delete": "Канал #{{channel}} видалив {{by}}",
+        "level_up": "{{user}} досяг рівня {{level}}",
+        "boost_add": "{{user}} забустив сервер",
+        "reaction_spike": "Сплеск реакцій у #{{channel}}",
+        "stream_online": "{{user}} почав стрім на Twitch",
+        "stream_offline": "Стрім {{user}} завершено"
+      },
+      "sfx": {
+        "via": "за інвайтом {{code}}",
+        "reason": "причина: {{reason}}",
+        "warn": "попередження {{n}}/{{max}}",
+        "duration": "був у ефірі {{duration}}",
+        "boostLevel": "тепер рівень {{level}}",
+        "spike": "+{{count}} за {{minutes}} хв"
+      }
     }
   },
   "templateButtons": {

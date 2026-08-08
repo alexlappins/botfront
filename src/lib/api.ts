@@ -1521,10 +1521,24 @@ export type OverviewMember = {
   badge: string
 }
 
+export type OverviewEventPerson = {
+  id: string | null
+  tag: string
+  avatarUrl: string | null
+}
+
 export type OverviewEvent = {
   id: string
   kind: string
   createdAt: string
+  /** Who performed the action (moderator, author, streamer). */
+  actor: OverviewEventPerson | null
+  /** Who/what it was done to — null for self-caused events. */
+  target: OverviewEventPerson | null
+  channel: { id: string | null; name: string | null } | null
+  reason: string | null
+  /** Kind-specific extras: level, inviteCode, game, duration, count… */
+  meta: Record<string, unknown>
   payload: Record<string, unknown> | null
 }
 
@@ -1538,13 +1552,21 @@ export type GuildOverview = {
   events: OverviewEvent[]
   premium: boolean
   period: "month" | "all"
+  emojiPeriod: "month" | "all"
 }
 
-export async function getGuildOverview(guildId: string, period: "month" | "all"): Promise<GuildOverview> {
-  const res = await fetch(`${API_BASE}/guilds/${guildId}/overview?period=${period}`, {
-    ...fetchOptions,
-    method: "GET",
-  })
+export async function getGuildOverview(
+  guildId: string,
+  period: "month" | "all",
+  emojiPeriod: "month" | "all" = "month",
+): Promise<GuildOverview> {
+  const res = await fetch(
+    `${API_BASE}/guilds/${guildId}/overview?period=${period}&emojiPeriod=${emojiPeriod}`,
+    {
+      ...fetchOptions,
+      method: "GET",
+    },
+  )
   if (!res.ok) await throwApiError(res, "Failed to load dashboard")
   return res.json()
 }
@@ -1670,7 +1692,13 @@ export type EventAlertRow = {
   channelId: string | null
   format: "text" | "embed" | "card"
   template: string | null
-  cardConfig: { backgroundUrl?: string; textColor?: string; font?: string } | null
+  /** imageUrl is current; backgroundUrl/textColor/font are legacy canvas fields. */
+  cardConfig: {
+    imageUrl?: string
+    backgroundUrl?: string
+    textColor?: string
+    font?: string
+  } | null
 }
 
 export async function getEventAlerts(guildId: string): Promise<EventAlertRow[]> {
@@ -2605,6 +2633,13 @@ export type TwitchSubscription = {
   currentStreamStartedAt: string | null
   contentTemplate: string | null
   embedConfig: TwitchEmbedConfig
+  /** Notification variation (правки §7/§8). */
+  format: "text" | "embed" | "image"
+  embedJson: Record<string, unknown> | null
+  buttons: TemplateButton[]
+  imageUrl: string | null
+  offlineEnabled: boolean
+  offlineTemplate: string | null
   createdAt: string
 }
 
@@ -2653,6 +2688,12 @@ export async function updateTwitchSubscription(
     enabled?: boolean
     contentTemplate?: string | null
     embedConfig?: Partial<TwitchEmbedConfig>
+    format?: "text" | "embed" | "image"
+    embedJson?: Record<string, unknown> | null
+    buttons?: TemplateButton[]
+    imageUrl?: string | null
+    offlineEnabled?: boolean
+    offlineTemplate?: string | null
   },
 ): Promise<TwitchSubscription> {
   const res = await fetch(`${API_BASE}/guilds/${guildId}/twitch/${subId}`, {

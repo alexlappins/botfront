@@ -22,6 +22,7 @@ import {
   updateTwitchSubscription,
   type Channel,
   type TwitchListResponse,
+  type TemplateButton,
   type TwitchSubscription,
 } from "@/lib/api"
 import { useCurrentGuildId } from "@/lib/use-current-guild-id"
@@ -31,6 +32,20 @@ import {
   ScheduleSyncTab,
   TwitchConnectTab,
 } from "@/pages/guild/twitch-features-tabs"
+import {
+  TemplateEmbedBuilder,
+  emptyEmbedForm,
+  parseEmbedJsonToForm,
+  serializeFormToEmbedJson,
+  type EmbedFormState,
+} from "@/components/template-embed-builder"
+import {
+  TemplateButtonsEditor,
+  TemplateMessagePreview,
+  usableButtons,
+  validateButtonsClientSide,
+} from "@/components/template-buttons-editor"
+import { ImageUploadField } from "@/components/image-upload-field"
 import { usePremium } from "@/contexts/premium-context"
 import { PremiumChip, usePremiumModal } from "@/components/premium"
 import { cn } from "@/lib/utils"
@@ -580,6 +595,12 @@ interface EditorState {
   showGame: boolean
   showThumbnail: boolean
   showStreamerAvatar: boolean
+  format: "text" | "embed" | "image"
+  embedForm: EmbedFormState
+  buttons: TemplateButton[]
+  imageUrl: string | null
+  offlineEnabled: boolean
+  offlineTemplate: string
 }
 
 function configToState(sub: TwitchSubscription): EditorState {
@@ -593,9 +614,38 @@ function configToState(sub: TwitchSubscription): EditorState {
     showGame: cfg.showGame !== false,
     showThumbnail: cfg.showThumbnail !== false,
     showStreamerAvatar: cfg.showStreamerAvatar !== false,
+    format: sub.format ?? "embed",
+    embedForm: parseEmbedJsonToForm(sub.embedJson ?? null),
+    buttons: sub.buttons ?? [],
+    imageUrl: sub.imageUrl ?? null,
+    offlineEnabled: Boolean(sub.offlineEnabled),
+    offlineTemplate: sub.offlineTemplate ?? "",
   }
 }
 
+/** Blur + lock wrapper for the Premium-only parts of the editor (правки §7). */
+function PremiumOverlay({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation()
+  const openPremiumModal = usePremiumModal()
+  return (
+    <button type="button" onClick={openPremiumModal} className="relative block w-full text-left">
+      <div className="pointer-events-none select-none opacity-50 blur-[2px]">{children}</div>
+      <span className="absolute inset-0 grid place-items-center">
+        <span className="rounded-full bg-amber-400/20 px-3 py-1 text-[11px] font-semibold text-amber-300">
+          🔒 {t("twitch.editor.premiumOnly")}
+        </span>
+      </span>
+    </button>
+  )
+}
+
+/**
+ * Notification editor. Three variations (правки §7/§8):
+ *   Text  — plain message
+ *   Embed — the same full builder as Message Templates, plus up to 3 buttons
+ *   Image — one picture or GIF, sent as an attachment so it animates
+ * All customisation is Premium; free servers get the stock embed.
+ */
 function EmbedEditor({
   guildId,
   sub,
@@ -606,20 +656,14 @@ function EmbedEditor({
   onSaved: () => void
 }) {
   const { t } = useTranslation()
+  const { premium } = usePremium()
+  const openPremiumModal = usePremiumModal()
   const initial = useMemo(() => configToState(sub), [sub])
   const [s, setS] = useState<EditorState>(initial)
   const [saving, setSaving] = useState(false)
   const [flash, setFlash] = useState<{ kind: "ok" | "err"; text: string } | null>(null)
 
-  const dirty =
-    s.color !== initial.color ||
-    s.titleTemplate !== initial.titleTemplate ||
-    s.descriptionTemplate !== initial.descriptionTemplate ||
-    s.buttonLabel !== initial.buttonLabel ||
-    s.contentTemplate !== initial.contentTemplate ||
-    s.showGame !== initial.showGame ||
-    s.showThumbnail !== initial.showThumbnail ||
-    s.showStreamerAvatar !== initial.showStreamerAvatar
+  const dirty = JSON.stringify(s) !== JSON.stringify(initial)
 
   function setFlashAuto(kind: "ok" | "err", text: string) {
     setFlash({ kind, text })
@@ -627,8 +671,22 @@ function EmbedEditor({
   }
 
   async function save() {
+    const buttonErr = validateButtonsClientSide(s.buttons, t)
+    if (buttonErr) return setFlashAuto("err", buttonErr)
+    if (s.format === "image" && !s.imageUrl) {
+      return setFlashAuto("err", t("twitch.editor.imageRequired"))
+    }
+
     setSaving(true)
     try {
+      // Message Templates store the embed itself, not the {embeds:[…]} envelope.
+      const embedStr = serializeFormToEmbedJson(s.embedForm)
+      let embedJson: Record<string, unknown> | null = null
+      if (embedStr) {
+        const parsed = JSON.parse(embedStr) as { embeds?: Record<string, unknown>[] }
+        embedJson = parsed.embeds?.[0] ?? null
+      }
+
       await updateTwitchSubscription(guildId, sub.id, {
         contentTemplate: s.contentTemplate.trim() || null,
         embedConfig: {
@@ -640,6 +698,12 @@ function EmbedEditor({
           showThumbnail: s.showThumbnail,
           showStreamerAvatar: s.showStreamerAvatar,
         },
+        format: s.format,
+        embedJson,
+        buttons: usableButtons(s.buttons),
+        imageUrl: s.imageUrl,
+        offlineEnabled: s.offlineEnabled,
+        offlineTemplate: s.offlineTemplate.trim() || null,
       })
       setFlashAuto("ok", t("twitch.editor.saved"))
       onSaved()
@@ -652,6 +716,7 @@ function EmbedEditor({
 
   function resetToDefaults() {
     setS({
+      ...initial,
       color: "",
       titleTemplate: "",
       descriptionTemplate: "",
@@ -660,134 +725,165 @@ function EmbedEditor({
       showGame: true,
       showThumbnail: true,
       showStreamerAvatar: true,
+      format: "embed",
+      embedForm: emptyEmbedForm(),
+      buttons: [],
+      imageUrl: null,
     })
   }
 
-  return (
-    <div className="border-t border-white/5 bg-[#0a0a12] p-4 grid lg:grid-cols-2 gap-4">
-      {/* Form */}
+  function pickFormat(next: EditorState["format"]) {
+    if (!premium) return openPremiumModal()
+    setS({ ...s, format: next })
+  }
+
+  const variables = (
+    <div>
+      <p className="text-[11px] font-medium text-white/65 mb-1">{t("twitch.editor.variables")}</p>
+      <div className="flex flex-wrap gap-1">
+        {VARIABLE_HINTS.map((v) => (
+          <span
+            key={v.key}
+            title={t(`twitch.variables.${v.i18nKey}`)}
+            className="px-1.5 py-0.5 rounded bg-white/5 text-[10px] font-mono text-white/65"
+          >
+            {v.key}
+          </span>
+        ))}
+        <span className="px-1.5 py-0.5 rounded bg-white/5 text-[10px] font-mono text-white/65">
+          {"{thumbnail}"}
+        </span>
+      </div>
+    </div>
+  )
+
+  const embedBody = (
+    <div className="grid lg:grid-cols-2 gap-4">
       <div className="space-y-3">
+        {variables}
+        <TemplateEmbedBuilder form={s.embedForm} onChange={(embedForm) => setS({ ...s, embedForm })} />
+        <TemplateButtonsEditor
+          buttons={s.buttons}
+          onChange={(buttons) => setS({ ...s, buttons })}
+          equalizeWidth={false}
+          onEqualizeChange={() => undefined}
+        />
         <div>
-          <p className="text-[11px] font-medium text-white/65 mb-1">{t("twitch.editor.variables")}</p>
-          <div className="flex flex-wrap gap-1">
-            {VARIABLE_HINTS.map((v) => (
-              <span
-                key={v.key}
-                title={t(`twitch.variables.${v.i18nKey}`)}
-                className="px-1.5 py-0.5 rounded bg-white/5 text-[10px] font-mono text-white/65"
-              >
-                {v.key}
-              </span>
-            ))}
+          <p className="text-[11px] text-white/45 mb-1.5">{t("twitch.editor.autoFields")}</p>
+          <div className="grid grid-cols-3 gap-2">
+            <SmallToggle label={t("twitch.editor.showGame")} checked={s.showGame} onChange={(v) => setS({ ...s, showGame: v })} />
+            <SmallToggle label={t("twitch.editor.showThumbnail")} checked={s.showThumbnail} onChange={(v) => setS({ ...s, showThumbnail: v })} />
+            <SmallToggle label={t("twitch.editor.showAvatar")} checked={s.showStreamerAvatar} onChange={(v) => setS({ ...s, showStreamerAvatar: v })} />
           </div>
-        </div>
-
-        <Field label={t("twitch.editor.color")}>
-          <div className="flex gap-2">
-            <input
-              type="color"
-              value={s.color && /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : TWITCH_PURPLE}
-              onChange={(e) => setS({ ...s, color: e.target.value })}
-              className="h-9 w-12 rounded-md border border-white/10 bg-transparent cursor-pointer"
-            />
-            <input
-              type="text"
-              value={s.color}
-              placeholder={TWITCH_PURPLE}
-              onChange={(e) => setS({ ...s, color: e.target.value })}
-              className="flex-1 rounded-md border border-white/10 bg-[#0e0e18] px-2.5 py-1.5 text-xs font-mono text-white outline-none focus:border-violet-500/60"
-            />
-          </div>
-        </Field>
-
-        <Field label={t("twitch.editor.titleField")} hint={t("twitch.editor.titleHint", { tpl: DEFAULT_TITLE_TPL })}>
-          <input
-            type="text"
-            value={s.titleTemplate}
-            placeholder={DEFAULT_TITLE_TPL}
-            maxLength={256}
-            onChange={(e) => setS({ ...s, titleTemplate: e.target.value })}
-            className="w-full rounded-md border border-white/10 bg-[#0e0e18] px-2.5 py-1.5 text-xs text-white outline-none focus:border-violet-500/60"
-          />
-        </Field>
-
-        <Field label={t("twitch.editor.description")} hint={t("twitch.editor.descriptionHint", { tpl: DEFAULT_DESC_TPL })}>
-          <textarea
-            value={s.descriptionTemplate}
-            rows={3}
-            placeholder={DEFAULT_DESC_TPL}
-            maxLength={4096}
-            onChange={(e) => setS({ ...s, descriptionTemplate: e.target.value })}
-            className="w-full rounded-md border border-white/10 bg-[#0e0e18] px-2.5 py-1.5 text-xs text-white outline-none focus:border-violet-500/60 resize-y"
-          />
-        </Field>
-
-        <Field label={t("twitch.editor.buttonLabel")}>
-          <input
-            type="text"
-            value={s.buttonLabel}
-            placeholder={DEFAULT_BUTTON_LABEL}
-            maxLength={80}
-            onChange={(e) => setS({ ...s, buttonLabel: e.target.value })}
-            className="w-full rounded-md border border-white/10 bg-[#0e0e18] px-2.5 py-1.5 text-xs text-white outline-none focus:border-violet-500/60"
-          />
-        </Field>
-
-        <Field
-          label={t("twitch.editor.contentField")}
-          hint={t("twitch.editor.contentHint")}
-        >
-          <textarea
-            value={s.contentTemplate}
-            rows={2}
-            placeholder={t("twitch.editor.contentPlaceholder")}
-            maxLength={2000}
-            onChange={(e) => setS({ ...s, contentTemplate: e.target.value })}
-            className="w-full rounded-md border border-white/10 bg-[#0e0e18] px-2.5 py-1.5 text-xs text-white outline-none focus:border-violet-500/60 resize-y"
-          />
-        </Field>
-
-        <div className="grid grid-cols-3 gap-2">
-          <SmallToggle label={t("twitch.editor.showGame")} checked={s.showGame} onChange={(v) => setS({ ...s, showGame: v })} />
-          <SmallToggle label={t("twitch.editor.showThumbnail")} checked={s.showThumbnail} onChange={(v) => setS({ ...s, showThumbnail: v })} />
-          <SmallToggle label={t("twitch.editor.showAvatar")} checked={s.showStreamerAvatar} onChange={(v) => setS({ ...s, showStreamerAvatar: v })} />
-        </div>
-
-        <div className="flex items-center gap-2 pt-1">
-          <button
-            type="button"
-            onClick={resetToDefaults}
-            className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-xs text-white/70 hover:bg-white/[0.06]"
-          >
-            <RotateCcw className="h-3 w-3" /> {t("twitch.editor.reset")}
-          </button>
-          <div className="flex-1" />
-          {flash && (
-            <span className={cn("text-[11px]", flash.kind === "ok" ? "text-emerald-400" : "text-red-400")}>
-              {flash.text}
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={save}
-            disabled={!dirty || saving}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium",
-              dirty && !saving
-                ? "bg-violet-600 hover:bg-violet-500 text-white"
-                : "bg-white/5 text-white/40 cursor-not-allowed",
-            )}
-          >
-            {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : <Save className="h-3 w-3" />}
-            {t("twitch.editor.save")}
-          </button>
         </div>
       </div>
-
-      {/* Preview */}
       <div>
         <p className="text-[11px] text-white/45 mb-2">{t("twitch.editor.previewLabel")}</p>
-        <EmbedPreview state={s} />
+        <TemplateMessagePreview
+          content={renderTemplate(s.contentTemplate, PREVIEW_VARS)}
+          embedForm={s.embedForm}
+          buttons={s.buttons}
+          equalizeWidth={false}
+          collapsible={false}
+        />
+        <div className="mt-3">
+          <EmbedPreview state={s} />
+          <p className="mt-1 text-[10px] text-white/35">{t("twitch.editor.fallbackNote")}</p>
+        </div>
+      </div>
+    </div>
+  )
+
+  return (
+    <div className="border-t border-white/5 bg-[#0a0a12] p-4 space-y-4">
+      <div className="flex flex-wrap items-center gap-1.5">
+        {(["text", "embed", "image"] as const).map((f) => (
+          <button
+            key={f}
+            type="button"
+            onClick={() => pickFormat(f)}
+            className={cn(
+              "px-3 py-1.5 rounded-lg text-xs font-medium border",
+              s.format === f
+                ? "border-violet-500 bg-violet-500/15 text-white"
+                : "border-white/10 text-white/60 hover:bg-white/[0.04]",
+            )}
+          >
+            {t(`twitch.editor.fmt.${f}`)}
+            {!premium && " 🔒"}
+          </button>
+        ))}
+      </div>
+
+      <Field label={t("twitch.editor.contentField")} hint={t("twitch.editor.contentHint")}>
+        <textarea
+          value={s.contentTemplate}
+          rows={2}
+          placeholder={t("twitch.editor.contentPlaceholder")}
+          maxLength={2000}
+          onChange={(e) => setS({ ...s, contentTemplate: e.target.value })}
+          className="w-full rounded-md border border-white/10 bg-[#0e0e18] px-2.5 py-1.5 text-xs text-white outline-none focus:border-violet-500/60 resize-y"
+        />
+      </Field>
+
+      {s.format === "embed" && (premium ? embedBody : <PremiumOverlay>{embedBody}</PremiumOverlay>)}
+
+      {s.format === "image" && (
+        <div className="space-y-2 max-w-xl">
+          <p className="text-[11px] text-white/65">{t("twitch.editor.imageField")}</p>
+          <ImageUploadField value={s.imageUrl} onChange={(imageUrl) => setS({ ...s, imageUrl })} />
+          <p className="text-[10px] text-white/40">{t("twitch.editor.imageHint")}</p>
+        </div>
+      )}
+
+      <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3 space-y-2">
+        <SmallToggle
+          label={t("twitch.editor.offlineEnabled")}
+          checked={s.offlineEnabled}
+          onChange={(v) => (premium ? setS({ ...s, offlineEnabled: v }) : openPremiumModal())}
+        />
+        {s.offlineEnabled && (
+          <Field label={t("twitch.editor.offlineTemplate")} hint={"{streamer} {duration} {url}"}>
+            <input
+              type="text"
+              value={s.offlineTemplate}
+              placeholder={t("twitch.editor.offlinePlaceholder")}
+              maxLength={2000}
+              onChange={(e) => setS({ ...s, offlineTemplate: e.target.value })}
+              className="w-full rounded-md border border-white/10 bg-[#0e0e18] px-2.5 py-1.5 text-xs text-white outline-none focus:border-violet-500/60"
+            />
+          </Field>
+        )}
+      </div>
+
+      <div className="flex items-center gap-2 pt-1">
+        <button
+          type="button"
+          onClick={resetToDefaults}
+          className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-xs text-white/70 hover:bg-white/[0.06]"
+        >
+          <RotateCcw className="h-3 w-3" /> {t("twitch.editor.reset")}
+        </button>
+        <div className="flex-1" />
+        {flash && (
+          <span className={cn("text-[11px]", flash.kind === "ok" ? "text-emerald-400" : "text-red-400")}>
+            {flash.text}
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={save}
+          disabled={!dirty || saving}
+          className={cn(
+            "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium",
+            dirty && !saving
+              ? "bg-violet-600 hover:bg-violet-500 text-white"
+              : "bg-white/5 text-white/40 cursor-not-allowed",
+          )}
+        >
+          {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : <Save className="h-3 w-3" />}
+          {t("twitch.editor.save")}
+        </button>
       </div>
     </div>
   )

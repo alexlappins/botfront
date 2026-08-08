@@ -7,14 +7,18 @@ import {
   Bell,
   Check,
   Crown,
+  Hash,
   Link2,
   LogOut,
+  Pencil,
+  Radio,
   Rocket,
   Shield,
   ShieldAlert,
   Smile,
   Sparkles,
   Star,
+  Trash2,
   UserPlus,
   X,
   Zap,
@@ -27,6 +31,7 @@ import {
   setupQuarantine,
   type GuildOverview,
   type OverviewEvent,
+  type OverviewEventPerson,
 } from "@/lib/api"
 import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { usePremiumModal } from "@/components/premium"
@@ -76,12 +81,16 @@ export function DashboardOverviewPage() {
   const [period, setPeriod] = useState<"month" | "all">(
     () => (localStorage.getItem("overview.period") as "month" | "all") ?? "month",
   )
+  // Top Emojis keeps its own tab, persisted separately from Top Members.
+  const [emojiPeriod, setEmojiPeriod] = useState<"month" | "all">(
+    () => (localStorage.getItem("overview.emojiPeriod") as "month" | "all") ?? "month",
+  )
   const firstLoad = useRef(true)
 
   const loadOverview = useCallback(async () => {
     if (!guildId) return
     try {
-      setData(await getGuildOverview(guildId, period))
+      setData(await getGuildOverview(guildId, period, emojiPeriod))
       setError(null)
     } catch (e) {
       // Only a failed FIRST load blanks the page; poll failures keep old data.
@@ -89,7 +98,7 @@ export function DashboardOverviewPage() {
     } finally {
       firstLoad.current = false
     }
-  }, [guildId, period])
+  }, [guildId, period, emojiPeriod])
 
   const loadLive = useCallback(async () => {
     if (!guildId) return
@@ -113,6 +122,11 @@ export function DashboardOverviewPage() {
   function switchPeriod(next: "month" | "all") {
     localStorage.setItem("overview.period", next)
     setPeriod(next)
+  }
+
+  function switchEmojiPeriod(next: "month" | "all") {
+    localStorage.setItem("overview.emojiPeriod", next)
+    setEmojiPeriod(next)
   }
 
   if (!guildId) {
@@ -144,7 +158,7 @@ export function DashboardOverviewPage() {
   }
 
   return (
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex min-h-full flex-col gap-3">
       <OverviewStyles />
       {!data ? (
         <OverviewSkeleton />
@@ -152,14 +166,38 @@ export function DashboardOverviewPage() {
         <>
           <ServerHero data={data} live={live} />
           <MilestoneStrip data={data} />
-          <SecurityRow data={data} guildId={guildId} onNavigate={(tab) => navigate(`/security?tab=${tab}`)} />
-          <div className="grid min-h-0 flex-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-            <InvitesCard data={data} />
-            <div className="flex min-h-0 flex-col gap-3">
-              <EmojisCard data={data} />
-              <MembersCard data={data} period={period} onPeriod={switchPeriod} />
-            </div>
-            <EventsCard data={data} />
+          {/* Single grid instead of "security row + three columns": the middle
+              column (Emojis → Members) starts one row higher, level with the
+              security row, and row 2 is height-clamped so the cards below stay
+              readable on 13" laptops (правки §2/§3). */}
+          <div className="grid flex-1 gap-3 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_minmax(320px,1fr)]">
+            <SecurityCard
+              data={data}
+              onNavigate={(tab) => navigate(`/security?tab=${tab}`)}
+              className="lg:col-start-1 lg:row-start-1"
+            />
+            {/* DOM order puts Emergency right after Security so the stacked
+                mobile layout reads Security → Emergency; on lg the explicit
+                col/row placement moves Emojis between them. */}
+            <EmergencyCard
+              guildId={guildId}
+              onNavigate={(tab) => navigate(`/security?tab=${tab}`)}
+              className="lg:col-start-3 lg:row-start-1"
+            />
+            <EmojisCard
+              data={data}
+              period={emojiPeriod}
+              onPeriod={switchEmojiPeriod}
+              className="lg:col-start-2 lg:row-start-1"
+            />
+            <InvitesCard data={data} className="lg:col-start-1 lg:row-start-2" />
+            <MembersCard
+              data={data}
+              period={period}
+              onPeriod={switchPeriod}
+              className="lg:col-start-2 lg:row-start-2"
+            />
+            <EventsCard data={data} className="lg:col-start-3 lg:row-start-2" />
           </div>
         </>
       )}
@@ -418,23 +456,122 @@ function MilestoneStrip({ data }: { data: GuildOverview }) {
 
 // ── §3 Security + Emergency ───────────────────────────────
 
-function SecurityRow({
+/**
+ * Security score. Narrower than before (one grid column instead of 3/5 of the
+ * row) — the checklist wraps to 3×2 to fit (правки §2).
+ */
+function SecurityCard({
   data,
-  guildId,
   onNavigate,
+  className,
 }: {
   data: GuildOverview
-  guildId: string
   onNavigate: (tab: string) => void
+  className?: string
 }) {
   const { t } = useTranslation()
   const [showIssues, setShowIssues] = useState(false)
-  const [confirm, setConfirm] = useState<null | "panic" | "quarantine">(null)
-  const [busy, setBusy] = useState(false)
-  const [panicActive, setPanicActive] = useState(false)
   const score = data.security.score
   const ring = score <= 40 ? "#ef4444" : score <= 70 ? "#fbbf24" : "#7c83f7"
   const failed = data.security.checks.filter((c) => !c.ok)
+
+  return (
+    <Panel className={className}>
+      <PanelHead
+        icon={<Shield className="h-4 w-4 text-cyan-300" />}
+        title={t("overview.security.title")}
+        right={
+          failed.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => setShowIssues((v) => !v)}
+              className="text-[11px] text-white/45 hover:text-white"
+            >
+              {t("overview.security.fix")} →
+            </button>
+          ) : null
+        }
+      />
+      <div className="flex items-center gap-3">
+        <div className="relative grid h-14 w-14 shrink-0 place-items-center">
+          <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90">
+            <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="3" />
+            <circle
+              cx="18"
+              cy="18"
+              r="15.5"
+              fill="none"
+              stroke={ring}
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray={`${(score / 100) * 97.4} 97.4`}
+              className="transition-all duration-700"
+            />
+          </svg>
+          <div className="text-center leading-none">
+            <p className="text-lg font-bold text-white">{score}</p>
+            <p className="text-[8px] text-white/35">/ 100</p>
+          </div>
+        </div>
+
+        <div className="grid flex-1 grid-cols-3 gap-1.5">
+          {data.security.checks.map((c) => (
+            <button
+              key={c.key}
+              type="button"
+              onClick={() => onNavigate(c.tab)}
+              className="flex flex-col items-center gap-1"
+            >
+              <span
+                className={cn(
+                  "grid h-6 w-6 place-items-center rounded-lg",
+                  c.ok ? "bg-emerald-500/15 text-emerald-400" : "bg-red-500/15 text-red-400",
+                )}
+              >
+                {c.ok ? <Check className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
+              </span>
+              <span className="text-center text-[9px] leading-tight text-white/40">
+                {t(`overview.security.checks.${c.key}`)}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {showIssues && failed.length > 0 && (
+        <div className="ov-fade mt-3 space-y-1 border-t border-white/5 pt-2">
+          {failed.map((c) => (
+            <div key={c.key} className="flex items-center gap-2 text-[11px]">
+              <span className="text-red-400">✕</span>
+              <span className="text-white/60">{t(`overview.security.checks.${c.key}`)}</span>
+              <button
+                type="button"
+                onClick={() => onNavigate(c.tab)}
+                className="ml-auto rounded border border-white/15 px-2 py-0.5 text-[10px] text-white/70 hover:bg-white/5"
+              >
+                {t("overview.security.goFix")}
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+    </Panel>
+  )
+}
+
+function EmergencyCard({
+  guildId,
+  onNavigate,
+  className,
+}: {
+  guildId: string
+  onNavigate: (tab: string) => void
+  className?: string
+}) {
+  const { t } = useTranslation()
+  const [confirm, setConfirm] = useState<null | "panic" | "quarantine">(null)
+  const [busy, setBusy] = useState(false)
+  const [panicActive, setPanicActive] = useState(false)
 
   async function act() {
     if (!confirm) return
@@ -454,151 +591,112 @@ function SecurityRow({
   }
 
   return (
-    <div className="grid shrink-0 gap-3 lg:grid-cols-[3fr_2fr]">
-      <Panel>
-        <PanelHead
-          icon={<Shield className="h-4 w-4 text-cyan-300" />}
-          title={t("overview.security.title")}
-          right={
-            failed.length > 0 ? (
+    <Panel className={className}>
+      <PanelHead icon={<ShieldAlert className="h-4 w-4 text-red-400" />} title={t("overview.emergency.title")} />
+      <button
+        type="button"
+        onClick={() => setConfirm("panic")}
+        className={cn(
+          "ov-panic flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white",
+          panicActive
+            ? "bg-gradient-to-r from-emerald-600 to-emerald-500"
+            : "bg-gradient-to-r from-red-600 to-red-500",
+        )}
+      >
+        <Shield className="h-4 w-4" />
+        {panicActive ? t("overview.emergency.deactivate") : t("overview.emergency.activate")}
+      </button>
+      <button
+        type="button"
+        onClick={() => setConfirm("quarantine")}
+        className="mt-2 w-full rounded-xl border border-amber-400/40 px-4 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-400/10"
+      >
+        {t("overview.emergency.quarantine")}
+      </button>
+      <p className="mt-2 text-[10px] leading-relaxed text-white/35">{t("security.mod.panic")}</p>
+
+      {confirm && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4">
+          <div className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#0e0e18] p-5">
+            <p className="text-base font-semibold text-white">
+              {confirm === "panic"
+                ? panicActive
+                  ? t("overview.emergency.confirmPanicOff")
+                  : t("overview.emergency.confirmPanicOn")
+                : t("overview.emergency.confirmQuarantine")}
+            </p>
+            <p className="mt-1 text-xs text-white/45">
+              {confirm === "panic" ? t("security.mod.panic") : t("security.mod.quarantine")}
+            </p>
+            <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
-                onClick={() => setShowIssues((v) => !v)}
-                className="text-[11px] text-white/45 hover:text-white"
+                onClick={() => setConfirm(null)}
+                className="rounded-lg border border-white/15 px-4 py-2 text-sm text-white/70 hover:bg-white/5"
               >
-                {t("overview.security.fix")} →
+                {t("overview.emergency.cancel")}
               </button>
-            ) : null
-          }
-        />
-        <div className="flex items-center gap-4">
-          <div className="relative grid h-16 w-16 shrink-0 place-items-center">
-            <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90">
-              <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="3" />
-              <circle
-                cx="18"
-                cy="18"
-                r="15.5"
-                fill="none"
-                stroke={ring}
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeDasharray={`${(score / 100) * 97.4} 97.4`}
-                className="transition-all duration-700"
-              />
-            </svg>
-            <div className="text-center leading-none">
-              <p className="text-xl font-bold text-white">{score}</p>
-              <p className="text-[8px] text-white/35">/ 100</p>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void act()}
+                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-500 disabled:opacity-50"
+              >
+                {t("overview.emergency.confirm")}
+              </button>
             </div>
-          </div>
-
-          <div className="grid flex-1 grid-cols-3 gap-2 sm:grid-cols-5">
-            {data.security.checks.map((c) => (
-              <button key={c.key} type="button" onClick={() => onNavigate(c.tab)} className="flex flex-col items-center gap-1">
-                <span
-                  className={cn(
-                    "grid h-7 w-7 place-items-center rounded-lg",
-                    c.ok ? "bg-emerald-500/15 text-emerald-400" : "bg-red-500/15 text-red-400",
-                  )}
-                >
-                  {c.ok ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />}
-                </span>
-                <span className="text-center text-[9px] leading-tight text-white/40">
-                  {t(`overview.security.checks.${c.key}`)}
-                </span>
-              </button>
-            ))}
           </div>
         </div>
+      )}
+    </Panel>
+  )
+}
 
-        {showIssues && failed.length > 0 && (
-          <div className="ov-fade mt-3 space-y-1 border-t border-white/5 pt-2">
-            {failed.map((c) => (
-              <div key={c.key} className="flex items-center gap-2 text-[11px]">
-                <span className="text-red-400">✕</span>
-                <span className="text-white/60">{t(`overview.security.checks.${c.key}`)}</span>
-                <button
-                  type="button"
-                  onClick={() => onNavigate(c.tab)}
-                  className="ml-auto rounded border border-white/15 px-2 py-0.5 text-[10px] text-white/70 hover:bg-white/5"
-                >
-                  {t("overview.security.goFix")}
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
-      </Panel>
-
-      <Panel>
-        <PanelHead icon={<ShieldAlert className="h-4 w-4 text-red-400" />} title={t("overview.emergency.title")} />
+/** Month/All pill pair shared by Top Emojis and Top Members (правки §4). */
+function PeriodTabs({
+  period,
+  onPeriod,
+  premium,
+  labelKey,
+}: {
+  period: "month" | "all"
+  onPeriod: (p: "month" | "all") => void
+  premium: boolean
+  labelKey: string
+}) {
+  const { t } = useTranslation()
+  const openPremium = usePremiumModal()
+  return (
+    <div className="flex gap-1">
+      {(["month", "all"] as const).map((p) => (
         <button
+          key={p}
           type="button"
-          onClick={() => setConfirm("panic")}
+          onClick={() => {
+            if (p === "all" && !premium) return openPremium()
+            onPeriod(p)
+          }}
           className={cn(
-            "ov-panic flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white",
-            panicActive
-              ? "bg-gradient-to-r from-emerald-600 to-emerald-500"
-              : "bg-gradient-to-r from-red-600 to-red-500",
+            "rounded-full px-2 py-1 text-[10px] font-medium",
+            period === p
+              ? "border border-violet-500/50 bg-violet-500/20 text-white"
+              : "border border-white/10 text-white/40 hover:text-white/70",
           )}
         >
-          <Shield className="h-4 w-4" />
-          {panicActive ? t("overview.emergency.deactivate") : t("overview.emergency.activate")}
+          {t(`${labelKey}.${p}`)}
+          {p === "all" && !premium ? " 🔒" : ""}
         </button>
-        <button
-          type="button"
-          onClick={() => setConfirm("quarantine")}
-          className="mt-2 w-full rounded-xl border border-amber-400/40 px-4 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-400/10"
-        >
-          {t("overview.emergency.quarantine")}
-        </button>
-        <p className="mt-2 text-[10px] leading-relaxed text-white/35">{t("security.mod.panic")}</p>
-
-        {confirm && (
-          <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4">
-            <div className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#0e0e18] p-5">
-              <p className="text-base font-semibold text-white">
-                {confirm === "panic"
-                  ? panicActive
-                    ? t("overview.emergency.confirmPanicOff")
-                    : t("overview.emergency.confirmPanicOn")
-                  : t("overview.emergency.confirmQuarantine")}
-              </p>
-              <p className="mt-1 text-xs text-white/45">
-                {confirm === "panic" ? t("security.mod.panic") : t("security.mod.quarantine")}
-              </p>
-              <div className="mt-4 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setConfirm(null)}
-                  className="rounded-lg border border-white/15 px-4 py-2 text-sm text-white/70 hover:bg-white/5"
-                >
-                  {t("overview.emergency.cancel")}
-                </button>
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void act()}
-                  className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-500 disabled:opacity-50"
-                >
-                  {t("overview.emergency.confirm")}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </Panel>
+      ))}
     </div>
   )
 }
 
 // ── §4.1 Invites ──────────────────────────────────────────
 
-function InvitesCard({ data }: { data: GuildOverview }) {
+function InvitesCard({ data, className }: { data: GuildOverview; className?: string }) {
   const { t } = useTranslation()
   return (
-    <Panel className="flex min-h-0 flex-col overflow-hidden">
+    <Panel className={cn("flex min-h-[280px] flex-col overflow-hidden", className)}>
       <PanelHead
         icon={<Link2 className="h-4 w-4 text-cyan-300" />}
         title={t("overview.invites.title")}
@@ -651,11 +749,32 @@ function InvitesCard({ data }: { data: GuildOverview }) {
 
 // ── §4.2.1 Emojis ─────────────────────────────────────────
 
-function EmojisCard({ data }: { data: GuildOverview }) {
+function EmojisCard({
+  data,
+  period,
+  onPeriod,
+  className,
+}: {
+  data: GuildOverview
+  period: "month" | "all"
+  onPeriod: (p: "month" | "all") => void
+  className?: string
+}) {
   const { t } = useTranslation()
   return (
-    <Panel className="shrink-0">
-      <PanelHead icon={<Smile className="h-4 w-4 text-cyan-300" />} title={t("overview.emojis.title")} />
+    <Panel className={className}>
+      <PanelHead
+        icon={<Smile className="h-4 w-4 text-cyan-300" />}
+        title={t("overview.emojis.title")}
+        right={
+          <PeriodTabs
+            period={period}
+            onPeriod={onPeriod}
+            premium={data.premium}
+            labelKey="overview.members"
+          />
+        }
+      />
       {data.emojis.length === 0 ? (
         <p className="py-3 text-center text-xs text-white/40">{t("overview.emojis.empty")}</p>
       ) : (
@@ -708,41 +827,27 @@ function MembersCard({
   data,
   period,
   onPeriod,
+  className,
 }: {
   data: GuildOverview
   period: "month" | "all"
   onPeriod: (p: "month" | "all") => void
+  className?: string
 }) {
   const { t } = useTranslation()
-  const openPremium = usePremiumModal()
 
   return (
-    <Panel className="flex min-h-0 flex-1 flex-col overflow-hidden">
+    <Panel className={cn("flex min-h-[280px] flex-col overflow-hidden", className)}>
       <PanelHead
         icon={<Star className="h-4 w-4 text-amber-400" />}
         title={t("overview.members.title")}
         right={
-          <div className="flex gap-1">
-            {(["month", "all"] as const).map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => {
-                  if (p === "all" && !data.premium) return openPremium()
-                  onPeriod(p)
-                }}
-                className={cn(
-                  "rounded-full px-2 py-1 text-[10px] font-medium",
-                  period === p
-                    ? "border border-violet-500/50 bg-violet-500/20 text-white"
-                    : "border border-white/10 text-white/40 hover:text-white/70",
-                )}
-              >
-                {t(`overview.members.${p}`)}
-                {p === "all" && !data.premium ? " 🔒" : ""}
-              </button>
-            ))}
-          </div>
+          <PeriodTabs
+            period={period}
+            onPeriod={onPeriod}
+            premium={data.premium}
+            labelKey="overview.members"
+          />
         }
       />
       {data.members.length === 0 ? (
@@ -808,53 +913,140 @@ const EVENT_STYLE: Record<string, { cls: string; icon: React.ReactNode }> = {
   member_join: { cls: "bg-emerald-500/15 text-emerald-400", icon: <UserPlus className="h-3.5 w-3.5" /> },
   member_leave: { cls: "bg-white/10 text-white/50", icon: <LogOut className="h-3.5 w-3.5" /> },
   member_kick: { cls: "bg-red-500/15 text-red-400", icon: <LogOut className="h-3.5 w-3.5" /> },
+  member_warn: { cls: "bg-amber-500/15 text-amber-400", icon: <AlertTriangle className="h-3.5 w-3.5" /> },
   ban_add: { cls: "bg-red-500/15 text-red-400", icon: <Ban className="h-3.5 w-3.5" /> },
   timeout: { cls: "bg-amber-500/15 text-amber-400", icon: <AlertTriangle className="h-3.5 w-3.5" /> },
   timeout_remove: { cls: "bg-emerald-500/15 text-emerald-400", icon: <Check className="h-3.5 w-3.5" /> },
-  message_delete: { cls: "bg-cyan-500/15 text-cyan-300", icon: <Zap className="h-3.5 w-3.5" /> },
+  message_delete: { cls: "bg-cyan-500/15 text-cyan-300", icon: <Trash2 className="h-3.5 w-3.5" /> },
+  message_edit: { cls: "bg-cyan-500/15 text-cyan-300", icon: <Pencil className="h-3.5 w-3.5" /> },
+  channel_create: { cls: "bg-emerald-500/15 text-emerald-400", icon: <Hash className="h-3.5 w-3.5" /> },
+  channel_delete: { cls: "bg-red-500/15 text-red-400", icon: <Hash className="h-3.5 w-3.5" /> },
   level_up: { cls: "bg-violet-500/15 text-violet-300", icon: <Sparkles className="h-3.5 w-3.5" /> },
-  boost: { cls: "bg-fuchsia-500/15 text-fuchsia-300", icon: <Crown className="h-3.5 w-3.5" /> },
+  boost_add: { cls: "bg-fuchsia-500/15 text-fuchsia-300", icon: <Crown className="h-3.5 w-3.5" /> },
+  reaction_spike: { cls: "bg-amber-500/15 text-amber-300", icon: <Zap className="h-3.5 w-3.5" /> },
+  stream_online: { cls: "bg-violet-500/15 text-violet-300", icon: <Radio className="h-3.5 w-3.5" /> },
+  stream_offline: { cls: "bg-white/10 text-white/50", icon: <Radio className="h-3.5 w-3.5" /> },
 }
 
-function EventsCard({ data }: { data: GuildOverview }) {
+/** 16px avatar + name, inlined into the event sentence. */
+function PersonChip({ person }: { person: OverviewEventPerson }) {
+  return (
+    <span className="inline-flex items-baseline gap-1 whitespace-nowrap">
+      {person.avatarUrl && (
+        <img
+          src={person.avatarUrl}
+          alt=""
+          className="inline-block h-4 w-4 shrink-0 translate-y-[3px] rounded-full"
+        />
+      )}
+      <span className="font-medium text-white/90">{person.tag}</span>
+    </span>
+  )
+}
+
+/**
+ * Splits a rendered sentence on the participants' tags and swaps each
+ * occurrence for an avatar chip. Keeps one translatable sentence per event
+ * kind instead of a pile of fragment keys (правки §5).
+ */
+function withAvatars(text: string, people: (OverviewEventPerson | null)[]): React.ReactNode[] {
+  const named = people.filter((p): p is OverviewEventPerson => Boolean(p?.tag))
+  let nodes: React.ReactNode[] = [text]
+  for (const person of named) {
+    const next: React.ReactNode[] = []
+    for (const node of nodes) {
+      if (typeof node !== "string") {
+        next.push(node)
+        continue
+      }
+      const chunks = node.split(person.tag)
+      chunks.forEach((chunk, i) => {
+        if (chunk) next.push(chunk)
+        if (i < chunks.length - 1) next.push(<PersonChip key={`${person.tag}-${i}`} person={person} />)
+      })
+    }
+    nodes = next
+  }
+  return nodes
+}
+
+function EventsCard({ data, className }: { data: GuildOverview; className?: string }) {
   const { t } = useTranslation()
 
-  function label(e: OverviewEvent): string {
-    const p = (e.payload ?? {}) as Record<string, string>
-    const who = p.userTag ?? p.authorTag ?? "someone"
-    const by = p.executorTag ?? "—"
+  /** Sentence + muted detail suffixes, per event kind (правки §5). */
+  function describe(e: OverviewEvent): { text: string; details: string[] } {
+    const meta = (e.meta ?? {}) as Record<string, string | number | null>
+    const user = e.target?.tag ?? e.actor?.tag ?? t("overview.events.someone")
+    const by = e.actor?.tag ?? t("overview.events.someone")
+    const channel = e.channel?.name ?? "unknown"
+    const details: string[] = []
+
+    const push = (key: string, opts: Record<string, unknown>) => details.push(t(key, opts))
+    if (e.reason && e.reason !== "Not specified") push("overview.events.sfx.reason", { reason: e.reason })
+
+    let key = `overview.events.tpl.${e.kind}`
     switch (e.kind) {
       case "member_join":
-        return t("overview.events.join", { user: who })
-      case "member_leave":
-        return t("overview.events.leave", { user: who })
-      case "member_kick":
-        return t("overview.events.kick", { user: who, by })
-      case "ban_add":
-        return t("overview.events.ban", { user: who, by })
-      case "timeout":
-        return t("overview.events.timeout", { user: who })
+        if (meta.inviteCode) push("overview.events.sfx.via", { code: meta.inviteCode })
+        break
+      case "message_delete":
+        // No audit executor ⇒ the author removed their own message.
+        if (!e.actor) key = "overview.events.tpl.message_delete_self"
+        break
+      case "member_warn":
+        if (meta.warnCount) push("overview.events.sfx.warn", { n: meta.warnCount, max: meta.warnMax ?? 5 })
+        break
+      case "level_up":
+        break
+      case "boost_add":
+        if (meta.boostLevel != null) push("overview.events.sfx.boostLevel", { level: meta.boostLevel })
+        break
+      case "reaction_spike":
+        push("overview.events.sfx.spike", { count: meta.count, minutes: meta.windowMinutes ?? 5 })
+        break
+      case "stream_online":
+        if (meta.game) details.push(String(meta.game))
+        break
+      case "stream_offline":
+        if (meta.duration) push("overview.events.sfx.duration", { duration: meta.duration })
+        break
       default:
-        return t("overview.events.generic", { kind: e.kind.replace(/_/g, " ") })
+        break
     }
+
+    const text = t(key, {
+      user,
+      by,
+      channel,
+      level: meta.level ?? "",
+      defaultValue: t("overview.events.generic", { kind: e.kind.replace(/_/g, " ") }),
+    })
+    return { text, details }
   }
 
   return (
-    <Panel className="flex min-h-0 flex-col overflow-hidden">
+    <Panel className={cn("flex min-h-[280px] flex-col overflow-hidden", className)}>
       <PanelHead icon={<Bell className="h-4 w-4 text-violet-300" />} title={t("overview.events.title")} />
       {data.events.length === 0 ? (
         <Empty text={t("overview.events.empty")} />
       ) : (
-        <div className="min-h-0 flex-1 space-y-2 overflow-y-auto">
+        <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto">
           {data.events.map((e) => {
             const style = EVENT_STYLE[e.kind] ?? EVENT_STYLE.message_delete
+            const { text, details } = describe(e)
             return (
               <div key={e.id} className="flex items-start gap-2">
                 <span className={cn("mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg", style.cls)}>
                   {style.icon}
                 </span>
-                <p className="min-w-0 flex-1 text-[11px] leading-snug text-white/70">{label(e)}</p>
-                <span className="shrink-0 text-[10px] text-white/30">{timeAgo(e.createdAt)}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] leading-relaxed text-white/70">
+                    {withAvatars(text, [e.actor, e.target])}
+                  </p>
+                  <p className="mt-0.5 text-[10px] text-white/30">
+                    {[...details, timeAgo(e.createdAt)].join(" · ")}
+                  </p>
+                </div>
               </div>
             )
           })}
@@ -872,14 +1064,13 @@ function OverviewSkeleton() {
     <>
       <div className={cn(bar, "h-[130px] shrink-0")} />
       <div className={cn(bar, "h-[120px] shrink-0")} />
-      <div className="grid shrink-0 gap-3 lg:grid-cols-[3fr_2fr]">
+      <div className="grid flex-1 gap-3 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_minmax(320px,1fr)]">
         <div className={cn(bar, "h-[130px]")} />
         <div className={cn(bar, "h-[130px]")} />
-      </div>
-      <div className="grid min-h-0 flex-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-        <div className={cn(bar, "min-h-[160px]")} />
-        <div className={cn(bar, "min-h-[160px]")} />
-        <div className={cn(bar, "min-h-[160px]")} />
+        <div className={cn(bar, "h-[130px]")} />
+        <div className={cn(bar, "min-h-[280px]")} />
+        <div className={cn(bar, "min-h-[280px]")} />
+        <div className={cn(bar, "min-h-[280px]")} />
       </div>
     </>
   )

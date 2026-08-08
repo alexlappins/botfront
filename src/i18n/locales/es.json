@@ -369,7 +369,10 @@
         "fieldStroke": "Borde, px",
         "fieldColor": "Color",
         "fieldStrokeColor": "Color del borde",
-        "contentIsName": "(contenido = {{var}})"
+        "contentIsName": "(contenido = {{var}})",
+        "tooLarge": "La imagen supera los 8 MB",
+        "badType": "Usa PNG, JPG, WebP o GIF",
+        "formats": "PNG, JPG, WebP o GIF · hasta 8 MB · sube un archivo o pega una URL"
       }
     },
     "defaults": {
@@ -444,7 +447,21 @@
       "save": "Guardar",
       "saved": "Guardado",
       "saveError": "Error al guardar",
-      "previewLabel": "Vista previa (aproximación a Discord)"
+      "previewLabel": "Vista previa (aproximación a Discord)",
+      "fmt": {
+        "text": "Texto",
+        "embed": "Embed",
+        "image": "Imagen / GIF"
+      },
+      "premiumOnly": "Función Premium",
+      "autoFields": "Campos automáticos (se usan cuando el embed personalizado está vacío)",
+      "imageField": "Imagen o GIF",
+      "imageHint": "PNG, JPG, WebP, GIF o MP4. Se envía como adjunto para que los GIF se animen. El tamaño máximo depende del nivel de mejora del servidor.",
+      "imageRequired": "Sube primero una imagen o GIF",
+      "fallbackNote": "Embed por defecto — se usa cuando el embed personalizado está vacío.",
+      "offlineEnabled": "Avisar cuando termine el directo",
+      "offlineTemplate": "Mensaje de fin de directo",
+      "offlinePlaceholder": "{streamer} ha terminado el directo."
     },
     "variables": {
       "streamer": "Nombre del streamer",
@@ -1114,7 +1131,7 @@
       "fmt": {
         "text": "Texto",
         "embed": "Embed",
-        "card": "Image Card"
+        "card": "Imagen / GIF"
       },
       "template": "Plantilla del mensaje",
       "templatePh": "Vacío = texto por defecto",
@@ -1122,7 +1139,8 @@
       "testSent": "¡Alerta de prueba enviada!",
       "card": "Ajustes de Image Card",
       "textColor": "Color del texto",
-      "copyAll": "Copiar ajustes a todos los eventos"
+      "copyAll": "Copiar ajustes a todos los eventos",
+      "cardHint": "Se envía como adjunto — los GIF se animan. El texto de la alerta va en el mensaje sobre la imagen."
     },
     "schedule": {
       "title": "Sincronización de horario",
@@ -1191,8 +1209,8 @@
       "pending": "retención disponible tras 14 días"
     },
     "emojis": {
-      "title": "Top emojis · esta semana",
-      "empty": "Sin reacciones esta semana."
+      "title": "Top emojis",
+      "empty": "Aún no hay reacciones."
     },
     "members": {
       "title": "Miembros más activos",
@@ -1208,7 +1226,35 @@
       "kick": "**{{user}}** expulsado por {{by}}",
       "ban": "**{{user}}** baneado por {{by}}",
       "timeout": "**{{user}}** recibió timeout",
-      "generic": "{{kind}}"
+      "generic": "{{kind}}",
+      "someone": "alguien",
+      "tpl": {
+        "member_join": "{{user}} se unió",
+        "member_leave": "{{user}} salió del servidor",
+        "member_kick": "{{user}} expulsado por {{by}}",
+        "ban_add": "{{user}} baneado por {{by}}",
+        "member_warn": "{{user}} advertido por {{by}}",
+        "timeout": "{{user}} silenciado por {{by}}",
+        "timeout_remove": "Silencio retirado a {{user}}",
+        "message_delete": "Mensaje de {{user}} en #{{channel}} eliminado por {{by}}",
+        "message_delete_self": "{{user}} eliminó su mensaje en #{{channel}}",
+        "message_edit": "{{user}} editó un mensaje en #{{channel}}",
+        "channel_create": "Canal #{{channel}} creado por {{by}}",
+        "channel_delete": "Canal #{{channel}} eliminado por {{by}}",
+        "level_up": "{{user}} alcanzó el nivel {{level}}",
+        "boost_add": "{{user}} mejoró el servidor",
+        "reaction_spike": "Pico de reacciones en #{{channel}}",
+        "stream_online": "{{user}} está en directo en Twitch",
+        "stream_offline": "El directo de {{user}} terminó"
+      },
+      "sfx": {
+        "via": "vía {{code}}",
+        "reason": "motivo: {{reason}}",
+        "warn": "aviso {{n}}/{{max}}",
+        "duration": "estuvo {{duration}} en directo",
+        "boostLevel": "ahora nivel {{level}}",
+        "spike": "+{{count}} en {{minutes}} min"
+      }
     }
   },
   "templateButtons": {
