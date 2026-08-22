@@ -8,9 +8,13 @@ import { API_BASE, ApiError, createStoreCheckout } from "@/lib/api"
  *
  * Throws for non-auth errors — caller shows the message.
  */
-export async function buyProduct(productKey: string, slug: string): Promise<void> {
+export async function buyProduct(
+  productKey: string,
+  slug: string,
+  promoCode?: string,
+): Promise<void> {
   try {
-    const { url } = await createStoreCheckout(productKey)
+    const { url } = await createStoreCheckout(productKey, promoCode)
     window.location.href = url
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) {

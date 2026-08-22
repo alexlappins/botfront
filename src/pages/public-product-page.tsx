@@ -9,6 +9,7 @@ import {
   type StoreTemplateProduct,
 } from "@/lib/api"
 import { buyProduct } from "@/lib/shop-buy"
+import { checkPromoCode } from "@/lib/api"
 import { formatCents } from "@/lib/price"
 
 /**
@@ -31,6 +32,12 @@ export function PublicProductPage() {
   const [error, setError] = useState<string | null>(null)
   const [galleryIdx, setGalleryIdx] = useState(0)
   const [busy, setBusy] = useState(false)
+  const [promo, setPromo] = useState<{
+    input: string
+    applied: { code: string; discount: number; finalPrice: number; currency: string } | null
+    busy: boolean
+    error: string | null
+  }>({ input: "", applied: null, busy: false, error: null })
   const autoResumed = useRef(false)
 
   useEffect(() => {
@@ -74,10 +81,31 @@ export function PublicProductPage() {
     setBusy(true)
     setError(null)
     try {
-      await buyProduct(product.slug ?? product.id ?? "", product.slug ?? product.id ?? "")
+      await buyProduct(
+        product.slug ?? product.id ?? "",
+        product.slug ?? product.id ?? "",
+        promo.applied?.code,
+      )
     } catch (e) {
       setError(e instanceof Error ? e.message : "Checkout error")
       setBusy(false)
+    }
+  }
+
+  /** Promo code entry — validated before checkout so the shown price is real. */
+  async function applyPromo() {
+    if (!product || !promo.input.trim()) return
+    setPromo((p) => ({ ...p, busy: true, error: null }))
+    try {
+      const applied = await checkPromoCode(promo.input, product.slug ?? product.id ?? "")
+      setPromo((p) => ({ ...p, applied, busy: false, error: null }))
+    } catch (e) {
+      setPromo((p) => ({
+        ...p,
+        applied: null,
+        busy: false,
+        error: e instanceof Error ? e.message : "Invalid code",
+      }))
     }
   }
 
@@ -139,11 +167,45 @@ export function PublicProductPage() {
 
                 <div className="buy-block">
                   <div className="buy-price">
-                    {product.oldPrice != null && product.oldPrice > product.price && (
-                      <span className="old">{money(product.oldPrice, product.currency)}</span>
+                    {promo.applied ? (
+                      <>
+                        <span className="old">{money(product.price, product.currency)}</span>
+                        <span className="big">
+                          {money(promo.applied.finalPrice, promo.applied.currency)}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        {product.oldPrice != null && product.oldPrice > product.price && (
+                          <span className="old">{money(product.oldPrice, product.currency)}</span>
+                        )}
+                        <span className="big">{priceLabel(product)}</span>
+                      </>
                     )}
-                    <span className="big">{priceLabel(product)}</span>
                   </div>
+
+                  {/* Promo code — validated before checkout so the price shown
+                      here is the price actually charged. */}
+                  <div className="promo-row">
+                    <input
+                      value={promo.input}
+                      onChange={(e) =>
+                        setPromo((p) => ({ ...p, input: e.target.value.toUpperCase(), error: null }))
+                      }
+                      onKeyDown={(e) => e.key === "Enter" && void applyPromo()}
+                      placeholder="Promo code"
+                      aria-label="Promo code"
+                    />
+                    <button type="button" onClick={() => void applyPromo()} disabled={promo.busy}>
+                      {promo.busy ? "…" : promo.applied ? "Applied" : "Apply"}
+                    </button>
+                  </div>
+                  {promo.error && <div className="shop-error">{promo.error}</div>}
+                  {promo.applied && (
+                    <p className="promo-ok">
+                      {promo.applied.code} · −{money(promo.applied.discount, promo.applied.currency)}
+                    </p>
+                  )}
                   <button
                     type="button"
                     className="public-btn public-btn-lg public-btn-fill buy-btn"
@@ -629,6 +691,21 @@ function ProductStyles() {
       .buy-price {
         display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px;
       }
+      /* Promo code row (этап 5) */
+      .promo-row { display: flex; gap: 8px; margin-bottom: 10px; }
+      .promo-row input {
+        flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px;
+        border: 1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.35);
+        color: #fff; font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+      }
+      .promo-row input:focus { outline: none; border-color: var(--pub-gold); }
+      .promo-row button {
+        padding: 9px 14px; border-radius: 10px; font-size: 12px; font-weight: 600;
+        border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05);
+        color: #fff; cursor: pointer;
+      }
+      .promo-row button:disabled { opacity: .5; cursor: default; }
+      .promo-ok { font-size: 12px; color: #6ee7b7; margin: -4px 0 10px; }
       .buy-price .big {
         font-family: 'Cinzel'; font-size: 32px; color: var(--pub-gold-br);
         text-shadow: 0 0 24px rgba(201,164,74,.4);

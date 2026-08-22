@@ -1,0 +1,636 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import {
+  AlertTriangle,
+  Ban,
+  Bug,
+  CreditCard,
+  Gem,
+  Loader2,
+  Package,
+  RefreshCw,
+  Rocket,
+  ServerCrash,
+  Trophy,
+  UserMinus,
+  UserPlus,
+} from "lucide-react"
+import {
+  DEV_EVENTS_STREAM_URL,
+  devDashboard,
+  devEvents,
+  type DevBotEvent,
+  type DevDashboard,
+  type DevKpi,
+} from "@/lib/api"
+import { formatCents } from "@/lib/price"
+import { cn } from "@/lib/utils"
+
+const PERIODS = ["24h", "7d", "30d", "90d", "all"] as const
+const REFRESH_MS = 60_000
+
+/** Event kinds shown in the feed, with their colour and icon. */
+const EVENT_META: Record<string, { icon: typeof UserPlus; cls: string }> = {
+  install: { icon: UserPlus, cls: "bg-emerald-500/15 text-emerald-400" },
+  uninstall: { icon: UserMinus, cls: "bg-white/10 text-white/50" },
+  premium_purchase: { icon: Gem, cls: "bg-amber-500/15 text-amber-300" },
+  premium_cancel: { icon: Ban, cls: "bg-red-500/15 text-red-400" },
+  payment_failed: { icon: CreditCard, cls: "bg-red-500/15 text-red-400" },
+  refund: { icon: RefreshCw, cls: "bg-orange-500/15 text-orange-300" },
+  template_purchase: { icon: Package, cls: "bg-violet-500/15 text-violet-300" },
+  template_deployed: { icon: Rocket, cls: "bg-cyan-500/15 text-cyan-300" },
+  error: { icon: Bug, cls: "bg-red-500/15 text-red-400" },
+  milestone: { icon: Trophy, cls: "bg-amber-500/15 text-amber-300" },
+}
+
+export function DevDashboardPage() {
+  const [period, setPeriod] = useState<string>(
+    () => localStorage.getItem("dev.period") ?? "7d",
+  )
+  const [data, setData] = useState<DevDashboard | null>(null)
+  const [events, setEvents] = useState<DevBotEvent[]>([])
+  const [kindFilter, setKindFilter] = useState<string[]>([])
+  const [error, setError] = useState<string | null>(null)
+  const [refreshing, setRefreshing] = useState(false)
+
+  const load = useCallback(async () => {
+    setRefreshing(true)
+    try {
+      const [dash, feed] = await Promise.all([
+        devDashboard(period),
+        devEvents({ limit: 50, kinds: kindFilter }),
+      ])
+      setData(dash)
+      setEvents(feed)
+      setError(null)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to load")
+    } finally {
+      setRefreshing(false)
+    }
+  }, [period, kindFilter])
+
+  useEffect(() => {
+    void load()
+    const timer = setInterval(() => void load(), REFRESH_MS)
+    return () => clearInterval(timer)
+  }, [load])
+
+  // Live feed: SSE pushes new rows on top instead of re-polling the list.
+  const filterRef = useRef(kindFilter)
+  filterRef.current = kindFilter
+  useEffect(() => {
+    const source = new EventSource(DEV_EVENTS_STREAM_URL, { withCredentials: true })
+    source.onmessage = (msg) => {
+      try {
+        const event = JSON.parse(msg.data) as DevBotEvent
+        if (event.kind === "ping") return
+        if (filterRef.current.length && !filterRef.current.includes(event.kind)) return
+        setEvents((prev) => [event, ...prev].slice(0, 100))
+      } catch {
+        /* malformed frame — ignore */
+      }
+    }
+    // Browsers reconnect automatically; nothing to do on error.
+    return () => source.close()
+  }, [])
+
+  function switchPeriod(p: string) {
+    localStorage.setItem("dev.period", p)
+    setPeriod(p)
+  }
+
+  function toggleKind(kind: string) {
+    setKindFilter((prev) =>
+      prev.includes(kind) ? prev.filter((k) => k !== kind) : [...prev, kind],
+    )
+  }
+
+  if (error && !data) {
+    return <p className="text-sm text-red-300">{error}</p>
+  }
+
+  if (!data) {
+    return <DashboardSkeleton />
+  }
+
+  const h = data.health
+  const currency = "USD"
+
+  return (
+    <div className="space-y-4">
+      {/* Status bar */}
+      <div className="dev-card flex flex-wrap items-center gap-x-6 gap-y-3 p-4">
+        <div className="flex items-center gap-2.5">
+          <span
+            className={cn(
+              "h-2.5 w-2.5 rounded-full",
+              h.status === "online"
+                ? "bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,.9)]"
+                : h.status === "degraded"
+                  ? "bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,.9)]"
+                  : "bg-red-500",
+            )}
+          />
+          <span className="dev-title text-sm font-semibold capitalize text-white">{h.status}</span>
+        </div>
+        <Stat label="Uptime" value={formatDuration(h.uptimeMs)} />
+        <Stat label="Gateway" value={`${h.gatewayPing} ms`} />
+        <Stat label="Version" value={h.version} mono />
+        <Stat label="Commit" value={h.commit} mono />
+        <Stat label="Deployed" value={new Date(h.bootedAt).toLocaleString()} />
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-white/70 hover:bg-white/5"
+        >
+          <RefreshCw className={cn("h-3 w-3", refreshing && "animate-spin")} />
+          Refresh
+        </button>
+      </div>
+
+      {/* Period selector */}
+      <div className="flex flex-wrap gap-1.5">
+        {PERIODS.map((p) => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => switchPeriod(p)}
+            className={cn(
+              "rounded-lg border px-3 py-1.5 text-xs font-medium",
+              period === p
+                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                : "border-white/10 text-white/55 hover:bg-white/5",
+            )}
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+
+      {/* KPI row */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <KpiCard title="Servers" kpi={data.kpis.guilds} />
+        <KpiCard title="Unique users" kpi={data.kpis.uniqueUsers} hint="interacted with the bot" />
+        <KpiCard title="Installs" kpi={data.kpis.installs} />
+        <KpiCard title="Uninstalls" kpi={data.kpis.uninstalls} invert />
+        <KpiCard title="Premium active" kpi={data.kpis.premiumActive} />
+        <KpiCard title="MRR" kpi={data.kpis.mrrCents} format={(v) => formatCents(v, currency)} />
+        <KpiCard title="Free → premium" kpi={data.kpis.conversionPercent} format={(v) => `${v}%`} />
+        <KpiCard title="Commands" kpi={data.kpis.commands} />
+      </div>
+
+      <p className="text-[11px] text-white/30">
+        Reach (sum of member counts) is {data.kpis.reach.value.toLocaleString()} — that is coverage,
+        not people: one user is counted once per server.
+      </p>
+
+      <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr]">
+        <GrowthChart data={data} />
+        <HealthCard health={h} />
+      </div>
+
+      <div className="grid gap-3 lg:grid-cols-[1fr_1fr]">
+        <EventFeed
+          events={events}
+          kindFilter={kindFilter}
+          onToggleKind={toggleKind}
+        />
+        <div className="space-y-3">
+          <TopServers rows={data.topServers} />
+          <ErrorGroups rows={data.errors} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ── Pieces ────────────────────────────────────────────────
+
+function Stat({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
+  return (
+    <div>
+      <p className="text-[10px] uppercase tracking-wider text-white/35">{label}</p>
+      <p className={cn("text-sm text-white/85", mono && "dev-mono")}>{value}</p>
+    </div>
+  )
+}
+
+function KpiCard({
+  title,
+  kpi,
+  hint,
+  format,
+  invert,
+}: {
+  title: string
+  kpi: DevKpi
+  hint?: string
+  format?: (v: number) => string
+  /** For metrics where growth is bad (uninstalls). */
+  invert?: boolean
+}) {
+  const good = invert ? kpi.delta <= 0 : kpi.delta >= 0
+  return (
+    <div className="dev-card p-4">
+      <p className="text-[10px] uppercase tracking-wider text-white/35">{title}</p>
+      <div className="mt-1 flex items-baseline gap-2">
+        <p className="dev-mono text-2xl font-semibold text-white">
+          {format ? format(kpi.value) : kpi.value.toLocaleString()}
+        </p>
+        {kpi.delta !== 0 && (
+          <span className={cn("dev-mono text-xs", good ? "text-emerald-400" : "text-red-400")}>
+            {kpi.delta > 0 ? "↑" : "↓"}
+            {Math.abs(kpi.deltaPercent ?? kpi.delta)}
+            {kpi.deltaPercent !== null ? "%" : ""}
+          </span>
+        )}
+      </div>
+      {hint && <p className="text-[10px] text-white/30">{hint}</p>}
+      {kpi.sparkline.length > 1 && <Sparkline values={kpi.sparkline} />}
+    </div>
+  )
+}
+
+/** Inline SVG sparkline — no chart library for eight tiny graphs. */
+function Sparkline({ values }: { values: number[] }) {
+  const max = Math.max(...values, 1)
+  const min = Math.min(...values, 0)
+  const span = max - min || 1
+  const points = values
+    .map((v, i) => `${(i / (values.length - 1)) * 100},${28 - ((v - min) / span) * 26}`)
+    .join(" ")
+  return (
+    <svg viewBox="0 0 100 28" preserveAspectRatio="none" className="mt-2 h-7 w-full">
+      <polyline points={points} fill="none" stroke="#7c83f7" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+    </svg>
+  )
+}
+
+function GrowthChart({ data }: { data: DevDashboard }) {
+  const [metric, setMetric] = useState<"installs" | "guilds" | "uniqueUsers" | "mrrCents" | "commands">(
+    "installs",
+  )
+  const rows = data.growth
+  const series = useMemo(() => {
+    if (metric === "installs") {
+      return [
+        { key: "installs", color: "#34d399", values: rows.map((r) => r.installs) },
+        { key: "uninstalls", color: "#f87171", values: rows.map((r) => r.uninstalls) },
+        { key: "net", color: "#7c83f7", values: rows.map((r) => r.net) },
+      ]
+    }
+    return [{ key: metric, color: "#7c83f7", values: rows.map((r) => r[metric]) }]
+  }, [metric, rows])
+
+  const all = series.flatMap((s) => s.values)
+  const max = Math.max(...all, 1)
+  const min = Math.min(...all, 0)
+  const span = max - min || 1
+
+  return (
+    <div className="dev-card p-4">
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <h2 className="dev-title text-sm font-semibold text-white">Growth</h2>
+        <div className="ml-auto flex flex-wrap gap-1">
+          {(
+            [
+              ["installs", "Installs"],
+              ["guilds", "Servers"],
+              ["uniqueUsers", "Users"],
+              ["mrrCents", "MRR"],
+              ["commands", "Commands"],
+            ] as const
+          ).map(([v, label]) => (
+            <button
+              key={v}
+              type="button"
+              onClick={() => setMetric(v)}
+              className={cn(
+                "rounded-md px-2 py-1 text-[11px]",
+                metric === v ? "bg-[#7c83f7]/20 text-white" : "text-white/45 hover:text-white/80",
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {rows.length < 2 ? (
+        <p className="py-8 text-center text-xs text-white/35">
+          Not enough history yet — the rollup job writes one point per day.
+        </p>
+      ) : (
+        <>
+          <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="h-40 w-full">
+            {series.map((s) => (
+              <polyline
+                key={s.key}
+                points={s.values
+                  .map((v, i) => `${(i / (s.values.length - 1)) * 100},${38 - ((v - min) / span) * 36}`)
+                  .join(" ")}
+                fill="none"
+                stroke={s.color}
+                strokeWidth="1.5"
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </svg>
+          <div className="mt-2 flex flex-wrap gap-3 text-[10px] text-white/45">
+            {series.map((s) => (
+              <span key={s.key} className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full" style={{ background: s.color }} />
+                {s.key}
+              </span>
+            ))}
+            <span className="dev-mono ml-auto">
+              {rows[0].day} → {rows[rows.length - 1].day}
+            </span>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+function HealthCard({ health }: { health: DevDashboard["health"] }) {
+  return (
+    <div className="dev-card space-y-3 p-4">
+      <h2 className="dev-title text-sm font-semibold text-white">Health</h2>
+
+      <Row label="Process CPU" value={`${health.process.cpuPercent}%`} />
+      <Row
+        label="Process RAM"
+        value={`${health.process.rssMb} MB (heap ${health.process.heapUsedMb}/${health.process.heapTotalMb})`}
+      />
+      <Row
+        label="Postgres"
+        value={
+          health.database.ok
+            ? `${health.database.activeConnections} conns · ${health.database.size}`
+            : `error: ${health.database.error}`
+        }
+        bad={!health.database.ok}
+      />
+      <Row
+        label="Redis"
+        value={health.redis.configured ? "connected" : "not configured"}
+        muted={!health.redis.configured}
+      />
+      <Row
+        label="Twitch EventSub"
+        value={
+          !health.twitch.configured
+            ? "not configured"
+            : `${health.twitch.tracked} tracked · ${health.twitch.live} live${
+                health.twitch.webhookConfigured ? "" : " · webhook missing"
+              }`
+        }
+        bad={health.twitch.configured && !health.twitch.webhookConfigured}
+        muted={!health.twitch.configured}
+      />
+
+      <div>
+        <p className="mb-1 text-[10px] uppercase tracking-wider text-white/35">Shards</p>
+        {health.shards.map((s) => (
+          <div key={s.id} className="dev-mono flex items-center gap-3 text-xs text-white/70">
+            <span>#{s.id}</span>
+            <span className={cn(s.status === 0 ? "text-emerald-400" : "text-amber-400")}>
+              {s.status === 0 ? "ready" : `status ${s.status}`}
+            </span>
+            <span>{s.ping} ms</span>
+            <span className="ml-auto">{s.guilds} guilds</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Row({
+  label,
+  value,
+  bad,
+  muted,
+}: {
+  label: string
+  value: string
+  bad?: boolean
+  muted?: boolean
+}) {
+  return (
+    <div className="flex items-baseline gap-3 text-xs">
+      <span className="text-white/40">{label}</span>
+      <span
+        className={cn(
+          "dev-mono ml-auto text-right",
+          bad ? "text-red-400" : muted ? "text-white/30" : "text-white/80",
+        )}
+      >
+        {value}
+      </span>
+    </div>
+  )
+}
+
+function EventFeed({
+  events,
+  kindFilter,
+  onToggleKind,
+}: {
+  events: DevBotEvent[]
+  kindFilter: string[]
+  onToggleKind: (kind: string) => void
+}) {
+  return (
+    <div className="dev-card flex flex-col p-4">
+      <div className="mb-3 flex items-center gap-2">
+        <h2 className="dev-title text-sm font-semibold text-white">Live feed</h2>
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" title="SSE connected" />
+      </div>
+
+      <div className="mb-3 flex flex-wrap gap-1">
+        {Object.keys(EVENT_META).map((kind) => (
+          <button
+            key={kind}
+            type="button"
+            onClick={() => onToggleKind(kind)}
+            className={cn(
+              "rounded-md border px-1.5 py-0.5 text-[10px]",
+              kindFilter.includes(kind)
+                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                : "border-white/10 text-white/40 hover:text-white/70",
+            )}
+          >
+            {kind.replace(/_/g, " ")}
+          </button>
+        ))}
+      </div>
+
+      {events.length === 0 ? (
+        <p className="py-6 text-center text-xs text-white/35">No events yet.</p>
+      ) : (
+        <div className="max-h-[420px] space-y-2 overflow-y-auto pr-1">
+          {events.map((e) => {
+            const meta = EVENT_META[e.kind] ?? EVENT_META.error
+            const Icon = meta.icon
+            return (
+              <div key={e.id} className="flex items-start gap-2">
+                <span className={cn("mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg", meta.cls)}>
+                  <Icon className="h-3.5 w-3.5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] leading-snug text-white/75">{describe(e)}</p>
+                  <p className="dev-mono text-[10px] text-white/30">{timeAgo(e.createdAt)}</p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function TopServers({ rows }: { rows: DevDashboard["topServers"] }) {
+  return (
+    <div className="dev-card p-4">
+      <h2 className="dev-title mb-3 text-sm font-semibold text-white">Top servers</h2>
+      <div className="max-h-[240px] space-y-1.5 overflow-y-auto pr-1">
+        {rows.map((s) => (
+          <div key={s.guildId} className="flex items-center gap-2 text-xs">
+            {s.iconUrl ? (
+              <img src={s.iconUrl} alt="" className="h-6 w-6 shrink-0 rounded-lg" />
+            ) : (
+              <span className="h-6 w-6 shrink-0 rounded-lg bg-white/10" />
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-white/85">{s.name}</p>
+              <p className="dev-mono text-[10px] text-white/30">{s.guildId}</p>
+            </div>
+            {s.premium && (
+              <span className="shrink-0 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[9px] text-amber-300">
+                {s.premiumSource === "manual" ? "gift" : "premium"}
+              </span>
+            )}
+            <span className="dev-mono shrink-0 text-white/60">{s.members.toLocaleString()}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function ErrorGroups({ rows }: { rows: DevDashboard["errors"] }) {
+  return (
+    <div className="dev-card p-4">
+      <h2 className="dev-title mb-3 flex items-center gap-2 text-sm font-semibold text-white">
+        <ServerCrash className="h-4 w-4 text-red-400" />
+        Errors
+      </h2>
+      {rows.length === 0 ? (
+        <p className="py-4 text-center text-xs text-white/35">No server errors in this period.</p>
+      ) : (
+        <div className="space-y-1.5">
+          {rows.map((g) => (
+            <div key={`${g.type}-${g.module}`} className="flex items-center gap-2 text-xs">
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-red-400" />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-white/80">
+                  {g.type} <span className="dev-mono text-white/40">· {g.module}</span>
+                </p>
+                <p className="text-[10px] text-white/30">
+                  {g.guilds} server(s) · last {timeAgo(g.last)}
+                </p>
+              </div>
+              <span className="dev-mono shrink-0 text-white/70">×{g.count}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function DashboardSkeleton() {
+  const bar = "animate-pulse rounded-2xl border border-white/5 bg-white/[0.03]"
+  return (
+    <div className="space-y-4">
+      <div className={cn(bar, "h-16")} />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div key={i} className={cn(bar, "h-28")} />
+        ))}
+      </div>
+      <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr]">
+        <div className={cn(bar, "h-56")} />
+        <div className={cn(bar, "h-56")} />
+      </div>
+      <div className="grid place-items-center py-4">
+        <Loader2 className="h-4 w-4 animate-spin text-white/30" />
+      </div>
+    </div>
+  )
+}
+
+// ── Helpers ───────────────────────────────────────────────
+
+/** Sentence per event kind, matching the templates in the TZ. */
+function describe(e: DevBotEvent): string {
+  const guild = e.guildName ?? e.guildId ?? "unknown server"
+  const user = e.userTag ?? e.userId ?? "someone"
+  const money = e.amount != null ? formatCents(e.amount, e.currency ?? "USD") : ""
+  const meta = e.meta ?? {}
+  switch (e.kind) {
+    case "install":
+      return `${user} added the bot to ${guild}${
+        e.memberCount ? ` (${e.memberCount.toLocaleString()} members)` : ""
+      }${e.source ? ` · source: ${e.source}` : ""}`
+    case "uninstall":
+      return `bot removed from ${guild}${
+        meta.installedForDays ? ` · installed for ${meta.installedForDays}d` : ""
+      }`
+    case "premium_purchase":
+      return `Premium ${meta.renewal ? "renewed" : "purchased"} on ${guild} · ${money}`
+    case "premium_cancel":
+      return `Premium cancelled on ${guild}${meta.reason ? ` · ${meta.reason}` : ""}`
+    case "payment_failed":
+      return `payment failed · ${guild} · ${money}${
+        meta.attempt ? ` · attempt ${meta.attempt}` : ""
+      }`
+    case "refund":
+      return `refund ${money} · ${user}`
+    case "template_purchase":
+      return `${user} bought ${meta.productName ?? "a template"} · ${money}`
+    case "template_deployed":
+      return `template deployed on ${guild}`
+    case "error":
+      return `${meta.type ?? "Error"} in ${meta.module ?? "unknown"}${
+        meta.message ? ` · ${String(meta.message).slice(0, 80)}` : ""
+      }`
+    case "milestone":
+      return `milestone reached — ${meta.label ?? ""}`
+    default:
+      return e.kind
+  }
+}
+
+function timeAgo(iso: string): string {
+  const diff = Date.now() - new Date(iso).getTime()
+  const m = Math.floor(diff / 60_000)
+  if (m < 1) return "just now"
+  if (m < 60) return `${m}m ago`
+  const h = Math.floor(m / 60)
+  if (h < 24) return `${h}h ago`
+  return `${Math.floor(h / 24)}d ago`
+}
+
+function formatDuration(ms: number): string {
+  const totalMinutes = Math.floor(ms / 60_000)
+  const d = Math.floor(totalMinutes / 1440)
+  const h = Math.floor((totalMinutes % 1440) / 60)
+  const m = totalMinutes % 60
+  if (d) return `${d}d ${h}h`
+  if (h) return `${h}h ${m}m`
+  return `${m}m`
+}

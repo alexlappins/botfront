@@ -28,6 +28,18 @@ import { InstallWizardPage } from "@/pages/install-wizard-page"
 import { AdminStorePage } from "@/pages/admin-store-page"
 import { AdminTemplateAccessPage } from "@/pages/admin-template-access-page"
 import { AdminSubscriptionsPage } from "@/pages/admin-subscriptions-page"
+import { AdminSalesPage } from "@/pages/admin-sales-page"
+import { DevLayout } from "@/pages/dev/dev-layout"
+import { DevAuditPage } from "@/pages/dev/dev-audit-page"
+import { DevTeamPage } from "@/pages/dev/dev-team-page"
+import { DevPlaceholder } from "@/pages/dev/dev-placeholder"
+import { DevDashboardPage } from "@/pages/dev/dev-dashboard-page"
+import { DevServersPage } from "@/pages/dev/dev-servers-page"
+import { DevSubscriptionsPage } from "@/pages/dev/dev-subscriptions-page"
+import { DevTemplatesPage } from "@/pages/dev/dev-templates-page"
+import { DevShopPage } from "@/pages/dev/dev-shop-page"
+import { DevLogsPage } from "@/pages/dev/dev-logs-page"
+import { DevTemplateEditorPage } from "@/pages/dev/dev-template-editor"
 import { AdminLayout } from "@/components/admin-layout"
 import { ServerLogsPage } from "@/pages/server-logs-page"
 import { PersonalizationPage } from "@/pages/guild/personalization-page"
@@ -100,6 +112,14 @@ function App() {
             }
           />
           <Route
+            path="/admin/sales"
+            element={
+              <RequireRole role="admin">
+                <AdminSalesPage />
+              </RequireRole>
+            }
+          />
+          <Route
             path="/admin/subscriptions"
             element={
               <RequireRole role="admin">
@@ -107,6 +127,42 @@ function App() {
               </RequireRole>
             }
           />
+
+          {/* Developer panel (ТЗ «Новая админ-панель»). Access is enforced
+              server-side on every /api/dev request: DB whitelist + role + 2FA.
+              The route guard here only avoids rendering the shell for guests. */}
+          <Route path="/dev" element={<DevLayout />}>
+            <Route index element={<DevDashboardPage />} />
+            <Route path="templates" element={<DevTemplatesPage />} />
+            <Route path="templates/:id" element={<DevTemplateEditorPage />} />
+            <Route path="shop" element={<DevShopPage />} />
+            <Route path="servers" element={<DevServersPage />} />
+            <Route path="subscriptions" element={<DevSubscriptionsPage />} />
+            <Route path="team" element={<DevTeamPage />} />
+            <Route path="logs" element={<DevLogsPage />} />
+            <Route
+              path="flags"
+              element={
+                <DevPlaceholder
+                  title="Feature flags"
+                  stage="stage 7"
+                  summary="Rollout controls, kill switch, maintenance mode, announcements."
+                />
+              }
+            />
+            <Route
+              path="analytics"
+              element={
+                <DevPlaceholder
+                  title="Analytics & attribution"
+                  stage="stage 8"
+                  summary="Install links, UTM, partners, funnel, retention cohorts."
+                  existingAt={{ to: "/admin/sales", label: "/admin/sales" }}
+                />
+              }
+            />
+            <Route path="audit" element={<DevAuditPage />} />
+          </Route>
 
           {/* Customer pages — shared AdminLayout (sidebar + active server) */}
           <Route

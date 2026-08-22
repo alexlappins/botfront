@@ -261,13 +261,18 @@ function ManageTab({ onApiError }: { onApiError: (e: unknown) => string }) {
                     {s.guildName ?? s.guildId}
                     {!s.botOnGuild && <span className="text-white/40 text-xs"> (bot removed)</span>}
                   </span>
-                  <span className="ml-auto text-xs text-white/50 shrink-0">
+                  <span className="ml-auto text-xs text-white/50 shrink-0 text-right">
                     {s.active ? (
                       <span className="text-emerald-400">
                         active{s.until ? ` until ${new Date(s.until).toLocaleDateString()}` : " (open-ended)"}
                       </span>
                     ) : (
                       "inactive"
+                    )}
+                    {s.since && (
+                      <span className="block text-white/35">
+                        since {new Date(s.since).toLocaleDateString()}
+                      </span>
                     )}
                   </span>
                   <button

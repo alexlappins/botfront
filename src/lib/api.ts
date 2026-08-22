@@ -1003,11 +1003,14 @@ export async function adminUpsertStoreTemplate(body: {
 }
 
 /** Buy click → Stripe Checkout URL. Caller redirects the browser there. */
-export async function createStoreCheckout(productKey: string): Promise<{ url: string }> {
+export async function createStoreCheckout(
+  productKey: string,
+  promoCode?: string,
+): Promise<{ url: string }> {
   const res = await fetch(`${API_BASE}/store/checkout`, {
     ...fetchOptions,
     method: "POST",
-    body: JSON.stringify({ productId: productKey }),
+    body: JSON.stringify({ productId: productKey, promoCode }),
   })
   if (!res.ok) await throwApiError(res, "Checkout failed")
   return res.json()
@@ -2029,6 +2032,8 @@ export interface AdminSubscriptionRow {
   plan: string
   source: "stripe" | "manual"
   until: string | null
+  /** When this guild first got premium. */
+  since: string
   updatedAt: string
 }
 
@@ -3081,5 +3086,913 @@ export async function createPremiumPortal(guildId: string): Promise<{ url: strin
     method: "POST",
   })
   if (!res.ok) await throwApiError(res, "Failed to open billing portal")
+  return res.json()
+}
+
+// ─── Admin: sales (shop orders + premium ledger) ────────────────────────────
+
+export type AdminSaleRow = {
+  id: string
+  kind: "shop" | "premium"
+  at: string
+  title: string
+  subtitle: string | null
+  amount: number
+  currency: string
+  status: string
+  provider: string
+}
+
+export type AdminSalesSummary = {
+  range: "today" | "week" | "month" | "all"
+  shop: {
+    count: number
+    refunded: number
+    revenue: number
+    byProduct: { name: string; count: number; revenue: number }[]
+  }
+  premium: {
+    count: number
+    newCount: number
+    renewalCount: number
+    grantedCount: number
+    revenue: number
+  }
+  currency: string
+  total: number
+  rows: AdminSaleRow[]
+}
+
+export async function adminSales(
+  range: "today" | "week" | "month" | "all" = "month",
+): Promise<AdminSalesSummary> {
+  const res = await fetch(`${API_BASE}/admin/sales?range=${range}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load sales")
+  return res.json()
+}
+
+// ─── Dev panel (ТЗ «Новая админ-панель», этап 1) ────────────────────────────
+
+export type DevRole = "owner" | "admin" | "support" | "marketer"
+
+export type DevMe = {
+  discordId: string
+  displayName: string | null
+  role: DevRole
+  totpEnabled: boolean
+  totpVerified: boolean
+  capabilities: {
+    finances: boolean
+    premiumGrant: boolean
+    dataDelete: boolean
+    manageDevUsers: boolean
+    userData: boolean
+    impersonateWrite: boolean
+    impersonateRead: boolean
+    write: boolean
+  }
+}
+
+export type DevUserRow = {
+  discordId: string
+  displayName: string | null
+  role: DevRole
+  enabled: boolean
+  totpEnabled: boolean
+  lastLoginAt: string | null
+  createdAt: string
+}
+
+export type AdminAuditRow = {
+  id: string
+  actorId: string
+  actorName: string | null
+  actorRole: string | null
+  action: string
+  objectType: string | null
+  objectId: string | null
+  objectLabel: string | null
+  valueBefore: Record<string, unknown> | null
+  valueAfter: Record<string, unknown> | null
+  ip: string | null
+  createdAt: string
+}
+
+const DEV_BASE = `${API_BASE}/dev`
+
+/** Throws ApiError with message "2fa_required" / "2fa_setup_required" when locked. */
+export async function devMe(): Promise<DevMe> {
+  const res = await fetch(`${DEV_BASE}/me`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Dev access denied")
+  return res.json()
+}
+
+export async function devTotpSetup(): Promise<{ secret: string; otpauth: string; qrDataUrl: string }> {
+  const res = await fetch(`${DEV_BASE}/2fa/setup`, { ...fetchOptions, method: "POST" })
+  if (!res.ok) await throwApiError(res, "Failed to start 2FA setup")
+  return res.json()
+}
+
+export async function devTotpVerify(token: string): Promise<{ ok: true }> {
+  const res = await fetch(`${DEV_BASE}/2fa/verify`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify({ token }),
+  })
+  if (!res.ok) await throwApiError(res, "Invalid code")
+  return res.json()
+}
+
+export async function devLock(): Promise<{ ok: true }> {
+  const res = await fetch(`${DEV_BASE}/lock`, { ...fetchOptions, method: "POST" })
+  if (!res.ok) await throwApiError(res, "Failed to lock")
+  return res.json()
+}
+
+export async function devListUsers(): Promise<DevUserRow[]> {
+  const res = await fetch(`${DEV_BASE}/users`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load dev users")
+  return res.json()
+}
+
+export async function devUpsertUser(body: {
+  discordId: string
+  role: DevRole
+  displayName?: string
+  enabled?: boolean
+}): Promise<DevUserRow> {
+  const res = await fetch(`${DEV_BASE}/users`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) await throwApiError(res, "Failed to save dev user")
+  return res.json()
+}
+
+export async function devRemoveUser(discordId: string): Promise<{ ok: true }> {
+  const res = await fetch(`${DEV_BASE}/users/${discordId}`, { ...fetchOptions, method: "DELETE" })
+  if (!res.ok) await throwApiError(res, "Failed to remove dev user")
+  return res.json()
+}
+
+export async function devReset2fa(discordId: string): Promise<{ ok: true }> {
+  const res = await fetch(`${DEV_BASE}/users/${discordId}/reset-2fa`, {
+    ...fetchOptions,
+    method: "POST",
+  })
+  if (!res.ok) await throwApiError(res, "Failed to reset 2FA")
+  return res.json()
+}
+
+export async function devAuditLog(params: { limit?: number; actorId?: string; action?: string } = {}): Promise<AdminAuditRow[]> {
+  const q = new URLSearchParams()
+  if (params.limit) q.set("limit", String(params.limit))
+  if (params.actorId) q.set("actorId", params.actorId)
+  if (params.action) q.set("action", params.action)
+  const res = await fetch(`${DEV_BASE}/audit?${q}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load audit log")
+  return res.json()
+}
+
+// ─── Dev panel: dashboard (этап 2) ──────────────────────────────────────────
+
+export type DevKpi = {
+  value: number
+  previous: number
+  delta: number
+  deltaPercent: number | null
+  sparkline: number[]
+}
+
+export type DevBotEvent = {
+  id: string
+  kind: string
+  guildId: string | null
+  guildName: string | null
+  memberCount: number | null
+  userId: string | null
+  userTag: string | null
+  amount: number | null
+  currency: string | null
+  source: string | null
+  meta: Record<string, unknown>
+  createdAt: string
+}
+
+export type DevDashboard = {
+  period: string
+  health: {
+    status: "online" | "degraded" | "offline"
+    uptimeMs: number
+    bootedAt: string
+    version: string
+    commit: string
+    gatewayPing: number
+    shards: { id: number; status: number; ping: number; guilds: number }[]
+    process: { cpuPercent: number; rssMb: number; heapUsedMb: number; heapTotalMb: number }
+    database: {
+      ok: boolean
+      activeConnections?: number
+      size?: string
+      poolTotal?: number | null
+      poolIdle?: number | null
+      error?: string
+    }
+    redis: { configured: boolean }
+    twitch: { configured: boolean; webhookConfigured?: boolean; tracked?: number; live?: number }
+  }
+  kpis: Record<string, DevKpi>
+  growth: {
+    day: string
+    installs: number
+    uninstalls: number
+    net: number
+    guilds: number
+    uniqueUsers: number
+    mrrCents: number
+    commands: number
+  }[]
+  topServers: {
+    guildId: string
+    name: string
+    iconUrl: string | null
+    members: number
+    premium: boolean
+    premiumSource: string | null
+    installedAt: string | null
+    messages7d: number
+    lastActiveAt: string | null
+    commands: number
+  }[]
+  errors: { type: string; module: string; count: number; guilds: number; first: string; last: string }[]
+}
+
+export async function devDashboard(period: string): Promise<DevDashboard> {
+  const res = await fetch(`${API_BASE}/dev/dashboard?period=${period}`, {
+    ...fetchOptions,
+    method: "GET",
+  })
+  if (!res.ok) await throwApiError(res, "Failed to load dashboard")
+  return res.json()
+}
+
+export async function devEvents(params: { limit?: number; kinds?: string[]; before?: string } = {}): Promise<DevBotEvent[]> {
+  const q = new URLSearchParams()
+  if (params.limit) q.set("limit", String(params.limit))
+  if (params.kinds?.length) q.set("kinds", params.kinds.join(","))
+  if (params.before) q.set("before", params.before)
+  const res = await fetch(`${API_BASE}/dev/dashboard/events?${q}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load events")
+  return res.json()
+}
+
+/** SSE endpoint for the live feed — open with EventSource(withCredentials). */
+export const DEV_EVENTS_STREAM_URL = `${API_BASE}/dev/dashboard/stream`
+
+// ─── Dev panel: servers, subscriptions, users (этап 3) ──────────────────────
+
+export type DevServerRow = {
+  guildId: string
+  name: string
+  iconUrl: string | null
+  ownerId: string | null
+  ownerTag: string | null
+  members: number
+  installedAt: string | null
+  premium: boolean
+  premiumSource: string | null
+  premiumUntil: string | null
+  source: string | null
+  lastActiveAt: string | null
+  commands: number
+  messages7d: number
+  errors: number
+  status: "active" | "blocked" | "removed"
+}
+
+export type DevServerFilters = {
+  q?: string
+  premium?: "premium" | "free"
+  minMembers?: number
+  inactiveDays?: number
+  hasErrors?: boolean
+  source?: string
+}
+
+export type DevModuleStatus = {
+  key: string
+  label: string
+  configured: boolean
+  enabled: boolean
+  rows: number
+  error?: string
+}
+
+export type DevServerCard = {
+  guildId: string
+  name: string
+  iconUrl: string | null
+  present: boolean
+  blocked: { reason: string | null; at: string } | null
+  owner: { id: string; tag: string; avatarUrl: string | null } | null
+  createdAt: string | null
+  installedAt: string | null
+  members: number | null
+  channels: number | null
+  roles: number | null
+  boostTier: number | null
+  subscription: {
+    active: boolean
+    plan: string
+    source: string
+    externalId: string | null
+    until: string | null
+    since: string
+  } | null
+  payments: {
+    id: string
+    provider: string
+    kind: string
+    amount: number
+    currency: string
+    periodEnd: string | null
+    adminName: string | null
+    createdAt: string
+  }[]
+  modules: DevModuleStatus[]
+  commands: number
+  lastActiveAt: string | null
+  events: { id: string; kind: string; amount: number | null; currency: string | null; meta: Record<string, unknown>; createdAt: string }[]
+  errors: number
+}
+
+export type DevSubscriptionRow = {
+  guildId: string
+  guildName: string | null
+  botPresent: boolean
+  plan: string
+  source: string
+  externalId: string | null
+  state: "active" | "expired" | "cancelled"
+  until: string | null
+  since: string
+  updatedAt: string
+}
+
+export type DevDrift = {
+  kind: string
+  severity: "critical" | "warning"
+  guildId: string | null
+  guildName: string | null
+  subscriptionId: string | null
+  stripeStatus: string | null
+  localActive: boolean | null
+  localUntil: string | null
+  stripeUntil: string | null
+  explanation: string
+}
+
+export type DevProblems = {
+  stripeConfigured: boolean
+  checked: number
+  drifts: DevDrift[]
+  paymentFailures: {
+    guildId: string | null
+    guildName: string | null
+    amount: number | null
+    currency: string | null
+    meta: Record<string, unknown>
+    createdAt: string
+  }[]
+}
+
+const DEV_API = `${API_BASE}/dev`
+
+export async function devServers(filters: DevServerFilters = {}): Promise<DevServerRow[]> {
+  const q = new URLSearchParams()
+  if (filters.q) q.set("q", filters.q)
+  if (filters.premium) q.set("premium", filters.premium)
+  if (filters.minMembers) q.set("minMembers", String(filters.minMembers))
+  if (filters.inactiveDays) q.set("inactiveDays", String(filters.inactiveDays))
+  if (filters.hasErrors) q.set("hasErrors", "true")
+  if (filters.source) q.set("source", filters.source)
+  const res = await fetch(`${DEV_API}/servers?${q}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load servers")
+  return res.json()
+}
+
+export const DEV_SERVERS_CSV_URL = `${DEV_API}/servers/export.csv`
+
+export async function devServerCard(guildId: string): Promise<DevServerCard> {
+  const res = await fetch(`${DEV_API}/servers/${guildId}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load server")
+  return res.json()
+}
+
+export async function devServerAction(
+  guildId: string,
+  action: string,
+  body: Record<string, unknown> = {},
+): Promise<unknown> {
+  const res = await fetch(`${DEV_API}/servers/${guildId}/${action}`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) await throwApiError(res, "Action failed")
+  return res.json()
+}
+
+export async function devSubscriptions(): Promise<DevSubscriptionRow[]> {
+  const res = await fetch(`${DEV_API}/subscriptions`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load subscriptions")
+  return res.json()
+}
+
+export async function devProblems(): Promise<DevProblems> {
+  const res = await fetch(`${DEV_API}/subscriptions/problems`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load problems")
+  return res.json()
+}
+
+export async function devSubscriptionAction(
+  guildId: string,
+  action: "resync" | "extend" | "refund",
+  body: Record<string, unknown> = {},
+): Promise<unknown> {
+  const res = await fetch(`${DEV_API}/subscriptions/${guildId}/${action}`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) await throwApiError(res, "Action failed")
+  return res.json()
+}
+
+export async function devUserSearch(q: string): Promise<
+  { userId: string; tag: string | null; avatarUrl: string | null; ownedGuilds: number }[]
+> {
+  const res = await fetch(`${DEV_API}/users/search?q=${encodeURIComponent(q)}`, {
+    ...fetchOptions,
+    method: "GET",
+  })
+  if (!res.ok) await throwApiError(res, "Search failed")
+  return res.json()
+}
+
+export async function devUserCard(userId: string): Promise<Record<string, unknown>> {
+  const res = await fetch(`${DEV_API}/users/${userId}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load user")
+  return res.json()
+}
+
+// ─── Dev panel: template constructor (этап 4) ───────────────────────────────
+
+export type DevTemplateCard = {
+  id: string
+  name: string
+  description: string | null
+  iconUrl: string | null
+  coverImageUrl: string | null
+  status: string
+  price: number | null
+  currency: string
+  category: string | null
+  sales: number
+  channels: number
+  latestVersion: number
+  updatedAt: string | null
+}
+
+export type DevValidationIssue = {
+  severity: "error" | "warning"
+  target: string
+  targetId: string | null
+  targetName: string | null
+  message: string
+}
+
+export type DevTemplateVersion = {
+  id: string
+  templateId: string
+  version: number
+  note: string | null
+  createdBy: string | null
+  summary: Record<string, number>
+  createdAt: string
+}
+
+export async function devTemplates(params: { q?: string; status?: string } = {}): Promise<DevTemplateCard[]> {
+  const query = new URLSearchParams()
+  if (params.q) query.set("q", params.q)
+  if (params.status) query.set("status", params.status)
+  const res = await fetch(`${API_BASE}/dev/templates?${query}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load templates")
+  return res.json()
+}
+
+export async function devTemplateValidate(
+  id: string,
+): Promise<{ ok: boolean; issues: DevValidationIssue[] }> {
+  const res = await fetch(`${API_BASE}/dev/templates/${id}/validate`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Validation failed")
+  return res.json()
+}
+
+export async function devTemplateDuplicate(id: string, name?: string): Promise<{ id: string }> {
+  const res = await fetch(`${API_BASE}/dev/templates/${id}/duplicate`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify({ name }),
+  })
+  if (!res.ok) await throwApiError(res, "Duplicate failed")
+  return res.json()
+}
+
+export async function devTemplateVersions(id: string): Promise<DevTemplateVersion[]> {
+  const res = await fetch(`${API_BASE}/dev/templates/${id}/versions`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load versions")
+  return res.json()
+}
+
+export async function devTemplatePublish(id: string, note?: string): Promise<{ version: number }> {
+  const res = await fetch(`${API_BASE}/dev/templates/${id}/versions`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify({ note }),
+  })
+  if (!res.ok) await throwApiError(res, "Publish failed")
+  return res.json()
+}
+
+export async function devTemplateRestore(id: string, versionId: string): Promise<{ restoredTo: number }> {
+  const res = await fetch(`${API_BASE}/dev/templates/${id}/versions/${versionId}/restore`, {
+    ...fetchOptions,
+    method: "POST",
+  })
+  if (!res.ok) await throwApiError(res, "Restore failed")
+  return res.json()
+}
+
+export async function devTemplateReorder(
+  id: string,
+  body: {
+    categories?: { id: string; position: number }[]
+    channels?: { id: string; position: number; categoryName: string | null }[]
+  },
+): Promise<{ ok: true }> {
+  const res = await fetch(`${API_BASE}/dev/templates/${id}/reorder`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) await throwApiError(res, "Reorder failed")
+  return res.json()
+}
+
+export async function devDeployTargets(): Promise<
+  { guildId: string; name: string; iconUrl: string | null; members: number }[]
+> {
+  const res = await fetch(`${API_BASE}/dev/templates/deploy-targets`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load servers")
+  return res.json()
+}
+
+export async function devTemplateTestDeploy(id: string, guildId: string): Promise<Record<string, unknown>> {
+  const res = await fetch(`${API_BASE}/dev/templates/${id}/test-deploy`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify({ guildId }),
+  })
+  if (!res.ok) await throwApiError(res, "Test deploy failed")
+  return res.json()
+}
+
+// ─── Dev panel: shop (этап 5) ───────────────────────────────────────────────
+
+export type DevShopProduct = {
+  id: string
+  templateId: string
+  templateName: string | null
+  slug: string | null
+  name: string
+  status: string
+  price: number
+  oldPrice: number | null
+  currency: string
+  category: string | null
+  tags: string[]
+  coverImageUrl: string | null
+  views: number
+  sales: number
+  refunds: number
+  revenue: number
+  conversion: number | null
+  updatedAt: string
+}
+
+export type DevShopOrder = {
+  id: string
+  buyerId: string
+  buyerTag: string | null
+  productId: string | null
+  productName: string
+  amount: number
+  discountAmount: number
+  promoCode: string | null
+  currency: string
+  status: string
+  flagged: boolean
+  flagReason: string | null
+  provider: string
+  delivered: boolean
+  deployedGuildId: string | null
+  deployedAt: string | null
+  createdAt: string
+}
+
+export type DevPromoCode = {
+  id: string
+  code: string
+  discountType: "percent" | "amount"
+  discountValue: number
+  maxUses: number | null
+  usedCount: number
+  expiresAt: string | null
+  productId: string | null
+  productName: string | null
+  active: boolean
+  usable: boolean
+  createdAt: string
+}
+
+export type DevShopRevenue = {
+  days: number
+  total: number
+  orders: number
+  averageOrder: number
+  discountGiven: number
+  currency: string
+  series: { day: string; revenue: number; orders: number }[]
+}
+
+export async function devShopProducts(): Promise<DevShopProduct[]> {
+  const res = await fetch(`${API_BASE}/dev/shop/products`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load products")
+  return res.json()
+}
+
+export async function devShopOrders(params: { status?: string; q?: string } = {}): Promise<DevShopOrder[]> {
+  const q = new URLSearchParams()
+  if (params.status) q.set("status", params.status)
+  if (params.q) q.set("q", params.q)
+  const res = await fetch(`${API_BASE}/dev/shop/orders?${q}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load orders")
+  return res.json()
+}
+
+export async function devShopOrderAction(
+  id: string,
+  action: "redeliver" | "flag" | "refund",
+  body: Record<string, unknown> = {},
+): Promise<unknown> {
+  const res = await fetch(`${API_BASE}/dev/shop/orders/${id}/${action}`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) await throwApiError(res, "Action failed")
+  return res.json()
+}
+
+export async function devPromoCodes(): Promise<DevPromoCode[]> {
+  const res = await fetch(`${API_BASE}/dev/shop/promo-codes`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load promo codes")
+  return res.json()
+}
+
+export async function devSavePromoCode(body: {
+  id?: string
+  code: string
+  discountType: "percent" | "amount"
+  discountValue: number
+  maxUses?: number | null
+  expiresAt?: string | null
+  productId?: string | null
+  active?: boolean
+}): Promise<DevPromoCode> {
+  const res = await fetch(`${API_BASE}/dev/shop/promo-codes`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) await throwApiError(res, "Failed to save promo code")
+  return res.json()
+}
+
+export async function devDeletePromoCode(id: string): Promise<{ ok: true }> {
+  const res = await fetch(`${API_BASE}/dev/shop/promo-codes/${id}`, {
+    ...fetchOptions,
+    method: "DELETE",
+  })
+  if (!res.ok) await throwApiError(res, "Failed to delete promo code")
+  return res.json()
+}
+
+export async function devShopRevenue(days = 30): Promise<DevShopRevenue> {
+  const res = await fetch(`${API_BASE}/dev/shop/revenue?days=${days}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load revenue")
+  return res.json()
+}
+
+/** Preview a promo code on the product page before checkout (этап 5). */
+export async function checkPromoCode(
+  code: string,
+  productId: string,
+): Promise<{ code: string; discount: number; finalPrice: number; currency: string }> {
+  const res = await fetch(`${API_BASE}/store/promo/check`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify({ code, productId }),
+  })
+  if (!res.ok) await throwApiError(res, "Invalid promo code")
+  return res.json()
+}
+
+// ─── Dev panel: logs (этап 6) ───────────────────────────────────────────────
+
+export type DevSystemLog = {
+  id: string
+  level: string
+  module: string | null
+  message: string
+  stack: string | null
+  traceId: string | null
+  guildId: string | null
+  userId: string | null
+  context: Record<string, unknown> | null
+  createdAt: string
+}
+
+export type DevErrorGroup = {
+  id: string
+  fingerprint: string
+  type: string
+  module: string
+  message: string
+  stack: string | null
+  count: number
+  guilds: number
+  status: "new" | "in_progress" | "resolved" | "ignored"
+  firstSeenAt: string
+  lastSeenAt: string
+  assignedTo: string | null
+  note: string | null
+}
+
+export type DevStripeLog = {
+  id: string
+  eventId: string
+  eventType: string
+  status: string
+  error: string | null
+  processedAt: string | null
+  createdAt: string
+}
+
+export type DevDiscordApiRow = {
+  route: string
+  kind: string
+  count: number
+  lastAt: string
+  maxRetryAfterMs: number | null
+}
+
+export type DevRetentionStats = {
+  total: number
+  size: string
+  partitioned: boolean
+  ttlDays: Record<string, number>
+  byLevel: Record<string, number>
+}
+
+const LOGS = `${API_BASE}/dev/logs`
+
+export async function devSystemLogs(params: {
+  level?: string
+  module?: string
+  q?: string
+  guildId?: string
+  limit?: number
+} = {}): Promise<DevSystemLog[]> {
+  const query = new URLSearchParams()
+  Object.entries(params).forEach(([k, v]) => v && query.set(k, String(v)))
+  const res = await fetch(`${LOGS}/system?${query}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load logs")
+  return res.json()
+}
+
+export const DEV_LOGS_STREAM_URL = `${LOGS}/system/stream`
+
+export function devLogsCsvUrl(params: { level?: string; module?: string; q?: string }): string {
+  const query = new URLSearchParams()
+  Object.entries(params).forEach(([k, v]) => v && query.set(k, String(v)))
+  return `${LOGS}/system/export.csv?${query}`
+}
+
+export async function devErrorGroups(status?: string): Promise<DevErrorGroup[]> {
+  const res = await fetch(`${LOGS}/errors${status ? `?status=${status}` : ""}`, {
+    ...fetchOptions,
+    method: "GET",
+  })
+  if (!res.ok) await throwApiError(res, "Failed to load errors")
+  return res.json()
+}
+
+export async function devSetErrorStatus(
+  id: string,
+  status: string,
+  note?: string,
+): Promise<unknown> {
+  const res = await fetch(`${LOGS}/errors/${id}/status`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify({ status, note }),
+  })
+  if (!res.ok) await throwApiError(res, "Failed to update status")
+  return res.json()
+}
+
+export async function devStripeLogs(status?: string): Promise<DevStripeLog[]> {
+  const res = await fetch(`${LOGS}/integrations/stripe${status ? `?status=${status}` : ""}`, {
+    ...fetchOptions,
+    method: "GET",
+  })
+  if (!res.ok) await throwApiError(res, "Failed to load Stripe logs")
+  return res.json()
+}
+
+export async function devReplayStripe(id: string): Promise<{ ok: true }> {
+  const res = await fetch(`${LOGS}/integrations/stripe/${id}/replay`, {
+    ...fetchOptions,
+    method: "POST",
+  })
+  if (!res.ok) await throwApiError(res, "Replay failed")
+  return res.json()
+}
+
+export async function devDiscordApiLogs(hours = 24): Promise<DevDiscordApiRow[]> {
+  const res = await fetch(`${LOGS}/integrations/discord?hours=${hours}`, {
+    ...fetchOptions,
+    method: "GET",
+  })
+  if (!res.ok) await throwApiError(res, "Failed to load Discord logs")
+  return res.json()
+}
+
+export async function devRetentionStats(): Promise<DevRetentionStats> {
+  const res = await fetch(`${LOGS}/retention`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load retention stats")
+  return res.json()
+}
+
+export async function devRunRetention(): Promise<{ deleted: Record<string, number> }> {
+  const res = await fetch(`${LOGS}/retention/run`, { ...fetchOptions, method: "POST" })
+  if (!res.ok) await throwApiError(res, "Cleanup failed")
+  return res.json()
+}
+
+// ─── Admin: template access pickers ─────────────────────────────────────────
+
+export type AdminAccessUser = {
+  userId: string
+  tag: string | null
+  avatarUrl: string | null
+  /** granted | buyer | server owner | discord — drives ordering and the hint. */
+  source: string
+}
+
+export type AdminAccessGrant = {
+  userId: string
+  userTag: string | null
+  templateId: string
+  templateName: string
+  grantedAt: string
+  installedGuildId: string | null
+}
+
+export async function adminAccessUsers(q = ""): Promise<AdminAccessUser[]> {
+  const res = await fetch(`${API_BASE}/admin/template-access/users?q=${encodeURIComponent(q)}`, {
+    ...fetchOptions,
+    method: "GET",
+  })
+  if (!res.ok) await throwApiError(res, "Failed to load users")
+  return res.json()
+}
+
+export async function adminAccessGrants(): Promise<AdminAccessGrant[]> {
+  const res = await fetch(`${API_BASE}/admin/template-access`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load grants")
   return res.json()
 }

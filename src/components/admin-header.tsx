@@ -8,6 +8,7 @@ const links = [
   { to: "/admin/store", label: "Store" },
   { to: "/admin/template-access", label: "Access" },
   { to: "/admin/subscriptions", label: "Subscriptions" },
+  { to: "/admin/sales", label: "Sales" },
 ] as const
 
 function linkActive(pathname: string, to: string) {
