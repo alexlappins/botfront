@@ -110,12 +110,11 @@
       }
     },
     "shop": {
-      "eyebrow": "O Mercador",
-      "title": "Reinos em destaque",
+      "eyebrow": "Loja",
+      "title": "Servidores prontos",
       "sub": "Servidores de Discord completos — canais, cargos, permissões, boas-vindas e níveis já configurados. Compre, adicione o bot a um servidor novo e ele constrói tudo em cerca de um minuto.",
-      "empty": "Os primeiros modelos chegam em breve. Volte mais tarde.",
-      "openShop": "Ver a loja",
-      "announce": "Em breve abriremos uma loja com modelos prontos de servidores Discord e decorações para eles: emojis, painéis, divisores, ícones, banners e muito mais."
+      "empty": "Novos servidores são adicionados regularmente.",
+      "openShop": "Ver a loja"
     },
     "final": {
       "title": "Level Up Your Server",

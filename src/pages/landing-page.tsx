@@ -10,6 +10,7 @@ import {
   HowItWorks,
   LandingSectionStyles,
   SecuritySection,
+  ShopRail,
   StatsStrip,
   StreamersSection,
   faqJsonLd,
@@ -100,8 +101,7 @@ export function LandingPage() {
   const botInvite =
     (import.meta.env.VITE_BOT_INVITE_URL as string | undefined) ?? "https://discord.com/oauth2/authorize"
   const loginHref = "/api/auth/discord"
-  // Shop is hidden until launch, so non-admins land on message templates
-  // instead of /store (which would render the disabled shop page).
+  // Admins land in template management, customers on their message templates.
   const dashboardHref = user?.role === "admin" ? "/server-templates" : "/server-messages"
 
   return (
@@ -204,26 +204,8 @@ export function LandingPage() {
 
       <div className="public-divider" />
 
-      {/* Shop announcement (TZ §8): featured-products rail replaced with the
-          upcoming-store teaser until the marketplace launches. */}
-      <section id="shop" className="public-section">
-        <div className="public-wrap">
-          <div className="public-head" data-reveal>
-            <span className="eyebrow">{t("landing.shop.eyebrow")}</span>
-            <div className="row">
-              <h2>{t("landing.shop.title")}</h2>
-              <span className="fl" />
-              <span className="fl-end">✦</span>
-            </div>
-            <p className="public-sub">{t("landing.shop.sub")}</p>
-          </div>
-          <div className="ls-center" data-reveal>
-            <Link to="/shop" className="public-btn public-btn-fill">
-              {t("landing.shop.openShop")}
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Shop is live — show real products (was a "coming soon" teaser). */}
+      <ShopRail />
 
       <div className="public-divider" />
 

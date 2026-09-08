@@ -110,12 +110,11 @@
       }
     },
     "shop": {
-      "eyebrow": "El Mercader",
-      "title": "Reinos destacados",
+      "eyebrow": "Tienda",
+      "title": "Servidores listos",
       "sub": "Servidores de Discord completos — canales, roles, permisos, bienvenida y niveles ya configurados. Compra, añade el bot a un servidor nuevo y lo construye todo en un minuto.",
-      "empty": "Las primeras plantillas llegarán pronto. Vuelve más tarde.",
-      "openShop": "Ver la tienda",
-      "announce": "Pronto abriremos una tienda con plantillas de servidores de Discord listas para usar y decoraciones: emojis, paneles, separadores, iconos, banners y mucho más."
+      "empty": "Se añaden servidores nuevos con regularidad.",
+      "openShop": "Ver la tienda"
     },
     "final": {
       "title": "Level Up Your Server",

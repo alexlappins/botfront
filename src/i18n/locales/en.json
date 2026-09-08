@@ -110,12 +110,11 @@
       }
     },
     "shop": {
-      "eyebrow": "The Merchant",
-      "title": "Featured Realms",
+      "eyebrow": "Shop",
+      "title": "Ready-made servers",
       "sub": "Complete Discord servers — channels, roles, permissions, welcome flow and leveling pre-wired. Buy, add the bot to a fresh server, and it builds everything in about a minute.",
-      "empty": "The first templates land soon. Check back later.",
-      "openShop": "Browse the shop",
-      "announce": "Our shop is opening soon — ready-made Discord server templates and decorations for them: emojis, panels, dividers, icons, banners and much more."
+      "empty": "New servers are added regularly.",
+      "openShop": "Browse the shop"
     },
     "final": {
       "title": "Level Up Your Server",

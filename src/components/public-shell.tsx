@@ -39,8 +39,7 @@ export function PublicShell({
   // the redirect dance rather than calling fetch (server returns a 302).
   const loginHref = `/api/auth/discord`
   // Where logged-in users want to land. Admins → template management area.
-  // Customers → message templates page (the shop is hidden until launch per
-  // Misha's TZ; landing on /store would show an empty/inert area).
+  // Customers → message templates page; admins → template management.
   const dashboardHref = user?.role === "admin" ? "/server-templates" : "/server-messages"
 
   return (

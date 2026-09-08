@@ -2,6 +2,8 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { getPublicStats, siteUrl } from "@/lib/api-seo-bridge"
+import { getStoreFeatured, type StoreTemplateProduct } from "@/lib/api"
+import { formatCents } from "@/lib/price"
 
 /**
  * Landing content sections (SEO/clarity redesign). Kept out of landing-page.tsx
@@ -213,6 +215,82 @@ export function StreamersSection() {
   )
 }
 
+// ── Shop: live products instead of a "coming soon" note ──
+
+/**
+ * The shop is launched, so the landing shows what is actually for sale.
+ * Featured products first (owner-curated); with nothing featured the section
+ * keeps the description and the button — it never says "opening soon" again.
+ */
+export function ShopRail() {
+  const { t } = useTranslation()
+  const [items, setItems] = useState<StoreTemplateProduct[] | null>(null)
+
+  useEffect(() => {
+    getStoreFeatured()
+      .then((list) => setItems(list.slice(0, 3)))
+      .catch(() => setItems([]))
+  }, [])
+
+  return (
+    <section id="shop" className="public-section">
+      <div className="public-wrap">
+        <div className="public-head" data-reveal>
+          <span className="eyebrow">{t("landing.shop.eyebrow")}</span>
+          <div className="row">
+            <h2>{t("landing.shop.title")}</h2>
+            <span className="fl" />
+            <span className="fl-end">✦</span>
+          </div>
+          <p className="public-sub">{t("landing.shop.sub")}</p>
+        </div>
+
+        {items && items.length > 0 && (
+          <div className="ls-shop-rail">
+            {items.map((p, i) => {
+              const cover = p.coverImageUrl ?? p.screenshots?.[0] ?? p.iconUrl ?? null
+              return (
+                <Link
+                  key={p.id ?? p.templateId}
+                  to={`/shop/${p.slug ?? p.id}`}
+                  className="ls-shop-card"
+                  data-reveal
+                  style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}
+                >
+                  <div className="ls-shop-img">
+                    {cover ? (
+                      <img src={cover} alt={p.name} loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="ls-shop-fallback">{p.name[0]?.toUpperCase() ?? "✦"}</span>
+                    )}
+                  </div>
+                  <div className="ls-shop-body">
+                    <h3>{p.name}</h3>
+                    {p.shortDescription && <p>{p.shortDescription}</p>}
+                    <div className="ls-shop-foot">
+                      {p.oldPrice && p.oldPrice > p.price ? (
+                        <span className="ls-shop-old">{formatCents(p.oldPrice, p.currency)}</span>
+                      ) : null}
+                      <span className="ls-shop-price">{formatCents(p.price, p.currency)}</span>
+                    </div>
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        )}
+
+        <div className="ls-center" data-reveal>
+          <Link to="/shop" className="public-btn public-btn-fill">
+            {t("landing.shop.openShop")}
+          </Link>
+          <span className="ls-muted">{t("landing.shop.empty")}</span>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // ── FAQ (also feeds FAQPage JSON-LD) ──────────────────────
 
 export type FaqItem = { q: string; a: string }
@@ -360,6 +438,23 @@ export function LandingSectionStyles() {
       }
       .ls-faq-item.open p { max-height: 400px; padding: 0 16px 14px; }
 
+      .ls-shop-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      @media (max-width: 900px) { .ls-shop-rail { grid-template-columns: 1fr; } }
+      .ls-shop-card {
+        display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; text-decoration: none;
+        border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03);
+        transition: border-color .2s ease, transform .2s ease;
+      }
+      .ls-shop-card:hover { border-color: rgba(124,131,247,.4); transform: translateY(-2px); }
+      .ls-shop-img { aspect-ratio: 16 / 9; background: rgba(255,255,255,.04); display: grid; place-items: center; overflow: hidden; }
+      .ls-shop-img img { width: 100%; height: 100%; object-fit: cover; }
+      .ls-shop-fallback { font-size: 40px; color: rgba(255,255,255,.2); font-family: 'Space Grotesk', sans-serif; }
+      .ls-shop-body { padding: 14px 16px 16px; display: grid; gap: 6px; }
+      .ls-shop-body h3 { margin: 0; font-size: 16px; color: #fff; font-family: 'Space Grotesk', sans-serif; }
+      .ls-shop-body p { margin: 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.55); }
+      .ls-shop-foot { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+      .ls-shop-price { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #fff; }
+      .ls-shop-old { font-size: 12px; color: rgba(255,255,255,.35); text-decoration: line-through; }
       .ls-hero-sub { max-width: 560px; margin: 12px 0 18px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.68); }
       @media (prefers-reduced-motion: reduce) { .ls-card, .ls-faq-x, .ls-faq-item p { transition: none !important; } }
     `}</style>
