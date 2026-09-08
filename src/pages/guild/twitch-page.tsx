@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { Trans, useTranslation } from "react-i18next"
 import {
+  Activity,
   AlertCircle,
   ChevronDown,
   Loader2,
@@ -9,6 +10,7 @@ import {
   RefreshCw,
   RotateCcw,
   Save,
+  Send,
   Trash2,
   Twitch,
 } from "lucide-react"
@@ -16,7 +18,11 @@ import {
   ApiError,
   addTwitchSubscription,
   getChannels,
+  getTwitchDiagnostics,
   getTwitchSubscriptions,
+  resubscribeTwitch,
+  testTwitchNotification,
+  type TwitchDiagnostics,
   removeTwitchSubscription,
   toggleTwitchModule,
   updateTwitchSubscription,
@@ -187,6 +193,8 @@ export function TwitchPage() {
               </span>
             </div>
           )}
+
+          <HealthPanel guildId={guildId} />
 
           <ModuleToggle
             guildId={guildId}
@@ -458,8 +466,9 @@ function SubscriptionRow({
   onChanged: () => void
 }) {
   const { t } = useTranslation()
-  const [busy, setBusy] = useState<"enable" | "channel" | "remove" | null>(null)
+  const [busy, setBusy] = useState<"enable" | "channel" | "remove" | "test" | null>(null)
   const [editorOpen, setEditorOpen] = useState(false)
+  const [rowMsg, setRowMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null)
   const textChannels = useMemo(() => channels.filter(isTextChannel), [channels])
 
   async function changeChannel(next: string) {
@@ -472,6 +481,20 @@ function SubscriptionRow({
       setBusy(null)
     }
   }
+  /** Real send path with a fake stream.online — proves the Discord half. */
+  async function runTest() {
+    setBusy("test")
+    setRowMsg(null)
+    try {
+      const res = await testTwitchNotification(guildId, sub.id)
+      setRowMsg({ kind: "ok", text: t(res.live ? "twitch.list.testSentLive" : "twitch.list.testSent") })
+    } catch (e) {
+      setRowMsg({ kind: "err", text: e instanceof Error ? e.message : t("twitch.list.testFailed") })
+    } finally {
+      setBusy(null)
+    }
+  }
+
   async function toggleEnabled() {
     setBusy("enable")
     try {
@@ -537,6 +560,17 @@ function SubscriptionRow({
 
         <button
           type="button"
+          onClick={() => void runTest()}
+          disabled={busy !== null}
+          className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] px-2.5 py-1 text-[11px] text-white/70 disabled:opacity-50"
+          title={t("twitch.list.testTip")}
+        >
+          {busy === "test" ? <Loader2 className="h-3 w-3 animate-spin" /> : <Send className="h-3 w-3" />}
+          {t("twitch.list.test")}
+        </button>
+
+        <button
+          type="button"
           onClick={() => setEditorOpen((v) => !v)}
           className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] px-2.5 py-1 text-[11px] text-white/70"
           title={t("twitch.list.appearanceTip")}
@@ -574,6 +608,17 @@ function SubscriptionRow({
           {busy === "remove" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
         </button>
       </div>
+
+      {rowMsg && (
+        <p
+          className={cn(
+            "px-3 pb-2 text-[11px]",
+            rowMsg.kind === "ok" ? "text-emerald-300" : "text-red-300",
+          )}
+        >
+          {rowMsg.text}
+        </p>
+      )}
 
       {editorOpen && (
         <EmbedEditor guildId={guildId} sub={sub} onSaved={onChanged} />
@@ -1024,3 +1069,173 @@ function simpleMarkdownToHtml(s: string): string {
     .replace(/`([^`]+)`/g, "<code style='background:rgba(255,255,255,0.08);padding:0 4px;border-radius:3px'>$1</code>")
 }
 
+// ── Health panel (ТЗ №2: "оповещения не работают") ────────
+
+/** Plain-language status per Twitch EventSub state. */
+function describeRemoteStatus(status: string): { ok: boolean; text: string } {
+  switch (status) {
+    case "enabled":
+      return { ok: true, text: "enabled" }
+    case "webhook_callback_verification_pending":
+      return { ok: false, text: "waiting for Twitch to verify our callback URL" }
+    case "webhook_callback_verification_failed":
+      return { ok: false, text: "Twitch could not reach the callback URL — check HTTPS/nginx" }
+    case "notification_failures_exceeded":
+      return { ok: false, text: "revoked: our server kept failing to accept notifications" }
+    case "authorization_revoked":
+      return { ok: false, text: "authorization revoked on Twitch" }
+    default:
+      return { ok: false, text: status }
+  }
+}
+
+/**
+ * Answers "why don't notifications arrive?" without SSH: env, callback URL,
+ * Twitch-side subscription status per streamer, Discord channel permissions.
+ * The backend diagnostics existed for a while — the UI just never showed them.
+ */
+function HealthPanel({ guildId }: { guildId: string }) {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const [data, setData] = useState<TwitchDiagnostics | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [busyId, setBusyId] = useState<string | null>(null)
+  const [note, setNote] = useState<string | null>(null)
+
+  async function load() {
+    setLoading(true)
+    try {
+      setData(await getTwitchDiagnostics(guildId))
+    } catch (e) {
+      setNote(e instanceof Error ? e.message : "Failed")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    if (open && !data) void load()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
+  // Summarise problems so the collapsed header already tells the story.
+  const problems: string[] = []
+  if (data) {
+    if (!data.env.twitchConfigured) problems.push(t("twitch.health.noCreds"))
+    else if (!data.env.webhookConfigured) problems.push(t("twitch.health.noWebhook"))
+    if (data.remoteError) problems.push(t("twitch.health.remoteError"))
+    for (const s of data.subscriptions) {
+      if (!s.enabled) continue
+      const online = s.remoteTwitchSubs.find((r) => r.type === "stream.online")
+      if (!online) problems.push(t("twitch.health.missingSub", { name: s.platformUsername }))
+      else if (online.status !== "enabled") problems.push(`${s.platformUsername}: ${describeRemoteStatus(online.status).text}`)
+      if (!s.discordChannelOk) problems.push(`${s.platformUsername}: ${s.discordChannelIssue ?? "channel issue"}`)
+    }
+  }
+
+  async function resubscribe(subId: string) {
+    setBusyId(subId)
+    setNote(null)
+    try {
+      await resubscribeTwitch(guildId, subId)
+      setNote(t("twitch.health.resubscribed"))
+      await load()
+    } catch (e) {
+      setNote(e instanceof Error ? e.message : "Failed")
+    } finally {
+      setBusyId(null)
+    }
+  }
+
+  return (
+    <section className="rounded-2xl border border-white/10 bg-white/[0.02]">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center gap-2 px-5 py-3 text-left"
+      >
+        <Activity className={cn("h-4 w-4", data && problems.length ? "text-amber-300" : "text-emerald-400")} />
+        <span className="text-sm font-semibold text-white">{t("twitch.health.title")}</span>
+        {data && (
+          <span className={cn("text-[11px]", problems.length ? "text-amber-300" : "text-emerald-400")}>
+            {problems.length ? t("twitch.health.problems", { n: problems.length }) : t("twitch.health.allGood")}
+          </span>
+        )}
+        <ChevronDown className={cn("ml-auto h-4 w-4 text-white/40 transition-transform", open && "rotate-180")} />
+      </button>
+
+      {open && (
+        <div className="border-t border-white/5 px-5 py-4 space-y-3 text-xs">
+          {loading && !data && <Loader2 className="h-4 w-4 animate-spin text-white/40" />}
+          {note && <p className="text-white/70">{note}</p>}
+          {data && (
+            <>
+              <div className="grid gap-1 sm:grid-cols-2">
+                <Line ok={data.env.twitchConfigured} label={t("twitch.health.creds")} />
+                <Line ok={data.env.webhookConfigured} label={t("twitch.health.webhook")} />
+                <Line ok={Boolean(data.guild.botPresent)} label={t("twitch.health.botPresent")} />
+                <Line ok={!data.remoteError} label={t("twitch.health.twitchApi")} />
+              </div>
+              {data.env.callbackUrl && (
+                <p className="font-mono text-[10px] text-white/40 break-all">
+                  callback: {data.env.callbackUrl}
+                </p>
+              )}
+              {data.remoteError && <p className="text-red-300">{data.remoteError}</p>}
+
+              {data.subscriptions.length > 0 && (
+                <div className="space-y-1.5">
+                  {data.subscriptions.map((s) => {
+                    const online = s.remoteTwitchSubs.find((r) => r.type === "stream.online")
+                    const st = online ? describeRemoteStatus(online.status) : { ok: false, text: t("twitch.health.noRemote") }
+                    return (
+                      <div key={s.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-white/5 px-3 py-2">
+                        <span className="font-medium text-white/85">{s.platformUsername}</span>
+                        <span className={st.ok ? "text-emerald-400" : "text-amber-300"}>· Twitch: {st.text}</span>
+                        <span className={s.discordChannelOk ? "text-emerald-400" : "text-amber-300"}>
+                          · Discord: {s.discordChannelOk ? "ok" : s.discordChannelIssue}
+                        </span>
+                        {s.lastNotifiedAt && (
+                          <span className="text-white/35">· last sent {new Date(s.lastNotifiedAt).toLocaleString()}</span>
+                        )}
+                        {data.env.webhookConfigured && (
+                          <button
+                            type="button"
+                            disabled={busyId === s.id}
+                            onClick={() => void resubscribe(s.id)}
+                            className="ml-auto inline-flex items-center gap-1 rounded-md border border-white/10 px-2 py-1 text-[11px] text-white/70 hover:bg-white/5 disabled:opacity-50"
+                            title={t("twitch.health.resubscribeTip")}
+                          >
+                            {busyId === s.id ? <Loader2 className="h-3 w-3 animate-spin" /> : <RefreshCw className="h-3 w-3" />}
+                            {t("twitch.health.resubscribe")}
+                          </button>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => void load()}
+                className="inline-flex items-center gap-1 text-[11px] text-white/50 hover:text-white"
+              >
+                <RefreshCw className="h-3 w-3" /> {t("twitch.health.recheck")}
+              </button>
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
+
+function Line({ ok, label }: { ok: boolean; label: string }) {
+  return (
+    <p className="flex items-center gap-2">
+      <span className={cn("h-1.5 w-1.5 rounded-full", ok ? "bg-emerald-400" : "bg-red-400")} />
+      <span className={ok ? "text-white/70" : "text-red-300"}>{label}</span>
+    </p>
+  )
+}

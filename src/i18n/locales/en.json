@@ -54,7 +54,7 @@
   "landing": {
     "title": "<em>Level up</em> your community",
     "eyebrow": "The Streamer's Companion",
-    "sub": "Live alerts, guardian moderation, and ready-forged servers — one companion for streamers, VTubers, and the communities they raise.",
+    "sub": "One bot for everything a growing Discord needs: live alerts for streamers, leveling that rewards activity, welcome cards, server logs, anti-raid protection — and ready-made servers you can install in a click.",
     "ctaShop": "Enter the Shop",
     "freeToBegin": "Free to begin · Twitch · YouTube · Kick · TikTok",
     "freeToBeginShort": "Free to begin",
@@ -112,9 +112,9 @@
     "shop": {
       "eyebrow": "The Merchant",
       "title": "Featured Realms",
-      "sub": "Ready-forged Discord servers — channels, roles, welcome flow, leveling and live alerts pre-wired. Install in one click after purchase.",
+      "sub": "Complete Discord servers — channels, roles, permissions, welcome flow and leveling pre-wired. Buy, add the bot to a fresh server, and it builds everything in about a minute.",
       "empty": "The first templates land soon. Check back later.",
-      "openShop": "Enter the full Shop",
+      "openShop": "Browse the shop",
       "announce": "Our shop is opening soon — ready-made Discord server templates and decorations for them: emojis, panels, dividers, icons, banners and much more."
     },
     "final": {
@@ -192,6 +192,235 @@
             "Bot personalization (custom name and avatar)",
             "Priority support"
           ]
+        }
+      ]
+    },
+    "seo": {
+      "title": "Level Up — Discord bot for streamers & communities: alerts, leveling, security",
+      "description": "Level Up is a Discord bot that turns a server into a community: Twitch live alerts and Live Role, leveling with rank cards, welcome images, server logs with watchdog alerts, anti-raid security, and ready-made server templates you install in one click. Free to start."
+    },
+    "statsStrip": {
+      "aria": "Live numbers",
+      "servers": "servers",
+      "members": "members reached",
+      "modules": "modules",
+      "languages": "languages"
+    },
+    "tiers": {
+      "free": "Free",
+      "premium": "Premium",
+      "mixed": "Free + Premium"
+    },
+    "what": {
+      "eyebrow": "What you get",
+      "title": "Every module, explained",
+      "sub": "No guessing. Here is exactly what the bot does on your server, and what is free.",
+      "items": {
+        "templates": {
+          "cat": "Content",
+          "title": "Message templates & scheduler",
+          "desc": "Design rich messages with embeds and up to 3 link buttons, post them to any channel, edit after publishing and re-post. Premium adds a scheduler for one-off and recurring posts.",
+          "bullets": [
+            "Embed builder with live preview",
+            "Up to 3 link buttons",
+            "Scheduled & recurring posts"
+          ],
+          "tier": "mixed"
+        },
+        "reactionRoles": {
+          "cat": "Roles",
+          "title": "Reaction roles",
+          "desc": "Let members pick their own roles with a click on a reaction or a button. Multiple role panels, emoji or button style, no commands to memorise.",
+          "bullets": [
+            "Emoji or button panels",
+            "Multiple roles per message",
+            "Self-service, zero moderation load"
+          ],
+          "tier": "free"
+        },
+        "leveling": {
+          "cat": "Engagement",
+          "title": "Leveling & rank cards",
+          "desc": "XP for chat and voice, custom rank cards, leaderboards and level-up announcements. Premium unlocks role rewards that unlock automatically at a level.",
+          "bullets": [
+            "Chat + voice XP",
+            "Custom rank card images",
+            "Role rewards (Premium)"
+          ],
+          "tier": "mixed"
+        },
+        "welcome": {
+          "cat": "Community",
+          "title": "Welcome & goodbye messages",
+          "desc": "Greet new members with text, an image card with their avatar, or an animated GIF. Several variants rotate at random so it never feels automated.",
+          "bullets": [
+            "Image cards with avatar",
+            "GIF support",
+            "Returning-member messages (Premium)"
+          ],
+          "tier": "mixed"
+        },
+        "logs": {
+          "cat": "Insight",
+          "title": "Server logs 2.0 + Watchdog",
+          "desc": "Seven log presets: joins, messages, moderation, channels, voice and more — each to its own channel or one combined feed. Watchdog alerts you when something looks like a raid or a nuke.",
+          "bullets": [
+            "7 presets, one-channel mode",
+            "Audit-log author detection",
+            "9 watchdog detectors (Premium)"
+          ],
+          "tier": "mixed"
+        },
+        "security": {
+          "cat": "Protection",
+          "title": "Security suite",
+          "desc": "Anti-raid and anti-nuke with automatic actions, account-age filter, panic mode, quarantine, whitelist, Stream Shield and full Snapshot & Restore of your server structure.",
+          "bullets": [
+            "Panic mode in one click",
+            "Snapshot & Restore",
+            "Stream Shield for live moments"
+          ],
+          "tier": "mixed"
+        },
+        "twitch": {
+          "cat": "Live",
+          "title": "Twitch integration",
+          "desc": "Live announcements with a real stream preview, a Live Role that appears while streaming, alerts for subs, bits, raids and Hype Train, schedule sync into Discord Events, and XP for watch time.",
+          "bullets": [
+            "Live alerts with custom embeds",
+            "Live Role & event alerts",
+            "Schedule sync, Watch Time XP (Premium)"
+          ],
+          "tier": "mixed"
+        },
+        "serverStats": {
+          "cat": "Insight",
+          "title": "Server stats channels",
+          "desc": "Locked voice channels that show live counts: total members, humans, bots, online. Updates automatically, nothing to maintain.",
+          "bullets": [
+            "Members / humans / bots / online",
+            "Auto-updating",
+            "Custom channel names"
+          ],
+          "tier": "free"
+        },
+        "personalization": {
+          "cat": "Branding",
+          "title": "Bot personalization",
+          "desc": "Give the bot your community's name and avatar. Every message it sends — welcomes, alerts, templates — arrives under your brand.",
+          "bullets": [
+            "Custom name & avatar",
+            "Applies to every module",
+            "Premium"
+          ],
+          "tier": "premium"
+        },
+        "shop": {
+          "cat": "Shop",
+          "title": "Ready-made servers",
+          "desc": "Buy a complete server structure — channels, roles, permissions, welcome flow, leveling — and install it on a fresh server in about a minute. Live progress, no manual setup.",
+          "bullets": [
+            "Full structure in one click",
+            "Fixed version per purchase",
+            "Refund policy included"
+          ],
+          "tier": "free"
+        }
+      }
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Three steps, no setup marathon",
+      "steps": [
+        {
+          "title": "Add the bot",
+          "desc": "Invite Level Up to your server with Discord's standard authorisation. Takes ten seconds."
+        },
+        {
+          "title": "Open the dashboard",
+          "desc": "Sign in with Discord. Every module is configured in the browser — no commands to learn, live previews everywhere."
+        },
+        {
+          "title": "Turn on what you need",
+          "desc": "Start with welcome and leveling, add logs and security when the server grows, plug in Twitch when you stream. Or install a ready-made server from the shop."
+        }
+      ],
+      "note": "Free plan has no time limit."
+    },
+    "security": {
+      "eyebrow": "Protection",
+      "title": "Security that acts before you wake up",
+      "sub": "Raids happen at 3 a.m. Every protection below works automatically; you only get the alert.",
+      "items": {
+        "antiraid": "Anti-Raid",
+        "antinuke": "Anti-Nuke",
+        "panic": "Panic Mode",
+        "quarantine": "Quarantine",
+        "age": "Account Age Filter",
+        "whitelist": "Whitelist",
+        "shield": "Stream Shield",
+        "snapshot": "Snapshot & Restore"
+      }
+    },
+    "streamers": {
+      "eyebrow": "For streamers",
+      "title": "Built around going live",
+      "sub": "Level Up started as a streamer's companion. Everything that happens on Twitch can show up on Discord — automatically.",
+      "items": [
+        {
+          "title": "Live alerts",
+          "desc": "A message the moment you go live, with the stream title, category, viewer count and a real preview image. Text, custom embed, or just a GIF — your choice."
+        },
+        {
+          "title": "Live Role",
+          "desc": "A role that appears on you while you stream and disappears when you stop. Filters by game or title on Premium."
+        },
+        {
+          "title": "Event alerts",
+          "desc": "Subs, resubs, gifts, bits, raids and Hype Train posted to Discord as text, embed or image card."
+        },
+        {
+          "title": "Schedule sync",
+          "desc": "Your Twitch schedule becomes Discord Scheduled Events, updated when you change it."
+        },
+        {
+          "title": "Watch Time XP",
+          "desc": "Viewers who link their Twitch earn XP on Discord for watching — leveling that rewards your actual audience."
+        },
+        {
+          "title": "Stream Shield",
+          "desc": "Auto-slowmode and tightened permissions while you are live, so raid-day chaos never reaches your chat."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions people ask first",
+      "more": "Looking for a complete server instead? Visit the",
+      "items": [
+        {
+          "q": "Is Level Up free?",
+          "a": "Yes. The free plan has no time limit and covers message templates, reaction roles, leveling, one welcome variant, server logs, one Twitch channel, panic mode, account-age filter and whitelist. Premium adds scheduling, more variants, custom images, role rewards, unlimited Twitch channels, watchdog alerts, anti-raid automation and bot personalization."
+        },
+        {
+          "q": "How much does Premium cost?",
+          "a": "$4.99 per server per month at launch price. You can cancel anytime from the dashboard; your settings stay saved and come back if you resubscribe."
+        },
+        {
+          "q": "What permissions does the bot need?",
+          "a": "The standard bot invite asks for the permissions its modules use: manage roles and channels for reaction roles and templates, read message history for logs, and send messages. You can remove modules you don't use — the bot only acts where it is configured."
+        },
+        {
+          "q": "Does it replace MEE6 or ProBot?",
+          "a": "It covers the same ground — leveling, welcome, logs, reaction roles — and adds a full security suite, deep Twitch integration and ready-made server templates. Migration is manual, but every module has a live preview so you can set it up in minutes."
+        },
+        {
+          "q": "What is a ready-made server?",
+          "a": "A complete Discord server structure sold in the shop: categories, channels, roles, permissions, welcome flow, leveling settings. After purchase you create a blank server, add the bot, and it builds everything with live progress in about a minute."
+        },
+        {
+          "q": "Where is my data stored and can I delete it?",
+          "a": "Settings and activity stats are stored on our servers and used only to run the features you enabled. Removing the bot stops all processing; you can request deletion any time — see the Privacy Policy."
         }
       ]
     }
@@ -373,6 +602,18 @@
         "tooLarge": "Image is larger than 8 MB",
         "badType": "Use PNG, JPG, WebP or GIF",
         "formats": "PNG, JPG, WebP or GIF · up to 8 MB · upload a file or paste a URL"
+      },
+      "attachment": {
+        "title": "Welcome image",
+        "description": "One picture or GIF attached to the message. GIFs stay animated — it is sent as a file, not rendered into the card.",
+        "upload": "Upload image",
+        "replace": "Replace image",
+        "remove": "Remove image",
+        "formats": "PNG, JPG, WebP or GIF · up to 8 MB · upload or paste a URL",
+        "badType": "Use PNG, JPG, WebP or GIF",
+        "tooLarge": "Image is larger than 8 MB",
+        "uploadError": "Upload failed",
+        "unreachable": "Could not load this URL — check that it is public."
       }
     },
     "defaults": {
@@ -427,7 +668,12 @@
       "enableTip": "Enable notifications",
       "disableTip": "Disable notifications for this channel",
       "removeTip": "Remove from list",
-      "confirmRemove": "Stop tracking {{name}}?"
+      "confirmRemove": "Stop tracking {{name}}?",
+      "test": "Test",
+      "testTip": "Send a test notification to the channel right now",
+      "testSent": "Test notification sent (streamer is offline, sample data used).",
+      "testSentLive": "Test notification sent with the live stream's real data.",
+      "testFailed": "Test failed"
     },
     "editor": {
       "variables": "Available variables",
@@ -470,6 +716,24 @@
       "url": "Channel URL",
       "viewers": "Viewers (number)",
       "started_at": "Start time (ISO)"
+    },
+    "health": {
+      "title": "Connection health",
+      "problems": "{{n}} issue(s)",
+      "allGood": "everything looks fine",
+      "creds": "Twitch app credentials",
+      "webhook": "Webhook callback URL + secret",
+      "botPresent": "Bot is on this server",
+      "twitchApi": "Twitch API reachable",
+      "noCreds": "TWITCH_CLIENT_ID / SECRET are not set on the bot",
+      "noWebhook": "TWITCH_WEBHOOK_CALLBACK_URL / SECRET are not set — Twitch cannot deliver events",
+      "remoteError": "Could not list subscriptions at Twitch",
+      "missingSub": "{{name}}: no EventSub subscription at Twitch",
+      "noRemote": "no subscription at Twitch",
+      "resubscribe": "Resubscribe",
+      "resubscribeTip": "Delete and recreate the Twitch subscriptions for this streamer",
+      "resubscribed": "Subscriptions recreated — Twitch will verify the callback within seconds.",
+      "recheck": "Re-check"
     }
   },
   "serverLogs": {

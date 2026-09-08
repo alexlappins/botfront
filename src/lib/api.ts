@@ -74,10 +74,10 @@ export async function getChannels(guildId: string): Promise<Channel[]> {
 }
 
 /** Multipart POST, поле `file`. Нужен публичный PUBLIC_BASE_URL на бэке, иначе url может быть localhost — Discord картинку не откроет. */
-export async function uploadFile(file: File): Promise<{ url: string }> {
+export async function uploadFile(file: File, purpose?: string): Promise<{ url: string }> {
   const formData = new FormData()
   formData.append("file", file)
-  const res = await fetch(`${API_BASE}/uploads`, {
+  const res = await fetch(`${API_BASE}/uploads${purpose ? `?purpose=${encodeURIComponent(purpose)}` : ""}`, {
     method: "POST",
     body: formData,
     credentials: "include",
@@ -1513,7 +1513,15 @@ export type OverviewInvite = {
   retention: number | null
 }
 
-export type OverviewEmoji = { key: string; name: string; display: string; isCustom: boolean; count: number }
+export type OverviewEmoji = {
+  key: string
+  name: string
+  display: string
+  isCustom: boolean
+  /** Custom emoji stored as <a:name:id> — needs the .gif CDN variant. */
+  animated?: boolean
+  count: number
+}
 
 export type OverviewMember = {
   discordId: string
@@ -2190,6 +2198,8 @@ export type UsernameConfig = Omit<ImageTextBlock, "text">
 export type VariantImageFields = {
   imageEnabled: boolean
   imageSendMode: ImageSendMode
+  /** Plain image/GIF attached to the message as a file (ТЗ №2). */
+  attachmentUrl: string | null
   backgroundImageUrl: string | null
   backgroundFill: string | null
   avatarConfig: AvatarConfig | null
@@ -3994,5 +4004,60 @@ export async function adminAccessUsers(q = ""): Promise<AdminAccessUser[]> {
 export async function adminAccessGrants(): Promise<AdminAccessGrant[]> {
   const res = await fetch(`${API_BASE}/admin/template-access`, { ...fetchOptions, method: "GET" })
   if (!res.ok) await throwApiError(res, "Failed to load grants")
+  return res.json()
+}
+
+// ─── Twitch health (ТЗ №2) ─────────────────────────────────────────────────
+
+export type TwitchRemoteSub = {
+  id: string
+  type: string
+  status: string
+  condition: Record<string, string>
+  transport: { method: string; callback?: string }
+}
+
+export type TwitchDiagnostics = {
+  env: { twitchConfigured: boolean; webhookConfigured: boolean; callbackUrl: string | null }
+  guild: { id?: string; name?: string; botPresent?: boolean; error?: string }
+  remoteSubsTotal: number
+  remoteError: string | null
+  subscriptions: {
+    id: string
+    platformUsername: string
+    platformUserId: string
+    enabled: boolean
+    isLive: boolean
+    lastNotifiedAt: string | null
+    discordChannelId: string
+    discordChannelOk: boolean
+    discordChannelIssue: string | null
+    dbPlatformSubs: { eventType: string; platformSubscriptionId: string | null }[]
+    remoteTwitchSubs: TwitchRemoteSub[]
+  }[]
+}
+
+export async function getTwitchDiagnostics(guildId: string): Promise<TwitchDiagnostics> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/twitch/diagnostics`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load diagnostics")
+  return res.json()
+}
+
+export async function testTwitchNotification(guildId: string, subId: string): Promise<{ ok: true; live: boolean }> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/twitch/${subId}/test`, { ...fetchOptions, method: "POST" })
+  if (!res.ok) await throwApiError(res, "Test failed")
+  return res.json()
+}
+
+export async function resubscribeTwitch(guildId: string, subId: string): Promise<{ ok: true }> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/twitch/${subId}/resubscribe`, { ...fetchOptions, method: "POST" })
+  if (!res.ok) await throwApiError(res, "Resubscribe failed")
+  return res.json()
+}
+
+/** Landing social proof — unauthenticated, cached server-side for 5 minutes. */
+export async function getPublicStats(): Promise<{ guilds: number; reach: number; uniqueUsers: number }> {
+  const res = await fetch(`${API_BASE}/public/stats`, { method: "GET" })
+  if (!res.ok) throw new Error("stats unavailable")
   return res.json()
 }

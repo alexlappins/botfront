@@ -54,7 +54,7 @@
   "landing": {
     "title": "<em>Sube de nivel</em> tu comunidad",
     "eyebrow": "El compañero del streamer",
-    "sub": "Alertas en vivo, moderación protectora y servidores ya forjados — un compañero para streamers, VTubers y las comunidades que cuidan.",
+    "sub": "Un bot para todo lo que necesita un Discord que crece: alertas de directo, niveles que premian la actividad, tarjetas de bienvenida, registros, protección anti-raid — y servidores listos para instalar en un clic.",
     "ctaShop": "Entrar a la Tienda",
     "freeToBegin": "Gratis para empezar · Twitch · YouTube · Kick · TikTok",
     "freeToBeginShort": "Gratis para empezar",
@@ -112,9 +112,9 @@
     "shop": {
       "eyebrow": "El Mercader",
       "title": "Reinos destacados",
-      "sub": "Servidores Discord ya forjados — canales, roles, bienvenidas, niveles y alertas en vivo preconfigurados. Instalación en un clic tras la compra.",
+      "sub": "Servidores de Discord completos — canales, roles, permisos, bienvenida y niveles ya configurados. Compra, añade el bot a un servidor nuevo y lo construye todo en un minuto.",
       "empty": "Las primeras plantillas llegarán pronto. Vuelve más tarde.",
-      "openShop": "Abrir toda la Tienda",
+      "openShop": "Ver la tienda",
       "announce": "Pronto abriremos una tienda con plantillas de servidores de Discord listas para usar y decoraciones: emojis, paneles, separadores, iconos, banners y mucho más."
     },
     "final": {
@@ -192,6 +192,235 @@
             "Personalización del bot (nombre y avatar)",
             "Soporte prioritario"
           ]
+        }
+      ]
+    },
+    "seo": {
+      "title": "Level Up — Bot de Discord para streamers y comunidades: alertas, niveles, seguridad",
+      "description": "Level Up es un bot de Discord que convierte un servidor en comunidad: alertas de directo de Twitch y Live Role, niveles con tarjetas de rango, imágenes de bienvenida, registros del servidor con alertas, protección anti-raid y servidores listos que se instalan en un clic. Empieza gratis."
+    },
+    "statsStrip": {
+      "aria": "Cifras en vivo",
+      "servers": "servidores",
+      "members": "miembros alcanzados",
+      "modules": "módulos",
+      "languages": "idiomas"
+    },
+    "tiers": {
+      "free": "Gratis",
+      "premium": "Premium",
+      "mixed": "Gratis + Premium"
+    },
+    "what": {
+      "eyebrow": "Qué obtienes",
+      "title": "Cada módulo, explicado",
+      "sub": "Sin adivinar. Esto es exactamente lo que hace el bot en tu servidor y qué es gratis.",
+      "items": {
+        "templates": {
+          "cat": "Contenido",
+          "title": "Plantillas y programador",
+          "desc": "Diseña mensajes con embeds y hasta 3 botones de enlace, publícalos en cualquier canal, edítalos después y vuelve a publicar. Premium añade programación de publicaciones únicas y recurrentes.",
+          "bullets": [
+            "Editor de embeds con vista previa",
+            "Hasta 3 botones de enlace",
+            "Publicaciones programadas"
+          ],
+          "tier": "mixed"
+        },
+        "reactionRoles": {
+          "cat": "Roles",
+          "title": "Roles por reacción",
+          "desc": "Los miembros eligen sus roles con un clic en una reacción o botón. Varios paneles, sin comandos que memorizar.",
+          "bullets": [
+            "Paneles con emoji o botones",
+            "Varios roles por mensaje",
+            "Autoservicio, sin moderación"
+          ],
+          "tier": "free"
+        },
+        "leveling": {
+          "cat": "Participación",
+          "title": "Niveles y tarjetas de rango",
+          "desc": "XP por chat y voz, tarjetas de rango personalizadas, clasificaciones y anuncios de nivel. Premium desbloquea recompensas de rol automáticas.",
+          "bullets": [
+            "XP de chat y voz",
+            "Tarjetas de rango propias",
+            "Recompensas de rol (Premium)"
+          ],
+          "tier": "mixed"
+        },
+        "welcome": {
+          "cat": "Comunidad",
+          "title": "Bienvenidas y despedidas",
+          "desc": "Recibe a los nuevos con texto, una tarjeta con su avatar o un GIF animado. Varias variantes rotan al azar para que nunca parezca automático.",
+          "bullets": [
+            "Tarjetas con avatar",
+            "Soporte GIF",
+            "Mensajes para quien vuelve (Premium)"
+          ],
+          "tier": "mixed"
+        },
+        "logs": {
+          "cat": "Información",
+          "title": "Registros 2.0 + Watchdog",
+          "desc": "Siete presets: entradas, mensajes, moderación, canales, voz y más — cada uno en su canal o en un solo feed. Watchdog te avisa si algo parece un raid o un nuke.",
+          "bullets": [
+            "7 presets, modo un canal",
+            "Autor por registro de auditoría",
+            "9 detectores Watchdog (Premium)"
+          ],
+          "tier": "mixed"
+        },
+        "security": {
+          "cat": "Protección",
+          "title": "Suite de seguridad",
+          "desc": "Anti-raid y anti-nuke con acciones automáticas, filtro de edad de cuenta, modo pánico, cuarentena, lista blanca, Stream Shield y copia completa de la estructura con restauración.",
+          "bullets": [
+            "Modo pánico en un clic",
+            "Snapshot & Restore",
+            "Stream Shield durante el directo"
+          ],
+          "tier": "mixed"
+        },
+        "twitch": {
+          "cat": "Directo",
+          "title": "Integración con Twitch",
+          "desc": "Anuncios de directo con vista previa real, Live Role mientras emites, alertas de subs, bits, raids y Hype Train, sincronización del horario a eventos de Discord y XP por tiempo de visualización.",
+          "bullets": [
+            "Alertas con embed propio",
+            "Live Role y alertas de eventos",
+            "Horario, Watch Time XP (Premium)"
+          ],
+          "tier": "mixed"
+        },
+        "serverStats": {
+          "cat": "Información",
+          "title": "Canales de estadísticas",
+          "desc": "Canales de voz bloqueados con contadores en vivo: miembros, humanos, bots, en línea. Se actualizan solos.",
+          "bullets": [
+            "Miembros / humanos / bots / en línea",
+            "Actualización automática",
+            "Nombres personalizados"
+          ],
+          "tier": "free"
+        },
+        "personalization": {
+          "cat": "Marca",
+          "title": "Personalización del bot",
+          "desc": "Dale al bot el nombre y avatar de tu comunidad. Cada mensaje — bienvenidas, alertas, plantillas — llega con tu marca.",
+          "bullets": [
+            "Nombre y avatar propios",
+            "Aplica a todos los módulos",
+            "Premium"
+          ],
+          "tier": "premium"
+        },
+        "shop": {
+          "cat": "Tienda",
+          "title": "Servidores listos",
+          "desc": "Compra una estructura completa — canales, roles, permisos, bienvenida, niveles — e instálala en un servidor nuevo en un minuto. Progreso en vivo, sin configuración manual.",
+          "bullets": [
+            "Estructura completa en un clic",
+            "Versión fijada por compra",
+            "Política de reembolso"
+          ],
+          "tier": "free"
+        }
+      }
+    },
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "title": "Tres pasos, sin maratón de configuración",
+      "steps": [
+        {
+          "title": "Añade el bot",
+          "desc": "Invita a Level Up con la autorización estándar de Discord. Diez segundos."
+        },
+        {
+          "title": "Abre el panel",
+          "desc": "Inicia sesión con Discord. Todo se configura en el navegador — sin comandos, con vista previa en vivo."
+        },
+        {
+          "title": "Activa lo que necesites",
+          "desc": "Empieza con bienvenida y niveles, añade registros y seguridad cuando crezca, conecta Twitch cuando emitas. O instala un servidor listo desde la tienda."
+        }
+      ],
+      "note": "El plan gratuito no tiene límite de tiempo."
+    },
+    "security": {
+      "eyebrow": "Protección",
+      "title": "Seguridad que actúa antes de que despiertes",
+      "sub": "Los raids llegan a las 3 de la mañana. Cada protección funciona sola; tú solo recibes la alerta.",
+      "items": {
+        "antiraid": "Anti-Raid",
+        "antinuke": "Anti-Nuke",
+        "panic": "Modo pánico",
+        "quarantine": "Cuarentena",
+        "age": "Filtro de edad de cuenta",
+        "whitelist": "Lista blanca",
+        "shield": "Stream Shield",
+        "snapshot": "Copia y restauración"
+      }
+    },
+    "streamers": {
+      "eyebrow": "Para streamers",
+      "title": "Construido alrededor del directo",
+      "sub": "Level Up nació como compañero de streamers. Todo lo que pasa en Twitch puede aparecer en Discord — automáticamente.",
+      "items": [
+        {
+          "title": "Alertas de directo",
+          "desc": "Un mensaje al empezar con título, categoría, espectadores y vista previa real. Texto, embed propio o solo un GIF."
+        },
+        {
+          "title": "Live Role",
+          "desc": "Un rol que aparece mientras emites y desaparece al terminar. Con filtros por juego o título en Premium."
+        },
+        {
+          "title": "Alertas de eventos",
+          "desc": "Subs, resubs, regalos, bits, raids y Hype Train en Discord como texto, embed o imagen."
+        },
+        {
+          "title": "Sincronización de horario",
+          "desc": "Tu horario de Twitch se convierte en eventos de Discord y se actualiza con tus cambios."
+        },
+        {
+          "title": "Watch Time XP",
+          "desc": "Los espectadores que vinculan Twitch ganan XP en Discord por ver — niveles para tu audiencia real."
+        },
+        {
+          "title": "Stream Shield",
+          "desc": "Slowmode automático y permisos reforzados durante el directo para que el caos no llegue al chat."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Las preguntas que llegan primero",
+      "more": "¿Buscas un servidor completo? Visita la",
+      "items": [
+        {
+          "q": "¿Level Up es gratis?",
+          "a": "Sí. El plan gratuito no caduca e incluye plantillas, roles por reacción, niveles, una variante de bienvenida, registros, un canal de Twitch, modo pánico, filtro de edad y lista blanca. Premium añade programación, más variantes, imágenes propias, recompensas de rol, canales de Twitch ilimitados, alertas Watchdog, automatización anti-raid y personalización del bot."
+        },
+        {
+          "q": "¿Cuánto cuesta Premium?",
+          "a": "4,99 $ por servidor al mes en precio de lanzamiento. Cancela cuando quieras desde el panel; tu configuración se conserva y vuelve si te suscribes de nuevo."
+        },
+        {
+          "q": "¿Qué permisos necesita el bot?",
+          "a": "La invitación estándar pide los permisos que usan los módulos: gestionar roles y canales, leer el historial para registros y enviar mensajes. El bot solo actúa donde está configurado."
+        },
+        {
+          "q": "¿Sustituye a MEE6 o ProBot?",
+          "a": "Cubre lo mismo — niveles, bienvenida, registros, roles por reacción — y añade una suite de seguridad completa, integración profunda con Twitch y servidores listos. La migración es manual, pero cada módulo tiene vista previa y se configura en minutos."
+        },
+        {
+          "q": "¿Qué es un servidor listo?",
+          "a": "Una estructura completa de Discord vendida en la tienda: categorías, canales, roles, permisos, bienvenida, niveles. Tras comprar, creas un servidor vacío, añades el bot y lo construye todo con progreso en vivo en un minuto."
+        },
+        {
+          "q": "¿Dónde están mis datos y puedo borrarlos?",
+          "a": "La configuración y estadísticas se guardan en nuestros servidores y solo se usan para las funciones activadas. Quitar el bot detiene todo procesamiento; puedes pedir el borrado cuando quieras — ver Política de privacidad."
         }
       ]
     }
@@ -373,6 +602,18 @@
         "tooLarge": "La imagen supera los 8 MB",
         "badType": "Usa PNG, JPG, WebP o GIF",
         "formats": "PNG, JPG, WebP o GIF · hasta 8 MB · sube un archivo o pega una URL"
+      },
+      "attachment": {
+        "title": "Imagen de bienvenida",
+        "description": "Una imagen o GIF adjunto al mensaje. El GIF sigue animado: se envía como archivo, no se dibuja en la tarjeta.",
+        "upload": "Subir imagen",
+        "replace": "Reemplazar",
+        "remove": "Quitar imagen",
+        "formats": "PNG, JPG, WebP o GIF · hasta 8 MB · sube un archivo o pega una URL",
+        "badType": "Usa PNG, JPG, WebP o GIF",
+        "tooLarge": "La imagen supera los 8 MB",
+        "uploadError": "Error al subir",
+        "unreachable": "No se pudo cargar la URL — comprueba que sea pública."
       }
     },
     "defaults": {
@@ -427,7 +668,12 @@
       "enableTip": "Activar notificaciones",
       "disableTip": "Desactivar notificaciones para este canal",
       "removeTip": "Quitar de la lista",
-      "confirmRemove": "¿Dejar de seguir a {{name}}?"
+      "confirmRemove": "¿Dejar de seguir a {{name}}?",
+      "test": "Probar",
+      "testTip": "Enviar una notificación de prueba al canal ahora",
+      "testSent": "Notificación de prueba enviada (streamer offline, datos de ejemplo).",
+      "testSentLive": "Notificación de prueba enviada con los datos del directo real.",
+      "testFailed": "La prueba falló"
     },
     "editor": {
       "variables": "Variables disponibles",
@@ -470,6 +716,24 @@
       "url": "URL del canal",
       "viewers": "Espectadores (número)",
       "started_at": "Hora de inicio (ISO)"
+    },
+    "health": {
+      "title": "Estado de la conexión",
+      "problems": "{{n}} problema(s)",
+      "allGood": "todo en orden",
+      "creds": "Credenciales de la app de Twitch",
+      "webhook": "URL de callback + secreto",
+      "botPresent": "El bot está en el servidor",
+      "twitchApi": "API de Twitch accesible",
+      "noCreds": "TWITCH_CLIENT_ID / SECRET no configurados",
+      "noWebhook": "TWITCH_WEBHOOK_CALLBACK_URL / SECRET no configurados — Twitch no puede entregar eventos",
+      "remoteError": "No se pudieron listar las suscripciones en Twitch",
+      "missingSub": "{{name}}: sin suscripción EventSub en Twitch",
+      "noRemote": "sin suscripción en Twitch",
+      "resubscribe": "Resuscribir",
+      "resubscribeTip": "Eliminar y recrear las suscripciones de Twitch de este streamer",
+      "resubscribed": "Suscripciones recreadas — Twitch verificará el callback en segundos.",
+      "recheck": "Volver a comprobar"
     }
   },
   "serverLogs": {

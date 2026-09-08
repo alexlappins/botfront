@@ -789,24 +789,25 @@ function EmojisCard({
                   : "border border-white/10 bg-black/20",
               )}
             >
+              {/* Exactly ONE render of the emoji (ТЗ №2 bug): custom → CDN
+                  image (.gif when animated), unicode → a single text glyph. */}
               {e.isCustom ? (
                 <img
-                  src={`https://cdn.discordapp.com/emojis/${e.key}.webp?size=44`}
+                  src={`https://cdn.discordapp.com/emojis/${e.key}.${e.animated ? "gif" : "png"}?size=44`}
                   alt={e.name}
                   className="mx-auto h-7 w-7"
                 />
               ) : (
                 <p className="text-2xl leading-none">{e.display}</p>
               )}
-              <p
-                className={cn(
-                  "mt-1 truncate font-mono text-[9px]",
-                  e.isCustom ? "text-violet-300" : "text-white/35",
-                )}
-              >
-                :{e.name}:
+              {/* Name label only for custom emojis. For unicode the "name" IS
+                  the glyph — printing it made the emoji appear twice. */}
+              {e.isCustom && (
+                <p className="mt-1 truncate font-mono text-[9px] text-violet-300">:{e.name}:</p>
+              )}
+              <p className={cn("font-mono text-xs font-bold text-white", !e.isCustom && "mt-1")}>
+                {fmtNum(e.count)}
               </p>
-              <p className="font-mono text-xs font-bold text-white">{fmtNum(e.count)}</p>
             </div>
           ))}
         </div>

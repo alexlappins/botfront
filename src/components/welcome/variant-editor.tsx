@@ -10,6 +10,7 @@ import type {
   WelcomeButton,
 } from "@/lib/api"
 import { ImageControls } from "@/components/welcome/image-controls"
+import { AttachmentField } from "@/components/welcome/attachment-field"
 import { cn } from "@/lib/utils"
 
 /**
@@ -21,6 +22,8 @@ export type VariantState = {
   text: string
   imageEnabled: boolean
   imageSendMode: ImageSendMode
+  /** Plain attached image/GIF (ТЗ №2). */
+  attachmentUrl: string | null
   backgroundImageUrl: string | null
   backgroundFill: string | null
   avatarConfig: AvatarConfig | null
@@ -35,6 +38,7 @@ export function emptyVariant(text = ""): VariantState {
     text,
     imageEnabled: false,
     imageSendMode: "with_text",
+    attachmentUrl: null,
     backgroundImageUrl: null,
     backgroundFill: null,
     avatarConfig: null,
@@ -81,7 +85,7 @@ export function VariantEditor({
   }
 
   const summary = value.text?.trim().slice(0, 80) || t("welcome.editor.summaryEmpty")
-  const hasImage = value.imageEnabled
+  const hasImage = value.imageEnabled || Boolean(value.attachmentUrl)
   const buttonCount = value.buttonsConfig?.length ?? 0
 
   return (
@@ -149,12 +153,18 @@ export function VariantEditor({
             />
           )}
 
+          <AttachmentField
+            value={value.attachmentUrl ?? null}
+            onChange={(attachmentUrl) => patch({ attachmentUrl })}
+          />
+
           <ImageControls
             previewGuildId={previewGuildId}
             previewKind={previewKind ?? null}
             value={{
               imageEnabled: value.imageEnabled,
               imageSendMode: value.imageSendMode,
+              attachmentUrl: value.attachmentUrl ?? null,
               backgroundImageUrl: value.backgroundImageUrl,
               backgroundFill: value.backgroundFill,
               avatarConfig: value.avatarConfig,

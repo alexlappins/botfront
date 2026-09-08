@@ -122,7 +122,10 @@ export function PublicShell({
           </div>
           <div className="public-footer-col">
             <h5>{t("footer.companion")}</h5>
-            <Link to="/">{t("landing.features.title")}</Link>
+            <a href="/#features">{t("landing.what.title")}</a>
+            <a href="/#security">{t("landing.security.title")}</a>
+            <a href="/#streamers">{t("landing.streamers.title")}</a>
+            <a href="/#faq">{t("landing.faq.title")}</a>
             <Link to="/shop">{t("nav.store")}</Link>
           </div>
           <div className="public-footer-col">

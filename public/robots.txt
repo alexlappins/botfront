@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+Allow: /shop
+Allow: /privacy
+Allow: /terms
+Allow: /refund
+# Authenticated app surfaces — nothing to index there.
+Disallow: /api/
+Disallow: /dev
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /server-messages
+Disallow: /welcome
+Disallow: /leveling
+Disallow: /twitch
+Disallow: /security
+Disallow: /personalization
+Disallow: /store
+Disallow: /my-purchases
+Disallow: /install/
+Disallow: /login
+
+Sitemap: %VITE_SITE_URL%/sitemap.xml

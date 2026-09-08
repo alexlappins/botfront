@@ -3,6 +3,19 @@ import { Link } from "react-router-dom"
 import { Trans, useTranslation } from "react-i18next"
 import { useAuth } from "@/contexts/auth-context"
 import { PublicShell } from "@/components/public-shell"
+import { useSeo } from "@/lib/seo"
+import {
+  FaqSection,
+  FeaturesGrid,
+  HowItWorks,
+  LandingSectionStyles,
+  SecuritySection,
+  StatsStrip,
+  StreamersSection,
+  faqJsonLd,
+  organizationJsonLd,
+  useFaqItems,
+} from "@/pages/landing-sections"
 
 /**
  * Reveals every `[data-reveal]` element under document when it scrolls into
@@ -74,7 +87,15 @@ export function LandingPage() {
   const { user } = useAuth()
   const { t } = useTranslation()
 
-  useScrollReveal()
+  const faqItems = useFaqItems()
+  useSeo({
+    title: t("landing.seo.title"),
+    description: t("landing.seo.description"),
+    path: "/",
+    jsonLd: [organizationJsonLd(), faqJsonLd(faqItems)],
+  })
+
+  useScrollReveal([faqItems.length])
 
   const botInvite =
     (import.meta.env.VITE_BOT_INVITE_URL as string | undefined) ?? "https://discord.com/oauth2/authorize"
@@ -91,42 +112,24 @@ export function LandingPage() {
       {/* Hero + Stats — neon "gamer" variant. Self-contained styles below
           (.lu-*) so the rest of the landing's fantasy aesthetic is unaffected. */}
       <NeonHeroStats botInvite={botInvite} />
+      <LandingSectionStyles />
+      <StatsStrip />
 
 
-      {/* Features */}
-      <section id="features" className="public-section">
-        <div className="public-wrap">
-          <div className="public-head" data-reveal>
-            <span className="eyebrow">{t("landing.features.eyebrow")}</span>
-            <div className="row">
-              <h2>{t("landing.features.title")}</h2>
-              <span className="fl" />
-              <span className="fl-end">✦</span>
-            </div>
-          </div>
-          <div className="fgrid">
-            {FEATURES.map((f, i) => (
-              <div
-                key={f.i18nKey}
-                className={`fcard ${f.feat ? "feat" : ""}`}
-                data-reveal
-                style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}
-              >
-                <div className="thumb">
-                  <FeatureIcon name={f.i18nKey} />
-                </div>
-                <div className="body">
-                  <span className="cat">{t(`landing.features.${f.i18nKey}.cat`)}</span>
-                  <h4>{t(`landing.features.${f.i18nKey}.title`)}</h4>
-                  {f.feat && (
-                    <p>{t(`landing.features.${f.i18nKey}.desc`)}</p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* What you get — every module with a real description (SEO/clarity redesign). */}
+      <FeaturesGrid />
+
+      <div className="public-divider" />
+
+      <HowItWorks botInvite={botInvite} />
+
+      <div className="public-divider" />
+
+      <SecuritySection />
+
+      <div className="public-divider" />
+
+      <StreamersSection />
 
       <div className="public-divider" />
 
@@ -212,10 +215,19 @@ export function LandingPage() {
               <span className="fl" />
               <span className="fl-end">✦</span>
             </div>
-            <p className="public-sub">{t("landing.shop.announce")}</p>
+            <p className="public-sub">{t("landing.shop.sub")}</p>
+          </div>
+          <div className="ls-center" data-reveal>
+            <Link to="/shop" className="public-btn public-btn-fill">
+              {t("landing.shop.openShop")}
+            </Link>
           </div>
         </div>
       </section>
+
+      <div className="public-divider" />
+
+      <FaqSection items={faqItems} />
 
       {/* Final CTA */}
       <section className="final">
@@ -248,85 +260,6 @@ export function LandingPage() {
       </section>
     </PublicShell>
   )
-}
-
-/** Source of truth for the features grid (TZ §7): six REAL shipped features,
- *  card style unchanged. The `i18nKey` namespaces the {cat,title} strings in
- *  the translation files; the icon is keyed off the same value. */
-const FEATURES: { i18nKey: string; feat?: boolean }[] = [
-  { i18nKey: "serverMessages" },
-  { i18nKey: "reactionRoles" },
-  { i18nKey: "leveling" },
-  { i18nKey: "welcome" },
-  { i18nKey: "serverLogs" },
-  { i18nKey: "twitch" },
-]
-
-/**
- * Stroke SVG line-icons for each feature. Matches the site aesthetic —
- * currentColor + 2px stroke + rounded caps. Sized via CSS on `.fcard .thumb svg`.
- */
-function FeatureIcon({ name }: { name: string }) {
-  const stroke = {
-    fill: "none" as const,
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  }
-  switch (name) {
-    case "serverMessages": // message templates
-      return (
-        <svg viewBox="0 0 24 24" {...stroke}>
-          <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          <path d="M8 8h8M8 12h5" />
-        </svg>
-      )
-    case "reactionRoles": // reaction roles
-      return (
-        <svg viewBox="0 0 24 24" {...stroke}>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M8.5 14.5c.9 1.2 2.1 1.9 3.5 1.9s2.6-.7 3.5-1.9" />
-          <path d="M9 9.5h.01M15 9.5h.01" strokeWidth={2.6} />
-        </svg>
-      )
-    case "leveling": // XP / levels
-      return (
-        <svg viewBox="0 0 24 24" {...stroke}>
-          <path d="M3 17 9 11l4 4 7-8" />
-          <path d="M15 7h5v5" />
-        </svg>
-      )
-    case "welcome": // welcome messages
-      return (
-        <svg viewBox="0 0 24 24" {...stroke}>
-          <path d="M11 17a5 5 0 0 1 5-5h5" />
-          <path d="M16 7l5 5-5 5" />
-          <path d="M8 4H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h2" />
-        </svg>
-      )
-    case "serverLogs": // server logs
-      return (
-        <svg viewBox="0 0 24 24" {...stroke}>
-          <path d="M6 3h9l4 4v14H6z" />
-          <path d="M15 3v4h4" />
-          <path d="M9 12h6M9 16h6" />
-        </svg>
-      )
-    case "twitch": // twitch integration
-      return (
-        <svg viewBox="0 0 24 24" {...stroke}>
-          <path d="M4 3h16v11l-5 5h-4l-3 3v-3H4z" />
-          <path d="M10 8v4M15 8v4" />
-        </svg>
-      )
-    default:
-      return (
-        <svg viewBox="0 0 24 24" {...stroke}>
-          <circle cx="12" cy="12" r="6" />
-        </svg>
-      )
-  }
 }
 
 function LandingStyles() {
@@ -679,7 +612,7 @@ function NeonHeroStats({ botInvite }: { botInvite: string }) {
             <h1 className="lu-h1">
               <Trans i18nKey="landing.title" components={{ em: <span className="lu-hl" /> }} />
             </h1>
-            {/* Subtitle removed per TZ §3.2. */}
+            <p className="ls-hero-sub">{t("landing.sub")}</p>
             <div className="lu-cta-row">
               <a
                 href={botInvite}
