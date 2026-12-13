@@ -79,7 +79,7 @@ export function AdminTemplateAccessPage() {
 
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
-      <AdminHeader title="Template Access" />
+      <AdminHeader eyebrow="Каталог" title="Доступи до шаблонів" />
       <main className="container mx-auto max-w-3xl space-y-4 px-4 py-8">
         <Card>
           <CardHeader>

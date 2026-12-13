@@ -62,7 +62,7 @@ export function DevTemplatesPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search templates"
-            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#7c83f7]/60"
+            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#FFDA78]/60"
           />
         </div>
         {STATUSES.map((s) => (
@@ -73,7 +73,7 @@ export function DevTemplatesPage() {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs",
               status === s
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -127,7 +127,7 @@ export function DevTemplatesPage() {
                     <Package className="h-3 w-3" />
                     {t.sales}
                   </span>
-                  <span className={t.latestVersion ? "text-[#7c83f7]" : "text-white/25"}>
+                  <span className={t.latestVersion ? "text-[#FFDA78]" : "text-white/25"}>
                     {t.latestVersion ? `v${t.latestVersion}` : "unpublished"}
                   </span>
                 </div>
@@ -135,7 +135,7 @@ export function DevTemplatesPage() {
                 <div className="flex items-center gap-1.5 pt-1">
                   <Link
                     to={`/dev/templates/${t.id}`}
-                    className="flex-1 rounded-lg bg-[#7c83f7] px-3 py-1.5 text-center text-xs font-semibold text-[#0b0b14]"
+                    className="flex-1 rounded-lg bg-[#FFDA78] px-3 py-1.5 text-center text-xs font-semibold text-[#241F45]"
                   >
                     Edit
                   </Link>

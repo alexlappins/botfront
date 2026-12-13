@@ -83,7 +83,7 @@ export function DevServersPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Name, guild ID or owner ID"
-            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#7c83f7]/60"
+            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#FFDA78]/60"
           />
         </div>
         {(["", "premium", "free"] as const).map((v) => (
@@ -94,7 +94,7 @@ export function DevServersPage() {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs",
               premium === v
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -105,13 +105,13 @@ export function DevServersPage() {
           value={minMembers}
           onChange={(e) => setMinMembers(e.target.value.replace(/\D/g, ""))}
           placeholder="min members"
-          className="dev-mono w-[110px] rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#7c83f7]/60"
+          className="dev-mono w-[110px] rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#FFDA78]/60"
         />
         <input
           value={inactiveDays}
           onChange={(e) => setInactiveDays(e.target.value.replace(/\D/g, ""))}
           placeholder="inactive > days"
-          className="dev-mono w-[130px] rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#7c83f7]/60"
+          className="dev-mono w-[130px] rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#FFDA78]/60"
         />
         <button
           type="button"
@@ -415,7 +415,7 @@ function ServerCardPanel({
                 <div className="space-y-1">
                   {card.events.slice(0, 10).map((e) => (
                     <div key={e.id} className="flex items-center gap-2 text-[11px]">
-                      <span className="dev-mono text-[#7c83f7]">{e.kind}</span>
+                      <span className="dev-mono text-[#FFDA78]">{e.kind}</span>
                       <span className="dev-mono ml-auto text-white/30">
                         {new Date(e.createdAt).toLocaleString()}
                       </span>
@@ -436,7 +436,7 @@ function ServerCardPanel({
                         const days = prompt("Grant premium for how many days?", "30")
                         if (days) void act("premium/grant", { days: Number(days) })
                       }}
-                      className="rounded-lg bg-[#7c83f7] px-3 py-1.5 text-xs font-semibold text-[#0b0b14]"
+                      className="rounded-lg bg-[#FFDA78] px-3 py-1.5 text-xs font-semibold text-[#241F45]"
                     >
                       Grant premium
                     </button>

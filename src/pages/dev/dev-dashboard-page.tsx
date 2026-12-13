@@ -148,6 +148,8 @@ export function DevDashboardPage() {
         </button>
       </div>
 
+      <LevelCard servers={data.kpis.guilds.value} premium={data.kpis.premiumActive.value} />
+
       {/* Period selector */}
       <div className="flex flex-wrap gap-1.5">
         {PERIODS.map((p) => (
@@ -158,7 +160,7 @@ export function DevDashboardPage() {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs font-medium",
               period === p
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -261,7 +263,7 @@ function Sparkline({ values }: { values: number[] }) {
     .join(" ")
   return (
     <svg viewBox="0 0 100 28" preserveAspectRatio="none" className="mt-2 h-7 w-full">
-      <polyline points={points} fill="none" stroke="#7c83f7" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+      <polyline points={points} fill="none" stroke="#FFDA78" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
     </svg>
   )
 }
@@ -276,10 +278,10 @@ function GrowthChart({ data }: { data: DevDashboard }) {
       return [
         { key: "installs", color: "#34d399", values: rows.map((r) => r.installs) },
         { key: "uninstalls", color: "#f87171", values: rows.map((r) => r.uninstalls) },
-        { key: "net", color: "#7c83f7", values: rows.map((r) => r.net) },
+        { key: "net", color: "#FFDA78", values: rows.map((r) => r.net) },
       ]
     }
-    return [{ key: metric, color: "#7c83f7", values: rows.map((r) => r[metric]) }]
+    return [{ key: metric, color: "#FFDA78", values: rows.map((r) => r[metric]) }]
   }, [metric, rows])
 
   const all = series.flatMap((s) => s.values)
@@ -307,7 +309,7 @@ function GrowthChart({ data }: { data: DevDashboard }) {
               onClick={() => setMetric(v)}
               className={cn(
                 "rounded-md px-2 py-1 text-[11px]",
-                metric === v ? "bg-[#7c83f7]/20 text-white" : "text-white/45 hover:text-white/80",
+                metric === v ? "bg-[#FFDA78]/20 text-white" : "text-white/45 hover:text-white/80",
               )}
             >
               {label}
@@ -458,7 +460,7 @@ function EventFeed({
             className={cn(
               "rounded-md border px-1.5 py-0.5 text-[10px]",
               kindFilter.includes(kind)
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/40 hover:text-white/70",
             )}
           >
@@ -633,4 +635,98 @@ function formatDuration(ms: number): string {
   if (d) return `${d}d ${h}h`
   if (h) return `${h}h ${m}m`
   return `${m}m`
+}
+
+/** Server-count milestones; the level is how many of them are behind us. */
+const LEVEL_STEPS = [25, 50, 100, 200, 250, 500, 1000, 2500, 5000, 10000]
+
+/**
+ * Business "level" in the brand's XP style: live server count against the
+ * next milestone, plus the premium goal. Pure presentation over dashboard KPIs.
+ */
+function LevelCard({ servers, premium }: { servers: number; premium: number }) {
+  const level = LEVEL_STEPS.filter((s) => servers >= s).length
+  const next = LEVEL_STEPS[level] ?? null
+  const pct = next ? Math.min(100, Math.round((servers / next) * 100)) : 100
+  // Show a window of milestones around the current position.
+  const from = Math.max(0, Math.min(level - 4, LEVEL_STEPS.length - 7))
+  const shown = LEVEL_STEPS.slice(from, from + 7)
+  const premiumGoal = [10, 25, 50, 100, 250, 500, 1000].find((g) => premium < g) ?? premium
+  const premiumPct = premiumGoal ? Math.min(100, Math.round((premium / premiumGoal) * 100)) : 100
+
+  return (
+    <section
+      aria-label="Рівень бізнесу"
+      className="flex flex-wrap items-center gap-6 rounded-3xl border-2 border-[#FFDA78]/55 bg-gradient-to-br from-[#FFDA78]/15 to-white/[0.03] px-6 py-5"
+    >
+      <div className="relative h-[88px] w-[88px] shrink-0">
+        <img src="/brand/star-up.svg" alt="" className="h-full w-full object-contain" />
+        <span className="lvl-display absolute -left-2 -top-1 -rotate-12 rounded-full border-2 border-[#241F45] bg-[#FFDA78] px-2.5 text-sm font-bold text-[#241F45]">
+          LvL {level}
+        </span>
+      </div>
+
+      <div className="flex min-w-0 flex-[3_1_360px] flex-col gap-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-2xl font-bold leading-tight text-[#FFF6E6]">
+            Рівень {level}{" "}
+            <span className="text-[#FFDA78]">
+              · {servers.toLocaleString("uk-UA")}
+              {next ? ` з ${next.toLocaleString("uk-UA")} серверів` : " серверів"}
+            </span>
+          </h2>
+          {next && (
+            <span className="text-sm text-[#E6DEFF]">
+              До рівня {level + 1} лишилось{" "}
+              <b className="text-[#FFF6E6]">{(next - servers).toLocaleString("uk-UA")}</b>
+            </span>
+          )}
+        </div>
+        <div className="lvl-xp" role="img" aria-label={`Прогрес до наступного рівня: ${pct}%`}>
+          <span style={{ width: `${pct}%` }} />
+        </div>
+        <div className="flex justify-between gap-1.5 text-xs text-[#E6DEFF]">
+          {shown.map((s) => {
+            const done = servers >= s
+            const isNext = s === next
+            return (
+              <span
+                key={s}
+                className={cn(
+                  "flex flex-col items-center gap-0.5",
+                  isNext && "font-semibold text-[#FFDA78]",
+                  !done && !isNext && "text-[#B9AEE8]",
+                )}
+              >
+                <img
+                  src="/brand/star-plain.svg"
+                  alt=""
+                  className="h-5 w-5"
+                  style={{ opacity: done ? 1 : isNext ? 0.55 : 0.25 }}
+                />
+                {s.toLocaleString("uk-UA")}
+                {isNext && " · далі"}
+              </span>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="flex min-w-0 flex-[1_1_220px] flex-col gap-2">
+        <span className="lvl-admin-eyebrow">Наступна ціль</span>
+        <span className="flex justify-between text-sm">
+          <span>Активні Premium</span>
+          <span className="text-[#E6DEFF]">
+            {premium} з {premiumGoal}
+          </span>
+        </span>
+        <span className="block h-3 overflow-hidden rounded-full border-2 border-[#241F45] bg-[#231D5C]">
+          <span
+            className="block h-full bg-gradient-to-b from-[#FFDA78] to-[#FFC94F]"
+            style={{ width: `${Math.max(3, premiumPct)}%` }}
+          />
+        </span>
+      </div>
+    </section>
+  )
 }

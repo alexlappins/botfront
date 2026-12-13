@@ -72,7 +72,7 @@ export function DevLogsPage() {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs font-medium",
               tab === v
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -148,7 +148,7 @@ function SystemTab() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search message text"
-            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#7c83f7]/60"
+            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#FFDA78]/60"
           />
         </div>
         <input
@@ -165,7 +165,7 @@ function SystemTab() {
             className={cn(
               "rounded-lg border px-2.5 py-1.5 text-xs",
               level === l
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -218,7 +218,7 @@ function SystemTab() {
                 >
                   {r.level}
                 </span>
-                <span className="dev-mono shrink-0 text-[10px] text-[#7c83f7]">{r.module ?? "—"}</span>
+                <span className="dev-mono shrink-0 text-[10px] text-[#FFDA78]">{r.module ?? "—"}</span>
                 <span className="min-w-0 flex-1 truncate text-xs text-white/75">{r.message}</span>
               </button>
               {expanded === r.id && (
@@ -277,7 +277,7 @@ function ErrorsTab({ me }: { me: DevMe }) {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs",
               status === s
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >

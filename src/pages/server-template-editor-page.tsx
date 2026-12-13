@@ -147,10 +147,20 @@ function ChannelNameField({
   )
 }
 
+type EditorTab = "basic" | "structure" | "messages" | "modules"
+
+const EDITOR_TABS: { id: EditorTab; label: string }[] = [
+  { id: "basic", label: "Основне" },
+  { id: "structure", label: "Структура" },
+  { id: "messages", label: "Повідомлення й авторолі" },
+  { id: "modules", label: "Модулі" },
+]
+
 export function ServerTemplateEditorPage() {
   const { id } = useParams<{ id: string }>()
   const { user, loading: authLoading } = useAuth()
   const [template, setTemplate] = useState<ServerTemplateDetail | null>(null)
+  const [tab, setTab] = useState<EditorTab>("basic")
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [editMetaOpen, setEditMetaOpen] = useState(false)
@@ -386,7 +396,7 @@ export function ServerTemplateEditorPage() {
 
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
-      <AdminHeader title={template.name} />
+      <AdminHeader eyebrow="Шаблони серверів" title={template.name} />
 
       <main className="container mx-auto px-4 py-6 max-w-4xl space-y-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -400,6 +410,26 @@ export function ServerTemplateEditorPage() {
             Edit
           </Button>
         </div>
+        {/* Sections are grouped into tabs. Hidden tabs stay mounted (the
+            `hidden` attribute), so half-filled forms survive a tab switch. */}
+        <div className="lvl-tabs" role="tablist" aria-label="Розділи шаблону">
+          {EDITOR_TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              className={"lvl-tab" + (tab === t.id ? " on" : "")}
+              onClick={() => setTab(t.id)}
+            >
+              {t.label}
+              {t.id === "structure" && <span>{template.roles.length}</span>}
+              {t.id === "messages" && <span>{template.messages.length}</span>}
+            </button>
+          ))}
+        </div>
+
+        <div hidden={tab !== "basic"} className="space-y-8">
         {/* Discord template block (primary deployment scenario) */}
         <Card>
           <CardHeader>
@@ -630,6 +660,9 @@ export function ServerTemplateEditorPage() {
           </CardContent>
         </Card>
 
+        </div>
+
+        <div hidden={tab !== "structure"} className="space-y-8">
         <SectionRoles
           templateId={id}
           roles={template.roles}
@@ -658,6 +691,9 @@ export function ServerTemplateEditorPage() {
           onUpdate={load}
         />
 
+        </div>
+
+        <div hidden={tab !== "messages"} className="space-y-8">
         <SectionMessages
           templateId={id}
           channels={template.channels}
@@ -681,6 +717,9 @@ export function ServerTemplateEditorPage() {
           liveRoles={liveRoles}
           onUpdate={load}
         />
+        </div>
+
+        <div hidden={tab !== "modules"} className="space-y-8">
         <SectionEmojisStickers
           templateId={id}
           emojis={template.emojis ?? []}
@@ -707,6 +746,7 @@ export function ServerTemplateEditorPage() {
           onUpdate={load}
         />
         <SectionLeveling templateId={id} liveRoles={liveRoles} liveChannels={liveChannels} />
+        </div>
       </main>
 
       <Dialog open={editMetaOpen} onOpenChange={setEditMetaOpen}>

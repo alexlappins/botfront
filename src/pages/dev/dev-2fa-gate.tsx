@@ -46,7 +46,7 @@ export function DevTwoFactorGate({
     <div className="grid min-h-screen place-items-center p-6">
       <div className="dev-card w-full max-w-sm p-6">
         <div className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#7c83f7]/15 text-[#7c83f7]">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#FFDA78]/15 text-[#FFDA78]">
             {mode === "setup" ? <ShieldCheck className="h-4 w-4" /> : <KeyRound className="h-4 w-4" />}
           </span>
           <h1 className="dev-title text-base font-semibold text-white">
@@ -90,7 +90,7 @@ export function DevTwoFactorGate({
           autoComplete="one-time-code"
           placeholder="000000"
           autoFocus
-          className="dev-mono mt-4 w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2.5 text-center text-lg tracking-[0.4em] text-white outline-none focus:border-[#7c83f7]/60"
+          className="dev-mono mt-4 w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2.5 text-center text-lg tracking-[0.4em] text-white outline-none focus:border-[#FFDA78]/60"
         />
 
         {error && <p className="mt-2 text-center text-xs text-red-300">{error}</p>}
@@ -99,7 +99,7 @@ export function DevTwoFactorGate({
           type="button"
           onClick={() => void submit()}
           disabled={busy || token.length < 6}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#7c83f7] px-4 py-2.5 text-sm font-semibold text-[#0b0b14] disabled:opacity-40"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFDA78] px-4 py-2.5 text-sm font-semibold text-[#241F45] disabled:opacity-40"
         >
           {busy && <Loader2 className="h-4 w-4 animate-spin" />}
           {mode === "setup" ? "Enable 2FA" : "Unlock"}
