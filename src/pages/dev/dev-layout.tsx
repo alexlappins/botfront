@@ -103,6 +103,8 @@ export function DevStyles() {
         font-family: 'Fredoka', 'Nunito', ui-sans-serif, system-ui, sans-serif;
         letter-spacing: 0;
       }
+      /* Page titles match the classic admin pages (admin-brand.css .lvl-admin-pagehead). */
+      .dev-root main h1.dev-title { font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; line-height: 1.1; color: #FFF6E6; }
       .dev-mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
       .dev-card {
         border: 1px solid rgba(255,255,255,.12);

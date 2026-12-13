@@ -133,18 +133,18 @@ export function DevDashboardPage() {
           />
           <span className="dev-title text-sm font-semibold capitalize text-white">{h.status}</span>
         </div>
-        <Stat label="Uptime" value={formatDuration(h.uptimeMs)} />
-        <Stat label="Gateway" value={`${h.gatewayPing} ms`} />
-        <Stat label="Version" value={h.version} mono />
-        <Stat label="Commit" value={h.commit} mono />
-        <Stat label="Deployed" value={new Date(h.bootedAt).toLocaleString()} />
+        <Stat label="Працює" value={formatDuration(h.uptimeMs)} />
+        <Stat label="Затримка" value={`${h.gatewayPing} ms`} />
+        <Stat label="Версія" value={h.version} mono />
+        <Stat label="Коміт" value={h.commit} mono />
+        <Stat label="Оновлено" value={new Date(h.bootedAt).toLocaleString()} />
         <button
           type="button"
           onClick={() => void load()}
           className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-white/70 hover:bg-white/5"
         >
           <RefreshCw className={cn("h-3 w-3", refreshing && "animate-spin")} />
-          Refresh
+          Оновити
         </button>
       </div>
 
@@ -171,14 +171,14 @@ export function DevDashboardPage() {
 
       {/* KPI row */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard title="Servers" kpi={data.kpis.guilds} />
-        <KpiCard title="Unique users" kpi={data.kpis.uniqueUsers} hint="interacted with the bot" />
-        <KpiCard title="Installs" kpi={data.kpis.installs} />
-        <KpiCard title="Uninstalls" kpi={data.kpis.uninstalls} invert />
-        <KpiCard title="Premium active" kpi={data.kpis.premiumActive} />
+        <KpiCard title="Сервери" kpi={data.kpis.guilds} />
+        <KpiCard title="Унікальні користувачі" kpi={data.kpis.uniqueUsers} hint="взаємодіяли з ботом" />
+        <KpiCard title="Установки" kpi={data.kpis.installs} />
+        <KpiCard title="Видалення" kpi={data.kpis.uninstalls} invert />
+        <KpiCard title="Активні Premium" kpi={data.kpis.premiumActive} />
         <KpiCard title="MRR" kpi={data.kpis.mrrCents} format={(v) => formatCents(v, currency)} />
-        <KpiCard title="Free → premium" kpi={data.kpis.conversionPercent} format={(v) => `${v}%`} />
-        <KpiCard title="Commands" kpi={data.kpis.commands} />
+        <KpiCard title="Free → Premium" kpi={data.kpis.conversionPercent} format={(v) => `${v}%`} />
+        <KpiCard title="Команди" kpi={data.kpis.commands} />
       </div>
 
       <p className="text-[11px] text-white/30">
@@ -292,15 +292,15 @@ function GrowthChart({ data }: { data: DevDashboard }) {
   return (
     <div className="dev-card p-4">
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h2 className="dev-title text-sm font-semibold text-white">Growth</h2>
+        <h2 className="dev-title text-sm font-semibold text-white">Динаміка</h2>
         <div className="ml-auto flex flex-wrap gap-1">
           {(
             [
-              ["installs", "Installs"],
-              ["guilds", "Servers"],
-              ["uniqueUsers", "Users"],
+              ["installs", "Установки"],
+              ["guilds", "Сервери"],
+              ["uniqueUsers", "Користувачі"],
               ["mrrCents", "MRR"],
-              ["commands", "Commands"],
+              ["commands", "Команди"],
             ] as const
           ).map(([v, label]) => (
             <button
@@ -320,7 +320,7 @@ function GrowthChart({ data }: { data: DevDashboard }) {
 
       {rows.length < 2 ? (
         <p className="py-8 text-center text-xs text-white/35">
-          Not enough history yet — the rollup job writes one point per day.
+          Замало історії: графік отримує одну точку на день.
         </p>
       ) : (
         <>
@@ -358,11 +358,11 @@ function GrowthChart({ data }: { data: DevDashboard }) {
 function HealthCard({ health }: { health: DevDashboard["health"] }) {
   return (
     <div className="dev-card space-y-3 p-4">
-      <h2 className="dev-title text-sm font-semibold text-white">Health</h2>
+      <h2 className="dev-title text-sm font-semibold text-white">Стан системи</h2>
 
-      <Row label="Process CPU" value={`${health.process.cpuPercent}%`} />
+      <Row label="Процесор бота" value={`${health.process.cpuPercent}%`} />
       <Row
-        label="Process RAM"
+        label="Памʼять бота"
         value={`${health.process.rssMb} MB (heap ${health.process.heapUsedMb}/${health.process.heapTotalMb})`}
       />
       <Row
@@ -393,7 +393,7 @@ function HealthCard({ health }: { health: DevDashboard["health"] }) {
       />
 
       <div>
-        <p className="mb-1 text-[10px] uppercase tracking-wider text-white/35">Shards</p>
+        <p className="mb-1 text-[10px] uppercase tracking-wider text-white/35">Шарди</p>
         {health.shards.map((s) => (
           <div key={s.id} className="dev-mono flex items-center gap-3 text-xs text-white/70">
             <span>#{s.id}</span>
@@ -447,8 +447,8 @@ function EventFeed({
   return (
     <div className="dev-card flex flex-col p-4">
       <div className="mb-3 flex items-center gap-2">
-        <h2 className="dev-title text-sm font-semibold text-white">Live feed</h2>
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" title="SSE connected" />
+        <h2 className="dev-title text-sm font-semibold text-white">Стрічка подій</h2>
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" title="наживо" />
       </div>
 
       <div className="mb-3 flex flex-wrap gap-1">
@@ -470,7 +470,7 @@ function EventFeed({
       </div>
 
       {events.length === 0 ? (
-        <p className="py-6 text-center text-xs text-white/35">No events yet.</p>
+        <p className="py-6 text-center text-xs text-white/35">Подій ще немає.</p>
       ) : (
         <div className="max-h-[420px] space-y-2 overflow-y-auto pr-1">
           {events.map((e) => {
@@ -497,7 +497,7 @@ function EventFeed({
 function TopServers({ rows }: { rows: DevDashboard["topServers"] }) {
   return (
     <div className="dev-card p-4">
-      <h2 className="dev-title mb-3 text-sm font-semibold text-white">Top servers</h2>
+      <h2 className="dev-title mb-3 text-sm font-semibold text-white">Найбільші сервери</h2>
       <div className="max-h-[240px] space-y-1.5 overflow-y-auto pr-1">
         {rows.map((s) => (
           <div key={s.guildId} className="flex items-center gap-2 text-xs">
@@ -528,10 +528,10 @@ function ErrorGroups({ rows }: { rows: DevDashboard["errors"] }) {
     <div className="dev-card p-4">
       <h2 className="dev-title mb-3 flex items-center gap-2 text-sm font-semibold text-white">
         <ServerCrash className="h-4 w-4 text-red-400" />
-        Errors
+        Помилки
       </h2>
       {rows.length === 0 ? (
-        <p className="py-4 text-center text-xs text-white/35">No server errors in this period.</p>
+        <p className="py-4 text-center text-xs text-white/35">За цей період помилок немає.</p>
       ) : (
         <div className="space-y-1.5">
           {rows.map((g) => (

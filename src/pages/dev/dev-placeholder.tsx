@@ -18,7 +18,7 @@ export function DevPlaceholder({
   existingAt?: { to: string; label: string }
 }) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-stage={stage}>
       <div>
         <h1 className="dev-title text-lg font-semibold text-white">{title}</h1>
         <p className="mt-0.5 text-xs text-white/45">{summary}</p>
@@ -28,14 +28,14 @@ export function DevPlaceholder({
           <Construction className="h-4 w-4" />
         </span>
         <div className="min-w-0 text-sm">
-          <p className="text-white/80">Planned for {stage}.</p>
+          <p className="text-white/80">Цей розділ ще в розробці.</p>
           {existingAt && (
             <p className="mt-1 text-white/45">
-              The current version is still available at{" "}
+              Поки що те, що вже є, лежить тут:{" "}
               <Link to={existingAt.to} className="text-[#FFDA78] hover:underline">
                 {existingAt.label}
-              </Link>{" "}
-              and keeps working until it is migrated here.
+              </Link>
+              .
             </p>
           )}
         </div>

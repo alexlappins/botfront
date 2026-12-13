@@ -35,7 +35,7 @@ export function DevTwoFactorGate({
       await devTotpVerify(token.trim())
       onDone()
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Invalid code")
+      setError(e instanceof Error ? e.message : "Невірний код")
       setToken("")
     } finally {
       setBusy(false)
@@ -50,14 +50,14 @@ export function DevTwoFactorGate({
             {mode === "setup" ? <ShieldCheck className="h-4 w-4" /> : <KeyRound className="h-4 w-4" />}
           </span>
           <h1 className="dev-title text-base font-semibold text-white">
-            {mode === "setup" ? "Set up two-factor" : "Two-factor code"}
+            {mode === "setup" ? "Налаштуй двофакторний захист" : "Код двофакторного захисту"}
           </h1>
         </div>
 
         <p className="mt-2 text-xs leading-relaxed text-white/50">
           {mode === "setup"
-            ? "Scan the QR code with Google Authenticator, 1Password or any TOTP app, then enter the six digits it shows."
-            : "Enter the current code from your authenticator app to unlock the panel."}
+            ? "Відскануй QR-код у Google Authenticator, 1Password чи іншому застосунку для кодів і введи шість цифр, які він покаже."
+            : "Введи поточний код із застосунку, щоб відкрити панель."}
         </p>
 
         {mode === "setup" && (
@@ -72,7 +72,7 @@ export function DevTwoFactorGate({
                   className="mx-auto h-40 w-40 rounded-lg bg-white p-2"
                 />
                 <p className="text-center text-[10px] text-white/35">
-                  Can&apos;t scan? Enter this key manually:
+                  Не сканується? Введи цей ключ вручну:
                 </p>
                 <p className="dev-mono break-all rounded-lg bg-black/40 px-3 py-2 text-center text-[11px] text-white/70">
                   {setup.secret}
@@ -102,7 +102,7 @@ export function DevTwoFactorGate({
           className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFDA78] px-4 py-2.5 text-sm font-semibold text-[#241F45] disabled:opacity-40"
         >
           {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-          {mode === "setup" ? "Enable 2FA" : "Unlock"}
+          {mode === "setup" ? "Увімкнути 2FA" : "Відкрити"}
         </button>
       </div>
     </div>

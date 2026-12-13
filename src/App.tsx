@@ -154,9 +154,9 @@ function App() {
               path="flags"
               element={
                 <DevPlaceholder
-                  title="Feature flags"
+                  title="Перемикачі функцій"
                   stage="stage 7"
-                  summary="Rollout controls, kill switch, maintenance mode, announcements."
+                  summary="Поступове ввімкнення функцій, аварійне вимкнення модуля, режим обслуговування, оголошення."
                 />
               }
             />
@@ -164,10 +164,10 @@ function App() {
               path="analytics"
               element={
                 <DevPlaceholder
-                  title="Analytics & attribution"
+                  title="Аналітика й джерела"
                   stage="stage 8"
-                  summary="Install links, UTM, partners, funnel, retention cohorts."
-                  existingAt={{ to: "/admin/sales", label: "/admin/sales" }}
+                  summary="Посилання для установки, UTM, партнери, воронка, утримання."
+                  existingAt={{ to: "/admin/sales", label: "Продажі" }}
                 />
               }
             />

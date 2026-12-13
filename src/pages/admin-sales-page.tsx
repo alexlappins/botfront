@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useState } from "react"
 import { AdminHeader } from "@/components/admin-header"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Gem, Loader2, Package, ShoppingCart, TrendingUp } from "lucide-react"
+import { Loader2 } from "lucide-react"
 import { adminSales, type AdminSaleRow, type AdminSalesSummary } from "@/lib/api"
 import { formatCents } from "@/lib/price"
 import { cn } from "@/lib/utils"
 
 const RANGES = [
-  { v: "today" as const, label: "Today" },
-  { v: "week" as const, label: "7 days" },
-  { v: "month" as const, label: "30 days" },
-  { v: "all" as const, label: "All time" },
+  { v: "today" as const, label: "Сьогодні" },
+  { v: "week" as const, label: "7 днів" },
+  { v: "month" as const, label: "30 днів" },
+  { v: "all" as const, label: "Весь час" },
 ]
 
 /**
@@ -30,7 +29,7 @@ export function AdminSalesPage() {
       setData(await adminSales(range))
       setError(null)
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed to load sales")
+      setError(e instanceof Error ? e.message : "Не вдалося завантажити продажі")
     }
   }, [range])
 
@@ -40,22 +39,20 @@ export function AdminSalesPage() {
 
   const currency = data?.currency ?? "USD"
 
+  const maxRevenue = data ? Math.max(1, ...data.shop.byProduct.map((p) => p.revenue)) : 1
+
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
       <AdminHeader eyebrow="Дані" title="Продажі" />
-      <main className="container mx-auto px-4 py-6 space-y-4">
-        <div className="flex flex-wrap gap-2">
+      <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
+        <div className="lvl-tabs" role="group" aria-label="Період">
           {RANGES.map((r) => (
             <button
               key={r.v}
               type="button"
+              aria-pressed={range === r.v}
               onClick={() => setRange(r.v)}
-              className={cn(
-                "rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors",
-                range === r.v
-                  ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary))]/10 text-[hsl(var(--foreground))]"
-                  : "border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--muted))]",
-              )}
+              className={cn("lvl-tab", range === r.v && "on")}
             >
               {r.label}
             </button>
@@ -65,79 +62,91 @@ export function AdminSalesPage() {
         {error && <p className="text-sm text-[hsl(var(--destructive))]">{error}</p>}
 
         {!data ? (
-          <Loader2 className="h-5 w-5 animate-spin text-[hsl(var(--muted-foreground))]" />
+          <div className="flex justify-center py-8">
+            <Loader2 className="h-5 w-5 animate-spin text-[hsl(var(--muted-foreground))]" />
+          </div>
         ) : (
           <>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="lvl-stats">
               <Kpi
-                icon={<TrendingUp className="h-4 w-4" />}
-                label="Total revenue"
+                gold
+                label="Дохід"
                 value={formatCents(data.total, currency)}
-                hint={`${data.shop.count + data.premium.count} payments`}
+                hint={`${data.shop.count + data.premium.count} платежів`}
               />
               <Kpi
-                icon={<ShoppingCart className="h-4 w-4" />}
-                label="Products sold"
+                label="Продано товарів"
                 value={String(data.shop.count)}
                 hint={`${formatCents(data.shop.revenue, currency)}${
-                  data.shop.refunded ? ` · ${data.shop.refunded} refunded` : ""
+                  data.shop.refunded ? ` · ${data.shop.refunded} повернено` : ""
                 }`}
               />
               <Kpi
-                icon={<Gem className="h-4 w-4" />}
-                label="Premium paid"
+                label="Оплачений Premium"
                 value={String(data.premium.count)}
-                hint={`${data.premium.newCount} new · ${data.premium.renewalCount} renewals`}
+                hint={`${data.premium.newCount} нових · ${data.premium.renewalCount} продовжень`}
               />
               <Kpi
-                icon={<Gem className="h-4 w-4" />}
-                label="Premium granted"
+                label="Premium у подарунок"
                 value={String(data.premium.grantedCount)}
-                hint="manual gifts, no revenue"
+                hint="видано вручну, без доходу"
               />
             </div>
 
-            {data.shop.byProduct.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-base">
-                    <Package className="h-4 w-4" />
-                    By product
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-1.5">
-                  {data.shop.byProduct.map((p) => (
-                    <div
-                      key={p.name}
-                      className="flex items-center gap-3 rounded-lg border border-[hsl(var(--border))] px-3 py-2 text-sm"
-                    >
-                      <span className="min-w-0 flex-1 truncate font-medium">{p.name}</span>
-                      <span className="shrink-0 text-[hsl(var(--muted-foreground))]">×{p.count}</span>
-                      <span className="shrink-0 font-mono">{formatCents(p.revenue, currency)}</span>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            )}
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">History ({data.rows.length})</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {data.rows.length === 0 ? (
-                  <p className="text-sm text-[hsl(var(--muted-foreground))]">
-                    Nothing sold in this period.
-                  </p>
-                ) : (
-                  <div className="space-y-1.5">
-                    {data.rows.map((row) => (
-                      <SaleLine key={`${row.kind}-${row.id}`} row={row} />
+            <div className="flex flex-wrap items-start gap-5">
+              {data.shop.byProduct.length > 0 && (
+                <section className="lvl-panel min-w-0 flex-[1_1_340px] !p-5">
+                  <h2 className="text-xl font-bold">За товарами</h2>
+                  <div className="mt-3 space-y-3">
+                    {data.shop.byProduct.map((p) => (
+                      <div key={p.name} className="space-y-1">
+                        <div className="flex items-baseline justify-between gap-3 text-sm">
+                          <span className="min-w-0 truncate">{p.name}</span>
+                          <span className="shrink-0 text-[#B9AEE8]">
+                            ×{p.count} · <span className="text-[#FFF6E6]">{formatCents(p.revenue, currency)}</span>
+                          </span>
+                        </div>
+                        <div className="h-3 overflow-hidden rounded-full border-2 border-[#241F45] bg-[#231D5C]">
+                          <div
+                            className="h-full bg-gradient-to-b from-[#FFDA78] to-[#FFC94F]"
+                            style={{ width: `${Math.max(3, Math.round((p.revenue / maxRevenue) * 100))}%` }}
+                          />
+                        </div>
+                      </div>
                     ))}
                   </div>
+                </section>
+              )}
+
+              <section className="lvl-panel min-w-0 flex-[2_1_520px]">
+                <h2 className="px-3 pb-1 pt-3 text-xl font-bold">Історія · {data.rows.length}</h2>
+                {data.rows.length === 0 ? (
+                  <p className="px-3 py-8 text-center text-sm text-[hsl(var(--muted-foreground))]">
+                    За цей період нічого не продано.
+                  </p>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="lvl-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Що</th>
+                          <th scope="col">Тип</th>
+                          <th scope="col">Коли</th>
+                          <th scope="col" className="text-right">
+                            Сума
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.rows.map((row) => (
+                          <SaleLine key={`${row.kind}-${row.id}`} row={row} />
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
-              </CardContent>
-            </Card>
+              </section>
+            </div>
           </>
         )}
       </main>
@@ -145,28 +154,13 @@ export function AdminSalesPage() {
   )
 }
 
-function Kpi({
-  icon,
-  label,
-  value,
-  hint,
-}: {
-  icon: React.ReactNode
-  label: string
-  value: string
-  hint?: string
-}) {
+function Kpi({ label, value, hint, gold }: { label: string; value: string; hint?: string; gold?: boolean }) {
   return (
-    <Card>
-      <CardContent className="pt-5">
-        <div className="flex items-center gap-2 text-[hsl(var(--muted-foreground))]">
-          {icon}
-          <span className="text-xs font-medium uppercase tracking-wide">{label}</span>
-        </div>
-        <p className="mt-1.5 text-2xl font-semibold">{value}</p>
-        {hint && <p className="mt-0.5 text-xs text-[hsl(var(--muted-foreground))]">{hint}</p>}
-      </CardContent>
-    </Card>
+    <div className={cn("lvl-stat", gold && "!border-2 !border-[#FFDA78]/50 !bg-[#FFDA78]/10")}>
+      <span className={cn("lvl-stat-label", gold && "!text-[#FFD66E]")}>{label}</span>
+      <span className="lvl-stat-value">{value}</span>
+      {hint && <span className="lvl-stat-hint">{hint}</span>}
+    </div>
   )
 }
 
@@ -174,39 +168,23 @@ function SaleLine({ row }: { row: AdminSaleRow }) {
   const isPremium = row.kind === "premium"
   const refunded = row.status === "refunded"
   return (
-    <div className="flex items-center gap-3 rounded-lg border border-[hsl(var(--border))] px-3 py-2 text-sm">
-      <span
-        className={cn(
-          "grid h-7 w-7 shrink-0 place-items-center rounded-lg",
-          isPremium ? "bg-amber-500/15 text-amber-500" : "bg-violet-500/15 text-violet-400",
-        )}
-      >
-        {isPremium ? <Gem className="h-3.5 w-3.5" /> : <ShoppingCart className="h-3.5 w-3.5" />}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="truncate font-medium">
+    <tr>
+      <td>
+        <span className="block font-semibold text-[#FFF6E6]">
           {row.title}
-          {refunded && <span className="ml-2 text-xs text-[hsl(var(--destructive))]">refunded</span>}
-        </p>
-        <p className="truncate text-xs text-[hsl(var(--muted-foreground))]">
-          {[
-            isPremium ? "Premium" : "Shop",
-            row.subtitle,
-            new Date(row.at).toLocaleString(),
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-      </div>
-      <span
-        className={cn(
-          "shrink-0 font-mono",
-          refunded && "text-[hsl(var(--muted-foreground))] line-through",
-          row.provider === "manual" && "text-[hsl(var(--muted-foreground))]",
-        )}
-      >
-        {row.provider === "manual" ? "gift" : formatCents(row.amount, row.currency)}
-      </span>
-    </div>
+          {refunded && <span className="lvl-badge lvl-badge-bad ml-2">повернено</span>}
+        </span>
+        {row.subtitle && <span className="text-xs text-[#B9AEE8]">{row.subtitle}</span>}
+      </td>
+      <td>
+        <span className={cn("lvl-badge", isPremium ? "lvl-badge-gold" : "lvl-badge-soft")}>
+          {isPremium ? "Premium" : "Магазин"}
+        </span>
+      </td>
+      <td className="whitespace-nowrap">{new Date(row.at).toLocaleString("uk-UA")}</td>
+      <td className={cn("whitespace-nowrap text-right", refunded && "text-[#B9AEE8] line-through")}>
+        {row.provider === "manual" ? <span className="text-[#B9AEE8]">подарунок</span> : formatCents(row.amount, row.currency)}
+      </td>
+    </tr>
   )
 }

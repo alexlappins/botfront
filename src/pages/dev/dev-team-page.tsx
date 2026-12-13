@@ -13,10 +13,10 @@ import {
 import { cn } from "@/lib/utils"
 
 const ROLES: { v: DevRole; hint: string }[] = [
-  { v: "owner", hint: "Everything, incl. finances, premium grants, data deletion" },
-  { v: "admin", hint: "Everything except role management and data deletion" },
-  { v: "support", hint: "Read-only + read-only impersonation" },
-  { v: "marketer", hint: "Analytics, attribution, shop — no finances or user data" },
+  { v: "owner", hint: "Усе, включно з фінансами, видачею Premium і видаленням даних" },
+  { v: "admin", hint: "Усе, крім керування ролями й видалення даних" },
+  { v: "support", hint: "Лише перегляд, зокрема очима користувача" },
+  { v: "marketer", hint: "Аналітика, джерела, магазин — без фінансів і даних користувачів" },
 ]
 
 /** Whitelist management. Owner-only; the API enforces that independently. */
@@ -43,7 +43,7 @@ export function DevTeamPage() {
   }, [load])
 
   if (!me.capabilities.manageDevUsers) {
-    return <p className="text-sm text-white/50">Your role cannot manage panel access.</p>
+    return <p className="text-sm text-white/50">Твоя роль не може керувати доступом до панелі.</p>
   }
 
   async function add() {
@@ -72,9 +72,9 @@ export function DevTeamPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="dev-title text-lg font-semibold text-white">Panel access</h1>
+        <h1 className="dev-title text-lg font-semibold text-white">Доступ до панелі</h1>
         <p className="mt-0.5 text-xs text-white/45">
-          Whitelist lives in the database — adding someone takes effect immediately, no deploy.
+          Список доступу зберігається в базі: нова людина отримує доступ одразу.
         </p>
       </div>
 
@@ -89,7 +89,7 @@ export function DevTeamPage() {
           <input
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
-            placeholder="Name (optional)"
+            placeholder="Імʼя (необовʼязково)"
             className="rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[#FFDA78]/60"
           />
           <button
@@ -150,7 +150,7 @@ export function DevTeamPage() {
               <button
                 type="button"
                 onClick={() => void devReset2fa(r.discordId).then(load)}
-                title="Reset 2FA (they will enrol again on next login)"
+                title="Скинути 2FA (налаштує заново при наступному вході)"
                 className="grid h-8 w-8 place-items-center rounded-lg text-white/35 hover:bg-white/5 hover:text-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" />

@@ -528,31 +528,31 @@ function XpSourcesSubblock({
 
   return (
     <Card title="Источники XP">
-      <Toggle checked={s.chatXpEnabled} onChange={(v) => setS({ ...s, chatXpEnabled: v })} label="Chat XP" />
+      <Toggle checked={s.chatXpEnabled} onChange={(v) => setS({ ...s, chatXpEnabled: v })} label="XP за чат" />
       <div className="grid grid-cols-4 gap-2">
-        <Field label="Min XP">
+        <Field label="Мін. XP">
           <NumberInput min={0} max={1000} value={s.chatXpMin} onChange={(v) => setS({ ...s, chatXpMin: v })} />
         </Field>
-        <Field label="Max XP">
+        <Field label="Макс. XP">
           <NumberInput min={0} max={1000} value={s.chatXpMax} onChange={(v) => setS({ ...s, chatXpMax: v })} />
         </Field>
-        <Field label="Cooldown (s)">
+        <Field label="Пауза (с)">
           <NumberInput min={0} value={s.chatXpCooldown} onChange={(v) => setS({ ...s, chatXpCooldown: v })} />
         </Field>
-        <Field label="Min длина">
+        <Field label="Мін. довжина">
           <NumberInput min={0} value={s.chatXpMinLength} onChange={(v) => setS({ ...s, chatXpMinLength: v })} />
         </Field>
       </div>
 
-      <Toggle checked={s.voiceXpEnabled} onChange={(v) => setS({ ...s, voiceXpEnabled: v })} label="Voice XP" />
+      <Toggle checked={s.voiceXpEnabled} onChange={(v) => setS({ ...s, voiceXpEnabled: v })} label="XP за голос" />
       <div className="grid grid-cols-3 gap-2">
-        <Field label="XP / минуту">
+        <Field label="XP за хвилину">
           <NumberInput min={0} max={1000} value={s.voiceXpPerMinute} onChange={(v) => setS({ ...s, voiceXpPerMinute: v })} />
         </Field>
-        <Field label="Min людей">
+        <Field label="Мін. людей">
           <NumberInput min={1} max={99} value={s.voiceXpMinUsers} onChange={(v) => setS({ ...s, voiceXpMinUsers: v })} />
         </Field>
-        <Field label="AFK (мин)">
+        <Field label="AFK (хв)">
           <NumberInput min={1} value={s.voiceXpAfkMinutes} onChange={(v) => setS({ ...s, voiceXpAfkMinutes: v })} />
         </Field>
       </div>
@@ -628,7 +628,7 @@ function TiersSubblock({
   }
 
   return (
-    <Card title="Tier'ы (звания)" description="Сначала засеяны дефолтные 7 уровней. Меняй имена, диапазоны, цвета и milestone-сообщения.">
+    <Card title="Звання" description="Сначала засеяны дефолтные 7 уровней. Меняй имена, диапазоны, цвета и milestone-сообщения.">
       <div className="space-y-1.5">
         {tiers.map((t, i) => {
           const isOpen = open.has(i)
@@ -673,17 +673,17 @@ function TiersSubblock({
                     <Field label="Emoji">
                       <TextInput value={t.emoji ?? ""} onChange={(v) => update(i, { emoji: v || null })} />
                     </Field>
-                    <Field label="Start level">
+                    <Field label="Початковий рівень">
                       <NumberInput min={1} max={9999} value={t.startLevel} onChange={(v) => update(i, { startLevel: v })} />
                     </Field>
-                    <Field label="End level">
+                    <Field label="Кінцевий рівень">
                       <NumberInput min={1} max={9999} value={t.endLevel} onChange={(v) => update(i, { endLevel: v })} />
                     </Field>
                     <Field label="Цвет">
                       <ColorInput value={t.color} onChange={(v) => update(i, { color: v })} />
                     </Field>
                   </div>
-                  <Field label="Tier milestone сообщение" hint="Опционально. Шлётся вместо обычного при переходе в этот tier.">
+                  <Field label="Повідомлення про нове звання" hint="Опционально. Шлётся вместо обычного при переходе в этот tier.">
                     <Textarea value={t.levelupMessage ?? ""} onChange={(v) => update(i, { levelupMessage: v || null })} />
                   </Field>
                 </div>
@@ -788,7 +788,7 @@ function RoleRewardsSubblock({
               mode === "replace" ? "border-violet-500 bg-violet-500/10 text-white" : "border-white/10 text-white/60 hover:bg-white/[0.04]",
             )}
           >
-            <p className="font-medium">Replace</p>
+            <p className="font-medium">Замінити</p>
             <p className="text-[10px] text-white/50">Только наивысшая</p>
           </button>
         </div>
@@ -1003,17 +1003,17 @@ function RankCardSubblock({
 
   return (
     <Card
-      title="Rank card (визуал)"
+      title="Картка рангу (вигляд)"
       description="Цвета и фон. Превью увидит покупатель в своей админке — здесь нет реального сервера для PNG-рендера."
     >
-      <Field label="Background image">
+      <Field label="Фонове зображення">
         <ImageUploadField value={s.rankBgImageUrl} onChange={(url) => setS({ ...s, rankBgImageUrl: url })} />
       </Field>
       <div className="grid grid-cols-2 gap-2">
         <Field label="Цвет фона">
           <ColorInput value={s.rankBgColor} onChange={(v) => setS({ ...s, rankBgColor: v })} />
         </Field>
-        <Field label="Overlay (%)">
+        <Field label="Затемнення (%)">
           <NumberInput min={0} max={100} value={s.rankOverlayOpacity} onChange={(v) => setS({ ...s, rankOverlayOpacity: v })} />
         </Field>
         <Field label="Основной текст">

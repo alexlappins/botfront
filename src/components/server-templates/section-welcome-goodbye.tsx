@@ -114,7 +114,7 @@ export function SectionWelcomeGoodbye({
       <div>
         <h2 className="text-lg font-semibold text-white flex items-center gap-2">
           <HandHeart className="h-5 w-5 text-violet-400" />
-          Welcome / Goodbye
+          Привітання / Прощання
         </h2>
         <p className="text-xs text-white/50 mt-1">
           Все варианты — полноценные сообщения (текст + картинка + аватар + кнопки). При установке
@@ -123,7 +123,7 @@ export function SectionWelcomeGoodbye({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <ConfigBlock title="Welcome">
+        <ConfigBlock title="Привітання">
           <Toggle
             label="Включено"
             checked={welcomeEnabled}
@@ -144,7 +144,7 @@ export function SectionWelcomeGoodbye({
           />
         </ConfigBlock>
 
-        <ConfigBlock title="Goodbye">
+        <ConfigBlock title="Прощання">
           <Toggle
             label="Включено"
             checked={goodbyeEnabled}
