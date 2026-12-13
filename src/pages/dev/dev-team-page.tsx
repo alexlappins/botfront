@@ -84,19 +84,19 @@ export function DevTeamPage() {
             value={discordId}
             onChange={(e) => setDiscordId(e.target.value.replace(/\D/g, ""))}
             placeholder="Discord ID"
-            className="dev-mono rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[#7c83f7]/60"
+            className="dev-mono rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[#FFDA78]/60"
           />
           <input
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
             placeholder="Name (optional)"
-            className="rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[#7c83f7]/60"
+            className="rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[#FFDA78]/60"
           />
           <button
             type="button"
             onClick={() => void add()}
             disabled={busy || discordId.length < 5}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#7c83f7] px-4 py-2 text-sm font-semibold text-[#0b0b14] disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#FFDA78] px-4 py-2 text-sm font-semibold text-[#241F45] disabled:opacity-40"
           >
             {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
             Add
@@ -112,7 +112,7 @@ export function DevTeamPage() {
               className={cn(
                 "rounded-lg border px-3 py-1.5 text-xs font-medium",
                 role === r.v
-                  ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                  ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                   : "border-white/10 text-white/55 hover:bg-white/5",
               )}
             >
@@ -135,7 +135,7 @@ export function DevTeamPage() {
                 <p className="truncate text-white">{r.displayName ?? r.discordId}</p>
                 <p className="dev-mono text-[11px] text-white/35">{r.discordId}</p>
               </div>
-              <span className="dev-mono text-[11px] uppercase tracking-wider text-[#7c83f7]">{r.role}</span>
+              <span className="dev-mono text-[11px] uppercase tracking-wider text-[#FFDA78]">{r.role}</span>
               <span
                 className={cn(
                   "rounded-full px-2 py-0.5 text-[10px]",

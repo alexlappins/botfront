@@ -37,7 +37,7 @@ export function DevAuditPage() {
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           placeholder="Filter by action, e.g. dev.user"
-          className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#7c83f7]/60"
+          className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#FFDA78]/60"
         />
       </div>
 
@@ -51,7 +51,7 @@ export function DevAuditPage() {
         <div className="dev-card divide-y divide-white/5">
           {rows.map((r) => (
             <div key={r.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3 text-sm">
-              <span className="dev-mono text-[#7c83f7]">{r.action}</span>
+              <span className="dev-mono text-[#FFDA78]">{r.action}</span>
               <span className="text-white/70">{r.actorName ?? r.actorId}</span>
               {r.actorRole && (
                 <span className="dev-mono text-[10px] uppercase text-white/35">{r.actorRole}</span>

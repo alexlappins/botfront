@@ -216,7 +216,7 @@ export function AdminStorePage() {
 
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
-      <AdminHeader title="Shop Management" />
+      <AdminHeader eyebrow="Каталог" title="Магазин" />
       <main className="container mx-auto max-w-5xl px-4 py-8 space-y-6">
         <div className="flex gap-2">
           {(

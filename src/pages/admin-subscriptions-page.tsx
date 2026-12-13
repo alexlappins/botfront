@@ -49,7 +49,7 @@ export function AdminSubscriptionsPage() {
 
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
-      <AdminHeader title="Manage Subscriptions" />
+      <AdminHeader eyebrow="Клієнти" title="Підписки Premium" />
       <main className="container mx-auto max-w-4xl px-4 py-8 space-y-6">
         <div className="flex gap-2">
           {(

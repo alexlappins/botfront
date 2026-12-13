@@ -60,7 +60,7 @@ export function DevShopPage() {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs font-medium",
               tab === v
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -215,7 +215,7 @@ function OrdersTab({ me }: { me: DevMe }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Product, buyer or promo code"
-            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#7c83f7]/60"
+            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#FFDA78]/60"
           />
         </div>
         {["", "paid", "refunded", "undelivered", "flagged"].map((s) => (
@@ -226,7 +226,7 @@ function OrdersTab({ me }: { me: DevMe }) {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs",
               status === s
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -382,7 +382,7 @@ function PromoTab({ me }: { me: DevMe }) {
             value={form.code}
             onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })}
             placeholder="SUMMER25"
-            className="dev-mono rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[#7c83f7]/60"
+            className="dev-mono rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[#FFDA78]/60"
           />
           <select
             value={form.discountType}
@@ -420,7 +420,7 @@ function PromoTab({ me }: { me: DevMe }) {
             type="button"
             onClick={() => void save()}
             disabled={form.code.length < 3}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#7c83f7] px-4 py-2 text-sm font-semibold text-[#0b0b14] disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#FFDA78] px-4 py-2 text-sm font-semibold text-[#241F45] disabled:opacity-40"
           >
             <Plus className="h-3.5 w-3.5" />
             Add
@@ -438,7 +438,7 @@ function PromoTab({ me }: { me: DevMe }) {
         <div className="dev-card divide-y divide-white/5">
           {rows.map((c) => (
             <div key={c.id} className="flex flex-wrap items-center gap-3 px-3 py-2 text-sm">
-              <Tag className={cn("h-3.5 w-3.5 shrink-0", c.usable ? "text-[#7c83f7]" : "text-white/20")} />
+              <Tag className={cn("h-3.5 w-3.5 shrink-0", c.usable ? "text-[#FFDA78]" : "text-white/20")} />
               <span className="dev-mono text-white/90">{c.code}</span>
               <span className="text-xs text-white/55">
                 {c.discountType === "percent"
@@ -515,7 +515,7 @@ function RevenueTab({ me }: { me: DevMe }) {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs",
               days === d
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -538,7 +538,7 @@ function RevenueTab({ me }: { me: DevMe }) {
             <div
               key={s.day}
               title={`${s.day}: ${formatCents(s.revenue, data.currency)} · ${s.orders} order(s)`}
-              className="flex-1 rounded-t bg-[#7c83f7]/60 hover:bg-[#7c83f7]"
+              className="flex-1 rounded-t bg-[#FFDA78]/60 hover:bg-[#FFDA78]"
               style={{ height: `${Math.max(2, (s.revenue / max) * 100)}%` }}
             />
           ))}

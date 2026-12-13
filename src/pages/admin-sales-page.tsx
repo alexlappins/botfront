@@ -42,7 +42,7 @@ export function AdminSalesPage() {
 
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
-      <AdminHeader title="Sales" />
+      <AdminHeader eyebrow="Дані" title="Продажі" />
       <main className="container mx-auto px-4 py-6 space-y-4">
         <div className="flex flex-wrap gap-2">
           {RANGES.map((r) => (

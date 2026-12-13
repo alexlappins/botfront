@@ -32,7 +32,7 @@ export function DevPlaceholder({
           {existingAt && (
             <p className="mt-1 text-white/45">
               The current version is still available at{" "}
-              <Link to={existingAt.to} className="text-[#7c83f7] hover:underline">
+              <Link to={existingAt.to} className="text-[#FFDA78] hover:underline">
                 {existingAt.label}
               </Link>{" "}
               and keeps working until it is migrated here.
