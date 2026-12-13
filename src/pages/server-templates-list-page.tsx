@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -14,11 +13,50 @@ import {
 } from "@/components/ui/dialog"
 import { AdminHeader } from "@/components/admin-header"
 import { useAuth } from "@/contexts/auth-context"
-import { getServerTemplates, createServerTemplate, deleteServerTemplate, type ServerTemplate } from "@/lib/api"
-import { Plus, Trash2 } from "lucide-react"
+import {
+  adminAccessGrants,
+  adminListStoreTemplates,
+  createServerTemplate,
+  deleteServerTemplate,
+  getServerTemplates,
+  type AdminAccessGrant,
+  type ServerTemplate,
+  type StoreTemplateProduct,
+} from "@/lib/api"
+import { formatCents } from "@/lib/price"
+import { cn } from "@/lib/utils"
+import { KeyRound, Pencil, Plus, Rocket, Trash2 } from "lucide-react"
+
+/** Cover gradients for templates without an icon; picked by name so they stay stable. */
+const COVERS = [
+  ["#8B5E3C", "#D9A066"],
+  ["#C2577D", "#F2A7C3"],
+  ["#6B4FA8", "#E0A2D9"],
+  ["#2F6B4F", "#8DDAC5"],
+  ["#7A3E2A", "#FFB58A"],
+  ["#2B2468", "#7468DA"],
+  ["#4B2A6B", "#B4A6FF"],
+  ["#1F5B7A", "#8FD3F4"],
+]
+function coverFor(name: string) {
+  let h = 0
+  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  const [a, b] = COVERS[h % COVERS.length]
+  return `linear-gradient(135deg, ${a}, ${b})`
+}
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("")
+}
+
+type Filter = "all" | "onsale" | "nosale"
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("ru-RU", {
+  return new Date(iso).toLocaleDateString("uk-UA", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -40,6 +78,10 @@ export function ServerTemplatesListPage() {
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<ServerTemplate | null>(null)
   const [deleteError, setDeleteError] = useState<string | null>(null)
+  const [products, setProducts] = useState<StoreTemplateProduct[]>([])
+  const [grants, setGrants] = useState<AdminAccessGrant[]>([])
+  const [filter, setFilter] = useState<Filter>("all")
+  const [query, setQuery] = useState("")
 
   useEffect(() => {
     if (!user) return
@@ -47,6 +89,9 @@ export function ServerTemplatesListPage() {
       .then(setTemplates)
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false))
+    // Shop / access numbers are decoration on the cards — never block the list on them.
+    adminListStoreTemplates().then(setProducts).catch(() => setProducts([]))
+    adminAccessGrants().then(setGrants).catch(() => setGrants([]))
   }, [user])
 
   useEffect(() => {
@@ -71,7 +116,7 @@ export function ServerTemplatesListPage() {
       setCreateDiscordUrl("")
       navigate(`/server-templates/${created.id}`)
     } catch (e) {
-      setCreateError(e instanceof Error ? e.message : "Failed to create")
+      setCreateError(e instanceof Error ? e.message : "Не вдалося створити")
     } finally {
       setCreating(false)
     }
@@ -86,7 +131,7 @@ export function ServerTemplatesListPage() {
       setTemplates((prev) => prev.filter((x) => x.id !== deleteTarget.id))
       setDeleteTarget(null)
     } catch (e) {
-      setDeleteError(e instanceof Error ? e.message : "Failed to delete")
+      setDeleteError(e instanceof Error ? e.message : "Не вдалося видалити")
     } finally {
       setDeletingId(null)
     }
@@ -95,102 +140,165 @@ export function ServerTemplatesListPage() {
   if (authLoading || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-[hsl(var(--muted-foreground))]">Loading...</div>
+        <div className="animate-pulse text-[hsl(var(--muted-foreground))]">Завантаження…</div>
       </div>
     )
   }
+
+  const productOf = (id: string) => products.find((p) => p.templateId === id)
+  const onSaleCount = templates.filter((t) => productOf(t.id)).length
+  const q = query.trim().toLowerCase()
+  const shown = templates.filter((t) => {
+    if (q && !t.name.toLowerCase().includes(q)) return false
+    if (filter === "onsale") return Boolean(productOf(t.id))
+    if (filter === "nosale") return !productOf(t.id)
+    return true
+  })
+  const FILTERS: { id: Filter; label: string; count: number }[] = [
+    { id: "all", label: "Усі", count: templates.length },
+    { id: "onsale", label: "У магазині", count: onSaleCount },
+    { id: "nosale", label: "Не в магазині", count: templates.length - onSaleCount },
+  ]
 
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
       <AdminHeader eyebrow="Каталог" title="Шаблони серверів" />
 
-      <main className="container mx-auto px-4 py-8 max-w-4xl">
+      <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
         {error && (
-          <div className="mb-4 p-4 rounded-lg bg-[hsl(var(--destructive)/0.2)] text-[hsl(var(--destructive))]">
-            {error}
-          </div>
+          <div className="rounded-lg bg-[hsl(var(--destructive)/0.2)] p-4 text-[hsl(var(--destructive))]">{error}</div>
         )}
-        <div className="flex justify-end mb-6">
-          <Button onClick={() => setCreateOpen(true)}>
-            <Plus className="h-4 w-4 mr-2" />
-            Create template
-          </Button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="lvl-tabs" role="group" aria-label="Фільтр шаблонів">
+            {FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={filter === f.id}
+                className={cn("lvl-tab", filter === f.id && "on")}
+                onClick={() => setFilter(f.id)}
+              >
+                {f.label}
+                <span>{f.count}</span>
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-1 flex-wrap items-center justify-end gap-3">
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Знайти шаблон"
+              aria-label="Знайти шаблон"
+              className="max-w-xs"
+            />
+            <Button onClick={() => setCreateOpen(true)}>
+              <Plus className="h-4 w-4" />
+              Новий шаблон
+            </Button>
+          </div>
         </div>
+
         {loading ? (
-          <p className="text-[hsl(var(--muted-foreground))]">Loading…</p>
+          <p className="text-[hsl(var(--muted-foreground))]">Завантаження…</p>
         ) : templates.length === 0 ? (
-          <Card>
-            <CardContent className="py-12 text-center text-[hsl(var(--muted-foreground))]">
-              <p>No templates.</p>
-              <p className="text-sm mt-2">Create a template and configure roles, channels, messages and auto-roles to deploy on servers.</p>
-              <Button className="mt-4" onClick={() => setCreateOpen(true)}>
-                <Plus className="h-4 w-4 mr-2" />
-                Create template
-              </Button>
-            </CardContent>
-          </Card>
+          <div className="lvl-panel px-6 py-12 text-center text-[hsl(var(--muted-foreground))]">
+            <p>Шаблонів ще немає.</p>
+            <p className="mt-2 text-sm">
+              Створи шаблон і налаштуй ролі, канали, повідомлення й авторолі, щоб ставити його на сервери.
+            </p>
+          </div>
+        ) : shown.length === 0 ? (
+          <p className="py-8 text-center text-sm text-[hsl(var(--muted-foreground))]">Нічого не знайдено.</p>
         ) : (
-          <ul className="space-y-3">
-            {templates.map((t) => (
-              <li key={t.id}>
-                <Card className="hover:border-[hsl(var(--primary))] transition-colors">
-                  <CardHeader className="flex flex-row items-start justify-between gap-4">
-                    <div className="min-w-0">
-                      <Link to={`/server-templates/${t.id}`}>
-                        <CardTitle className="text-lg hover:underline">{t.name}</CardTitle>
-                      </Link>
-                      {t.description && (
-                        <CardDescription className="mt-1">{t.description}</CardDescription>
-                      )}
-                      {t.discordTemplateUrl && (
-                        <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1 break-all">
-                          Discord template:{" "}
-                          <a
-                            href={t.discordTemplateUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-[hsl(var(--primary))] hover:underline"
-                          >
-                            {t.discordTemplateUrl}
-                          </a>
-                        </p>
-                      )}
-                      <p className="text-xs text-[hsl(var(--muted-foreground))] mt-2">
-                        {formatDate(t.createdAt)}
-                      </p>
-                    </div>
-                    <div className="flex flex-col items-end gap-2">
-                      <Link
-                        to={`/server-templates/${t.id}`}
-                        className="text-sm text-[hsl(var(--primary))] hover:underline"
-                      >
-                        Open editor
-                      </Link>
-                      {/* Owner shortcut (TZ §14): run the same install wizard
-                          customers use to set this template up on a test server. */}
-                      <Link
-                        to={`/install-template/${t.id}`}
-                        className="text-sm text-[hsl(var(--primary))] hover:underline"
-                      >
-                        Install to server
-                      </Link>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map((t) => {
+              const product = productOf(t.id)
+              const mine = grants.filter((g) => g.templateId === t.id)
+              const installed = mine.filter((g) => g.installedGuildId).length
+              return (
+                <li key={t.id} className="lvl-panel flex flex-col overflow-hidden !p-0">
+                  <Link
+                    to={`/server-templates/${t.id}`}
+                    className="flex h-24 items-start justify-between p-3.5"
+                    style={{ background: coverFor(t.name) }}
+                    aria-label={`Відкрити ${t.name}`}
+                  >
+                    {t.iconUrl ? (
+                      <img
+                        src={t.iconUrl}
+                        alt=""
+                        className="h-14 w-14 rounded-full border-2 border-[#241F45] object-cover"
+                      />
+                    ) : (
+                      <span className="lvl-display text-3xl font-bold text-[#FFF6E6]/90">{initials(t.name)}</span>
+                    )}
+                    {product ? (
+                      <span className="lvl-badge lvl-badge-ok border-2 border-[#241F45]">
+                        У магазині · {formatCents(product.price, product.currency)}
+                      </span>
+                    ) : (
+                      <span className="lvl-badge lvl-badge-soft border-2 border-[#241F45]">Не в магазині</span>
+                    )}
+                  </Link>
+                  <div className="flex flex-1 flex-col gap-2.5 p-4">
+                    <h2 className="text-lg font-bold leading-tight">{t.name}</h2>
+                    {t.description && (
+                      <p className="line-clamp-2 text-sm text-[hsl(var(--muted-foreground))]">{t.description}</p>
+                    )}
+                    <dl className="grid gap-1 text-[13px] text-[#E6DEFF]">
+                      <div className="flex justify-between">
+                        <dt className="text-[#B9AEE8]">Продажів</dt>
+                        <dd>{product ? (product.salesCount ?? 0) : "—"}</dd>
+                      </div>
+                      <div className="flex justify-between">
+                        <dt className="text-[#B9AEE8]">Видано доступів</dt>
+                        <dd>{mine.length}</dd>
+                      </div>
+                      <div className="flex justify-between">
+                        <dt className="text-[#B9AEE8]">Із них встановлено</dt>
+                        <dd>{installed}</dd>
+                      </div>
+                      <div className="flex justify-between">
+                        <dt className="text-[#B9AEE8]">Створено</dt>
+                        <dd>{formatDate(t.createdAt)}</dd>
+                      </div>
+                    </dl>
+                    <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
+                      <Button asChild size="sm" className="flex-1">
+                        <Link to={`/server-templates/${t.id}`}>
+                          <Pencil className="h-3.5 w-3.5" />
+                          Редагувати
+                        </Link>
+                      </Button>
+                      {/* Owner shortcut (TZ §14): the same install wizard customers use. */}
+                      <Button asChild size="sm" variant="outline" title="Встановити на сервер">
+                        <Link to={`/install-template/${t.id}`} aria-label={`Встановити ${t.name} на сервер`}>
+                          <Rocket className="h-3.5 w-3.5" />
+                        </Link>
+                      </Button>
+                      <Button asChild size="sm" variant="outline" title="Видати доступ">
+                        <Link to={`/admin/template-access?template=${t.id}`} aria-label={`Видати доступ до ${t.name}`}>
+                          <KeyRound className="h-3.5 w-3.5" />
+                        </Link>
+                      </Button>
                       <Button
                         size="sm"
                         variant="ghost"
+                        title="Видалити"
+                        aria-label={`Видалити ${t.name}`}
                         onClick={() => {
                           setDeleteError(null)
                           setDeleteTarget(t)
                         }}
-                        className="text-[hsl(var(--destructive))] hover:text-[hsl(var(--destructive))] hover:bg-[hsl(var(--destructive)/0.1)]"
+                        className="text-[hsl(var(--destructive))] hover:bg-[hsl(var(--destructive)/0.1)] hover:text-[hsl(var(--destructive))]"
                       >
-                        <Trash2 className="h-4 w-4 mr-1" />
-                        Delete
+                        <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     </div>
-                  </CardHeader>
-                </Card>
-              </li>
-            ))}
+                  </div>
+                </li>
+              )
+            })}
           </ul>
         )}
       </main>
@@ -198,30 +306,30 @@ export function ServerTemplatesListPage() {
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>New template</DialogTitle>
-            <DialogDescription>Name is required. You can add the description later in the editor.</DialogDescription>
+            <DialogTitle>Новий шаблон</DialogTitle>
+            <DialogDescription>Потрібна лише назва. Опис можна додати пізніше в редакторі.</DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <Label htmlFor="st-name">Name *</Label>
+              <Label htmlFor="st-name">Назва *</Label>
               <Input
                 id="st-name"
                 value={createName}
                 onChange={(e) => setCreateName(e.target.value)}
-                placeholder="e.g. Lineage 2 Community"
+                placeholder="наприклад, Cozy Cats"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="st-desc">Description</Label>
+              <Label htmlFor="st-desc">Опис</Label>
               <Input
                 id="st-desc"
                 value={createDescription}
                 onChange={(e) => setCreateDescription(e.target.value)}
-                placeholder="Short template description"
+                placeholder="Короткий опис шаблону"
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="st-discord-url">Discord template URL</Label>
+              <Label htmlFor="st-discord-url">Посилання на шаблон Discord</Label>
               <Input
                 id="st-discord-url"
                 value={createDiscordUrl}
@@ -234,9 +342,9 @@ export function ServerTemplatesListPage() {
             )}
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setCreateOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setCreateOpen(false)}>Скасувати</Button>
             <Button onClick={handleCreate} disabled={creating || !createName.trim()}>
-              {creating ? "Creating…" : "Create"}
+              {creating ? "Створюю…" : "Створити"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -245,10 +353,10 @@ export function ServerTemplatesListPage() {
       <Dialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete template?</DialogTitle>
+            <DialogTitle>Видалити шаблон?</DialogTitle>
             <DialogDescription>
-              Template "{deleteTarget?.name}" will be permanently deleted along with all messages,
-              auto-roles and settings. This action cannot be undone.
+              Шаблон «{deleteTarget?.name}» буде видалено назавжди разом з усіма повідомленнями,
+              авторолями й налаштуваннями. Це не можна скасувати.
             </DialogDescription>
           </DialogHeader>
           {deleteError && (
@@ -256,14 +364,14 @@ export function ServerTemplatesListPage() {
           )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setDeleteTarget(null)} disabled={!!deletingId}>
-              Cancel
+              Скасувати
             </Button>
             <Button
               variant="destructive"
               onClick={handleDelete}
               disabled={!!deletingId}
             >
-              {deletingId ? "Deleting…" : "Delete"}
+              {deletingId ? "Видаляю…" : "Видалити"}
             </Button>
           </DialogFooter>
         </DialogContent>
