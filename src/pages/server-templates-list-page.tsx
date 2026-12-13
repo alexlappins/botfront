@@ -53,6 +53,22 @@ function initials(name: string) {
     .join("")
 }
 
+/** Server icon; falls back to initials when there is none or the file no longer loads. */
+function TemplateIcon({ name, url }: { name: string; url: string | null }) {
+  const [broken, setBroken] = useState(false)
+  if (!url || broken) {
+    return <span className="lvl-display text-3xl font-bold text-[#FFF6E6]/90">{initials(name)}</span>
+  }
+  return (
+    <img
+      src={url}
+      alt=""
+      onError={() => setBroken(true)}
+      className="h-14 w-14 rounded-full border-2 border-[#241F45] object-cover"
+    />
+  )
+}
+
 type Filter = "all" | "onsale" | "nosale"
 
 function formatDate(iso: string) {
@@ -223,15 +239,7 @@ export function ServerTemplatesListPage() {
                     style={{ background: coverFor(t.name) }}
                     aria-label={`Відкрити ${t.name}`}
                   >
-                    {t.iconUrl ? (
-                      <img
-                        src={t.iconUrl}
-                        alt=""
-                        className="h-14 w-14 rounded-full border-2 border-[#241F45] object-cover"
-                      />
-                    ) : (
-                      <span className="lvl-display text-3xl font-bold text-[#FFF6E6]/90">{initials(t.name)}</span>
-                    )}
+                    <TemplateIcon name={t.name} url={t.iconUrl} />
                     {product ? (
                       <span className="lvl-badge lvl-badge-ok border-2 border-[#241F45]">
                         У магазині · {formatCents(product.price, product.currency)}
