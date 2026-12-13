@@ -48,7 +48,7 @@ export function DevLogsPage() {
   const [tab, setTab] = useState<Tab>("system")
 
   return (
-    <div className="space-y-4">
+    <div className="lvl-fit space-y-4">
       <div>
         <h1 className="dev-title text-lg font-semibold text-white">Логи й помилки</h1>
         <p className="text-xs text-white/45">
@@ -81,10 +81,12 @@ export function DevLogsPage() {
         ))}
       </div>
 
-      {tab === "system" && <SystemTab />}
-      {tab === "errors" && <ErrorsTab me={me} />}
-      {tab === "integrations" && <IntegrationsTab me={me} />}
-      {tab === "retention" && <RetentionTab me={me} />}
+      <div className="lvl-fill pr-1">
+        {tab === "system" && <SystemTab />}
+        {tab === "errors" && <ErrorsTab me={me} />}
+        {tab === "integrations" && <IntegrationsTab me={me} />}
+        {tab === "retention" && <RetentionTab me={me} />}
+      </div>
     </div>
   )
 }

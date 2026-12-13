@@ -117,9 +117,9 @@ export function DevDashboardPage() {
   const currency = "USD"
 
   return (
-    <div className="space-y-4">
+    <div className="lvl-fit space-y-3">
       {/* Status bar */}
-      <div className="dev-card flex flex-wrap items-center gap-x-6 gap-y-3 p-4">
+      <div className="dev-card flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5">
         <div className="flex items-center gap-2.5">
           <span
             className={cn(
@@ -138,10 +138,27 @@ export function DevDashboardPage() {
         <Stat label="Версія" value={h.version} mono />
         <Stat label="Коміт" value={h.commit} mono />
         <Stat label="Оновлено" value={new Date(h.bootedAt).toLocaleString()} />
+        <div className="ml-auto flex flex-wrap gap-1.5">
+          {PERIODS.map((p) => (
+            <button
+              key={p}
+              type="button"
+              onClick={() => switchPeriod(p)}
+              className={cn(
+                "rounded-lg border px-2.5 py-1 text-xs font-medium",
+                period === p
+                  ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
+                  : "border-white/10 text-white/55 hover:bg-white/5",
+              )}
+            >
+              {p}
+            </button>
+          ))}
+        </div>
         <button
           type="button"
           onClick={() => void load()}
-          className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-white/70 hover:bg-white/5"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-white/70 hover:bg-white/5"
         >
           <RefreshCw className={cn("h-3 w-3", refreshing && "animate-spin")} />
           Оновити
@@ -150,28 +167,14 @@ export function DevDashboardPage() {
 
       <LevelCard servers={data.kpis.guilds.value} premium={data.kpis.premiumActive.value} />
 
-      {/* Period selector */}
-      <div className="flex flex-wrap gap-1.5">
-        {PERIODS.map((p) => (
-          <button
-            key={p}
-            type="button"
-            onClick={() => switchPeriod(p)}
-            className={cn(
-              "rounded-lg border px-3 py-1.5 text-xs font-medium",
-              period === p
-                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
-                : "border-white/10 text-white/55 hover:bg-white/5",
-            )}
-          >
-            {p}
-          </button>
-        ))}
-      </div>
-
       {/* KPI row */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard title="Сервери" kpi={data.kpis.guilds} />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 min-[1700px]:grid-cols-8">
+        <KpiCard
+          title="Сервери"
+          kpi={data.kpis.guilds}
+          hint={`охоплення ${data.kpis.reach.value.toLocaleString("uk-UA")}`}
+          hintTitle="Охоплення — сума учасників усіх серверів. Це не унікальні люди: один користувач рахується на кожному сервері."
+        />
         <KpiCard title="Унікальні користувачі" kpi={data.kpis.uniqueUsers} hint="взаємодіяли з ботом" />
         <KpiCard title="Установки" kpi={data.kpis.installs} />
         <KpiCard title="Видалення" kpi={data.kpis.uninstalls} invert />
@@ -181,23 +184,18 @@ export function DevDashboardPage() {
         <KpiCard title="Команди" kpi={data.kpis.commands} />
       </div>
 
-      <p className="text-[11px] text-white/30">
-        Reach (sum of member counts) is {data.kpis.reach.value.toLocaleString()} — that is coverage,
-        not people: one user is counted once per server.
-      </p>
-
-      <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr]">
-        <GrowthChart data={data} />
-        <HealthCard health={h} />
-      </div>
-
-      <div className="grid gap-3 lg:grid-cols-[1fr_1fr]">
+      {/* Bottom area takes the rest of the screen; each column scrolls inside. */}
+      <div className="lvl-fill grid gap-3 lg:grid-cols-[1.25fr_1fr_1fr] lg:grid-rows-[minmax(0,1fr)]">
+        <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
+          <GrowthChart data={data} />
+          <HealthCard health={h} />
+        </div>
         <EventFeed
           events={events}
           kindFilter={kindFilter}
           onToggleKind={toggleKind}
         />
-        <div className="space-y-3">
+        <div className="flex min-h-0 flex-col gap-3">
           <TopServers rows={data.topServers} />
           <ErrorGroups rows={data.errors} />
         </div>
@@ -221,22 +219,24 @@ function KpiCard({
   title,
   kpi,
   hint,
+  hintTitle,
   format,
   invert,
 }: {
   title: string
   kpi: DevKpi
   hint?: string
+  hintTitle?: string
   format?: (v: number) => string
   /** For metrics where growth is bad (uninstalls). */
   invert?: boolean
 }) {
   const good = invert ? kpi.delta <= 0 : kpi.delta >= 0
   return (
-    <div className="dev-card p-4">
-      <p className="text-[10px] uppercase tracking-wider text-white/35">{title}</p>
-      <div className="mt-1 flex items-baseline gap-2">
-        <p className="dev-mono text-2xl font-semibold text-white">
+    <div className="dev-card px-4 py-2.5" title={hintTitle}>
+      <p className="truncate text-[10px] uppercase tracking-wider text-white/35">{title}</p>
+      <div className="mt-0.5 flex items-baseline gap-2">
+        <p className="dev-mono text-xl font-semibold text-white">
           {format ? format(kpi.value) : kpi.value.toLocaleString()}
         </p>
         {kpi.delta !== 0 && (
@@ -246,9 +246,13 @@ function KpiCard({
             {kpi.deltaPercent !== null ? "%" : ""}
           </span>
         )}
+        {kpi.sparkline.length > 1 && (
+          <span className="ml-auto block w-16 shrink-0 self-center">
+            <Sparkline values={kpi.sparkline} />
+          </span>
+        )}
       </div>
-      {hint && <p className="text-[10px] text-white/30">{hint}</p>}
-      {kpi.sparkline.length > 1 && <Sparkline values={kpi.sparkline} />}
+      {hint && <p className="truncate text-[10px] text-white/30">{hint}</p>}
     </div>
   )
 }
@@ -262,7 +266,7 @@ function Sparkline({ values }: { values: number[] }) {
     .map((v, i) => `${(i / (values.length - 1)) * 100},${28 - ((v - min) / span) * 26}`)
     .join(" ")
   return (
-    <svg viewBox="0 0 100 28" preserveAspectRatio="none" className="mt-2 h-7 w-full">
+    <svg viewBox="0 0 100 28" preserveAspectRatio="none" className="h-6 w-full">
       <polyline points={points} fill="none" stroke="#FFDA78" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
     </svg>
   )
@@ -324,7 +328,7 @@ function GrowthChart({ data }: { data: DevDashboard }) {
         </p>
       ) : (
         <>
-          <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="h-40 w-full">
+          <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="h-32 w-full">
             {series.map((s) => (
               <polyline
                 key={s.key}
@@ -357,7 +361,7 @@ function GrowthChart({ data }: { data: DevDashboard }) {
 
 function HealthCard({ health }: { health: DevDashboard["health"] }) {
   return (
-    <div className="dev-card space-y-3 p-4">
+    <div className="dev-card lvl-inner-scroll shrink-0 space-y-3 p-4 lg:shrink">
       <h2 className="dev-title text-sm font-semibold text-white">Стан системи</h2>
 
       <Row label="Процесор бота" value={`${health.process.cpuPercent}%`} />
@@ -445,7 +449,7 @@ function EventFeed({
   onToggleKind: (kind: string) => void
 }) {
   return (
-    <div className="dev-card flex flex-col p-4">
+    <div className="dev-card flex min-h-0 flex-col p-4">
       <div className="mb-3 flex items-center gap-2">
         <h2 className="dev-title text-sm font-semibold text-white">Стрічка подій</h2>
         <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" title="наживо" />
@@ -472,7 +476,7 @@ function EventFeed({
       {events.length === 0 ? (
         <p className="py-6 text-center text-xs text-white/35">Подій ще немає.</p>
       ) : (
-        <div className="max-h-[420px] space-y-2 overflow-y-auto pr-1">
+        <div className="lvl-inner-scroll space-y-2 pr-1">
           {events.map((e) => {
             const meta = EVENT_META[e.kind] ?? EVENT_META.error
             const Icon = meta.icon
@@ -496,9 +500,9 @@ function EventFeed({
 
 function TopServers({ rows }: { rows: DevDashboard["topServers"] }) {
   return (
-    <div className="dev-card p-4">
+    <div className="dev-card flex min-h-0 flex-[2_1_0] flex-col p-4">
       <h2 className="dev-title mb-3 text-sm font-semibold text-white">Найбільші сервери</h2>
-      <div className="max-h-[240px] space-y-1.5 overflow-y-auto pr-1">
+      <div className="lvl-inner-scroll space-y-1.5 pr-1">
         {rows.map((s) => (
           <div key={s.guildId} className="flex items-center gap-2 text-xs">
             {s.iconUrl ? (
@@ -525,7 +529,7 @@ function TopServers({ rows }: { rows: DevDashboard["topServers"] }) {
 
 function ErrorGroups({ rows }: { rows: DevDashboard["errors"] }) {
   return (
-    <div className="dev-card p-4">
+    <div className="dev-card flex min-h-0 flex-[1_1_0] flex-col p-4">
       <h2 className="dev-title mb-3 flex items-center gap-2 text-sm font-semibold text-white">
         <ServerCrash className="h-4 w-4 text-red-400" />
         Помилки
@@ -533,7 +537,7 @@ function ErrorGroups({ rows }: { rows: DevDashboard["errors"] }) {
       {rows.length === 0 ? (
         <p className="py-4 text-center text-xs text-white/35">За цей період помилок немає.</p>
       ) : (
-        <div className="space-y-1.5">
+        <div className="lvl-inner-scroll space-y-1.5 pr-1">
           {rows.map((g) => (
             <div key={`${g.type}-${g.module}`} className="flex items-center gap-2 text-xs">
               <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-red-400" />
@@ -542,7 +546,7 @@ function ErrorGroups({ rows }: { rows: DevDashboard["errors"] }) {
                   {g.type} <span className="dev-mono text-white/40">· {g.module}</span>
                 </p>
                 <p className="text-[10px] text-white/30">
-                  {g.guilds} server(s) · last {timeAgo(g.last)}
+                  {g.guilds} серв. · востаннє {timeAgo(g.last)}
                 </p>
               </div>
               <span className="dev-mono shrink-0 text-white/70">×{g.count}</span>
@@ -657,18 +661,18 @@ function LevelCard({ servers, premium }: { servers: number; premium: number }) {
   return (
     <section
       aria-label="Рівень бізнесу"
-      className="flex flex-wrap items-center gap-6 rounded-3xl border-2 border-[#FFDA78]/55 bg-gradient-to-br from-[#FFDA78]/15 to-white/[0.03] px-6 py-5"
+      className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-3xl border-2 border-[#FFDA78]/55 bg-gradient-to-br from-[#FFDA78]/15 to-white/[0.03] px-5 py-3"
     >
-      <div className="relative h-[88px] w-[88px] shrink-0">
+      <div className="relative h-[68px] w-[68px] shrink-0">
         <img src="/brand/star-up.svg" alt="" className="h-full w-full object-contain" />
         <span className="lvl-display absolute -left-2 -top-1 -rotate-12 rounded-full border-2 border-[#241F45] bg-[#FFDA78] px-2.5 text-sm font-bold text-[#241F45]">
           LvL {level}
         </span>
       </div>
 
-      <div className="flex min-w-0 flex-[3_1_360px] flex-col gap-2.5">
+      <div className="flex min-w-0 flex-[3_1_360px] flex-col gap-1.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-2xl font-bold leading-tight text-[#FFF6E6]">
+          <h2 className="text-xl font-bold leading-tight text-[#FFF6E6]">
             Рівень {level}{" "}
             <span className="text-[#FFDA78]">
               · {servers.toLocaleString("uk-UA")}
@@ -685,7 +689,7 @@ function LevelCard({ servers, premium }: { servers: number; premium: number }) {
         <div className="lvl-xp" role="img" aria-label={`Прогрес до наступного рівня: ${pct}%`}>
           <span style={{ width: `${pct}%` }} />
         </div>
-        <div className="flex justify-between gap-1.5 text-xs text-[#E6DEFF]">
+        <div className="flex justify-between gap-1.5 text-[11px] leading-tight text-[#E6DEFF]">
           {shown.map((s) => {
             const done = servers >= s
             const isNext = s === next
@@ -701,7 +705,7 @@ function LevelCard({ servers, premium }: { servers: number; premium: number }) {
                 <img
                   src="/brand/star-plain.svg"
                   alt=""
-                  className="h-5 w-5"
+                  className="h-4 w-4"
                   style={{ opacity: done ? 1 : isNext ? 0.55 : 0.25 }}
                 />
                 {s.toLocaleString("uk-UA")}

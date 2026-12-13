@@ -398,7 +398,7 @@ export function ServerTemplateEditorPage() {
     <div className="min-h-screen bg-[hsl(var(--background))]">
       <AdminHeader eyebrow="Шаблони серверів" title={template.name} />
 
-      <main className="container mx-auto px-4 py-6 max-w-4xl space-y-8">
+      <main className="lvl-fit container mx-auto px-4 py-6 max-w-4xl space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             {template.description ? (
@@ -429,7 +429,7 @@ export function ServerTemplateEditorPage() {
           ))}
         </div>
 
-        <div hidden={tab !== "basic"} className="space-y-8">
+        <div hidden={tab !== "basic"} className="lvl-fill space-y-8">
         {/* Discord template block (primary deployment scenario) */}
         <Card>
           <CardHeader>
@@ -662,7 +662,7 @@ export function ServerTemplateEditorPage() {
 
         </div>
 
-        <div hidden={tab !== "structure"} className="space-y-8">
+        <div hidden={tab !== "structure"} className="lvl-fill space-y-8">
         <SectionRoles
           templateId={id}
           roles={template.roles}
@@ -693,7 +693,7 @@ export function ServerTemplateEditorPage() {
 
         </div>
 
-        <div hidden={tab !== "messages"} className="space-y-8">
+        <div hidden={tab !== "messages"} className="lvl-fill space-y-8">
         <SectionMessages
           templateId={id}
           channels={template.channels}
@@ -719,7 +719,7 @@ export function ServerTemplateEditorPage() {
         />
         </div>
 
-        <div hidden={tab !== "modules"} className="space-y-8">
+        <div hidden={tab !== "modules"} className="lvl-fill space-y-8">
         <SectionEmojisStickers
           templateId={id}
           emojis={template.emojis ?? []}

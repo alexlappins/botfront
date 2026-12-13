@@ -59,7 +59,7 @@ export function DevServersPage() {
   }, [load])
 
   return (
-    <div className="space-y-4">
+    <div className="lvl-fit space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <div>
           <h1 className="dev-title text-lg font-semibold text-white">Сервери</h1>
@@ -132,7 +132,7 @@ export function DevServersPage() {
       {!rows ? (
         <Loader2 className="h-5 w-5 animate-spin text-white/40" />
       ) : (
-        <div className="dev-card overflow-x-auto">
+        <div className="dev-card lvl-fill overflow-x-auto">
           <table className="w-full min-w-[860px] text-sm">
             <thead>
               <tr className="border-b border-white/5 text-left text-[10px] uppercase tracking-wider text-white/35">

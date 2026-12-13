@@ -23,7 +23,7 @@ export function DevAuditPage() {
   }, [load])
 
   return (
-    <div className="space-y-4">
+    <div className="lvl-fit space-y-4">
       <div>
         <h1 className="dev-title text-lg font-semibold text-white">Журнал дій</h1>
         <p className="mt-0.5 text-xs text-white/45">
@@ -48,7 +48,7 @@ export function DevAuditPage() {
       ) : rows.length === 0 ? (
         <p className="text-sm text-white/40">Записів ще немає.</p>
       ) : (
-        <div className="dev-card divide-y divide-white/5">
+        <div className="dev-card lvl-fill divide-y divide-white/5">
           {rows.map((r) => (
             <div key={r.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3 text-sm">
               <span className="dev-mono text-[#FFDA78]">{r.action}</span>

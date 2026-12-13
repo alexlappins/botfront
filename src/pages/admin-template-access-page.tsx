@@ -88,7 +88,7 @@ export function AdminTemplateAccessPage() {
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
       <AdminHeader eyebrow="Каталог" title="Доступи до шаблонів" />
-      <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
+      <main className="lvl-fit mx-auto max-w-6xl space-y-5 px-4 py-6">
         <p className="max-w-3xl text-sm text-[#E6DEFF]">
           Покупці отримують доступ автоматично. Тут ручна видача: подарунки, партнери, тести.
         </p>
@@ -133,7 +133,7 @@ export function AdminTemplateAccessPage() {
           {success && <p className="basis-full text-sm text-[#8DDAC5]">{success}</p>}
         </section>
 
-        <section className="lvl-panel">
+        <section className="lvl-panel lvl-fill">
           <div className="flex flex-wrap items-center justify-between gap-3 px-3 pb-1 pt-3">
             <h2 className="text-xl font-bold">Видані доступи {grants ? `· ${grants.length}` : ""}</h2>
             <Input

@@ -393,6 +393,61 @@ body.lvl-admin input[type="range"] {
 .lvl-stat-value { font-family: var(--lvl-font-display); font-weight: 700; font-size: 28px; line-height: 1.15; }
 .lvl-stat-hint { font-size: 12.5px; color: var(--lvl-text-soft); }
 
+/* ── Fit-to-screen: the page itself never scrolls on a desktop viewport; ──
+   the main block of each screen (.lvl-fill / .lvl-fill-row) scrolls inside. */
+.lvl-inner-scroll { max-height: 420px; overflow-y: auto; }
+@media (min-width: 1100px) and (min-height: 600px) {
+  .lvl-admin-shell { height: 100vh; min-height: 0; overflow: hidden; }
+  .lvl-admin-content {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  /* classic pages: <div min-h-screen><header/><main/></div> */
+  .lvl-admin-content > [class*="min-h-screen"] {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .lvl-admin-content > [class*="min-h-screen"] > main,
+  main.lvl-admin-content > * {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+  }
+  .lvl-admin-pagehead { width: 100%; padding-top: 20px; flex-shrink: 0; }
+  .lvl-admin-pagehead h1 { font-size: clamp(24px, 2.4vw, 32px); }
+
+  .lvl-fit { display: flex; flex-direction: column; }
+  .lvl-fit > * { flex-shrink: 0; }
+  .lvl-fit > .lvl-fill,
+  .lvl-fit > .lvl-fill-row {
+    flex: 1 1 0;
+    min-height: 200px;
+  }
+  .lvl-fill { overflow: auto; }
+  .lvl-fill-row { flex-wrap: nowrap; align-items: stretch; overflow: hidden; }
+  .lvl-fill-row > * { min-height: 0; max-height: 100%; overflow: auto; }
+  .lvl-fill-row > .lvl-sidepanel { position: static; }
+  .lvl-fit .lvl-inner-scroll { max-height: none; flex: 1 1 0; min-height: 0; }
+
+  /* table headers stay visible while the block scrolls */
+  .lvl-fill thead th,
+  .lvl-fill-row thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #2a2368;
+  }
+}
+body.lvl-admin * { scrollbar-width: thin; scrollbar-color: rgba(255, 218, 120, 0.35) transparent; }
+body.lvl-admin ::-webkit-scrollbar { width: 8px; height: 8px; }
+body.lvl-admin ::-webkit-scrollbar-thumb { background: rgba(255, 218, 120, 0.3); border-radius: 8px; }
+body.lvl-admin ::-webkit-scrollbar-track { background: transparent; }
+
 @media (max-width: 900px) {
   .lvl-admin-shell { flex-direction: column; }
   .lvl-admin-topbar {

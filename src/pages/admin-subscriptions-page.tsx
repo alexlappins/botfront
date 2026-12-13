@@ -81,7 +81,7 @@ export function AdminSubscriptionsPage() {
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
       <AdminHeader eyebrow="Клієнти" title="Підписки Premium" />
-      <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
+      <main className="lvl-fit mx-auto max-w-6xl space-y-5 px-4 py-6">
         <div className="lvl-stats">
           <Stat label="Активні" value={subsLoading ? "…" : active.length} gold />
           <Stat label="Оплачені через Stripe" value={subsLoading ? "…" : viaStripe} />
@@ -136,7 +136,7 @@ export function AdminSubscriptionsPage() {
         {tab === "history" ? (
           <HistoryTab onApiError={onApiError} />
         ) : (
-          <div className="flex flex-wrap items-start gap-5">
+          <div className="lvl-fill-row flex flex-wrap items-start gap-5">
             <div className="lvl-panel min-w-0 flex-[3_1_520px] overflow-x-auto">
               {subsLoading ? (
                 <div className="flex justify-center py-8">
@@ -559,7 +559,7 @@ function HistoryTab({ onApiError }: { onApiError: (e: unknown) => string }) {
     )
 
   return (
-    <div className="lvl-panel overflow-x-auto">
+    <div className="lvl-panel lvl-fill overflow-x-auto">
       {rows.length === 0 ? (
         <p className="px-4 py-8 text-center text-sm text-[hsl(var(--muted-foreground))]">Операцій ще не було.</p>
       ) : (

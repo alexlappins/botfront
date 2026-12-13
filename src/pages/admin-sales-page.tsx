@@ -44,7 +44,7 @@ export function AdminSalesPage() {
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
       <AdminHeader eyebrow="Дані" title="Продажі" />
-      <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
+      <main className="lvl-fit mx-auto max-w-6xl space-y-5 px-4 py-6">
         <div className="lvl-tabs" role="group" aria-label="Період">
           {RANGES.map((r) => (
             <button
@@ -93,7 +93,7 @@ export function AdminSalesPage() {
               />
             </div>
 
-            <div className="flex flex-wrap items-start gap-5">
+            <div className="lvl-fill-row flex flex-wrap items-start gap-5">
               {data.shop.byProduct.length > 0 && (
                 <section className="lvl-panel min-w-0 flex-[1_1_340px] !p-5">
                   <h2 className="text-xl font-bold">За товарами</h2>

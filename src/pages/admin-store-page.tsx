@@ -265,7 +265,7 @@ export function AdminStorePage() {
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
       <AdminHeader eyebrow="Каталог" title="Магазин" />
-      <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
+      <main className="lvl-fit mx-auto max-w-6xl space-y-5 px-4 py-6">
         <div className="lvl-stats">
           <Stat label="Товарів" value={storeRows.length} hint={`${published} опубліковано`} />
           <Stat label="Продажів усього" value={totalSales} />
@@ -316,7 +316,7 @@ export function AdminStorePage() {
         </div>
 
         {tab === "orders" && (
-          <div className="lvl-panel overflow-x-auto">
+          <div className="lvl-panel lvl-fill overflow-x-auto">
             {ordersError && <p className="px-4 pt-3 text-sm text-[hsl(var(--destructive))]">{ordersError}</p>}
             {!orders ? (
               <div className="flex justify-center py-8">
@@ -381,7 +381,7 @@ export function AdminStorePage() {
         )}
 
         {tab === "products" && (
-          <div className="flex flex-wrap items-start gap-5">
+          <div className="lvl-fill-row flex flex-wrap items-start gap-5">
             <div className="lvl-panel min-w-0 flex-[3_1_520px] overflow-x-auto">
               {loading ? (
                 <div className="flex justify-center py-8">

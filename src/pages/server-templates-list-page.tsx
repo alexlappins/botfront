@@ -180,7 +180,7 @@ export function ServerTemplatesListPage() {
     <div className="min-h-screen bg-[hsl(var(--background))]">
       <AdminHeader eyebrow="Каталог" title="Шаблони серверів" />
 
-      <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
+      <main className="lvl-fit mx-auto max-w-6xl space-y-5 px-4 py-6">
         {error && (
           <div className="rounded-lg bg-[hsl(var(--destructive)/0.2)] p-4 text-[hsl(var(--destructive))]">{error}</div>
         )}
@@ -226,7 +226,7 @@ export function ServerTemplatesListPage() {
         ) : shown.length === 0 ? (
           <p className="py-8 text-center text-sm text-[hsl(var(--muted-foreground))]">Нічого не знайдено.</p>
         ) : (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="lvl-fill grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((t) => {
               const product = productOf(t.id)
               const mine = grants.filter((g) => g.templateId === t.id)
