@@ -3661,6 +3661,17 @@ export async function devTemplateReorder(
   return res.json()
 }
 
+/** Create a new template from an exported JSON file. Existing templates are never changed. */
+export async function devTemplateImport(data: unknown): Promise<{ id: string; name: string }> {
+  const res = await fetch(`${API_BASE}/dev/templates/import`, {
+    ...fetchOptions,
+    method: "POST",
+    body: JSON.stringify(data),
+  })
+  if (!res.ok) await throwApiError(res, "Import failed")
+  return res.json()
+}
+
 export async function devDeployTargets(): Promise<
   { guildId: string; name: string; iconUrl: string | null; members: number }[]
 > {

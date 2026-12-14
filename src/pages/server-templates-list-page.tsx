@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -17,6 +17,7 @@ import {
   adminAccessGrants,
   adminListStoreTemplates,
   createServerTemplate,
+  devTemplateImport,
   deleteServerTemplate,
   getServerTemplates,
   type AdminAccessGrant,
@@ -25,7 +26,7 @@ import {
 } from "@/lib/api"
 import { formatCents } from "@/lib/price"
 import { cn } from "@/lib/utils"
-import { KeyRound, Pencil, Plus, Rocket, Trash2 } from "lucide-react"
+import { FileUp, KeyRound, Pencil, Plus, Rocket, Trash2 } from "lucide-react"
 
 /** Cover gradients for templates without an icon; picked by name so they stay stable. */
 const COVERS = [
@@ -86,6 +87,30 @@ export function ServerTemplatesListPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [createOpen, setCreateOpen] = useState(false)
+  const importInput = useRef<HTMLInputElement>(null)
+  const [importing, setImporting] = useState(false)
+  const [importError, setImportError] = useState<string | null>(null)
+
+  async function importFile(file: File | undefined) {
+    if (!file) return
+    setImportError(null)
+    setImporting(true)
+    try {
+      let data: unknown
+      try {
+        data = JSON.parse(await file.text())
+      } catch {
+        throw new Error("Це не файл шаблону: не вдалося прочитати JSON.")
+      }
+      const created = await devTemplateImport(data)
+      navigate(`/server-templates/${created.id}`)
+    } catch (e) {
+      setImportError(e instanceof Error ? e.message : "Імпорт не вдався")
+    } finally {
+      setImporting(false)
+      if (importInput.current) importInput.current.value = ""
+    }
+  }
   const [createName, setCreateName] = useState("")
   const [createDescription, setCreateDescription] = useState("")
   const [creating, setCreating] = useState(false)
@@ -181,6 +206,7 @@ export function ServerTemplatesListPage() {
       <AdminHeader eyebrow="Каталог" title="Шаблони серверів" />
 
       <main className="lvl-fit mx-auto max-w-6xl space-y-5 px-4 py-6">
+        {importError && <p className="text-sm text-[hsl(var(--destructive))]">{importError}</p>}
         {error && (
           <div className="rounded-lg bg-[hsl(var(--destructive)/0.2)] p-4 text-[hsl(var(--destructive))]">{error}</div>
         )}
@@ -207,6 +233,23 @@ export function ServerTemplatesListPage() {
               aria-label="Знайти шаблон"
               className="max-w-xs"
             />
+            <input
+              ref={importInput}
+              id="template-import-file"
+              type="file"
+              accept="application/json,.json"
+              className="sr-only"
+              onChange={(e) => void importFile(e.target.files?.[0])}
+            />
+            <Button
+              variant="outline"
+              disabled={importing}
+              onClick={() => importInput.current?.click()}
+              title="Створити новий шаблон із файлу .json"
+            >
+              <FileUp className="h-4 w-4" />
+              {importing ? "Імпортую…" : "Імпорт із файлу"}
+            </Button>
             <Button onClick={() => setCreateOpen(true)}>
               <Plus className="h-4 w-4" />
               Новий шаблон
