@@ -516,7 +516,9 @@ function signed(n: number): string {
 
 function HealthCard({ health }: { health: DevDashboard["health"] }) {
   const p = health.process
-  const heapPct = p.heapTotalMb ? Math.round((p.heapUsedMb / p.heapTotalMb) * 100) : 0
+  // Node grows its heap on demand, so heap used/total is always near 100%.
+  // Show resident memory against 1 GB instead (half of the droplet's RAM).
+  const memPct = Math.round((p.rssMb / 1024) * 100)
   const online = health.status === "online"
   return (
     <div className="dev-card shrink-0 space-y-2.5 p-4">
@@ -537,7 +539,7 @@ function HealthCard({ health }: { health: DevDashboard["health"] }) {
       </div>
 
       <div className="grid gap-x-5 gap-y-2 sm:grid-cols-2">
-        <Meter label="Памʼять бота" value={`${p.rssMb} МБ`} percent={heapPct} title={`heap ${p.heapUsedMb} з ${p.heapTotalMb} МБ`} />
+        <Meter label="Памʼять бота" value={`${p.rssMb} МБ`} percent={memPct} title={`${p.rssMb} МБ з орієнтиру 1 ГБ · heap ${p.heapUsedMb} з ${p.heapTotalMb} МБ`} />
         <Meter label="Процесор" value={`${p.cpuPercent}%`} percent={p.cpuPercent} />
       </div>
 
