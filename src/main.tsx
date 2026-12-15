@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './brand-fonts'
 import './index.css'
 import './admin-brand.css'
+import './customer-brand.css'
 // i18n init runs on import — must be imported before any component that uses
 // useTranslation(), otherwise the first render misses the locale.
 import './i18n'

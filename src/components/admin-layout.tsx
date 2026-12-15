@@ -1,9 +1,10 @@
-import { useState, type ReactNode } from "react"
-import { Link, NavLink, Outlet } from "react-router-dom"
+import { useEffect, useState, type ReactNode } from "react"
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import {
   Bot,
   ChevronDown,
+  Crown,
   HandHeart,
   Target,
   Loader2,
@@ -17,6 +18,7 @@ import {
   Server,
   Smile,
   Sparkles,
+  Store,
   TrendingUp,
   Twitch,
   X,
@@ -27,6 +29,7 @@ import { PremiumProvider, usePremium } from "@/contexts/premium-context"
 import { PremiumBadge, PremiumModalProvider } from "@/components/premium"
 import { useAuth } from "@/contexts/auth-context"
 import { LanguageSwitcher } from "@/components/language-switcher"
+import { useAdminBrand } from "@/lib/use-admin-brand"
 import { cn } from "@/lib/utils"
 
 type NavItem = {
@@ -36,21 +39,41 @@ type NavItem = {
   labelKey: string
   icon: typeof ShoppingBag
   end?: boolean
+  /** Premium-only module: shows a crown while the active server is on Free. */
+  premium?: boolean
 }
 
-const NAV: NavItem[] = [
-  { to: "/dashboard", labelKey: "nav.dashboard", icon: LayoutDashboard },
-  // The shop shipped (TZ-1) — purchases live in the sidebar again (§5).
+/** Sidebar groups: dashboard first, modules by purpose, the shop last. */
+const NAV_GROUPS: { labelKey: string | null; items: NavItem[] }[] = [
+  { labelKey: null, items: [{ to: "/dashboard", labelKey: "nav.dashboard", icon: LayoutDashboard }] },
+  {
+    labelKey: "nav.groupCommunity",
+    items: [
+      { to: "/welcome", labelKey: "nav.welcome", icon: HandHeart },
+      { to: "/reaction-roles", labelKey: "nav.reactionRoles", icon: Smile },
+      { to: "/server-messages", labelKey: "nav.serverMessages", icon: MessageSquareText },
+    ],
+  },
+  {
+    labelKey: "nav.groupActivity",
+    items: [
+      { to: "/leveling", labelKey: "nav.leveling", icon: TrendingUp },
+      { to: "/goals", labelKey: "nav.goals", icon: Target, premium: true },
+    ],
+  },
+  { labelKey: "nav.groupStream", items: [{ to: "/twitch", labelKey: "nav.twitch", icon: Twitch }] },
+  {
+    labelKey: "nav.groupGuard",
+    items: [
+      { to: "/security", labelKey: "nav.security", icon: ShieldCheck },
+      { to: "/server-logs", labelKey: "nav.serverLogs", icon: ScrollText },
+    ],
+  },
+  { labelKey: "nav.groupBot", items: [{ to: "/personalization", labelKey: "nav.personalization", icon: Bot, premium: true }] },
+]
+const NAV_SHOP: NavItem[] = [
+  { to: "/store", labelKey: "nav.store", icon: Store },
   { to: "/my-purchases", labelKey: "nav.purchases", icon: ShoppingBag },
-  { to: "/server-messages", labelKey: "nav.serverMessages", icon: MessageSquareText },
-  { to: "/welcome", labelKey: "nav.welcome", icon: HandHeart },
-  { to: "/leveling", labelKey: "nav.leveling", icon: TrendingUp },
-  { to: "/goals", labelKey: "nav.goals", icon: Target },
-  { to: "/twitch", labelKey: "nav.twitch", icon: Twitch },
-  { to: "/reaction-roles", labelKey: "nav.reactionRoles", icon: Smile },
-  { to: "/server-logs", labelKey: "nav.serverLogs", icon: ScrollText },
-  { to: "/security", labelKey: "nav.security", icon: ShieldCheck },
-  { to: "/personalization", labelKey: "nav.personalization", icon: Bot },
 ]
 
 export function AdminLayout({ children }: { children?: ReactNode }) {
@@ -67,88 +90,74 @@ export function AdminLayout({ children }: { children?: ReactNode }) {
 
 function AdminLayoutInner({ children }: { children?: ReactNode }) {
   // Layout strategy:
-  // - Wrapper is `h-screen overflow-hidden flex` so the page never scrolls as a whole.
-  // - Desktop (lg+): sidebar is a static 260px column, exactly as before.
-  // - Mobile: sidebar becomes an off-canvas drawer toggled from the TopBar
+  // - `.lc-shell` is a full-height column that never scrolls as a whole:
+  //   brand header on top, then the sidebar block and the page side by side.
+  // - Desktop (lg+): the sidebar is its own rounded block, 258px wide.
+  // - Mobile: the sidebar becomes an off-canvas drawer toggled from the header
   //   burger; a backdrop closes it, as does tapping any nav link.
-  // - Right column has its own scroll inside `<main>`.
+  // - The page scrolls inside `<main>`; every page except the dashboard sits
+  //   in a block of its own (`.lc-stage`).
   const [navOpen, setNavOpen] = useState(false)
+  const { pathname } = useLocation()
+  useAdminBrand()
+  useEffect(() => {
+    document.body.classList.add("lvl-cust")
+    return () => document.body.classList.remove("lvl-cust")
+  }, [])
   return (
-    <div className="h-screen overflow-hidden bg-[#0b0b14] text-[#e7e7f0] flex">
-      {navOpen && (
-        <button
-          type="button"
-          aria-label="Close menu"
-          onClick={() => setNavOpen(false)}
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
-        />
-      )}
-      <Sidebar open={navOpen} onClose={() => setNavOpen(false)} />
-      <div className="flex-1 flex flex-col min-w-0 h-screen">
-        <TopBar onMenu={() => setNavOpen(true)} />
-        <main className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 lg:px-8 lg:py-6">
-          {children ?? <Outlet />}
-        </main>
+    <div className="lc-shell">
+      <TopBar onMenu={() => setNavOpen(true)} />
+      <div className="lc-body">
+        {navOpen && <button type="button" aria-label="Close menu" onClick={() => setNavOpen(false)} className="lc-scrim" />}
+        <Sidebar open={navOpen} onClose={() => setNavOpen(false)} />
+        <main className={cn("lc-main", pathname !== "/dashboard" && "lc-stage")}>{children ?? <Outlet />}</main>
       </div>
     </div>
   )
 }
 
 function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
-  // Full-height column. Top: server selector (sticky-feel because column is fixed height).
-  // Middle: scrollable nav. Bottom: pinned premium block via mt-auto wrapper.
+  // Server selector on top, grouped modules in the middle (the block scrolls
+  // if the window is short), shop links and the premium block at the bottom.
   const { t } = useTranslation()
-  return (
-    <aside
-      className={cn(
-        "w-[260px] shrink-0 border-r border-white/5 bg-[#0e0e18] flex flex-col h-screen",
-        // Mobile: fixed drawer sliding in from the left; desktop: back to static.
-        "fixed inset-y-0 left-0 z-50 transition-transform duration-200 lg:static lg:translate-x-0 lg:z-auto",
-        open ? "translate-x-0" : "-translate-x-full",
+  const { premium } = usePremium()
+  const link = (item: NavItem) => (
+    <NavLink key={item.to} to={item.to} end={item.end} onClick={onClose} className={({ isActive }) => cn("lc-link", isActive && "on")}>
+      <item.icon />
+      <span>{t(item.labelKey)}</span>
+      {item.premium && !premium && (
+        <span className="lc-crown" title={t("premium.badgePremium")} aria-label={t("premium.badgePremium")}>
+          <Crown />
+        </span>
       )}
-    >
-      <div className="px-5 pt-6 pb-3 shrink-0">
-        <div className="flex items-center justify-between">
-          <p className="text-[11px] font-semibold tracking-[0.18em] text-white/40 uppercase">
-            {t("nav.myServers")}
-          </p>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close menu"
-            className="grid h-8 w-8 place-items-center rounded-lg text-white/40 hover:bg-white/5 hover:text-white lg:hidden"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="mt-2">
-          <ServerSelector />
-        </div>
+    </NavLink>
+  )
+  return (
+    <aside className={cn("lc-side", open && "open")}>
+      <div className="flex items-center justify-between lg:hidden">
+        <p className="lc-eyebrow">{t("nav.myServers")}</p>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close menu"
+          className="grid h-8 w-8 place-items-center rounded-lg text-white/60 hover:bg-white/10 hover:text-white"
+        >
+          <X className="h-4 w-4" />
+        </button>
       </div>
-
-      <nav className="flex-1 px-3 py-3 space-y-1 overflow-y-auto min-h-0">
-        {NAV.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            end={item.end}
-            onClick={onClose}
-            className={({ isActive }) =>
-              cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
-                isActive
-                  ? "bg-gradient-to-r from-violet-600/30 to-purple-600/10 text-white border border-violet-500/40"
-                  : "text-white/65 hover:bg-white/5 hover:text-white",
-              )
-            }
-          >
-            <item.icon className="h-5 w-5" />
-            <span>{t(item.labelKey)}</span>
-          </NavLink>
+      <ServerSelector />
+      <nav className="flex flex-col gap-2">
+        {NAV_GROUPS.map((g, i) => (
+          <div key={i} className="lc-group">
+            {g.labelKey && <p className="lc-eyebrow">{t(g.labelKey)}</p>}
+            {g.items.map(link)}
+          </div>
         ))}
+        <div className="lc-group lc-div">
+          <p className="lc-eyebrow">{t("nav.groupShop")}</p>
+          {NAV_SHOP.map(link)}
+        </div>
       </nav>
-
-      {/* Language selector moved to the TopBar (TZ §10). */}
       <SidebarPremiumBlock />
     </aside>
   )
@@ -159,28 +168,12 @@ function SidebarPremiumBlock() {
   const { t } = useTranslation()
   const { premium } = usePremium()
   return (
-    <div className="px-5 py-4 border-t border-white/5 shrink-0">
-      {premium ? (
-        <Link
-          to="/pricing"
-          className="block w-full text-center rounded-xl border border-amber-400/30 bg-amber-400/[0.06] py-2 text-sm text-amber-300 hover:bg-amber-400/10"
-        >
-          <span className="inline-flex items-center gap-2">
-            <Sparkles className="h-4 w-4" />
-            {t("premium.badgePremium")}
-          </span>
-        </Link>
-      ) : (
-        <Link
-          to="/pricing"
-          className="block w-full text-center rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 py-2 text-sm font-medium text-white hover:from-violet-500 hover:to-purple-500"
-        >
-          <span className="inline-flex items-center gap-2">
-            <Sparkles className="h-4 w-4" />
-            {t("premium.sidebarCta")}
-          </span>
-        </Link>
-      )}
+    <div className="lc-upsell">
+      <p>Level UP Premium</p>
+      <Link to="/pricing" className="lc-btn">
+        <Sparkles />
+        {premium ? t("premium.badgePremium") : t("premium.sidebarCta")}
+      </Link>
     </div>
   )
 }
@@ -311,41 +304,36 @@ function ServerSelector() {
 
 function TopBar({ onMenu }: { onMenu: () => void }) {
   const { user } = useAuth()
-  // Search input and notification bell are intentionally not rendered until
-  // they actually do something. Both are coming back as real working features
-  // (store search + news feed). Stub UI now would just confuse users.
+  const { t } = useTranslation()
+  const { premium } = usePremium()
+  // Header keeps only the brand, the plan, the language and the account —
+  // everything else lives in the sidebar.
   return (
-    <header className="flex items-center gap-2 sm:gap-4 px-3 sm:px-5 lg:px-8 h-14 lg:h-16 border-b border-white/5 bg-[#0b0b14]/60 backdrop-blur">
+    <header className="lc-hdr">
       {/* Mobile burger — opens the sidebar drawer. */}
-      <button
-        type="button"
-        onClick={onMenu}
-        aria-label="Open menu"
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-white/60 hover:bg-white/5 hover:text-white lg:hidden"
-      >
+      <button type="button" onClick={onMenu} aria-label="Open menu" className="lc-burger">
         <Menu className="h-5 w-5" />
       </button>
-
-      <div className="flex-1" />
-
-      {/* Language selector lives up here next to the user avatar (TZ §10). */}
+      <Link to="/dashboard" className="lc-logo">
+        <img src="/brand/star-up.svg" alt="" />
+        <span>
+          Level <b>UP</b>
+        </span>
+      </Link>
+      {/* Plan of the active server (TZ §1.3): status chip on Premium, upgrade button on Free. */}
+      {premium ? (
+        <PremiumBadge />
+      ) : (
+        <Link to="/pricing" className="lc-btn">
+          <Crown />
+          <span>{t("premium.badgePremium")}</span>
+        </Link>
+      )}
       <LanguageSwitcher />
-      {/* Premium status indicator for the active server (TZ §1.3). */}
-      <PremiumBadge />
-      <div className="flex items-center gap-2 sm:gap-3">
-        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 grid place-items-center text-sm font-semibold shrink-0">
-          {user?.username?.[0]?.toUpperCase() ?? "U"}
-        </div>
-        {/* Name + role hidden on phones — the avatar carries identity. */}
-        <div className="leading-tight hidden sm:block">
-          <p className="text-sm font-semibold text-white">{user?.username ?? "User"}</p>
-          {user?.role && <p className="text-[11px] text-white/40">{user.role}</p>}
-        </div>
-        <a
-          href={LOGOUT_URL}
-          title="Sign out"
-          className="sm:ml-2 grid place-items-center w-9 h-9 rounded-full hover:bg-white/5 text-white/50 hover:text-white shrink-0"
-        >
+      <div className="lc-user">
+        <span className="lc-ava">{user?.username?.[0]?.toUpperCase() ?? "U"}</span>
+        <span className="lc-name">{user?.username ?? "User"}</span>
+        <a href={LOGOUT_URL} title="Sign out" aria-label="Sign out" className="lc-out">
           <LogOut className="h-4 w-4" />
         </a>
       </div>

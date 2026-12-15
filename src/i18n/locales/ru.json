@@ -43,7 +43,13 @@
     "personalization": "Персонализация бота",
     "security": "Безопасность",
     "dashboard": "Дашборд",
-    "goals": "Цели"
+    "goals": "Цели",
+    "groupCommunity": "Сообщество",
+    "groupActivity": "Активность",
+    "groupStream": "Стрим",
+    "groupGuard": "Защита",
+    "groupBot": "Бот",
+    "groupShop": "Магазин"
   },
   "guildSelector": {
     "loading": "Загрузка серверов…",

@@ -43,7 +43,13 @@
     "personalization": "Personalización del bot",
     "security": "Seguridad",
     "dashboard": "Panel",
-    "goals": "Metas"
+    "goals": "Metas",
+    "groupCommunity": "Comunidad",
+    "groupActivity": "Actividad",
+    "groupStream": "Stream",
+    "groupGuard": "Protección",
+    "groupBot": "Bot",
+    "groupShop": "Tienda"
   },
   "guildSelector": {
     "loading": "Cargando servidores…",

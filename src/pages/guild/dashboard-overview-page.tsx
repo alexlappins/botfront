@@ -366,8 +366,6 @@ function ServerHero({
 function MilestoneStrip({ data }: { data: GuildOverview }) {
   const { t } = useTranslation()
   const m = data.milestone
-  const reached = m.submilestones.filter((v) => v <= m.members).length
-  const activeIdx = m.submilestones.findIndex((v) => v > m.members)
 
   return (
     <Panel className="shrink-0">
@@ -403,39 +401,7 @@ function MilestoneStrip({ data }: { data: GuildOverview }) {
         </div>
       </div>
 
-      <div className="ov-scroll-x overflow-x-auto pb-1">
-        <div className="grid min-w-[520px] grid-cols-11 gap-1">
-          {m.submilestones.map((v, i) => {
-            const done = v <= m.members
-            const isActive = i === activeIdx
-            const isFinal = i === 10
-            return (
-              <div key={i} className="flex flex-col items-center gap-1">
-                <span
-                  className={cn(
-                    "grid place-items-center rounded-full",
-                    isActive ? "ov-pulse h-7 w-7 border-2 border-violet-400" : "h-6 w-6",
-                    done && !isActive ? "bg-violet-500" : "",
-                    !done && !isActive && !isFinal ? "border border-white/10" : "",
-                    isFinal && !done ? "border-2 border-dashed border-amber-400/60" : "",
-                  )}
-                >
-                  {done && !isActive && <Check className="h-3.5 w-3.5 text-white" />}
-                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />}
-                  {isFinal && !done && !isActive && <Zap className="h-3 w-3 text-amber-400" />}
-                </span>
-                <span className="font-mono text-[9px] text-white/35">{fmtRank(v)}</span>
-              </div>
-            )
-          })}
-        </div>
-        <div className="mt-2 h-0.5 min-w-[520px] rounded-full bg-white/10">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-700"
-            style={{ width: `${(reached / 10) * 100}%` }}
-          />
-        </div>
-      </div>
+      <Constellation values={m.submilestones} members={m.members} />
 
       <div className="mt-3 flex flex-col gap-1 border-t border-white/5 pt-2 text-[11px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
         <span>
@@ -451,6 +417,68 @@ function MilestoneStrip({ data }: { data: GuildOverview }) {
         </span>
       </div>
     </Panel>
+  )
+}
+
+/**
+ * Growth milestones drawn as a constellation: reached ones are lit gold stars
+ * joined by a gold line, the next one pulses, the rest are dim outlines.
+ */
+function Constellation({ values, members }: { values: number[]; members: number }) {
+  const n = values.length
+  if (n < 2) return null
+  const W = 1000
+  const H = 132
+  const lit = values.filter((v) => v <= members).length
+  const pts = values.map((_, i) => {
+    const x = 26 + (i * (W - 52)) / (n - 1)
+    const y = 84 - (i / (n - 1)) * 44 + (i % 2 ? -13 : 13)
+    return [x, y] as const
+  })
+  const star = "M0,-10 L3,-3.4 L10,-2.4 L5,2.6 L6.2,9.6 L0,6.4 L-6.2,9.6 L-5,2.6 L-10,-2.4 L-3,-3.4Z"
+  return (
+    <div className="ov-scroll-x overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H}`} className="ov-const block h-auto w-full min-w-[520px]" role="img" aria-label={`${lit} / ${n}`}>
+        {pts.slice(0, -1).map(([x, y], i) => {
+          const on = i + 1 < lit
+          const [x2, y2] = pts[i + 1]
+          return (
+            <line
+              key={i}
+              x1={x}
+              y1={y}
+              x2={x2}
+              y2={y2}
+              stroke={on ? "#FFDA78" : "rgba(220,211,255,.35)"}
+              strokeWidth={on ? 2.5 : 1.5}
+              strokeLinecap="round"
+              strokeDasharray={on ? undefined : "3 6"}
+            />
+          )
+        })}
+        {pts.map(([x, y], i) => {
+          const on = i < lit
+          const next = i === lit
+          return (
+            <g key={i} transform={`translate(${x},${y})`}>
+              {next && <circle r="15" fill="none" stroke="#FFDA78" strokeWidth="1.5" className="ov-const-pulse" />}
+              <path
+                d={star}
+                transform={`scale(${on ? 1.15 : 0.8})`}
+                fill={on ? "#FFDA78" : "#2B2468"}
+                stroke={on ? "#241F45" : next ? "#FFDA78" : "rgba(220,211,255,.55)"}
+                strokeWidth={on ? 2.5 : 1.6}
+                strokeLinejoin="round"
+                className={on ? "ov-const-on" : undefined}
+              />
+              <text y={i % 2 ? -17 : 27} textAnchor="middle" fontSize="12" fontWeight="600" fill={on || next ? "#FFDA78" : "#B9AEE8"}>
+                {fmtRank(values[i])}
+              </text>
+            </g>
+          )
+        })}
+      </svg>
+    </div>
   )
 }
 
@@ -1082,18 +1110,24 @@ function OverviewStyles() {
     <style>{`
       .ov-hero {
         background:
-          radial-gradient(600px 200px at 10% 0%, rgba(124,131,247,.08), transparent 70%),
-          radial-gradient(500px 200px at 90% 100%, rgba(34,211,238,.07), transparent 70%),
-          rgba(255,255,255,.03);
+          linear-gradient(90deg, rgba(35,29,92,.94) 0%, rgba(35,29,92,.72) 55%, rgba(35,29,92,.42) 100%),
+          url('/brand/hero-bg-2880x1200.webp') center / cover,
+          #231D5C;
+        border: 2px solid #241F45 !important;
+        box-shadow: -5px 5px 0 #FFB58A, 5px 3px 0 #B4A6FF, 0 24px 50px rgba(8,5,30,.4);
       }
       .ov-logo {
-        background: linear-gradient(135deg, rgba(124,131,247,.9), rgba(34,211,238,.75));
-        box-shadow: inset 0 0 12px rgba(124,131,247,.6), 0 0 22px rgba(34,211,238,.28);
-        border: 2px solid rgba(255,255,255,.14);
+        background: linear-gradient(135deg, #7FD6B8, #5E54C4);
+        border: 3px solid #241F45;
+        box-shadow: -3px 3px 0 #FFB58A, 3px 2px 0 #B4A6FF;
       }
+      .ov-const-on { filter: drop-shadow(0 0 6px rgba(255,218,120,.9)); }
+      .ov-const-pulse { animation: ovConst 1.8s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+      @keyframes ovConst { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
       .ov-dot { box-shadow: 0 0 8px rgba(52,211,153,.9); }
       .ov-panel { transition: border-color .2s ease, box-shadow .2s ease; }
-      .ov-panel:hover { border-color: rgba(124,131,247,.28); box-shadow: 0 6px 22px rgba(124,131,247,.10); }
+      .ov-panel { border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.025)), #231D5C; box-shadow: 0 16px 34px rgba(8,5,30,.28); }
+      .ov-panel:hover { border-color: rgba(255,218,120,.4); }
       .ov-metric { transition: opacity .25s ease; }
       .ov-scroll-x { scrollbar-width: thin; }
       .ov-scroll-x::-webkit-scrollbar { height: 4px; }
@@ -1111,7 +1145,7 @@ function OverviewStyles() {
         .ov-panel button, .ov-panel a { min-height: 44px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .ov-pulse, .ov-fade, .animate-pulse { animation: none !important; }
+        .ov-pulse, .ov-fade, .animate-pulse, .ov-const-pulse { animation: none !important; }
         .ov-panel, .ov-metric { transition: none !important; }
       }
     `}</style>
