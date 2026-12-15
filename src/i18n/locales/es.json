@@ -42,7 +42,8 @@
     "myServers": "Mis servidores",
     "personalization": "Personalización del bot",
     "security": "Seguridad",
-    "dashboard": "Panel"
+    "dashboard": "Panel",
+    "goals": "Metas"
   },
   "guildSelector": {
     "loading": "Cargando servidores…",

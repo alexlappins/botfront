@@ -4125,3 +4125,104 @@ export async function fetchTicketPreview(
   if (!res.ok) await throwApiError(res, "Failed to render ticket preview")
   return res.blob()
 }
+
+// ─── Server goals (Premium) ──────────────────────────────
+
+export type GoalType = "members" | "boosts" | "messages" | "voice" | "xp" | "manual"
+
+export type GoalRow = {
+  id: string
+  type: GoalType
+  name: string
+  target: number
+  value: number
+  pct: number
+  countFrom: "now" | "zero"
+  deadlineAt: string | null
+  rewardMultiplier: number
+  rewardDays: number
+  rewardText: string
+  closerRoleId: string | null
+  channelId: string | null
+  announceMilestones: boolean
+  announceReached: boolean
+  boardEnabled: boolean
+  onTicket: boolean
+  afterReach: "repeat" | "finish"
+  manualValue: number
+  status: "active" | "reached"
+  createdAt: string
+  reachedAt: string | null
+  closedByName: string | null
+}
+
+export type GoalForm = {
+  type: GoalType
+  name: string
+  target: number
+  countFrom: "now" | "zero"
+  deadlineDays: number
+  rewardMultiplier: number
+  rewardDays: number
+  closerRoleId: string | null
+  channelId: string | null
+  announceMilestones: boolean
+  announceReached: boolean
+  boardEnabled: boolean
+  onTicket: boolean
+  afterReach: "repeat" | "finish"
+  manualValue: number
+}
+
+export type GoalsResponse = {
+  id?: string
+  premium: boolean
+  limit: number
+  current: { members: number; boosts: number; messages: number; voice: number; xp: number }
+  goals: GoalRow[]
+  history: GoalRow[]
+  xpBoost: { multiplier: number; until: string } | null
+}
+
+async function goalsCall(guildId: string, path: string, method: string, body?: unknown): Promise<Response> {
+  return fetch(`${API_BASE}/guilds/${guildId}/goals${path}`, {
+    ...fetchOptions,
+    method,
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  })
+}
+
+export async function getGoals(guildId: string): Promise<GoalsResponse> {
+  const res = await goalsCall(guildId, "", "GET")
+  if (!res.ok) await throwApiError(res, "Failed to load goals")
+  return res.json()
+}
+
+export async function createGoal(guildId: string, form: GoalForm): Promise<GoalsResponse> {
+  const res = await goalsCall(guildId, "", "POST", form)
+  if (!res.ok) await throwApiError(res, "Failed to create the goal")
+  return res.json()
+}
+
+export async function updateGoal(guildId: string, id: string, form: Partial<GoalForm>): Promise<GoalsResponse> {
+  const res = await goalsCall(guildId, `/${id}`, "PUT", form)
+  if (!res.ok) await throwApiError(res, "Failed to save the goal")
+  return res.json()
+}
+
+export async function deleteGoal(guildId: string, id: string): Promise<GoalsResponse> {
+  const res = await goalsCall(guildId, `/${id}`, "DELETE")
+  if (!res.ok) await throwApiError(res, "Failed to delete the goal")
+  return res.json()
+}
+
+export async function sendGoalTest(guildId: string, id: string): Promise<void> {
+  const res = await goalsCall(guildId, `/${id}/test`, "POST")
+  if (!res.ok) await throwApiError(res, "Failed to send the test card")
+}
+
+export async function fetchGoalPreview(guildId: string, form: GoalForm): Promise<Blob> {
+  const res = await goalsCall(guildId, "/preview", "PUT", form)
+  if (!res.ok) await throwApiError(res, "Failed to render the preview")
+  return res.blob()
+}

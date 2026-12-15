@@ -17,6 +17,7 @@ import { GuildInstallTemplatePage } from "@/pages/guild/install-template-page"
 import { GuildServerMessagesPage } from "@/pages/guild/server-messages-page"
 import { GuildAutoRolesPage } from "@/pages/guild/auto-roles-page"
 import { WelcomePage } from "@/pages/guild/welcome-page"
+import { GoalsPage } from "@/pages/guild/goals-page"
 import { LevelingPage } from "@/pages/guild/leveling-page"
 import { TwitchPage } from "@/pages/guild/twitch-page"
 import { ServerTemplatesListPage } from "@/pages/server-templates-list-page"
@@ -190,6 +191,7 @@ function App() {
             <Route path="/purchases" element={<MyPurchasesPage />} />
             <Route path="/server-messages" element={<GuildServerMessagesPage />} />
             <Route path="/welcome" element={<WelcomePage />} />
+            <Route path="/goals" element={<GoalsPage />} />
             <Route path="/leveling" element={<LevelingPage />} />
             <Route path="/twitch" element={<TwitchPage />} />
             <Route path="/reaction-roles" element={<GuildAutoRolesPage />} />

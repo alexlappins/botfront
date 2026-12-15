@@ -42,7 +42,8 @@
     "myServers": "Мои сервера",
     "personalization": "Персонализация бота",
     "security": "Безопасность",
-    "dashboard": "Дашборд"
+    "dashboard": "Дашборд",
+    "goals": "Цели"
   },
   "guildSelector": {
     "loading": "Загрузка серверов…",
