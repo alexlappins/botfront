@@ -143,6 +143,10 @@ export function AdminSidebar({
             Заблокувати панель
           </button>
         )}
+        <Link to="/dashboard" className="lvl-admin-ghost" onClick={onClose}>
+          <Server className="h-4 w-4" aria-hidden="true" />
+          Панель власника сервера
+        </Link>
         <a href={LOGOUT_URL} className="lvl-admin-ghost">
           <LogOut className="h-4 w-4" aria-hidden="true" />
           Вийти

@@ -175,10 +175,12 @@ function App() {
             <Route path="audit" element={<DevAuditPage />} />
           </Route>
 
-          {/* Customer pages — shared AdminLayout (sidebar + active server) */}
+          {/* Customer pages — shared AdminLayout (sidebar + active server).
+              Admins are server owners too, so they get the owner panel as well
+              (the API already allows it); they switch back via the header link. */}
           <Route
             element={
-              <RequireRole role="customer">
+              <RequireRole role={["customer", "admin"]}>
                 <AdminLayout />
               </RequireRole>
             }

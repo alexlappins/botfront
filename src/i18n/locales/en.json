@@ -51,7 +51,8 @@
     "groupStream": "Stream",
     "groupGuard": "Protection",
     "groupBot": "Bot",
-    "groupShop": "Shop"
+    "groupShop": "Shop",
+    "adminPanel": "Admin panel"
   },
   "guildSelector": {
     "loading": "Loading servers…",

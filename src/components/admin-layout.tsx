@@ -13,6 +13,7 @@ import {
   MessageSquareText,
   ShoppingBag,
   ScrollText,
+  Shield,
   ShieldCheck,
   LayoutDashboard,
   Server,
@@ -346,6 +347,12 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
         </Link>
       )}
       <LanguageSwitcher />
+      {user?.role === "admin" && (
+        <Link to="/server-templates" className="lc-adm" title={t("nav.adminPanel")}>
+          <Shield className="h-4 w-4" />
+          <span>{t("nav.adminPanel")}</span>
+        </Link>
+      )}
       <div className="lc-user">
         <span className="lc-ava">{user?.username?.[0]?.toUpperCase() ?? "U"}</span>
         <span className="lc-name">{user?.username ?? "User"}</span>
