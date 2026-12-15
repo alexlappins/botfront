@@ -52,7 +52,8 @@
     "groupGuard": "Proteção",
     "groupBot": "Bot",
     "groupShop": "Loja",
-    "adminPanel": "Administração"
+    "adminPanel": "Administração",
+    "backToAdmin": "Voltar à administração"
   },
   "guildSelector": {
     "loading": "Carregando servidores…",

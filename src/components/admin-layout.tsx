@@ -126,6 +126,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation()
   const { premium } = usePremium()
   const { status } = useModuleStatus()
+  const { user } = useAuth()
   const link = (item: NavItem) => {
     const locked = item.premium && !premium
     const state = status[item.to.slice(1) as ModuleKey]
@@ -174,6 +175,15 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
           <p className="lc-eyebrow">{t("nav.groupShop")}</p>
           {NAV_SHOP.map(link)}
         </div>
+        {/* Bot admins only: the way back to the bot's admin panel. */}
+        {user?.role === "admin" && (
+          <div className="lc-group lc-div">
+            <Link to="/server-templates" className="lc-link lc-back" onClick={onClose}>
+              <Shield />
+              <span>{t("nav.backToAdmin")}</span>
+            </Link>
+          </div>
+        )}
       </nav>
       <SidebarPremiumBlock />
     </aside>

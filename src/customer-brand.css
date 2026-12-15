@@ -147,3 +147,6 @@ body.lvl-cust :is(button, a)[class*="bg-violet-600 hover:bg-violet-500"]:active:
 .lc-adm { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 2px solid rgba(255,255,255,.18); color: var(--lvl-text-soft); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .lc-adm:hover { color: var(--lvl-cream); border-color: var(--lvl-gold); }
 @media (max-width: 640px) { .lc-adm span { display: none; } .lc-adm { padding: 0 9px; } }
+.lc-link.lc-back { border: 2px dashed rgba(255, 218, 120, 0.55); color: var(--lvl-gold); }
+.lc-link.lc-back:hover { background: rgba(255, 218, 120, 0.12); }
+.lc-adm { border-color: rgba(255, 218, 120, 0.55); color: var(--lvl-gold); }

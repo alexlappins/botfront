@@ -52,7 +52,8 @@
     "groupGuard": "Защита",
     "groupBot": "Бот",
     "groupShop": "Магазин",
-    "adminPanel": "Админка"
+    "adminPanel": "Админка",
+    "backToAdmin": "Назад в админку бота"
   },
   "guildSelector": {
     "loading": "Загрузка серверов…",
