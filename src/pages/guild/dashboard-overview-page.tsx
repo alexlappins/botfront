@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react"
 import { useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import {
@@ -71,11 +71,59 @@ function timeAgo(iso: string): string {
  * 10s. Both sit behind loadOverview/loadLive, so switching to SSE later only
  * touches those two functions.
  */
+/**
+ * Keeps the whole dashboard on one screen: scales the page (CSS zoom) so its
+ * natural height matches the room the layout gives it — smaller on laptops,
+ * larger on big monitors, same proportions everywhere. Below 1100px wide, or
+ * when it would have to shrink under 56%, the page scrolls as usual.
+ */
+function useFitToScreen(ref: RefObject<HTMLDivElement | null>, dep: unknown) {
+  useLayoutEffect(() => {
+    const el = ref.current
+    const host = el?.parentElement
+    if (!el || !host) return
+    const reset = () => {
+      el.style.zoom = ""
+      el.style.width = ""
+      el.style.minHeight = ""
+    }
+    const apply = () => {
+      reset()
+      if (window.innerWidth < 1100) return
+      const cs = getComputedStyle(host)
+      const availH = host.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2
+      const availW = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+      if (availH < 300 || availW < 600) return
+      // Measure unzoomed: the natural height at the width the zoom would give.
+      el.style.minHeight = "0"
+      let z = 1
+      for (let i = 0; i < 4; i++) {
+        el.style.width = `${availW / z}px`
+        const natural = el.scrollHeight
+        if (!natural) return reset()
+        z = Math.min(1.5, availH / natural)
+      }
+      if (z < 0.56) return reset()
+      el.style.width = `${availW / z}px`
+      el.style.minHeight = `${availH / z}px`
+      el.style.zoom = String(z)
+    }
+    apply()
+    const ro = new ResizeObserver(apply)
+    ro.observe(host)
+    return () => {
+      ro.disconnect()
+      reset()
+    }
+  }, [ref, dep])
+}
+
 export function DashboardOverviewPage() {
   const guildId = useCurrentGuildId()
   const navigate = useNavigate()
   const { t } = useTranslation()
   const [data, setData] = useState<GuildOverview | null>(null)
+  const fitRef = useRef<HTMLDivElement>(null)
   const [live, setLive] = useState<{ online: number; voice: number } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [period, setPeriod] = useState<"month" | "all">(
@@ -129,6 +177,8 @@ export function DashboardOverviewPage() {
     setEmojiPeriod(next)
   }
 
+  useFitToScreen(fitRef, data)
+
   if (!guildId) {
     return (
       <div className="rounded-2xl border border-dashed border-white/10 bg-white/[0.02] p-12 text-center">
@@ -158,7 +208,7 @@ export function DashboardOverviewPage() {
   }
 
   return (
-    <div className="flex min-h-full flex-col gap-3">
+    <div ref={fitRef} className="flex min-h-full flex-col gap-3">
       <OverviewStyles />
       {!data ? (
         <OverviewSkeleton />
@@ -427,12 +477,12 @@ function MilestoneStrip({ data }: { data: GuildOverview }) {
 function Constellation({ values, members }: { values: number[]; members: number }) {
   const n = values.length
   if (n < 2) return null
-  const W = 1000
+  const W = 1300
   const H = 132
   const lit = values.filter((v) => v <= members).length
   const pts = values.map((_, i) => {
-    const x = 26 + (i * (W - 52)) / (n - 1)
-    const y = 84 - (i / (n - 1)) * 44 + (i % 2 ? -13 : 13)
+    const x = 32 + (i * (W - 64)) / (n - 1)
+    const y = 82 - (i / (n - 1)) * 40 + (i % 2 ? -12 : 12)
     return [x, y] as const
   })
   const star = "M0,-10 L3,-3.4 L10,-2.4 L5,2.6 L6.2,9.6 L0,6.4 L-6.2,9.6 L-5,2.6 L-10,-2.4 L-3,-3.4Z"
@@ -461,17 +511,17 @@ function Constellation({ values, members }: { values: number[]; members: number 
           const next = i === lit
           return (
             <g key={i} transform={`translate(${x},${y})`}>
-              {next && <circle r="15" fill="none" stroke="#FFDA78" strokeWidth="1.5" className="ov-const-pulse" />}
+              {next && <circle r="19" fill="none" stroke="#FFDA78" strokeWidth="1.5" className="ov-const-pulse" />}
               <path
                 d={star}
-                transform={`scale(${on ? 1.15 : 0.8})`}
+                transform={`scale(${on ? 1.45 : 1})`}
                 fill={on ? "#FFDA78" : "#2B2468"}
                 stroke={on ? "#241F45" : next ? "#FFDA78" : "rgba(220,211,255,.55)"}
                 strokeWidth={on ? 2.5 : 1.6}
                 strokeLinejoin="round"
                 className={on ? "ov-const-on" : undefined}
               />
-              <text y={i % 2 ? -17 : 27} textAnchor="middle" fontSize="12" fontWeight="600" fill={on || next ? "#FFDA78" : "#B9AEE8"}>
+              <text y={i % 2 ? -20 : 31} textAnchor="middle" fontSize="15" fontWeight="600" fill={on || next ? "#FFDA78" : "#B9AEE8"}>
                 {fmtRank(values[i])}
               </text>
             </g>

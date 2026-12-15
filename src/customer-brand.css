@@ -78,7 +78,7 @@ body.lvl-cust [class*="bg-[#15151f]"] {
   background: linear-gradient(160deg, #6A5FD0, #3A3184); box-shadow: -4px 4px 0 var(--lvl-peach), 4px 2px 0 var(--lvl-lavender);
   display: flex; flex-direction: column; gap: 8px; }
 .lc-upsell p { margin: 0; font-family: var(--lvl-font-display); font-weight: 700; font-size: 15.5px; }
-.lc-main { flex: 1 1 0; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #5E54C4 transparent; }
+.lc-main { flex: 1 1 0; min-width: 0; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #5E54C4 transparent; }
 .lc-main:not(.lc-stage) { padding: 2px 6px 8px 6px; }
 .lc-main.lc-stage {
   padding: 20px 22px 24px; border-radius: 26px; border: 1px solid rgba(255, 255, 255, 0.22);
