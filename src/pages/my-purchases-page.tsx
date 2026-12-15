@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { CheckCircle2, Loader2, Package, ShoppingBag } from "lucide-react"
 import { ApiError, getMyPurchases, type ShopPurchase } from "@/lib/api"
 import { formatCents } from "@/lib/price"
@@ -13,6 +14,7 @@ import { formatCents } from "@/lib/price"
  */
 export function MyPurchasesPage() {
   const navigate = useNavigate()
+  const { t, i18n } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
   const [items, setItems] = useState<ShopPurchase[]>([])
   const [loading, setLoading] = useState(true)
@@ -21,12 +23,12 @@ export function MyPurchasesPage() {
 
   useEffect(() => {
     if (searchParams.get("status") === "success") {
-      setToast("Purchase successful — ready to deploy!")
+      setToast(t("purchases.success"))
       setSearchParams({}, { replace: true })
       const timer = setTimeout(() => setToast(null), 6000)
       return () => clearTimeout(timer)
     }
-  }, [searchParams, setSearchParams])
+  }, [searchParams, setSearchParams, t])
 
   useEffect(() => {
     let alive = true
@@ -36,7 +38,7 @@ export function MyPurchasesPage() {
       })
       .catch((e) => {
         if (e instanceof ApiError && e.status === 401) return navigate("/login", { replace: true })
-        if (alive) setError(e instanceof Error ? e.message : "Loading error")
+        if (alive) setError(e instanceof ApiError ? e.message : t("purchases.loadError"))
       })
       .finally(() => {
         if (alive) setLoading(false)
@@ -44,7 +46,7 @@ export function MyPurchasesPage() {
     return () => {
       alive = false
     }
-  }, [navigate])
+  }, [navigate, t])
 
   return (
     <div className="space-y-6">
@@ -58,10 +60,10 @@ export function MyPurchasesPage() {
       <div>
         <h1 className="text-3xl font-bold flex items-center gap-3">
           <Package className="h-7 w-7 text-violet-400" />
-          My Purchases
+          {t("purchases.title")}
         </h1>
         <p className="text-sm text-white/50 mt-1">
-          Your ready-made servers. Each one installs onto a brand-new Discord server.
+          {t("purchases.sub")}
         </p>
       </div>
 
@@ -80,12 +82,12 @@ export function MyPurchasesPage() {
       {!loading && !error && items.length === 0 && (
         <div className="rounded-2xl border border-dashed border-white/10 bg-white/[0.02] py-16 text-center space-y-4">
           <ShoppingBag className="h-10 w-10 text-white/25 mx-auto" />
-          <p className="text-white/55">You haven't bought anything yet.</p>
+          <p className="text-white/55">{t("purchases.empty")}</p>
           <Link
             to="/shop"
             className="inline-flex items-center gap-2 rounded-lg bg-violet-600 hover:bg-violet-500 px-5 py-2.5 text-sm font-medium text-white"
           >
-            Browse the shop
+            {t("purchases.browse")}
           </Link>
         </div>
       )}
@@ -108,16 +110,16 @@ export function MyPurchasesPage() {
               <div className="min-w-0 flex-1">
                 <p className="font-medium text-white truncate">{row.product.name}</p>
                 <p className="text-xs text-white/40">
-                  {new Date(row.createdAt).toLocaleDateString()} · {money(row.amount, row.currency)}
-                  {row.status === "refunded" && <span className="ml-2 text-red-400">refunded</span>}
+                  {new Date(row.createdAt).toLocaleDateString(i18n.language)} · {money(row.amount, row.currency)}
+                  {row.status === "refunded" && <span className="ml-2 text-red-400">{t("purchases.refunded")}</span>}
                 </p>
                 <p className="text-xs mt-1">
                   {row.deployedGuildId ? (
                     <span className="text-emerald-400">
-                      ✓ Installed on {row.deployedGuildName ?? row.deployedGuildId}
+                      ✓ {t("purchases.installedOn", { server: row.deployedGuildName ?? row.deployedGuildId })}
                     </span>
                   ) : (
-                    <span className="text-white/50">Not installed yet</span>
+                    <span className="text-white/50">{t("purchases.notInstalled")}</span>
                   )}
                 </p>
               </div>
@@ -129,7 +131,7 @@ export function MyPurchasesPage() {
                   onClick={() => navigate(`/install/${row.id}`)}
                   className="shrink-0 rounded-lg bg-violet-600 hover:bg-violet-500 px-4 py-2 text-sm font-medium text-white"
                 >
-                  Install
+                  {t("purchases.install")}
                 </button>
               )}
             </div>

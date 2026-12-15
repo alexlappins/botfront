@@ -1181,7 +1181,16 @@
       "noEvents": "No events",
       "prev": "← Back",
       "next": "Forward →",
-      "pageInfo": "Page {{current}} / {{total}} · {{n}} events total"
+      "pageInfo": "Page {{current}} / {{total}} · {{n}} events total",
+      "types": {
+        "chat": "Chat",
+        "voice": "Voice",
+        "admin_give": "Admin +",
+        "admin_remove": "Admin −",
+        "admin_set": "Admin set",
+        "admin_reset": "Reset",
+        "watch": "Watch time"
+      }
     },
     "permissions": {
       "title": "Command permissions",
@@ -1739,5 +1748,17 @@
     "sumTicket": "The goal is printed on the welcome ticket.",
     "commandsHint": "Commands: /goal shows the card, /goal view:History shows reached goals, /goaladd changes a manual goal.",
     "boostActive": "×{{m}} XP is active on this server until {{date}}."
+  },
+  "purchases": {
+    "title": "My Purchases",
+    "sub": "Your ready-made servers. Each one installs onto a brand-new Discord server.",
+    "empty": "You haven't bought anything yet.",
+    "browse": "Browse the shop",
+    "success": "Purchase successful — ready to install!",
+    "refunded": "refunded",
+    "installedOn": "Installed on {{server}}",
+    "notInstalled": "Not installed yet",
+    "install": "Install",
+    "loadError": "Could not load purchases"
   }
 }

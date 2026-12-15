@@ -1588,7 +1588,7 @@ function AuditLogBlock({ guildId }: { guildId: string }) {
                     : "border-white/10 bg-white/[0.03] text-white/60 hover:bg-white/[0.06]",
                 )}
               >
-                {opt.label}
+                {t(`leveling.audit.types.${opt.value}`, { defaultValue: opt.label })}
               </button>
             )
           })}
@@ -1636,7 +1636,7 @@ function AuditLogBlock({ guildId }: { guildId: string }) {
                   <td className="px-3 py-1.5 font-mono text-white/70">{e.discordId}</td>
                   <td className="px-3 py-1.5">
                     <span className={cn("inline-flex px-2 py-0.5 rounded-full text-[10px] font-medium", meta?.color ?? "bg-white/10 text-white/60")}>
-                      {meta?.label ?? e.eventType}
+                      {t(`leveling.audit.types.${e.eventType}`, { defaultValue: meta?.label ?? e.eventType })}
                     </span>
                   </td>
                   <td className={cn("px-3 py-1.5 text-right font-mono", e.xpAmount >= 0 ? "text-emerald-400" : "text-red-400")}>
