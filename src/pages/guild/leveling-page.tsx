@@ -1004,9 +1004,12 @@ function RankCardBlock({
     rankAccentColor: initial.rankAccentColor,
     rankProgressColor: initial.rankProgressColor,
     rankProgressBgColor: initial.rankProgressBgColor,
+    rankCardFont: initial.rankCardFont ?? "inter",
   })
   const [saving, setSaving] = useState(false)
-  const dirty = (Object.keys(s) as (keyof typeof s)[]).some((k) => s[k] !== initial[k])
+  const dirty = (Object.keys(s) as (keyof typeof s)[]).some(
+    (k) => s[k] !== (k === "rankCardFont" ? (initial.rankCardFont ?? "inter") : initial[k]),
+  )
 
   // ── Live preview via the backend renderer ──
   // Debounced 500ms per spec so colour-picker drags don't fire a render per pixel.
@@ -1084,6 +1087,7 @@ function RankCardBlock({
       rankAccentColor: "#8b5cf6",
       rankProgressColor: "#8b5cf6",
       rankProgressBgColor: "rgba(255,255,255,0.2)",
+      rankCardFont: "inter",
     })
   }
 
@@ -1116,6 +1120,16 @@ function RankCardBlock({
         </Field>
         <Field label={t("leveling.card.progressTrack")} hint={t("leveling.card.progressTrackHint")}>
           <TextInput value={s.rankProgressBgColor} onChange={(v) => setS({ ...s, rankProgressBgColor: v })} />
+        </Field>
+        <Field label={t("leveling.card.font")} hint={t("leveling.card.fontHint")}>
+          <select
+            value={s.rankCardFont}
+            onChange={(e) => setS({ ...s, rankCardFont: e.target.value })}
+            className="w-full rounded-lg border border-white/10 bg-[#0e0e18] px-3 py-2 text-sm text-white outline-none focus:border-violet-500/60"
+          >
+            <option value="inter">Inter — {t("leveling.card.fontInter")}</option>
+            <option value="fredoka">Fredoka — {t("leveling.card.fontFredoka")}</option>
+          </select>
         </Field>
       </div>
 

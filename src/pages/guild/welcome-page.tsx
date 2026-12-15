@@ -22,13 +22,14 @@ import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { usePremium } from "@/contexts/premium-context"
 import { PremiumChip, PremiumGate, usePremiumModal } from "@/components/premium"
 import { cn } from "@/lib/utils"
+import { TicketGoalTab } from "@/components/welcome/ticket-goal-tab"
 import {
   emptyVariant,
   VariantEditor,
   type VariantState,
 } from "@/components/welcome/variant-editor"
 
-type Tab = "welcome" | "goodbye"
+type Tab = "welcome" | "goodbye" | "ticket"
 
 /** Variable keys are placeholders the bot substitutes at runtime — they are
  *  user-visible code, not translatable. The human-readable description IS
@@ -107,7 +108,7 @@ export function WelcomePage() {
 
       <div className="flex items-center gap-2 border-b border-white/5">
         {/* Renamed callback param `t` → `tk` to avoid shadowing useTranslation's t. */}
-        {(["welcome", "goodbye"] as Tab[]).map((tk) => (
+        {(["welcome", "goodbye", "ticket"] as Tab[]).map((tk) => (
           <button
             key={tk}
             type="button"
@@ -139,6 +140,7 @@ export function WelcomePage() {
       {!loading && !error && tab === "welcome" && welcome && (
         <WelcomeTab guildId={guildId} channels={channels} value={welcome} onChange={setWelcome} />
       )}
+      {!loading && !error && tab === "ticket" && <TicketGoalTab guildId={guildId} />}
       {!loading && !error && tab === "goodbye" && goodbye && (
         /* Goodbye is Premium-only (TZ v2.1 §4.1): visible but locked on free. */
         <PremiumGate>

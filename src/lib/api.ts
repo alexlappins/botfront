@@ -2378,6 +2378,7 @@ export type LevelingSettings = {
   rankAccentColor: string
   rankProgressColor: string
   rankProgressBgColor: string
+  rankCardFont?: string
 }
 
 export type LevelingTier = {
@@ -2734,6 +2735,7 @@ export async function toggleTwitchModule(
 }
 
 export type RankCardStyleOverride = Partial<{
+  rankCardFont: string
   rankBgImageUrl: string | null
   rankBgColor: string
   rankOverlayOpacity: number
@@ -4071,4 +4073,54 @@ export async function getPublicStats(): Promise<{ guilds: number; reach: number;
   const res = await fetch(`${API_BASE}/public/stats`, { method: "GET" })
   if (!res.ok) throw new Error("stats unavailable")
   return res.json()
+}
+
+// ─── Server goal + welcome ticket ────────────────────────
+
+export type ServerGoal = {
+  enabled: boolean
+  type: "members" | "boosts"
+  target: number
+  title: string | null
+  autoStep: number
+  jubileeStep: number
+  welcomeCardStyle: "auto" | "ticket" | "classic"
+}
+
+export type ServerGoalResponse = {
+  goal: ServerGoal
+  current: { members: number; boosts: number; name: string }
+}
+
+export type TicketState = "normal" | "last_step" | "gold" | "lucky" | "back" | "bye"
+
+export async function getServerGoal(guildId: string): Promise<ServerGoalResponse> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/goal`, fetchOptions)
+  if (!res.ok) await throwApiError(res, "Failed to load server goal")
+  return res.json()
+}
+
+export async function saveServerGoal(guildId: string, goal: ServerGoal): Promise<ServerGoalResponse> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/goal`, {
+    ...fetchOptions,
+    method: "PUT",
+    body: JSON.stringify(goal),
+  })
+  if (!res.ok) await throwApiError(res, "Failed to save server goal")
+  return res.json()
+}
+
+/** PNG of the welcome ticket in the given state, drawn from unsaved form values. */
+export async function fetchTicketPreview(
+  guildId: string,
+  goal: ServerGoal,
+  state: TicketState,
+): Promise<Blob> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/goal/preview`, {
+    ...fetchOptions,
+    method: "PUT",
+    body: JSON.stringify({ ...goal, state }),
+  })
+  if (!res.ok) await throwApiError(res, "Failed to render ticket preview")
+  return res.blob()
 }

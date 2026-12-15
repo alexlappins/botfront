@@ -517,7 +517,8 @@
     "testSent": "Mensagem de teste enviada",
     "tabs": {
       "welcome": "Boas-vindas",
-      "goodbye": "Despedida"
+      "goodbye": "Despedida",
+      "ticket": "Bilhete e meta"
     },
     "enabledTitle": "Ativado",
     "enabledSubWelcome": "Enviar uma mensagem de boas-vindas quando um novo membro entrar",
@@ -619,6 +620,40 @@
       "welcome": "Olá {user}! Bem-vindo ao **{server.name}** 🎉",
       "returning": "Bem-vindo de volta, {user}!",
       "goodbye": "{user.name} saiu de **{server.name}**. Agora somos {server.memberCount}."
+    },
+    "goal": {
+      "title": "Meta do servidor",
+      "desc": "Uma meta para a qual a sua comunidade caminha. O progresso é impresso no bilhete de boas-vindas sempre que alguém entra.",
+      "enabled": "Mostrar a meta no bilhete de boas-vindas",
+      "type": "O que contar",
+      "members": "Membros",
+      "boosts": "Impulsos do servidor",
+      "target": "Meta",
+      "now": "Agora: {{n}}",
+      "caption": "Legenda no bilhete",
+      "captionHint": "Opcional. Vazio = \"road to {{n}}\".",
+      "autoStep": "Ao atingir, aumentar a meta em",
+      "autoStepHint": "0 = parar quando a meta for atingida.",
+      "jubilee": "Membro sortudo a cada",
+      "jubileeHint": "Cada N-ésimo membro recebe um bilhete especial. 0 = desligado.",
+      "style": "Imagem de boas-vindas",
+      "styleAuto": "Automático — bilhete, a menos que tenha criado a sua própria imagem",
+      "styleTicket": "Sempre o bilhete",
+      "styleClassic": "Sempre a minha imagem (editor antigo)",
+      "styleHint": "O bilhete é enviado quando a imagem está ligada na sua mensagem de boas-vindas. As cores e a fonte vêm das definições do cartão de rank na página de níveis.",
+      "preview": "Pré-visualização",
+      "save": "Guardar",
+      "saved": "Guardado",
+      "st": {
+        "normal": "Normal",
+        "last_step": "Último passo",
+        "gold": "Meta atingida",
+        "lucky": "Membro sortudo",
+        "back": "Regresso",
+        "bye": "Despedida"
+      },
+      "loadError": "Não foi possível carregar as definições da meta",
+      "previewError": "Não foi possível desenhar a pré-visualização"
     }
   },
   "twitch": {
@@ -1107,7 +1142,11 @@
       "testTitle": "Envio de teste para um canal",
       "send": "Enviar",
       "testSent": "Card enviada para o canal ✓",
-      "sendError": "Erro ao enviar"
+      "sendError": "Erro ao enviar",
+      "font": "Fonte dos cartões",
+      "fontHint": "Usada em todos os cartões: rank, subida de nível, classificação, live e bilhete de boas-vindas.",
+      "fontInter": "limpa, neutra",
+      "fontFredoka": "arredondada, amigável"
     },
     "advanced": {
       "title": "Avançado",

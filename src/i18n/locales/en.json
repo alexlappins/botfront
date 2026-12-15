@@ -517,7 +517,8 @@
     "testSent": "Test message sent",
     "tabs": {
       "welcome": "Welcome",
-      "goodbye": "Goodbye"
+      "goodbye": "Goodbye",
+      "ticket": "Ticket & goal"
     },
     "enabledTitle": "Enabled",
     "enabledSubWelcome": "Send a welcome message when a new member joins",
@@ -619,6 +620,40 @@
       "welcome": "Hey {user}! Welcome to **{server.name}** 🎉",
       "returning": "Welcome back, {user}!",
       "goodbye": "{user.name} has left **{server.name}**. We are now {server.memberCount}."
+    },
+    "goal": {
+      "title": "Server goal",
+      "desc": "A goal your community is moving towards. Its progress is printed on the welcome ticket every time someone joins.",
+      "enabled": "Show the goal on the welcome ticket",
+      "type": "What to count",
+      "members": "Members",
+      "boosts": "Server boosts",
+      "target": "Target",
+      "now": "Now: {{n}}",
+      "caption": "Caption on the ticket",
+      "captionHint": "Optional. Empty = \"road to {{n}}\".",
+      "autoStep": "After reaching, raise the target by",
+      "autoStepHint": "0 = stop after the goal is reached.",
+      "jubilee": "Lucky member every",
+      "jubileeHint": "Every N-th member gets a special ticket. 0 = off.",
+      "style": "Welcome image",
+      "styleAuto": "Automatic — ticket, unless you designed your own image",
+      "styleTicket": "Always the ticket",
+      "styleClassic": "Always my own image (old editor)",
+      "styleHint": "The ticket is sent when the image is switched on in your welcome message. Its colours and font come from the rank card settings on the Leveling page.",
+      "preview": "Preview",
+      "save": "Save",
+      "saved": "Saved",
+      "st": {
+        "normal": "Normal",
+        "last_step": "Last step",
+        "gold": "Goal reached",
+        "lucky": "Lucky member",
+        "back": "Returning",
+        "bye": "Goodbye"
+      },
+      "loadError": "Could not load the goal settings",
+      "previewError": "Could not draw the preview"
     }
   },
   "twitch": {
@@ -1107,7 +1142,11 @@
       "testTitle": "Test send to a channel",
       "send": "Send",
       "testSent": "Card sent to the channel ✓",
-      "sendError": "Send error"
+      "sendError": "Send error",
+      "font": "Card font",
+      "fontHint": "Used on every card: rank, level-up, leaderboard, stream and welcome ticket.",
+      "fontInter": "clean, neutral",
+      "fontFredoka": "rounded, friendly"
     },
     "advanced": {
       "title": "Advanced",

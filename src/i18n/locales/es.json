@@ -517,7 +517,8 @@
     "testSent": "Mensaje de prueba enviado",
     "tabs": {
       "welcome": "Bienvenida",
-      "goodbye": "Despedida"
+      "goodbye": "Despedida",
+      "ticket": "Billete y meta"
     },
     "enabledTitle": "Activado",
     "enabledSubWelcome": "Enviar un mensaje de bienvenida cuando entre un nuevo miembro",
@@ -619,6 +620,40 @@
       "welcome": "¡Hola {user}! Bienvenido a **{server.name}** 🎉",
       "returning": "¡Bienvenido de nuevo, {user}!",
       "goodbye": "{user.name} ha salido de **{server.name}**. Ahora somos {server.memberCount}."
+    },
+    "goal": {
+      "title": "Meta del servidor",
+      "desc": "Una meta hacia la que avanza tu comunidad. Su progreso se imprime en el billete de bienvenida cada vez que alguien se une.",
+      "enabled": "Mostrar la meta en el billete de bienvenida",
+      "type": "Qué contar",
+      "members": "Miembros",
+      "boosts": "Mejoras del servidor",
+      "target": "Meta",
+      "now": "Ahora: {{n}}",
+      "caption": "Texto en el billete",
+      "captionHint": "Opcional. Vacío = \"road to {{n}}\".",
+      "autoStep": "Al alcanzarla, subir la meta en",
+      "autoStepHint": "0 = parar cuando se alcance la meta.",
+      "jubilee": "Miembro afortunado cada",
+      "jubileeHint": "Cada N-ésimo miembro recibe un billete especial. 0 = desactivado.",
+      "style": "Imagen de bienvenida",
+      "styleAuto": "Automático — billete, salvo que hayas diseñado tu propia imagen",
+      "styleTicket": "Siempre el billete",
+      "styleClassic": "Siempre mi imagen (editor antiguo)",
+      "styleHint": "El billete se envía cuando la imagen está activada en tu mensaje de bienvenida. Sus colores y fuente vienen de los ajustes de la tarjeta de rango en la página de niveles.",
+      "preview": "Vista previa",
+      "save": "Guardar",
+      "saved": "Guardado",
+      "st": {
+        "normal": "Normal",
+        "last_step": "Último paso",
+        "gold": "Meta alcanzada",
+        "lucky": "Miembro afortunado",
+        "back": "Regreso",
+        "bye": "Despedida"
+      },
+      "loadError": "No se pudieron cargar los ajustes de la meta",
+      "previewError": "No se pudo dibujar la vista previa"
     }
   },
   "twitch": {
@@ -1107,7 +1142,11 @@
       "testTitle": "Envío de prueba a un canal",
       "send": "Enviar",
       "testSent": "Tarjeta enviada al canal ✓",
-      "sendError": "Error al enviar"
+      "sendError": "Error al enviar",
+      "font": "Fuente de las tarjetas",
+      "fontHint": "Se usa en todas las tarjetas: rango, subida de nivel, clasificación, directo y billete de bienvenida.",
+      "fontInter": "limpia, neutra",
+      "fontFredoka": "redondeada, amigable"
     },
     "advanced": {
       "title": "Avanzado",
