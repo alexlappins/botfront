@@ -26,6 +26,7 @@ import {
 import { LOGOUT_URL } from "@/lib/api"
 import { ActiveGuildProvider, useActiveGuild } from "@/contexts/active-guild-context"
 import { PremiumProvider, usePremium } from "@/contexts/premium-context"
+import { ModuleStatusProvider, useModuleStatus, type ModuleKey } from "@/contexts/module-status-context"
 import { PremiumBadge, PremiumModalProvider } from "@/components/premium"
 import { useAuth } from "@/contexts/auth-context"
 import { LanguageSwitcher } from "@/components/language-switcher"
@@ -81,7 +82,9 @@ export function AdminLayout({ children }: { children?: ReactNode }) {
     <ActiveGuildProvider>
       <PremiumProvider>
         <PremiumModalProvider>
-          <AdminLayoutInner>{children}</AdminLayoutInner>
+          <ModuleStatusProvider>
+            <AdminLayoutInner>{children}</AdminLayoutInner>
+          </ModuleStatusProvider>
         </PremiumModalProvider>
       </PremiumProvider>
     </ActiveGuildProvider>
@@ -121,17 +124,30 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   // if the window is short), shop links and the premium block at the bottom.
   const { t } = useTranslation()
   const { premium } = usePremium()
-  const link = (item: NavItem) => (
+  const { status } = useModuleStatus()
+  const link = (item: NavItem) => {
+    const locked = item.premium && !premium
+    const state = status[item.to.slice(1) as ModuleKey]
+    return (
     <NavLink key={item.to} to={item.to} end={item.end} onClick={onClose} className={({ isActive }) => cn("lc-link", isActive && "on")}>
       <item.icon />
       <span>{t(item.labelKey)}</span>
-      {item.premium && !premium && (
+      {locked ? (
         <span className="lc-crown" title={t("premium.badgePremium")} aria-label={t("premium.badgePremium")}>
           <Crown />
         </span>
+      ) : (
+        state !== undefined && (
+          <span
+            className={cn("lc-dot", state && "on")}
+            title={t(state ? "common.switchOn" : "common.switchOff")}
+            aria-label={t(state ? "common.switchOn" : "common.switchOff")}
+          />
+        )
       )}
     </NavLink>
-  )
+    )
+  }
   return (
     <aside className={cn("lc-side", open && "open")}>
       <div className="flex items-center justify-between lg:hidden">

@@ -20,7 +20,9 @@
     "signIn": "Sign in",
     "signOut": "Sign out",
     "addToDiscord": "Add to Discord",
-    "selectServer": "Pick a server in the selector on the left."
+    "selectServer": "Pick a server in the selector on the left.",
+    "switchOff": "Off",
+    "switchOn": "On"
   },
   "language": {
     "label": "Language",
@@ -1565,6 +1567,18 @@
         "duration": "was live for {{duration}}",
         "boostLevel": "Now Level {{level}}",
         "spike": "+{{count}} in {{minutes}}min"
+      }
+    },
+    "setup": {
+      "progress": "Setup: {{done}} of {{total}} done",
+      "cta": "Set up",
+      "dismiss": "Hide this reminder",
+      "steps": {
+        "welcome": "Next: turn on welcome messages and pick a channel",
+        "leveling": "Next: turn on the leveling system",
+        "twitch": "Next: add your Twitch channel for stream alerts",
+        "security": "Next: turn on raid protection",
+        "logs": "Next: choose a channel for server logs"
       }
     }
   },

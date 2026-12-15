@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { WordSwitch } from "@/components/word-switch"
 import { useTranslation } from "react-i18next"
 import { AlertTriangle, Bot, CheckCircle2, Info, Loader2, Send, Upload } from "lucide-react"
 import {
@@ -12,7 +13,6 @@ import {
 } from "@/lib/api"
 import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { PremiumGate } from "@/components/premium"
-import { cn } from "@/lib/utils"
 
 /**
  * Bot Personalization (TZ v2.1 §8): custom name + avatar for bot messages via
@@ -184,26 +184,10 @@ function SettingsForm({
     <div className="space-y-4">
       {/* Enable + identity */}
       <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 space-y-4">
-        <button
-          type="button"
-          onClick={() => setEnabled(!enabled)}
-          className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm w-full text-left hover:bg-white/[0.06]"
-        >
-          <span
-            className={cn(
-              "relative inline-flex w-9 h-5 rounded-full transition-colors shrink-0",
-              enabled ? "bg-violet-500" : "bg-white/15",
-            )}
-          >
-            <span
-              className={cn(
-                "absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform",
-                enabled && "translate-x-4",
-              )}
-            />
-          </span>
-          <span className="text-white/85">{t("personalization.enable")}</span>
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2">
+          <span className="text-sm font-semibold text-white">{t("personalization.enable")}</span>
+          <WordSwitch checked={enabled} onChange={setEnabled} />
+        </div>
 
         <label className="block space-y-1.5">
           <span className="text-xs font-medium text-white/70">{t("personalization.name")}</span>

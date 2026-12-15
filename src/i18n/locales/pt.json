@@ -20,7 +20,9 @@
     "signIn": "Entrar",
     "signOut": "Sair",
     "addToDiscord": "Adicionar ao Discord",
-    "selectServer": "Escolha um servidor no seletor à esquerda."
+    "selectServer": "Escolha um servidor no seletor à esquerda.",
+    "switchOff": "Desligado",
+    "switchOn": "Ligado"
   },
   "language": {
     "label": "Idioma",
@@ -1565,6 +1567,18 @@
         "duration": "esteve ao vivo por {{duration}}",
         "boostLevel": "agora nível {{level}}",
         "spike": "+{{count}} em {{minutes}} min"
+      }
+    },
+    "setup": {
+      "progress": "Configurado: {{done}} de {{total}}",
+      "cta": "Configurar",
+      "dismiss": "Ocultar este lembrete",
+      "steps": {
+        "welcome": "A seguir: ative as boas-vindas e escolha um canal",
+        "leveling": "A seguir: ative o sistema de níveis",
+        "twitch": "A seguir: adicione seu canal da Twitch para os avisos de live",
+        "security": "A seguir: ative a proteção contra raids",
+        "logs": "A seguir: escolha um canal para os registros do servidor"
       }
     }
   },

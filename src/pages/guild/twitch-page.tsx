@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
+import { WordSwitch } from "@/components/word-switch"
 import { Trans, useTranslation } from "react-i18next"
 import {
   Activity,
@@ -251,7 +252,7 @@ function ModuleToggle({
     }
   }
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 flex items-center justify-between">
+    <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 flex flex-wrap items-center justify-between gap-3">
       <div>
         <p className="text-sm font-semibold text-white">{t("twitch.module.title")}</p>
         <p className="text-xs text-white/50 mt-0.5">
@@ -262,24 +263,13 @@ function ModuleToggle({
               : t("twitch.module.emptySub")}
         </p>
       </div>
-      <button
-        type="button"
-        disabled={busy || !hasAny}
-        onClick={toggle}
+      <WordSwitch
+        checked={enabled}
+        onChange={() => void toggle()}
+        disabled={!hasAny}
+        busy={busy}
         title={!hasAny ? t("twitch.module.addFirstTip") : ""}
-        className={cn(
-          "shrink-0 inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium",
-          enabled
-            ? "border-violet-500/40 bg-violet-500/10 text-violet-200"
-            : "border-white/10 bg-white/[0.03] text-white/60",
-          (busy || !hasAny) && "opacity-50 cursor-not-allowed",
-        )}
-      >
-        <span className={cn("relative inline-flex w-7 h-4 rounded-full transition-colors", enabled ? "bg-violet-500" : "bg-white/20")}>
-          <span className={cn("absolute top-0.5 left-0.5 w-3 h-3 rounded-full bg-white transition-transform", enabled && "translate-x-3")} />
-        </span>
-        {busy ? "…" : enabled ? t("twitch.module.on") : t("twitch.module.off")}
-      </button>
+      />
     </div>
   )
 }

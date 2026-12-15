@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
+import { WordSwitch } from "@/components/word-switch"
 import { useTranslation } from "react-i18next"
 import { Loader2, Save, Trash2, RefreshCw, Plus, X, Sparkles, Download, AlertTriangle, ChevronDown, Send } from "lucide-react"
 import {
@@ -443,7 +444,10 @@ function GeneralBlock({
 
   return (
     <Block title={t("leveling.general.title")} description={t("leveling.general.description")}>
-      <Toggle checked={enabled} onChange={setEnabled} label={t("leveling.general.enable")} />
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2">
+        <span className="text-sm font-semibold text-white">{t("leveling.general.enable")}</span>
+        <WordSwitch checked={enabled} onChange={setEnabled} />
+      </div>
 
       <Field label={t("leveling.general.channelLabel")}>
         <div className="flex gap-2">

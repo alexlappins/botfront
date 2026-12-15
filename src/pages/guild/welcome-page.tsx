@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { WordSwitch } from "@/components/word-switch"
 import { useTranslation } from "react-i18next"
 import i18n from "@/i18n"
 import { HandHeart, Loader2, Plus, Send, Wand2 } from "lucide-react"
@@ -282,7 +283,7 @@ function WelcomeTab({
               <p className="text-sm font-semibold text-white">{t("welcome.enabledTitle")}</p>
               <p className="text-xs text-white/50 mt-0.5">{t("welcome.enabledSubWelcome")}</p>
             </div>
-            <Toggle checked={enabled} onChange={setEnabled} />
+            <WordSwitch checked={enabled} onChange={setEnabled} />
           </div>
         </Card>
 
@@ -464,7 +465,7 @@ function GoodbyeTab({
               <p className="text-sm font-semibold text-white">{t("welcome.enabledTitle")}</p>
               <p className="text-xs text-white/50 mt-0.5">{t("welcome.enabledSubGoodbye")}</p>
             </div>
-            <Toggle checked={enabled} onChange={setEnabled} />
+            <WordSwitch checked={enabled} onChange={setEnabled} />
           </div>
         </Card>
 

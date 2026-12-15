@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react"
-import { useNavigate } from "react-router-dom"
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
+import { Link, useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import {
   AlertTriangle,
@@ -35,6 +35,7 @@ import {
 } from "@/lib/api"
 import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { usePremiumModal } from "@/components/premium"
+import { useModuleStatus } from "@/contexts/module-status-context"
 import { cn } from "@/lib/utils"
 
 const OVERVIEW_POLL_MS = 30_000
@@ -104,14 +105,32 @@ function useFitToScreen(ref: RefObject<HTMLDivElement | null>, dep: unknown) {
         z = Math.min(1.5, availH / natural)
       }
       if (z < 0.56) return reset()
-      el.style.width = `${availW / z}px`
-      el.style.minHeight = `${availH / z}px`
-      el.style.zoom = String(z)
+      const set = (zoom: number) => {
+        el.style.width = `${availW / zoom}px`
+        el.style.minHeight = `${availH / zoom}px`
+        el.style.zoom = String(zoom)
+      }
+      set(z)
+      // The estimate can be a few pixels off (wrapping rows change height with
+      // width), so check the real result and shrink until nothing scrolls.
+      for (let i = 0; i < 4 && host.scrollHeight > host.clientHeight + 1; i++) {
+        z *= host.clientHeight / host.scrollHeight
+        if (z < 0.56) return reset()
+        set(z)
+      }
     }
     apply()
+    // Re-fit when the window changes, when the content grows after the first
+    // paint (late data, images) and once the brand fonts have loaded.
     const ro = new ResizeObserver(apply)
     ro.observe(host)
+    ro.observe(el)
+    let alive = true
+    void document.fonts?.ready.then(() => {
+      if (alive) apply()
+    })
     return () => {
+      alive = false
       ro.disconnect()
       reset()
     }
@@ -177,7 +196,10 @@ export function DashboardOverviewPage() {
     setEmojiPeriod(next)
   }
 
-  useFitToScreen(fitRef, data)
+  // The setup strip changes the page height once module statuses arrive.
+  const { status: moduleStatus, loaded: modulesLoaded } = useModuleStatus()
+  const fitDep = useMemo(() => ({ data, modulesLoaded, moduleStatus }), [data, modulesLoaded, moduleStatus])
+  useFitToScreen(fitRef, fitDep)
 
   if (!guildId) {
     return (
@@ -215,6 +237,7 @@ export function DashboardOverviewPage() {
       ) : (
         <>
           <ServerHero data={data} live={live} />
+          <SetupStrip guildId={guildId} data={data} />
           <MilestoneStrip data={data} />
           {/* Single grid instead of "security row + three columns": the middle
               column (Emojis → Members) starts one row higher, level with the
@@ -251,6 +274,72 @@ export function DashboardOverviewPage() {
           </div>
         </>
       )}
+    </div>
+  )
+}
+
+// ── Finish-setup strip ────────────────────────────────────
+/**
+ * One line with the next unfinished setup step. Hidden while statuses load,
+ * when every step is done, or after the owner closes it (remembered per
+ * server in this browser).
+ */
+function SetupStrip({ guildId, data }: { guildId: string; data: GuildOverview }) {
+  const { t } = useTranslation()
+  const { status, loaded } = useModuleStatus()
+  const storeKey = `overview.setupDismissed.${guildId}`
+  // Closed in this visit (state) or earlier in this browser (storage).
+  const [closedKey, setClosedKey] = useState<string | null>(null)
+  const stored = useMemo(() => {
+    try {
+      return localStorage.getItem(storeKey) === "1"
+    } catch {
+      return false
+    }
+  }, [storeKey])
+  const dismissed = stored || closedKey === storeKey
+  if (!loaded || dismissed) return null
+  const antiRaid = (data.security?.checks ?? []).find((c) => c.key === "antiRaid")
+  const steps: { key: string; to: string; done: boolean | undefined }[] = [
+    { key: "welcome", to: "/welcome", done: status.welcome },
+    { key: "leveling", to: "/leveling", done: status.leveling },
+    { key: "twitch", to: "/twitch", done: status.twitch },
+    { key: "security", to: "/security", done: antiRaid ? antiRaid.ok : undefined },
+    { key: "logs", to: "/server-logs", done: status["server-logs"] },
+  ].filter((s) => s.done !== undefined)
+  const next = steps.find((s) => !s.done)
+  if (!next || steps.length === 0) return null
+  const doneCount = steps.filter((s) => s.done).length
+  return (
+    <div className="lc-setup shrink-0">
+      <div className="lc-setup-steps" aria-hidden="true">
+        {steps.map((s) => (
+          <i key={s.key} className={s.done ? "ok" : undefined} />
+        ))}
+      </div>
+      <p className="lc-setup-text">
+        <b>{t("overview.setup.progress", { done: doneCount, total: steps.length })}</b>
+        <small>{t(`overview.setup.steps.${next.key}`)}</small>
+      </p>
+      <Link to={next.to} className="lc-btn">
+        {t("overview.setup.cta")}
+      </Link>
+      <button
+        type="button"
+        className="lc-setup-x"
+        aria-label={t("overview.setup.dismiss")}
+        title={t("overview.setup.dismiss")}
+        onClick={() => {
+          try {
+            localStorage.setItem(storeKey, "1")
+          } catch {
+            /* private mode — just hide for this visit */
+          }
+          setClosedKey(storeKey)
+        }}
+      >
+        <X className="h-4 w-4" />
+      </button>
     </div>
   )
 }
