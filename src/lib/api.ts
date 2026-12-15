@@ -4085,6 +4085,7 @@ export type ServerGoal = {
   autoStep: number
   jubileeStep: number
   welcomeCardStyle: "auto" | "ticket" | "classic"
+  animated: boolean
 }
 
 export type ServerGoalResponse = {

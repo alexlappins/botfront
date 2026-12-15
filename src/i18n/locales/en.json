@@ -653,7 +653,9 @@
         "bye": "Goodbye"
       },
       "loadError": "Could not load the goal settings",
-      "previewError": "Could not draw the preview"
+      "previewError": "Could not draw the preview",
+      "animated": "Animated ticket (GIF)",
+      "animatedHint": "A quiet 4-second loop of light on the ticket. GIF shows fewer colours than a still image, and the goodbye ticket always stays still."
     }
   },
   "twitch": {

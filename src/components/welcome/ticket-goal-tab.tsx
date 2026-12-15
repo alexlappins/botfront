@@ -217,6 +217,30 @@ export function TicketGoalTab({ guildId }: { guildId: string }) {
           </Field>
         </div>
 
+        <div className="border-t border-white/5 pt-4">
+          <label className="flex items-center justify-between gap-4">
+            <span className="text-sm text-white/80">{t("welcome.goal.animated")}</span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={form.animated}
+              onClick={() => set({ animated: !form.animated })}
+              className={cn(
+                "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors",
+                form.animated ? "bg-violet-500" : "bg-white/15",
+              )}
+            >
+              <span
+                className={cn(
+                  "inline-block h-5 w-5 transform rounded-full bg-white transition-transform",
+                  form.animated ? "translate-x-5" : "translate-x-0.5",
+                )}
+              />
+            </button>
+          </label>
+          <span className="mt-1.5 block text-[11px] leading-snug text-white/40">{t("welcome.goal.animatedHint")}</span>
+        </div>
+
         <div className="flex items-center gap-3">
           <button
             type="button"

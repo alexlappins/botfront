@@ -653,7 +653,9 @@
         "bye": "Despedida"
       },
       "loadError": "Não foi possível carregar as definições da meta",
-      "previewError": "Não foi possível desenhar a pré-visualização"
+      "previewError": "Não foi possível desenhar a pré-visualização",
+      "animated": "Bilhete animado (GIF)",
+      "animatedHint": "Um ciclo calmo de luz de 4 segundos no bilhete. Um GIF mostra menos cores do que uma imagem fixa, e o bilhete de despedida fica sempre fixo."
     }
   },
   "twitch": {
