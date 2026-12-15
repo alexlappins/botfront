@@ -1580,6 +1580,32 @@
         "security": "Next: turn on raid protection",
         "logs": "Next: choose a channel for server logs"
       }
+    },
+    "tabs": {
+      "records": "Records",
+      "emojis": "Emojis",
+      "invites": "Invites"
+    },
+    "growth": {
+      "title": "Growth · 30 days",
+      "flow": "{{joins}} joined, {{leaves}} left",
+      "empty": "Not enough data yet. The chart fills in as members come and go."
+    },
+    "heat": {
+      "title": "Activity by hour",
+      "peak": "peak",
+      "empty": "No activity in the last 7 days yet."
+    },
+    "records": {
+      "title": "Records of the week",
+      "messages": "Busiest day",
+      "joins": "Most newcomers in a day",
+      "member": "Star of the week",
+      "hour": "Hottest hour",
+      "messagesValue": "{{n}} messages",
+      "joinsValue": "+{{n}} members",
+      "hourDetail": "most active time of the week",
+      "none": "no data yet"
     }
   },
   "templateButtons": {

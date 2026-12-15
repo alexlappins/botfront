@@ -1582,6 +1582,25 @@ export async function getGuildOverview(
   return res.json()
 }
 
+export type GuildInsights = {
+  /** Oldest → today, UTC days. `members` is an estimate walked back from today. */
+  growth: { day: string; members: number; joins: number; leaves: number; messages: number }[]
+  /** 7 rows (Sunday..Saturday) × 24 hours, UTC. */
+  hours: number[][]
+  records: {
+    bestMessageDay: { day: string; count: number } | null
+    bestJoinDay: { day: string; count: number } | null
+    topMember: { id: string; tag: string; avatarUrl: string | null; xp: number } | null
+  }
+  generatedAt: string
+}
+
+export async function getGuildInsights(guildId: string): Promise<GuildInsights> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/insights`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load insights")
+  return res.json()
+}
+
 export async function getGuildLive(guildId: string): Promise<{ online: number; voice: number }> {
   const res = await fetch(`${API_BASE}/guilds/${guildId}/live`, { ...fetchOptions, method: "GET" })
   if (!res.ok) await throwApiError(res, "Failed to load live stats")

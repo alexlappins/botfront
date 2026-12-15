@@ -1580,6 +1580,32 @@
         "security": "A seguir: ative a proteção contra raids",
         "logs": "A seguir: escolha um canal para os registros do servidor"
       }
+    },
+    "tabs": {
+      "records": "Recordes",
+      "emojis": "Emojis",
+      "invites": "Convites"
+    },
+    "growth": {
+      "title": "Crescimento · 30 dias",
+      "flow": "entraram {{joins}}, saíram {{leaves}}",
+      "empty": "Ainda não há dados suficientes. O gráfico se preenche conforme membros entram e saem."
+    },
+    "heat": {
+      "title": "Atividade por hora",
+      "peak": "pico",
+      "empty": "Sem atividade nos últimos 7 dias."
+    },
+    "records": {
+      "title": "Recordes da semana",
+      "messages": "Dia mais ativo",
+      "joins": "Mais novatos em um dia",
+      "member": "Estrela da semana",
+      "hour": "Hora mais ativa",
+      "messagesValue": "{{n}} mensagens",
+      "joinsValue": "+{{n}} membros",
+      "hourDetail": "o momento mais ativo da semana",
+      "none": "ainda sem dados"
     }
   },
   "templateButtons": {
