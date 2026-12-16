@@ -1123,6 +1123,108 @@
         "name": "Mudanças críticas do servidor",
         "desc": "Nome, vanity URL ou nível de verificação alterados."
       }
+    },
+    "v2": {
+      "sub": "Registros de tudo o que acontece no servidor e alertas por mensagem privada quando algo dá errado.",
+      "tabs": {
+        "logs": "Registros",
+        "alerts": "Alertas"
+      },
+      "nOf7": "{{n}} de 7",
+      "on": "lig.",
+      "off": "desligado",
+      "dirty": "Há alterações não salvas",
+      "clean": "Tudo salvo",
+      "undo": "Descartar alterações",
+      "save": "Salvar",
+      "saved": "Salvo.",
+      "failLogs": "Registros não salvos: {{error}}",
+      "failAlerts": "Alertas não salvos: {{error}}",
+      "partly": "Salvo em parte. {{error}}",
+      "err": {
+        "single": "Escolha um canal para todos os registros.",
+        "channels": "Escolha um canal para: {{list}}."
+      },
+      "pickChannel": "— escolha um canal —",
+      "gone": "canal excluído",
+      "remove": "Remover",
+      "auditTitle": "Falta ao bot a permissão Ver registro de auditoria",
+      "auditBody": "Sem ela os registros não mostram quem apagou, baniu ou mudou algo. Dê essa permissão ao bot nas configurações de cargos do servidor.",
+      "whereTitle": "Onde publicar",
+      "modeSplit": "Um canal para cada grupo",
+      "modeSplitDesc": "Prático quando há muitos registros: mensagens num lugar, banimentos em outro.",
+      "modeSingle": "Tudo num canal",
+      "modeSingleDesc": "Mais simples para servidores pequenos.",
+      "singleCh": "Canal para todos os registros",
+      "whatTitle": "O que registrar",
+      "allOn": "Ligar tudo",
+      "allOff": "Desligar tudo",
+      "whatHint": "Clique num grupo para ver à direita como fica um registro. Canais contadores de estatísticas nunca são registrados.",
+      "pvTitle": "Assim fica um registro no Discord",
+      "pvNote": "O bot escreve os registros em inglês. É um exemplo com dados inventados.",
+      "pvWhat": "O que entra em «{{name}}»",
+      "nowTitle": "Registrando agora",
+      "nothingOn": "Todos os grupos estão desligados — o bot não registra nada.",
+      "noChannel": "sem canal",
+      "alertsLoadError": "Não foi possível carregar as configurações de alertas.",
+      "alertsTitle": "Alertas por mensagem privada",
+      "alertsDesc": "Quando algo perigoso acontece no servidor, o bot escreve na hora no privado para você e pessoas confiáveis, com botões para reagir.",
+      "whoTitle": "Para quem escrever",
+      "whoSub": "dono + até 3 pessoas",
+      "owner": "Dono",
+      "ownerAlways": "sempre",
+      "addPh": "Adicionar membro (comece a digitar)",
+      "max3": "Até 3 pessoas além do dono.",
+      "dmClosed": "Se alguém está com o privado fechado, o bot o menciona no canal do grupo Servidor.",
+      "detTitle": "Sobre o que avisar",
+      "attacks": "Ataques",
+      "suspicious": "Ações suspeitas",
+      "critical": "crítico",
+      "warning": "atenção",
+      "detHint": "O mesmo alerta se repete no máximo uma vez a cada 30 min. Enquanto você está ao vivo com Proteção durante a live, os limites ficam 40% menores.",
+      "toSecurity": "O que o bot faz sozinho durante um raid ou ataque é configurado em Segurança.",
+      "openSecurity": "Abrir Segurança",
+      "pvAlert": "Assim fica um alerta no privado",
+      "dmHead": "Mensagens diretas · Level UP",
+      "pvAlertNote": "O bot escreve os alertas em inglês. Os botões funcionam direto do privado.",
+      "det": {
+        "d1": {
+          "name": "Raid",
+          "when": "10+ pessoas entraram em 10 min e metade tem contas com menos de 7 dias, ou 20+ quaisquer."
+        },
+        "d2": {
+          "name": "Alguém destrói o servidor",
+          "when": "Uma pessoa apagou 3+ canais ou cargos em 10 min."
+        },
+        "d3": {
+          "name": "Banimentos ou expulsões em massa",
+          "when": "Um moderador fez 4+ banimentos ou expulsões em 10 min."
+        },
+        "d4": {
+          "name": "Permissões perigosas dadas",
+          "when": "Alguém recebeu admin ou o direito de banir, gerenciar cargos, o servidor ou webhooks."
+        },
+        "d5": {
+          "name": "Onda de saídas",
+          "when": "Saíram 5+ pessoas e pelo menos 3% do servidor em uma hora."
+        },
+        "d6": {
+          "name": "Novo webhook",
+          "when": "Alguém criou um webhook (não o nosso bot) — jeito comum de fazer spam em nome do servidor."
+        },
+        "d7": {
+          "name": "Bot adicionado",
+          "when": "Um bot novo entrou no servidor."
+        },
+        "d8": {
+          "name": "Alguém apaga as próprias mensagens",
+          "when": "Uma pessoa apagou 10+ mensagens próprias em 5 min — jeito comum de esconder golpe."
+        },
+        "d9": {
+          "name": "Mudanças críticas no servidor",
+          "when": "Mudaram o nome ou o link vanity, ou baixaram a verificação."
+        }
+      }
     }
   },
   "serverMessages": {

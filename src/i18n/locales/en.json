@@ -1123,6 +1123,108 @@
         "name": "Critical server changes",
         "desc": "Server name, vanity URL or verification level changed."
       }
+    },
+    "v2": {
+      "sub": "Records of everything that happens on the server, and DM alerts when something goes wrong.",
+      "tabs": {
+        "logs": "Logs",
+        "alerts": "Alerts"
+      },
+      "nOf7": "{{n}} of 7",
+      "on": "on",
+      "off": "off",
+      "dirty": "You have unsaved changes",
+      "clean": "All saved",
+      "undo": "Discard changes",
+      "save": "Save",
+      "saved": "Saved.",
+      "failLogs": "Logs not saved: {{error}}",
+      "failAlerts": "Alerts not saved: {{error}}",
+      "partly": "Partly saved. {{error}}",
+      "err": {
+        "single": "Pick a channel for all logs.",
+        "channels": "Pick a channel for: {{list}}."
+      },
+      "pickChannel": "— pick a channel —",
+      "gone": "channel deleted",
+      "remove": "Remove",
+      "auditTitle": "The bot lacks the View Audit Log permission",
+      "auditBody": "Without it the logs won't show who deleted, banned or changed something. Give the bot this permission in the server's role settings.",
+      "whereTitle": "Where to post",
+      "modeSplit": "A separate channel per group",
+      "modeSplitDesc": "Handy when there are many logs: messages in one place, bans in another.",
+      "modeSingle": "Everything in one channel",
+      "modeSingleDesc": "Simpler for small servers.",
+      "singleCh": "Channel for all logs",
+      "whatTitle": "What to record",
+      "allOn": "Turn all on",
+      "allOff": "Turn all off",
+      "whatHint": "Click a group to see what an entry looks like on the right. Stats counter channels never get logged.",
+      "pvTitle": "What an entry looks like in Discord",
+      "pvNote": "The bot writes entries in English. This is an example with made-up data.",
+      "pvWhat": "What goes into “{{name}}”",
+      "nowTitle": "Recording now",
+      "nothingOn": "All groups are off — the bot records nothing.",
+      "noChannel": "no channel picked",
+      "alertsLoadError": "Could not load alert settings.",
+      "alertsTitle": "DM alerts",
+      "alertsDesc": "When something dangerous happens on the server, the bot immediately DMs you and trusted people — with buttons to react.",
+      "whoTitle": "Who gets them",
+      "whoSub": "owner + up to 3 people",
+      "owner": "Owner",
+      "ownerAlways": "always",
+      "addPh": "Add a member (start typing a name)",
+      "max3": "Up to 3 people besides the owner.",
+      "dmClosed": "If someone's DMs are closed, the bot mentions them in the Server group's channel.",
+      "detTitle": "What to warn about",
+      "attacks": "Attacks",
+      "suspicious": "Suspicious actions",
+      "critical": "critical",
+      "warning": "warning",
+      "detHint": "The same alert repeats at most once every 30 min. While you're live with Protection while streaming, thresholds are 40% lower.",
+      "toSecurity": "What the bot does on its own during a raid or attack is set in Security.",
+      "openSecurity": "Open Security",
+      "pvAlert": "What an alert looks like in DMs",
+      "dmHead": "Direct messages · Level UP",
+      "pvAlertNote": "The bot writes alerts in English. The buttons work right from DMs.",
+      "det": {
+        "d1": {
+          "name": "Raid",
+          "when": "10+ people joined in 10 min and half have accounts under 7 days, or 20+ of any kind."
+        },
+        "d2": {
+          "name": "Someone wrecks the server",
+          "when": "One person deleted 3+ channels or roles in 10 min."
+        },
+        "d3": {
+          "name": "Mass bans or kicks",
+          "when": "One moderator did 4+ bans or kicks in 10 min."
+        },
+        "d4": {
+          "name": "Dangerous permissions granted",
+          "when": "Someone got admin or the right to ban, manage roles, the server or webhooks."
+        },
+        "d5": {
+          "name": "Wave of leaves",
+          "when": "5+ people and at least 3% of the server left within an hour."
+        },
+        "d6": {
+          "name": "New webhook",
+          "when": "Someone created a webhook (not our bot) — a common way to spam in the server's name."
+        },
+        "d7": {
+          "name": "Bot added",
+          "when": "A new bot joined the server."
+        },
+        "d8": {
+          "name": "Someone wipes their messages",
+          "when": "A person deleted 10+ of their own messages in 5 min — a common way to hide a scam."
+        },
+        "d9": {
+          "name": "Critical server changes",
+          "when": "The name or vanity link changed, or verification was lowered."
+        }
+      }
     }
   },
   "serverMessages": {
