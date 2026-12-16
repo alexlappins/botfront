@@ -1154,11 +1154,12 @@ function ListHead({
   )
 }
 
-function msgTitle(m: { content: string | null; embedJson: unknown }, fallback: string): { title: string; sub: string } {
+function msgTitle(m: { content: string | null; embedJson: unknown }, fallback: string, channels: Channel[] = []): { title: string; sub: string } {
   const e = firstEmbed(m.embedJson) ?? {}
-  const title = typeof e.title === "string" ? e.title.trim() : ""
-  const desc = typeof e.description === "string" ? e.description.trim() : ""
-  const content = m.content?.trim() ?? ""
+  const nice = (s: string) => mentionsToFriendly(s, channels, []).replace(/<@&?\d+>/g, "@…")
+  const title = typeof e.title === "string" ? nice(e.title.trim()) : ""
+  const desc = typeof e.description === "string" ? nice(e.description.trim()) : ""
+  const content = nice(m.content?.trim() ?? "")
   if (title) return { title, sub: (desc || content).replace(/\n+/g, " · ") }
   const first = (content || desc).split("\n")
   return { title: first[0] || fallback, sub: first.slice(1).join(" · ") }
@@ -1216,7 +1217,7 @@ function PostedList({
           </div>
           {list.map((m) => {
             const e = firstEmbed(m.embedJson) ?? {}
-            const { title, sub } = msgTitle(m, t("serverMessages.v2.untitled"))
+            const { title, sub } = msgTitle(m, t("serverMessages.v2.untitled"), channels)
             const links = (m.buttons ?? linksFromComponents(m.componentsJson)).length
             const roles = roleButtonCount(m.componentsJson)
             const img = !!(e.image as { url?: string } | undefined)?.url
@@ -1323,7 +1324,7 @@ function ScheduledList({
             <span />
           </div>
           {list.map((p) => {
-            const { title, sub } = msgTitle(p, t("serverMessages.v2.untitled"))
+            const { title, sub } = msgTitle(p, t("serverMessages.v2.untitled"), channels)
             const next = p.nextRunAt ? new Date(p.nextRunAt) : null
             const off = p.status !== "active"
             return (

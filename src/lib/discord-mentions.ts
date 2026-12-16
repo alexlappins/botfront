@@ -46,14 +46,14 @@ export function friendlyToMentions(
   for (const c of channelsByLen) {
     if (!c.name) continue
     const escaped = c.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-    out = out.replace(new RegExp(`#${escaped}\\b`, "g"), `<#${c.id}>`)
+    out = out.replace(new RegExp(`#${escaped}(?![\\w-])`, "g"), `<#${c.id}>`)
   }
 
   const rolesByLen = [...roles].sort((a, b) => b.name.length - a.name.length)
   for (const r of rolesByLen) {
     if (!r.name) continue
     const escaped = r.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-    out = out.replace(new RegExp(`@${escaped}\\b`, "g"), `<@&${r.id}>`)
+    out = out.replace(new RegExp(`@${escaped}(?![\\w-])`, "g"), `<@&${r.id}>`)
   }
 
   return out
