@@ -155,8 +155,32 @@ function serialize(p: Panel): unknown[] {
   return [...p.otherRows, ...roleRows]
 }
 
+/** Stored embeds come in two shapes: the embed itself, or { embeds: [embed, …] } (template installs). */
+function firstEmbed(raw: unknown): Record<string, unknown> | null {
+  if (!raw || typeof raw !== "object") return null
+  const list = (raw as { embeds?: unknown }).embeds
+  if (Array.isArray(list)) return (list[0] as Record<string, unknown>) ?? null
+  return raw as Record<string, unknown>
+}
+
+/**
+ * The backend renders only a flat embed on edit; a stored { embeds: [...] } would be
+ * sent as "no embed" and wipe the text in Discord. So every edit that touches the
+ * buttons also sends the embed in the flat shape (same as Message templates does).
+ */
+function embedFix(m: GuildMessage | null): { embedJson?: Record<string, unknown> } {
+  const raw = m?.embedJson as { embeds?: unknown } | null
+  if (raw && Array.isArray(raw.embeds) && raw.embeds.length === 1) return { embedJson: raw.embeds[0] as Record<string, unknown> }
+  return {}
+}
+
+function multiEmbed(m: GuildMessage | null): boolean {
+  const raw = m?.embedJson as { embeds?: unknown } | null
+  return !!raw && Array.isArray(raw.embeds) && raw.embeds.length > 1
+}
+
 function headline(m: GuildMessage | null, fallback: string): string {
-  const e = m?.embedJson as { title?: unknown; description?: unknown } | null
+  const e = firstEmbed(m?.embedJson) as { title?: unknown; description?: unknown } | null
   const title = typeof e?.title === "string" ? e.title.trim() : ""
   if (title) return title
   const c = m?.content?.trim()
@@ -227,6 +251,7 @@ type Problem = { key: string; text: string }
 
 function problems(p: Panel, t: (k: string, o?: Record<string, unknown>) => string): Problem[] {
   const out: Problem[] = []
+  if (p.msg && multiEmbed(p.msg) && (p.buttons.length > 0 || p.kind !== "reactions")) out.push({ key: "multi", text: t("reactionRoles.v2.err.multiEmbed") })
   if (p.isNew && !p.channelId) out.push({ key: "ch", text: t("reactionRoles.v2.err.channel") })
   if (p.isNew && !p.title.trim() && !p.text.trim()) out.push({ key: "txt", text: t("reactionRoles.v2.err.text") })
   if (p.kind !== "reactions") {
@@ -461,7 +486,7 @@ export function GuildAutoRolesPage() {
     try {
       for (const p of removed) {
         failedAt = p
-        if (p.msg && p.buttons.length) await track(updateGuildMessage(guildId, p.msg.id, { componentsJson: p.otherRows.length ? p.otherRows : null }))
+        if (p.msg && p.buttons.length) await track(updateGuildMessage(guildId, p.msg.id, { ...embedFix(p.msg), componentsJson: p.otherRows.length ? p.otherRows : null }))
         for (const r of p.reactions) if (r.id) await track(deleteGuildReactionRole(guildId, r.id))
         done++
       }
@@ -485,7 +510,7 @@ export function GuildAutoRolesPage() {
             JSON.stringify(serialize(p)) !== JSON.stringify(prev ? serialize(prev) : p.otherRows) || (prevButtons.length > 0 && p.kind === "reactions")
           if (p.msg && buttonsChanged) {
             const rows = serialize(p)
-            await track(updateGuildMessage(guildId, p.msg.id, { componentsJson: rows.length ? rows : null }))
+            await track(updateGuildMessage(guildId, p.msg.id, { ...embedFix(p.msg), componentsJson: rows.length ? rows : null }))
           }
           if (p.discordMessageId) await saveReactions(p, p.discordMessageId, p.channelId, prev?.reactions ?? [])
         }
@@ -1231,7 +1256,7 @@ function Preview({ panel: p, roleName, channelName }: { panel: Panel; roleName: 
     [],
   )
 
-  const e = p.isNew ? { title: p.title, description: p.text, color: NEW_COLOR } : ((p.msg?.embedJson ?? null) as Record<string, unknown> | null)
+  const e = p.isNew ? { title: p.title, description: p.text, color: NEW_COLOR } : firstEmbed(p.msg?.embedJson)
   const title = typeof e?.title === "string" ? e.title : ""
   const desc = typeof e?.description === "string" ? e.description : ""
   const color = typeof e?.color === "number" ? `#${e.color.toString(16).padStart(6, "0")}` : "#b4a6ff"

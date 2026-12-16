@@ -1187,7 +1187,8 @@
         "reactionRole": "Reações sem cargo: {{n}}. Escolha um cargo.",
         "reactionEmoji": "Reações sem emoji: {{n}}.",
         "reactionDup": "O mesmo emoji aparece duas vezes. Cada reação precisa do seu emoji.",
-        "empty": "Adicione pelo menos um botão ou reação."
+        "empty": "Adicione pelo menos um botão ou reação.",
+        "multiEmbed": "Esta mensagem tem vários embeds. Por enquanto os botões dela só mudam em Modelos de mensagens."
       },
       "fixFirst": "Há coisas para corrigir: veja as notas no painel.",
       "saved": "Salvo. Discord atualizado.",

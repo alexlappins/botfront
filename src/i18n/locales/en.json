@@ -1187,7 +1187,8 @@
         "reactionRole": "Reactions without a role: {{n}}. Pick a role.",
         "reactionEmoji": "Reactions without an emoji: {{n}}.",
         "reactionDup": "The same emoji is used twice. Each reaction needs its own emoji.",
-        "empty": "Add at least one button or reaction."
+        "empty": "Add at least one button or reaction.",
+        "multiEmbed": "This message has several embeds. Its buttons can only be changed in Message templates for now."
       },
       "fixFirst": "Some things need fixing: see the notes in the panel.",
       "saved": "Saved. Discord updated.",

@@ -1187,7 +1187,8 @@
         "reactionRole": "Reacciones sin rol: {{n}}. Elige un rol.",
         "reactionEmoji": "Reacciones sin emoji: {{n}}.",
         "reactionDup": "El mismo emoji aparece dos veces. Cada reacción necesita su propio emoji.",
-        "empty": "Añade al menos un botón o reacción."
+        "empty": "Añade al menos un botón o reacción.",
+        "multiEmbed": "Este mensaje tiene varios embeds. Por ahora sus botones solo se cambian en Plantillas de mensajes."
       },
       "fixFirst": "Hay cosas que corregir: mira las notas del panel.",
       "saved": "Guardado. Discord actualizado.",
