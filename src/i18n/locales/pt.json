@@ -2075,6 +2075,257 @@
     "level": {
       "title": "Nível de proteção",
       "hint": "Ative {{module}} para aumentar o nível"
+    },
+    "v2": {
+      "sub": "Proteção contra raids, contas recém-criadas e quem destrói o servidor. Quase tudo funciona sozinho.",
+      "loadError": "Não foi possível carregar as configurações de segurança.",
+      "tabs": {
+        "overview": "Visão geral",
+        "rules": "Regras de proteção",
+        "people": "Quarentena e confiáveis",
+        "restore": "Recuperação"
+      },
+      "dirty": "Há alterações não salvas",
+      "clean": "Tudo salvo",
+      "undo": "Descartar alterações",
+      "save": "Salvar",
+      "saved": "Salvo.",
+      "saveFailed": "Não salvo: {{error}}",
+      "afterSave": "As mudanças nas regras valem depois de clicar em Salvar.",
+      "cancel": "Cancelar",
+      "no": "Não",
+      "remove": "Remover",
+      "gone": "canal excluído",
+      "on": "lig.",
+      "off": "desl.",
+      "days_one": "{{count}} dia",
+      "days_many": "{{count}} dias",
+      "days_other": "{{count}} dias",
+      "daysShort": "dias",
+      "seconds": "Segundos",
+      "secBetween": "seg. entre mensagens",
+      "err": {
+        "panicSlow": "Modo lento no pânico: de 1 a 21600 segundos.",
+        "shieldSlow": "Modo lento durante a live: de 1 a 21600 segundos.",
+        "shieldChannels": "Escolha pelo menos um canal para o modo lento durante a live.",
+        "shieldAge": "Idade da conta durante a live: de 1 a 90 dias."
+      },
+      "act": {
+        "alert": "avisar",
+        "quarantine": "quarentena",
+        "kick": "expulsar",
+        "ban": "banir",
+        "strip": "tirar cargos",
+        "strip_quarantine": "cargos + quarentena"
+      },
+      "presetsTitle": "Níveis prontos",
+      "customNow": "agora: configurações próprias",
+      "now": "atual",
+      "presetsHint": "Escolha um nível e o bot define as regras por você. Depois dá para mudar qualquer coisa em Regras de proteção.",
+      "presetDesc": {
+        "relaxed": "O bot só avisa e não faz nada sozinho. Para servidores pequenos e fechados.",
+        "standard": "Contas com menos de 7 dias — aviso, raiders — quarentena, quem destrói o servidor perde os cargos perigosos.",
+        "strict": "Contas com menos de 14 dias — quarentena, raiders — banimento, o atacante perde cargos e vai para a quarentena, o pânico liga sozinho."
+      },
+      "presetWill": "O que muda com «{{name}}»:",
+      "presetSame": "Essas regras já estão valendo.",
+      "presetApply": "Aplicar «{{name}}»",
+      "presetApplied": "«{{name}}» aplicado.",
+      "presetFree": "No plano grátis o nível muda só as regras gratuitas.",
+      "presetDirty": "As alterações não salvas desta página serão substituídas.",
+      "d": {
+        "age": "Filtro de contas novas",
+        "ageDays": "Idade mínima da conta",
+        "ageAct": "O que fazer com as novas",
+        "raid": "Durante um raid",
+        "raidAuto": "Pânico automático no raid",
+        "nuke": "Se alguém destrói o servidor",
+        "panicSlow": "Modo lento no pânico"
+      },
+      "panicOptions": "O que mais o pânico faz",
+      "panicSlow": "Modo lento em todos os canais de texto",
+      "panel": "Painel de segurança no canal",
+      "panelNone": "— não publicar —",
+      "panelHint": "Uma mensagem fixada com o estado e um botão de pânico para os moderadores.",
+      "whereAlerts": "Os avisos de raids e ataques vão para quem está em Registros do servidor → Alertas.",
+      "openLogs": "Abrir",
+      "toRules": "Configurar regras de proteção →",
+      "qNotReady": "A quarentena ainda não está configurada, então o bot só vai avisar.",
+      "qSetupLink": "Configurar quarentena",
+      "age": {
+        "title": "Contas novas",
+        "trigger": "Contas recém-criadas são a principal arma de raids e spam. Quando alguém entra, o bot vê quantos dias a conta tem.",
+        "younger": "Com menos de",
+        "opt": {
+          "alert": "Avisar",
+          "quarantine": "Quarentena",
+          "kick": "Expulsar"
+        },
+        "optDesc": {
+          "alert": "Deixar entrar, mas avisar os moderadores",
+          "quarantine": "Os moderadores revisam antes",
+          "kick": "Com uma explicação por mensagem privada"
+        },
+        "dm": "Mensagem privada antes de expulsar",
+        "dmHint": "{days} — dias necessários. Se estiver vazio, o bot envia o texto padrão em inglês."
+      },
+      "raid": {
+        "title": "Raid",
+        "trigger": "Dispara quando 10+ pessoas entram em 10 minutos e metade tem contas com menos de 7 dias, ou quando entram 20+ pessoas quaisquer.",
+        "what": "O que fazer com quem entra durante um raid",
+        "opt": {
+          "alert": "Só avisar",
+          "quarantine": "Quarentena",
+          "kick": "Expulsar",
+          "ban": "Banir"
+        },
+        "optDesc": {
+          "alert": "O bot avisa os moderadores e não mexe em ninguém",
+          "quarantine": "Os novatos esperam revisão num canal separado",
+          "kick": "Expulsar todos que entraram durante o raid",
+          "ban": "Banir todos que entraram durante o raid"
+        },
+        "auto": "Ligar o modo pânico na hora"
+      },
+      "nuke": {
+        "title": "Alguém destrói o servidor",
+        "trigger": "Dispara quando uma pessoa apaga 3+ canais ou cargos, ou faz 4+ expulsões ou banimentos, em 10 minutos. O dono e as pessoas confiáveis nunca são afetados.",
+        "opt": {
+          "alert": "Só avisar",
+          "strip": "Tirar cargos perigosos",
+          "strip_quarantine": "Tirar cargos + quarentena"
+        },
+        "optDesc": {
+          "alert": "O bot avisa os moderadores",
+          "strip": "Cargos com permissão de admin, banir ou apagar são removidos",
+          "strip_quarantine": "E ainda isolar até a revisão"
+        }
+      },
+      "shield": {
+        "title": "Proteção durante a live",
+        "trigger": "Raids são mais prováveis enquanto você está ao vivo na Twitch. O bot fica 40% mais sensível e pode endurecer as regras só durante a live.",
+        "post": "Publicar «Proteção ligada / desligada»",
+        "postNone": "— escolha um canal —",
+        "slow": "Modo lento",
+        "slowIn": "seg. nos canais:",
+        "age": "Só deixar entrar contas com mais de"
+      },
+      "trustedNote": "Nenhuma regra mexe com pessoas e cargos confiáveis. A lista está na aba Quarentena e confiáveis.",
+      "q": {
+        "title": "Quarentena",
+        "sub": "pessoas suspeitas esperam revisão em vez de um banimento imediato",
+        "ready": "Pronta: o cargo «Quarantined» e o canal #quarantine-review existem.",
+        "setupHint": "O bot cria o cargo «Quarantined» e um canal privado #quarantine-review. Quem tem esse cargo só vê esse canal.",
+        "setup": "Configurar quarentena",
+        "done": "Quarentena configurada.",
+        "empty": "Ninguém na quarentena.",
+        "approve": "Deixar entrar",
+        "kick": "Expulsar",
+        "ban": "Banir",
+        "did": {
+          "approve": "{{name}}: liberado.",
+          "kick": "{{name}}: expulso.",
+          "ban": "{{name}}: banido."
+        }
+      },
+      "src": {
+        "auto_raid": "Raid",
+        "auto_nuke": "Destruição do servidor",
+        "age_filter": "Conta nova",
+        "manual": "Manual",
+        "alert_button": "Botão do aviso"
+      },
+      "wl": {
+        "title": "Confiáveis",
+        "sub": "o bot nunca vai expulsar, banir ou pôr em quarentena",
+        "owner": "Dono do servidor — sempre",
+        "userPh": "Membro (comece a digitar)",
+        "rolePh": "Cargo…",
+        "addRole": "Adicionar cargo",
+        "note": "O bot continua avisando sobre o que as pessoas confiáveis fazem."
+      },
+      "snap": {
+        "title": "Cópias do servidor",
+        "sub": "cargos, categorias, canais e permissões",
+        "take": "Fazer uma cópia agora",
+        "taken": "Cópia feita.",
+        "hint": "O bot faz uma cópia todo dia às 04:00 (UTC) e guarda as últimas 7. Se destruírem o servidor, uma cópia traz de volta o que faltar.",
+        "hintFree": "Cópias diárias e manuais são Premium. Se destruírem o servidor, uma cópia traz de volta o que faltar.",
+        "empty": "Ainda não há cópias.",
+        "type": {
+          "auto": "Diária",
+          "manual": "Manual"
+        },
+        "counts": "{{r}} cargos · {{c}} categorias · {{ch}} canais",
+        "what": "O que volta?",
+        "nothing": "Tudo da cópia ainda está no servidor — nada a trazer de volta.",
+        "willCreate": "Restaurando desta cópia, o bot vai criar:",
+        "roles": "cargos ({{n}}): {{list}}",
+        "cats": "categorias ({{n}}): {{list}}",
+        "chans": "canais ({{n}}): {{list}}",
+        "perms": "permissões de canais que mudaram",
+        "noDelete": "O bot não apaga nem renomeia canais e cargos existentes.",
+        "restore": "Restaurar",
+        "running": "Restaurando: {{step}}…",
+        "completed": "✓ Restaurado: cargos +{{r}}, categorias +{{c}}, canais +{{ch}}, permissões corrigidas: {{p}}."
+      },
+      "inc": {
+        "title": "Cargos retirados",
+        "sub": "quando o bot parou quem destruía o servidor",
+        "empty": "O bot ainda não tirou cargos de ninguém.",
+        "d2": "apagou canais ou cargos em massa",
+        "d3": "expulsou ou baniu em massa",
+        "taken": "Retirado: {{list}}",
+        "restored": "Devolvido",
+        "restore": "Devolver cargos",
+        "done": "Cargos devolvidos."
+      },
+      "panic": {
+        "title": "Modo pânico",
+        "active": "Modo pânico ligado",
+        "p1": "Pausa os convites para o servidor",
+        "p2": "Coloca o nível de verificação mais alto para novatos",
+        "p3": "Modo lento de {{s}} seg. nos canais de texto",
+        "p4": "Ao desligar, tudo volta como era",
+        "on": "Ligar pânico",
+        "off": "Desligar pânico",
+        "ask": "Ligar agora?",
+        "yes": "Sim, ligar",
+        "onDone": "Modo pânico ligado.",
+        "offDone": "Modo pânico desligado.",
+        "note": {
+          "invitesPaused": "Convites pausados.",
+          "invitesFail": "⚠️ Não foi possível pausar os convites (o bot precisa de Gerenciar servidor).",
+          "verifRaised": "Verificação no máximo.",
+          "verifFail": "⚠️ Não foi possível aumentar a verificação.",
+          "slowSet": "Modo lento de {{s}} seg. em {{n}} canais.",
+          "invitesBack": "Os convites voltaram a funcionar.",
+          "invitesBackFail": "⚠️ Não foi possível reativar os convites.",
+          "verifBack": "Nível de verificação restaurado.",
+          "verifBackFail": "⚠️ Não foi possível restaurar a verificação.",
+          "slowBack": "Modo lento removido em {{s}} canais."
+        }
+      },
+      "st": {
+        "title": "Estado da proteção",
+        "score": "{{n}} de {{of}}",
+        "fix": "Ligar",
+        "age": "Filtro de contas novas",
+        "ageOn": "menos de {{n}} dias → {{act}}",
+        "raid": "Resposta a raids",
+        "nuke": "Proteção contra destruição",
+        "q": "Quarentena",
+        "shield": "Proteção durante a live",
+        "snap": "Cópias diárias",
+        "alertOnly": "só avisos",
+        "ready": "pronta",
+        "notSet": "não configurada",
+        "onNote": "ligada",
+        "offNote": "desligada",
+        "last": "última: {{when}}",
+        "snapSoon": "a primeira às 04:00 (UTC)",
+        "snapFree": "só Premium"
+      }
     }
   },
   "twitchFeat": {

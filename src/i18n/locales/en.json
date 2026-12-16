@@ -2075,6 +2075,256 @@
     "level": {
       "title": "Protection level",
       "hint": "Enable {{module}} to increase protection"
+    },
+    "v2": {
+      "sub": "Protection from raids, brand-new accounts and anyone wrecking the server. Most of it works automatically.",
+      "loadError": "Could not load security settings.",
+      "tabs": {
+        "overview": "Overview",
+        "rules": "Protection rules",
+        "people": "Quarantine & trusted",
+        "restore": "Recovery"
+      },
+      "dirty": "You have unsaved changes",
+      "clean": "All saved",
+      "undo": "Discard changes",
+      "save": "Save",
+      "saved": "Saved.",
+      "saveFailed": "Not saved: {{error}}",
+      "afterSave": "Rule changes take effect after you press Save.",
+      "cancel": "Cancel",
+      "no": "No",
+      "remove": "Remove",
+      "gone": "channel deleted",
+      "on": "on",
+      "off": "off",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "daysShort": "days",
+      "seconds": "Seconds",
+      "secBetween": "sec between messages",
+      "err": {
+        "panicSlow": "Panic slowmode: 1 to 21600 seconds.",
+        "shieldSlow": "Stream slowmode: 1 to 21600 seconds.",
+        "shieldChannels": "Pick at least one channel for stream slowmode.",
+        "shieldAge": "Stream account age: 1 to 90 days."
+      },
+      "act": {
+        "alert": "alert",
+        "quarantine": "quarantine",
+        "kick": "kick",
+        "ban": "ban",
+        "strip": "take roles",
+        "strip_quarantine": "roles + quarantine"
+      },
+      "presetsTitle": "Ready-made levels",
+      "customNow": "now: your own settings",
+      "now": "current",
+      "presetsHint": "Pick a level and the bot sets the rules for you. You can change anything later in Protection rules.",
+      "presetDesc": {
+        "relaxed": "The bot only alerts and does nothing on its own. For small and closed servers.",
+        "standard": "Accounts under 7 days — alert, raiders — quarantine, anyone wrecking the server loses their dangerous roles.",
+        "strict": "Accounts under 14 days — quarantine, raiders — ban, the attacker loses roles and goes to quarantine, Panic turns on by itself."
+      },
+      "presetWill": "What changes with “{{name}}”:",
+      "presetSame": "These rules are already in place.",
+      "presetApply": "Apply “{{name}}”",
+      "presetApplied": "“{{name}}” applied.",
+      "presetFree": "On the free plan a level changes only the free rules.",
+      "presetDirty": "Unsaved changes on this page will be replaced.",
+      "d": {
+        "age": "New-account filter",
+        "ageDays": "Minimum account age",
+        "ageAct": "What to do with new accounts",
+        "raid": "During a raid",
+        "raidAuto": "Panic on raid",
+        "nuke": "If someone wrecks the server",
+        "panicSlow": "Slowmode in Panic"
+      },
+      "panicOptions": "What else Panic does",
+      "panicSlow": "Slowmode in all text channels",
+      "panel": "Security panel in channel",
+      "panelNone": "— don't post —",
+      "panelHint": "A pinned message with the status and a Panic button for moderators.",
+      "whereAlerts": "Raid and attack alerts go to the people set in Server logs → Alerts.",
+      "openLogs": "Open",
+      "toRules": "Set up protection rules →",
+      "qNotReady": "Quarantine isn't set up yet, so the bot will only alert.",
+      "qSetupLink": "Set up quarantine",
+      "age": {
+        "title": "New accounts",
+        "trigger": "Fresh accounts are the main tool of raids and spam. When someone joins, the bot checks how old their account is.",
+        "younger": "Younger than",
+        "opt": {
+          "alert": "Alert",
+          "quarantine": "Quarantine",
+          "kick": "Kick"
+        },
+        "optDesc": {
+          "alert": "Let them in, but tell the moderators",
+          "quarantine": "Moderators review them first",
+          "kick": "With an explanation in DMs"
+        },
+        "dm": "DM to send before the kick",
+        "dmHint": "{days} — required days. If empty, the bot sends its standard English text."
+      },
+      "raid": {
+        "title": "Raid",
+        "trigger": "Fires when 10+ people join within 10 minutes and half of them have accounts younger than 7 days, or when 20+ people of any kind join.",
+        "what": "What to do with people who join during a raid",
+        "opt": {
+          "alert": "Only alert",
+          "quarantine": "Quarantine",
+          "kick": "Kick",
+          "ban": "Ban"
+        },
+        "optDesc": {
+          "alert": "The bot tells moderators and touches no one",
+          "quarantine": "Newcomers wait for review in a separate channel",
+          "kick": "Kick everyone who joined during the raid",
+          "ban": "Ban everyone who joined during the raid"
+        },
+        "auto": "Turn on Panic Mode right away"
+      },
+      "nuke": {
+        "title": "Someone wrecks the server",
+        "trigger": "Fires when one person deletes 3+ channels or roles, or does 4+ kicks or bans, within 10 minutes. The owner and trusted people are never touched.",
+        "opt": {
+          "alert": "Only alert",
+          "strip": "Take dangerous roles",
+          "strip_quarantine": "Take roles + quarantine"
+        },
+        "optDesc": {
+          "alert": "The bot tells moderators",
+          "strip": "Roles with admin, ban or delete rights are removed",
+          "strip_quarantine": "And isolate them until reviewed"
+        }
+      },
+      "shield": {
+        "title": "Protection while streaming",
+        "trigger": "Raids are most likely while you're live on Twitch. The bot becomes 40% more sensitive and can tighten rules for the stream only.",
+        "post": "Post “Protection on / off”",
+        "postNone": "— pick a channel —",
+        "slow": "Slowmode",
+        "slowIn": "sec in channels:",
+        "age": "Only let in accounts older than"
+      },
+      "trustedNote": "No rule ever touches trusted people and roles. The list is on the Quarantine & trusted tab.",
+      "q": {
+        "title": "Quarantine",
+        "sub": "suspicious people wait for review instead of an instant ban",
+        "ready": "Ready: the “Quarantined” role and #quarantine-review channel exist.",
+        "setupHint": "The bot creates a “Quarantined” role and a private #quarantine-review channel. People with this role see only that channel.",
+        "setup": "Set up quarantine",
+        "done": "Quarantine is set up.",
+        "empty": "Nobody is in quarantine.",
+        "approve": "Let in",
+        "kick": "Kick",
+        "ban": "Ban",
+        "did": {
+          "approve": "{{name}}: let in.",
+          "kick": "{{name}}: kicked.",
+          "ban": "{{name}}: banned."
+        }
+      },
+      "src": {
+        "auto_raid": "Raid",
+        "auto_nuke": "Server wrecking",
+        "age_filter": "New account",
+        "manual": "Manual",
+        "alert_button": "Alert button"
+      },
+      "wl": {
+        "title": "Trusted",
+        "sub": "the bot will never kick, ban or quarantine them",
+        "owner": "Server owner — always",
+        "userPh": "Member (start typing a name)",
+        "rolePh": "Role…",
+        "addRole": "Add role",
+        "note": "The bot still alerts about what trusted people do."
+      },
+      "snap": {
+        "title": "Server snapshots",
+        "sub": "roles, categories, channels and their permissions",
+        "take": "Take a snapshot now",
+        "taken": "Snapshot taken.",
+        "hint": "The bot takes a snapshot every day at 04:00 (UTC) and keeps the last 7. If the server gets wrecked, a snapshot brings back what's missing.",
+        "hintFree": "Daily and manual snapshots are Premium. If the server gets wrecked, a snapshot brings back what's missing.",
+        "empty": "No snapshots yet.",
+        "type": {
+          "auto": "Daily",
+          "manual": "Manual"
+        },
+        "counts": "{{r}} roles · {{c}} categories · {{ch}} channels",
+        "what": "What comes back?",
+        "nothing": "Everything in the snapshot is still on the server — nothing to bring back.",
+        "willCreate": "Restoring from this snapshot, the bot will create:",
+        "roles": "roles ({{n}}): {{list}}",
+        "cats": "categories ({{n}}): {{list}}",
+        "chans": "channels ({{n}}): {{list}}",
+        "perms": "channel permissions that were changed",
+        "noDelete": "The bot doesn't delete or rename existing channels and roles.",
+        "restore": "Restore",
+        "running": "Restoring: {{step}}…",
+        "completed": "✓ Restored: roles +{{r}}, categories +{{c}}, channels +{{ch}}, permissions fixed: {{p}}."
+      },
+      "inc": {
+        "title": "Taken roles",
+        "sub": "when the bot stopped someone wrecking the server",
+        "empty": "The bot hasn't taken anyone's roles yet.",
+        "d2": "mass-deleted channels or roles",
+        "d3": "mass-kicked or banned",
+        "taken": "Taken: {{list}}",
+        "restored": "Returned",
+        "restore": "Return roles",
+        "done": "Roles returned."
+      },
+      "panic": {
+        "title": "Panic Mode",
+        "active": "Panic Mode is on",
+        "p1": "Pauses invites to the server",
+        "p2": "Sets the highest verification level for newcomers",
+        "p3": "Slowmode {{s}} sec in text channels",
+        "p4": "Turn it off and everything goes back",
+        "on": "Turn on Panic",
+        "off": "Turn off Panic",
+        "ask": "Turn it on now?",
+        "yes": "Yes, turn on",
+        "onDone": "Panic Mode is on.",
+        "offDone": "Panic Mode is off.",
+        "note": {
+          "invitesPaused": "Invites paused.",
+          "invitesFail": "⚠️ Could not pause invites (the bot needs Manage Server).",
+          "verifRaised": "Verification raised to the maximum.",
+          "verifFail": "⚠️ Could not raise verification.",
+          "slowSet": "Slowmode {{s}} sec in {{n}} channels.",
+          "invitesBack": "Invites work again.",
+          "invitesBackFail": "⚠️ Could not re-enable invites.",
+          "verifBack": "Verification level restored.",
+          "verifBackFail": "⚠️ Could not restore verification.",
+          "slowBack": "Slowmode removed in {{s}} channels."
+        }
+      },
+      "st": {
+        "title": "Protection status",
+        "score": "{{n}} of {{of}}",
+        "fix": "Turn on",
+        "age": "New-account filter",
+        "ageOn": "under {{n}} days → {{act}}",
+        "raid": "Raid response",
+        "nuke": "Wreck protection",
+        "q": "Quarantine",
+        "shield": "Protection while streaming",
+        "snap": "Daily snapshots",
+        "alertOnly": "alerts only",
+        "ready": "ready",
+        "notSet": "not set up",
+        "onNote": "on",
+        "offNote": "off",
+        "last": "latest: {{when}}",
+        "snapSoon": "first one at 04:00 (UTC)",
+        "snapFree": "Premium only"
+      }
     }
   },
   "twitchFeat": {
