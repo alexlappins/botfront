@@ -667,6 +667,63 @@
       "previewError": "Não foi possível desenhar a pré-visualização",
       "animated": "Bilhete animado (GIF)",
       "animatedHint": "Um ciclo calmo de luz de 4 segundos no bilhete. Um GIF mostra menos cores do que uma imagem fixa, e o bilhete de despedida fica sempre fixo."
+    },
+    "v2": {
+      "sub": "O que o bot escreve quando alguém entra no servidor ou sai dele.",
+      "tabs": {
+        "new": "Novos membros",
+        "returning": "Quem voltou",
+        "goodbye": "Despedida"
+      },
+      "tabHint": {
+        "new": "entrou no servidor",
+        "returning": "já esteve aqui",
+        "goodbye": "saiu do servidor"
+      },
+      "destSame": "No mesmo lugar das boas-vindas dos novos: {{where}}",
+      "dmShort": "Mensagem direta",
+      "whereDm": "mensagem direta",
+      "noChannel": "canal não escolhido",
+      "text": "Texto",
+      "randomHint": "O bot escolhe uma variante ao acaso a cada vez.",
+      "addVariant": "variante",
+      "emptyDrop": "Uma variante sem texto não será salva.",
+      "insert": "Inserir:",
+      "image": "Imagem",
+      "imgNone": "Sem imagem",
+      "imgNoneSub": "Só texto",
+      "imgBot": "Cartão do bot",
+      "imgBotTicket": "Ticket de membro",
+      "imgBotGoodbye": "Ticket de despedida",
+      "imgBotClassic": "Seu próprio banner",
+      "imgFile": "Seu arquivo ou GIF",
+      "imgFileSub": "Até 8 MB",
+      "imgBoth": "O bot enviará as duas imagens: o cartão dele e o seu arquivo.",
+      "botTicketNote": "O bot desenha um ticket: avatar, número do membro, meta do servidor.",
+      "botClassicNote": "O bot desenha o seu próprio banner.",
+      "configure": "Configurar",
+      "buttonsHint": "Abaixo da mensagem, até 3",
+      "buttonsCount": "{{n}} de 3",
+      "preview": "Como aparece no Discord",
+      "previewNote": "Exemplo com a sua conta. O bot coloca os nomes e números reais.",
+      "emptyText": "Texto vazio",
+      "ticketState": "Estado do ticket:",
+      "imageOnlyNote": "O texto está oculto: nas configurações do banner foi escolhido «só imagem».",
+      "test": "Enviar teste",
+      "saveAndTest": "Salvar e enviar teste",
+      "testSentTo": "Teste enviado: {{where}}",
+      "testEmpty": "Escreva primeiro o texto da variante.",
+      "dirty": "Há alterações não salvas",
+      "clean": "Tudo salvo",
+      "undo": "Descartar alterações",
+      "modal": {
+        "title": "Cartão do bot",
+        "ticket": "Ticket e meta",
+        "classic": "Banner próprio",
+        "classicNote": "O bot envia o seu próprio banner no lugar do ticket quando «Imagem de boas-vindas» está em «Sempre a minha imagem», ou automaticamente no Premium depois que você muda o design.",
+        "saveNote": "As alterações valem depois de «Salvar» no fim da página.",
+        "done": "Pronto"
+      }
     }
   },
   "twitch": {

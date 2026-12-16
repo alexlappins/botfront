@@ -667,6 +667,63 @@
       "previewError": "Could not draw the preview",
       "animated": "Animated ticket (GIF)",
       "animatedHint": "A quiet 4-second loop of light on the ticket. GIF shows fewer colours than a still image, and the goodbye ticket always stays still."
+    },
+    "v2": {
+      "sub": "What the bot writes when someone joins the server or leaves it.",
+      "tabs": {
+        "new": "New members",
+        "returning": "Returning members",
+        "goodbye": "Goodbye"
+      },
+      "tabHint": {
+        "new": "joined the server",
+        "returning": "has been here before",
+        "goodbye": "left the server"
+      },
+      "destSame": "Same place as the welcome for new members: {{where}}",
+      "dmShort": "Direct message",
+      "whereDm": "direct message",
+      "noChannel": "no channel selected",
+      "text": "Text",
+      "randomHint": "The bot picks one variant at random each time.",
+      "addVariant": "variant",
+      "emptyDrop": "A variant without text will not be saved.",
+      "insert": "Insert:",
+      "image": "Picture",
+      "imgNone": "No picture",
+      "imgNoneSub": "Text only",
+      "imgBot": "Card from the bot",
+      "imgBotTicket": "Member ticket",
+      "imgBotGoodbye": "Goodbye ticket",
+      "imgBotClassic": "Your own banner",
+      "imgFile": "Your file or GIF",
+      "imgFileSub": "Up to 8 MB",
+      "imgBoth": "The bot will send both pictures: its card and your file.",
+      "botTicketNote": "The bot draws a ticket: avatar, member number, server goal.",
+      "botClassicNote": "The bot draws your own banner.",
+      "configure": "Customize",
+      "buttonsHint": "Under the message, up to 3",
+      "buttonsCount": "{{n}} of 3",
+      "preview": "How it looks in Discord",
+      "previewNote": "Shown with your account as the example. The bot fills in real names and numbers.",
+      "emptyText": "Empty text",
+      "ticketState": "Ticket state:",
+      "imageOnlyNote": "Text is hidden: the banner settings say “image only”.",
+      "test": "Send test",
+      "saveAndTest": "Save and send test",
+      "testSentTo": "Test sent: {{where}}",
+      "testEmpty": "Write the variant text first.",
+      "dirty": "You have unsaved changes",
+      "clean": "All saved",
+      "undo": "Discard changes",
+      "modal": {
+        "title": "Card from the bot",
+        "ticket": "Ticket and goal",
+        "classic": "Own banner",
+        "classicNote": "The bot sends your own banner instead of the ticket when “Welcome picture” is set to “Always my picture”, or automatically on Premium once you have changed its design.",
+        "saveNote": "Changes apply after “Save” at the bottom of the page.",
+        "done": "Done"
+      }
     }
   },
   "twitch": {

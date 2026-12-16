@@ -667,6 +667,63 @@
       "previewError": "No se pudo dibujar la vista previa",
       "animated": "Billete animado (GIF)",
       "animatedHint": "Un bucle tranquilo de luz de 4 segundos sobre el billete. Un GIF muestra menos colores que una imagen fija, y el billete de despedida siempre queda fijo."
+    },
+    "v2": {
+      "sub": "Lo que el bot escribe cuando alguien entra al servidor o sale de él.",
+      "tabs": {
+        "new": "Miembros nuevos",
+        "returning": "Los que vuelven",
+        "goodbye": "Despedida"
+      },
+      "tabHint": {
+        "new": "entró al servidor",
+        "returning": "ya estuvo aquí",
+        "goodbye": "salió del servidor"
+      },
+      "destSame": "Al mismo lugar que la bienvenida de los nuevos: {{where}}",
+      "dmShort": "Mensaje directo",
+      "whereDm": "mensaje directo",
+      "noChannel": "canal sin elegir",
+      "text": "Texto",
+      "randomHint": "El bot elige una variante al azar cada vez.",
+      "addVariant": "variante",
+      "emptyDrop": "Una variante sin texto no se guardará.",
+      "insert": "Insertar:",
+      "image": "Imagen",
+      "imgNone": "Sin imagen",
+      "imgNoneSub": "Solo texto",
+      "imgBot": "Tarjeta del bot",
+      "imgBotTicket": "Ticket de miembro",
+      "imgBotGoodbye": "Ticket de despedida",
+      "imgBotClassic": "Tu propio banner",
+      "imgFile": "Tu archivo o GIF",
+      "imgFileSub": "Hasta 8 MB",
+      "imgBoth": "El bot enviará las dos imágenes: su tarjeta y tu archivo.",
+      "botTicketNote": "El bot dibuja un ticket: avatar, número de miembro, meta del servidor.",
+      "botClassicNote": "El bot dibuja tu propio banner.",
+      "configure": "Configurar",
+      "buttonsHint": "Debajo del mensaje, hasta 3",
+      "buttonsCount": "{{n}} de 3",
+      "preview": "Así se verá en Discord",
+      "previewNote": "Ejemplo con tu cuenta. El bot pondrá los nombres y números reales.",
+      "emptyText": "Texto vacío",
+      "ticketState": "Estado del ticket:",
+      "imageOnlyNote": "El texto está oculto: en los ajustes del banner se eligió «solo imagen».",
+      "test": "Enviar prueba",
+      "saveAndTest": "Guardar y enviar prueba",
+      "testSentTo": "Prueba enviada: {{where}}",
+      "testEmpty": "Primero escribe el texto de la variante.",
+      "dirty": "Hay cambios sin guardar",
+      "clean": "Todo guardado",
+      "undo": "Descartar cambios",
+      "modal": {
+        "title": "Tarjeta del bot",
+        "ticket": "Ticket y meta",
+        "classic": "Banner propio",
+        "classicNote": "El bot envía tu propio banner en lugar del ticket cuando en «Imagen de bienvenida» está «Siempre mi imagen», o automáticamente en Premium si cambiaste su diseño.",
+        "saveNote": "Los cambios se aplican tras «Guardar» al final de la página.",
+        "done": "Listo"
+      }
     }
   },
   "twitch": {
