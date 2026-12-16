@@ -54,18 +54,44 @@ function initials(name: string) {
     .join("")
 }
 
+/**
+ * Card cover: the shop cover (or first screenshot) when the template has one,
+ * with the server icon as a small badge; otherwise the icon or initials on the
+ * gradient. A file that no longer loads falls back the same way.
+ */
+function TemplateCover({ name, cover, iconUrl }: { name: string; cover: string | null; iconUrl: string | null }) {
+  const [broken, setBroken] = useState(false)
+  if (!cover || broken) {
+    return (
+      <span className="lvl-tpl-mark">
+        <TemplateIcon name={name} url={iconUrl} />
+      </span>
+    )
+  }
+  return (
+    <>
+      <img src={cover} alt="" loading="lazy" onError={() => setBroken(true)} className="lvl-tpl-img" />
+      {iconUrl && (
+        <span className="lvl-tpl-ava">
+          <TemplateIcon name={name} url={iconUrl} />
+        </span>
+      )}
+    </>
+  )
+}
+
 /** Server icon; falls back to initials when there is none or the file no longer loads. */
 function TemplateIcon({ name, url }: { name: string; url: string | null }) {
   const [broken, setBroken] = useState(false)
   if (!url || broken) {
-    return <span className="lvl-display text-3xl font-bold text-[#FFF6E6]/90">{initials(name)}</span>
+    return <span className="lvl-display lvl-tpl-initials font-bold text-[#FFF6E6]/90">{initials(name)}</span>
   }
   return (
     <img
       src={url}
       alt=""
       onError={() => setBroken(true)}
-      className="h-14 w-14 rounded-full border-2 border-[#241F45] object-cover"
+      className="lvl-tpl-icon rounded-full border-2 border-[#241F45] object-cover"
     />
   )
 }
@@ -203,9 +229,9 @@ export function ServerTemplatesListPage() {
 
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
-      <AdminHeader eyebrow="Каталог" title="Шаблони серверів" />
+      <AdminHeader eyebrow="Каталог" title="Шаблони серверів" wide />
 
-      <main className="lvl-fit mx-auto max-w-6xl space-y-5 px-4 py-6">
+      <main className="lvl-fit lvl-wide space-y-5 px-4 py-6">
         {importError && <p className="text-sm text-[hsl(var(--destructive))]">{importError}</p>}
         {error && (
           <div className="rounded-lg bg-[hsl(var(--destructive)/0.2)] p-4 text-[hsl(var(--destructive))]">{error}</div>
@@ -231,7 +257,7 @@ export function ServerTemplatesListPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Знайти шаблон"
               aria-label="Знайти шаблон"
-              className="max-w-xs"
+              className="min-w-[180px] max-w-sm flex-1"
             />
             <input
               ref={importInput}
@@ -269,82 +295,81 @@ export function ServerTemplatesListPage() {
         ) : shown.length === 0 ? (
           <p className="py-8 text-center text-sm text-[hsl(var(--muted-foreground))]">Нічого не знайдено.</p>
         ) : (
-          <ul className="lvl-fill grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="lvl-fill lvl-tpl-grid">
             {shown.map((t) => {
               const product = productOf(t.id)
               const mine = grants.filter((g) => g.templateId === t.id)
               const installed = mine.filter((g) => g.installedGuildId).length
+              const cover = product?.coverImageUrl || product?.screenshots?.[0] || null
               return (
-                <li key={t.id} className="lvl-panel flex flex-col overflow-hidden !p-0">
+                <li key={t.id} className="lvl-panel lvl-tpl-card !p-0">
                   <Link
                     to={`/server-templates/${t.id}`}
-                    className="flex h-24 items-start justify-between p-3.5"
+                    className="lvl-tpl-cover"
                     style={{ background: coverFor(t.name) }}
                     aria-label={`Відкрити ${t.name}`}
                   >
-                    <TemplateIcon name={t.name} url={t.iconUrl} />
+                    <TemplateCover name={t.name} cover={cover} iconUrl={t.iconUrl} />
                     {product ? (
-                      <span className="lvl-badge lvl-badge-ok border-2 border-[#241F45]">
+                      <span className="lvl-badge lvl-badge-ok lvl-tpl-badge border-2 border-[#241F45]">
                         У магазині · {formatCents(product.price, product.currency)}
                       </span>
                     ) : (
-                      <span className="lvl-badge lvl-badge-soft border-2 border-[#241F45]">Не в магазині</span>
+                      <span className="lvl-badge lvl-badge-soft lvl-tpl-badge border-2 border-[#241F45]">Не в магазині</span>
                     )}
                   </Link>
-                  <div className="flex flex-1 flex-col gap-2.5 p-4">
-                    <h2 className="text-lg font-bold leading-tight">{t.name}</h2>
-                    {t.description && (
-                      <p className="line-clamp-2 text-sm text-[hsl(var(--muted-foreground))]">{t.description}</p>
-                    )}
-                    <dl className="grid gap-1 text-[13px] text-[#E6DEFF]">
-                      <div className="flex justify-between">
-                        <dt className="text-[#B9AEE8]">Продажів</dt>
+                  <div className="flex flex-1 flex-col gap-3 p-4">
+                    <div>
+                      <h2 className="text-lg font-bold leading-tight">{t.name}</h2>
+                      <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm text-[hsl(var(--muted-foreground))]">
+                        {t.description || "Без опису"}
+                      </p>
+                    </div>
+                    <dl className="lvl-tpl-stats">
+                      <div>
                         <dd>{product ? (product.salesCount ?? 0) : "—"}</dd>
+                        <dt>Продажів</dt>
                       </div>
-                      <div className="flex justify-between">
-                        <dt className="text-[#B9AEE8]">Видано доступів</dt>
+                      <div>
                         <dd>{mine.length}</dd>
+                        <dt>Доступів</dt>
                       </div>
-                      <div className="flex justify-between">
-                        <dt className="text-[#B9AEE8]">Із них встановлено</dt>
+                      <div>
                         <dd>{installed}</dd>
-                      </div>
-                      <div className="flex justify-between">
-                        <dt className="text-[#B9AEE8]">Створено</dt>
-                        <dd>{formatDate(t.createdAt)}</dd>
+                        <dt>Встановлено</dt>
                       </div>
                     </dl>
-                    <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
-                      <Button asChild size="sm" className="flex-1">
+                    <p className="text-xs text-[#B9AEE8]">Створено {formatDate(t.createdAt)}</p>
+                    <div className="mt-auto grid gap-2">
+                      <Button asChild size="sm" className="w-full">
                         <Link to={`/server-templates/${t.id}`}>
                           <Pencil className="h-3.5 w-3.5" />
                           Редагувати
                         </Link>
                       </Button>
-                      {/* Owner shortcut (TZ §14): the same install wizard customers use. */}
-                      <Button asChild size="sm" variant="outline" title="Встановити на сервер">
+                      <div className="lvl-tpl-actions">
+                        {/* Owner shortcut (TZ §14): the same install wizard customers use. */}
                         <Link to={`/install-template/${t.id}`} aria-label={`Встановити ${t.name} на сервер`}>
-                          <Rocket className="h-3.5 w-3.5" />
+                          <Rocket aria-hidden="true" />
+                          Встановити
                         </Link>
-                      </Button>
-                      <Button asChild size="sm" variant="outline" title="Видати доступ">
                         <Link to={`/admin/template-access?template=${t.id}`} aria-label={`Видати доступ до ${t.name}`}>
-                          <KeyRound className="h-3.5 w-3.5" />
+                          <KeyRound aria-hidden="true" />
+                          Доступ
                         </Link>
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        title="Видалити"
-                        aria-label={`Видалити ${t.name}`}
-                        onClick={() => {
-                          setDeleteError(null)
-                          setDeleteTarget(t)
-                        }}
-                        className="text-[hsl(var(--destructive))] hover:bg-[hsl(var(--destructive)/0.1)] hover:text-[hsl(var(--destructive))]"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
+                        <button
+                          type="button"
+                          className="danger"
+                          aria-label={`Видалити ${t.name}`}
+                          onClick={() => {
+                            setDeleteError(null)
+                            setDeleteTarget(t)
+                          }}
+                        >
+                          <Trash2 aria-hidden="true" />
+                          Видалити
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </li>
