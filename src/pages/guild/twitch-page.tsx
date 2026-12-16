@@ -1284,7 +1284,7 @@ function EventsTab({
                   </span>
                   <Switch checked={e.enabled} onChange={(enabled) => setEv(k, { enabled })} label={t(`twitchFeat.alerts.types.${k}`)} />
                   <div className="col-span-2 col-start-2 md:col-span-1 md:col-start-auto">
-                    <ChannelSelect channels={channels} value={e.channelId} onChange={(channelId) => setEv(k, { channelId })} allowNone noneLabel="—" className="max-w-none" />
+                    <ChannelSelect channels={channels} value={e.channelId} onChange={(channelId) => setEv(k, { channelId })} allowNone noneLabel="—" className="w-full max-w-none" />
                   </div>
                   <div className="col-span-2 col-start-2 md:col-span-1 md:col-start-auto">
                     <Seg<EvEdit["format"]>

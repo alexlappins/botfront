@@ -1024,7 +1024,8 @@
       "syncNow": "Sync now",
       "syncResult": "Schedule updated: {{a}} new, {{u}} changed, {{d}} removed.",
       "schedPremium": "The schedule works with Premium.",
-      "schedError": "Couldn't load the schedule."
+      "schedError": "Couldn't load the schedule.",
+      "gone": "channel deleted"
     }
   },
   "serverLogs": {

@@ -1024,7 +1024,8 @@
       "syncNow": "Sincronizar ahora",
       "syncResult": "Horario actualizado: {{a}} nuevos, {{u}} cambiados, {{d}} quitados.",
       "schedPremium": "El horario funciona con Premium.",
-      "schedError": "No se pudo cargar el horario."
+      "schedError": "No se pudo cargar el horario.",
+      "gone": "canal eliminado"
     }
   },
   "serverLogs": {

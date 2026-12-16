@@ -1024,7 +1024,8 @@
       "syncNow": "Sincronizar agora",
       "syncResult": "Agenda atualizada: {{a}} novos, {{u}} alterados, {{d}} removidos.",
       "schedPremium": "A agenda funciona com Premium.",
-      "schedError": "Não foi possível carregar a agenda."
+      "schedError": "Não foi possível carregar a agenda.",
+      "gone": "canal excluído"
     }
   },
   "serverLogs": {
