@@ -160,3 +160,9 @@ body.lvl-cust :is(button, a)[class*="bg-violet-600 hover:bg-violet-500"]:active:
   .lc-rr-grid { grid-template-columns: 190px minmax(0, 1fr) minmax(280px, 320px); }
   .lc-rr-preview { grid-column-start: auto; position: sticky; top: 8px; }
 }
+
+/* Messages page: editor | preview */
+@media (min-width: 1200px) {
+  .lc-msg-grid { grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); }
+  .lc-msg-preview { position: sticky; top: 8px; }
+}

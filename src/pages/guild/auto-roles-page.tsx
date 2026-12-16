@@ -870,7 +870,7 @@ function Editor({
                     {t("reactionRoles.v2.editText")}
                   </span>
                 ) : (
-                  <Link to="/server-messages" className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-1.5 text-sm text-white/80 hover:bg-white/5">
+                  <Link to={`/server-messages?edit=${p.msg.id}`} className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-1.5 text-sm text-white/80 hover:bg-white/5">
                     {t("reactionRoles.v2.editText")}
                   </Link>
                 ))}
