@@ -1470,7 +1470,67 @@
     "avatarOrUrl": "Ou cole um URL direto da imagem",
     "avatarErrType": "Apenas imagens PNG, JPG ou GIF são permitidas",
     "avatarErrSize": "A imagem é muito grande — o Discord permite até 256 KB para avatares de webhook",
-    "avatarErrSmall": "A imagem é muito pequena — é necessário no mínimo 128×128 px"
+    "avatarErrSmall": "A imagem é muito pequena — é necessário no mínimo 128×128 px",
+    "v2": {
+      "sub": "O bot escreve no seu servidor com o seu nome e o seu avatar.",
+      "dirty": "Há alterações não salvas",
+      "clean": "Tudo salvo",
+      "undo": "Descartar alterações",
+      "save": "Salvar",
+      "saved": "Salvo.",
+      "saveFailed": "Não salvo: {{error}}",
+      "needName": "Escreva um nome ou desligue a personalização — sem nome o bot escreve como o Level UP normal.",
+      "nameErr": {
+        "length": "O nome deve ter de 2 a 32 caracteres.",
+        "word": "O Discord não permite «{{bad}}» no nome.",
+        "imitate": "O nome não pode imitar um bot conhecido.",
+        "check": "Sem marcas de verificação — parecem um selo verificado."
+      },
+      "identity": "Como o bot se chama neste servidor",
+      "name": "Nome",
+      "namePh": "ex.: Forest Keeper",
+      "yourAvatar": "seu avatar",
+      "luAvatar": "avatar do Level UP",
+      "upload": "Enviar avatar",
+      "removeAvatar": "Remover",
+      "avatarHint": "PNG, JPG ou GIF · até 256 KB · no mínimo 128×128. Enquanto não houver um seu, o bot escreve com o avatar do Level UP. O Discord pode levar até uma hora para mostrar um avatar novo — ele guarda os webhooks em cache.",
+      "offNote": "A personalização está desligada — o bot escreve como o Level UP normal. O nome e o avatar ficam salvos até você ligá-la de novo.",
+      "whereTitle": "Onde o bot escreve com este nome",
+      "yesTitle": "Com o seu nome",
+      "noTitle": "Sempre Level UP",
+      "yes": {
+        "welcome": "👋 Boas-vindas e despedidas",
+        "level": "⬆️ Subidas de nível",
+        "goals": "🎯 Metas do servidor",
+        "twitch": "📺 Live começou e eventos da Twitch",
+        "scheduled": "🗓️ Mensagens agendadas",
+        "logs": "📜 Registros do servidor",
+        "shield": "🛡️ Proteção durante a live"
+      },
+      "no": {
+        "commands": "⌨️ Respostas a comandos (/rank etc.)",
+        "panels": "📌 Painéis do seletor de cargos e mensagens da página Mensagens",
+        "alerts": "🚨 Alertas de segurança — para um atacante não falsificar um aviso",
+        "members": "👥 O bot na lista de membros"
+      },
+      "permTitle": "Onde o nome não vai funcionar",
+      "permBody": "Nestes canais falta ao bot a permissão Gerenciar webhooks, então ali ele escreve como o Level UP normal. Dê essa permissão nas configurações do canal ou do cargo.",
+      "pvTitle": "Assim vai ficar no Discord",
+      "pv": {
+        "welcome": "Boas-vindas",
+        "level": "Subida de nível",
+        "welcomeText": "Bem-vindo ao servidor, @lilnova! Você é o membro nº 214 🎉",
+        "levelText": "@nyx chegou ao nível 12! ⚔️"
+      },
+      "pvOn": "O Discord sempre mostra a etiqueta APP: é assim que marca mensagens de webhooks e bots.",
+      "pvNoName": "Sem nome o bot escreve como o Level UP normal.",
+      "pvOff": "A personalização está desligada — o bot escreve como Level UP.",
+      "testTitle": "Testar no servidor",
+      "test": "Enviar teste",
+      "saveFirst": "Salve primeiro — o teste usa as configurações salvas.",
+      "testWebhook": "Teste enviado com o seu nome.",
+      "testBot": "O teste veio do Level UP normal: verifique Gerenciar webhooks neste canal ou se a personalização está ligada com nome."
+    }
   },
   "premium": {
     "badgeFree": "Free",

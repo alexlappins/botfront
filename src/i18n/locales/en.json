@@ -1470,7 +1470,67 @@
     "avatarOrUrl": "Or paste a direct image URL",
     "avatarErrType": "Only PNG, JPG or GIF images are allowed",
     "avatarErrSize": "The image is too large — Discord allows up to 256 KB for webhook avatars",
-    "avatarErrSmall": "The image is too small — at least 128×128 px is required"
+    "avatarErrSmall": "The image is too small — at least 128×128 px is required",
+    "v2": {
+      "sub": "The bot posts on your server under your name and with your avatar.",
+      "dirty": "You have unsaved changes",
+      "clean": "All saved",
+      "undo": "Discard changes",
+      "save": "Save",
+      "saved": "Saved.",
+      "saveFailed": "Not saved: {{error}}",
+      "needName": "Enter a name or turn personalization off — without a name the bot posts as the regular Level UP.",
+      "nameErr": {
+        "length": "The name must be 2–32 characters.",
+        "word": "Discord doesn't allow “{{bad}}” in a name.",
+        "imitate": "The name can't imitate a well-known bot.",
+        "check": "No check marks — they look like a verification badge."
+      },
+      "identity": "The bot's name on this server",
+      "name": "Name",
+      "namePh": "e.g. Forest Keeper",
+      "yourAvatar": "your avatar",
+      "luAvatar": "Level UP avatar",
+      "upload": "Upload avatar",
+      "removeAvatar": "Remove",
+      "avatarHint": "PNG, JPG or GIF · up to 256 KB · at least 128×128. Until you add one, the bot posts with the Level UP avatar. Discord may show a new avatar only after up to an hour — it caches webhooks.",
+      "offNote": "Personalization is off — the bot posts as the regular Level UP. The name and avatar stay saved until you turn it back on.",
+      "whereTitle": "Where the bot posts under this name",
+      "yesTitle": "Under your name",
+      "noTitle": "Always Level UP",
+      "yes": {
+        "welcome": "👋 Welcome and goodbye",
+        "level": "⬆️ Level-ups",
+        "goals": "🎯 Server goals",
+        "twitch": "📺 Stream started and Twitch events",
+        "scheduled": "🗓️ Scheduled messages",
+        "logs": "📜 Server logs",
+        "shield": "🛡️ Protection while streaming"
+      },
+      "no": {
+        "commands": "⌨️ Replies to commands (/rank etc.)",
+        "panels": "📌 Role picker panels and posts from the Messages page",
+        "alerts": "🚨 Security alerts — so an attacker can't fake a warning",
+        "members": "👥 The bot in the member list"
+      },
+      "permTitle": "Where the name won't work",
+      "permBody": "In these channels the bot lacks Manage Webhooks, so it posts as the regular Level UP there. Give the bot this permission in the channel or role settings.",
+      "pvTitle": "How it will look in Discord",
+      "pv": {
+        "welcome": "Welcome",
+        "level": "Level-up",
+        "welcomeText": "Welcome to the server, @lilnova! You're member #214 🎉",
+        "levelText": "@nyx reached level 12! ⚔️"
+      },
+      "pvOn": "Discord always shows the APP tag: that's how webhook and bot messages are marked.",
+      "pvNoName": "Without a name the bot posts as the regular Level UP.",
+      "pvOff": "Personalization is off — the bot posts as Level UP.",
+      "testTitle": "Test on the server",
+      "test": "Send test",
+      "saveFirst": "Save first — the test uses the saved settings.",
+      "testWebhook": "Test sent with your name.",
+      "testBot": "The test came from the regular Level UP: check Manage Webhooks in this channel, or whether personalization is on with a name."
+    }
   },
   "premium": {
     "badgeFree": "Free",
