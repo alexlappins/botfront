@@ -150,3 +150,13 @@ body.lvl-cust :is(button, a)[class*="bg-violet-600 hover:bg-violet-500"]:active:
 .lc-link.lc-back { border: 2px dashed rgba(255, 218, 120, 0.55); color: var(--lvl-gold); }
 .lc-link.lc-back:hover { background: rgba(255, 218, 120, 0.12); }
 .lc-adm { border-color: rgba(255, 218, 120, 0.55); color: var(--lvl-gold); }
+
+/* Role picker page: panels | editor (| preview on wide screens) */
+@media (min-width: 1024px) {
+  .lc-rr-grid { grid-template-columns: 220px minmax(0, 1fr); }
+  .lc-rr-preview { grid-column-start: 2; }
+}
+@media (min-width: 1380px) {
+  .lc-rr-grid { grid-template-columns: 190px minmax(0, 1fr) minmax(280px, 320px); }
+  .lc-rr-preview { grid-column-start: auto; position: sticky; top: 8px; }
+}
