@@ -1487,7 +1487,8 @@
         "admin_remove": "Admin −",
         "admin_set": "Admin set",
         "admin_reset": "Reset",
-        "watch": "Watch time"
+        "watch": "Watch time",
+        "goal_gift": "Goal gift"
       }
     },
     "permissions": {
@@ -2311,7 +2312,25 @@
       "typeFixed": "the type can't change after creation",
       "undo": "Discard changes",
       "usedGoal": "Mika used /goal",
-      "welcomeChannel": "# welcome channel"
+      "welcomeChannel": "# welcome channel",
+      "topRole": "Role for the most active",
+      "topN": "top {{n}}",
+      "topHint": {
+        "messages": "Goes to those who wrote the most messages while the goal ran.",
+        "voice": "Goes to those who spent the most time in voice while the goal ran.",
+        "xp": "Goes to those who earned the most XP while the goal ran."
+      },
+      "gift": "XP gift to everyone active:",
+      "giftNone": "None",
+      "giftAria": "How much XP to give",
+      "giftHint": "Everyone who chatted or sat in voice while the goal ran quietly gets +{{n}} XP, with no level-up messages.",
+      "giftOff": "No XP gift.",
+      "note": "Own reward:",
+      "notePh": "e.g. 12-hour stream",
+      "noteHint": "The bot hands nothing out, it only shows this on the cards and in the announcement. You deliver it.",
+      "sumTop": "The top {{n}} most active get @{{role}}.",
+      "sumGift": "Everyone active gets +{{n}} XP.",
+      "sumNote": "Own reward: {{note}}."
     }
   },
   "purchases": {

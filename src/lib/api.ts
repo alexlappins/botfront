@@ -4169,6 +4169,10 @@ export type GoalRow = {
   onTicket: boolean
   afterReach: "repeat" | "finish"
   manualValue: number
+  rewardNote?: string | null
+  topRoleId?: string | null
+  topCount?: number
+  xpGift?: number
   status: "active" | "reached"
   createdAt: string
   reachedAt: string | null
@@ -4191,6 +4195,13 @@ export type GoalForm = {
   onTicket: boolean
   afterReach: "repeat" | "finish"
   manualValue: number
+  /** Own reward in words, shown on the cards. */
+  rewardNote: string | null
+  /** Activity goals: role for the top contributors. */
+  topRoleId: string | null
+  topCount: number
+  /** Quiet XP gift to everyone active while the goal ran. */
+  xpGift: number
 }
 
 export type GoalsResponse = {

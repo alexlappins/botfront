@@ -52,6 +52,8 @@ const RELATIVE = (t: GoalType) => t === "messages" || t === "voice" || t === "xp
 const HAS_CLOSER = (t: GoalType) => t === "members" || t === "boosts" || t === "manual"
 const DEADLINES = [0, 30, 60, 90]
 const BOOST_DAYS = [1, 3, 7, 14, 30]
+const TOP_COUNTS = [1, 3, 5, 10]
+const GIFTS = [100, 250, 500, 1000]
 const SAMPLE: Record<string, string> = {
   half: "/brand/goal-sample-half.jpg",
   win: "/brand/goal-sample-win.jpg",
@@ -84,6 +86,10 @@ function blank(type: GoalType, members: number): GoalForm {
     onTicket: type === "members",
     afterReach: "repeat",
     manualValue: 0,
+    rewardNote: null,
+    topRoleId: null,
+    topCount: 3,
+    xpGift: 0,
   }
 }
 
@@ -105,6 +111,10 @@ function fromRow(g: GoalRow): GoalForm {
     onTicket: g.onTicket,
     afterReach: g.afterReach,
     manualValue: g.manualValue,
+    rewardNote: g.rewardNote ?? null,
+    topRoleId: g.topRoleId ?? null,
+    topCount: g.topCount ?? 3,
+    xpGift: g.xpGift ?? 0,
   }
 }
 
@@ -438,6 +448,10 @@ function GoalsEditor({ guildId }: { guildId: string }) {
               channelId: g.channelId,
               announceMilestones: g.announceMilestones,
               announceReached: g.announceReached,
+              rewardNote: g.rewardNote ?? null,
+              topRoleId: g.topRoleId ?? null,
+              topCount: g.topCount ?? 3,
+              xpGift: g.xpGift ?? 0,
             })
           }}
         />
@@ -458,7 +472,8 @@ function leftText(ms: number, t: (k: string, o?: Record<string, unknown>) => str
   return t("goals.v2.days", { n: Math.ceil(ms / 86_400_000) })
 }
 
-function rewardLabel(m: number, d: number, t: (k: string, o?: Record<string, unknown>) => string): string {
+function rewardLabel(m: number, d: number, t: (k: string, o?: Record<string, unknown>) => string, note?: string | null): string {
+  if (note?.trim()) return note.trim()
   return m > 1 && d > 0 ? t("goals.v2.rewardShort", { m, d }) : t("goals.v2.noBoost")
 }
 
@@ -488,7 +503,7 @@ function GoalCard({ g, on, onClick, lang }: { g: GoalRow; on: boolean; onClick: 
       <span className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-white/50">
         <span>{g.pct}%</span>
         <span>{left === null ? t("goals.noDeadline") : left > 0 ? t("goals.v2.daysLeft", { n: left }) : t("goals.v2.ended")}</span>
-        <span>🎁 {rewardLabel(g.rewardMultiplier, g.rewardDays, t)}</span>
+        <span>🎁 {rewardLabel(g.rewardMultiplier, g.rewardDays, t, g.rewardNote)}</span>
       </span>
     </button>
   )
@@ -579,7 +594,7 @@ function Editor({
 
   function pickType(ty: GoalType) {
     const b = blank(ty, data.current.members)
-    set({ type: ty, name: b.name, target: b.target, onTicket: b.onTicket, closerRoleId: HAS_CLOSER(ty) ? f.closerRoleId : null, countFrom: "now", manualValue: 0 })
+    set({ type: ty, name: b.name, target: b.target, onTicket: b.onTicket, closerRoleId: HAS_CLOSER(ty) ? f.closerRoleId : null, topRoleId: RELATIVE(ty) ? f.topRoleId : null, countFrom: "now", manualValue: 0 })
   }
 
   function setTarget(n: number) {
@@ -782,8 +797,62 @@ function Editor({
             <span className="text-xs text-white/40">{type === "members" ? t("goals.v2.closerMembers") : t("goals.v2.closerOther")}</span>
           </div>
         ) : (
-          <p className="border-t border-white/5 pt-3 text-xs text-white/45">{t("goals.closerHint")}</p>
+          <div className="space-y-2 border-t border-white/5 pt-3">
+            <div className="flex flex-wrap items-center gap-2 text-sm text-white/70">
+              {t("goals.v2.topRole")}
+              <select id="goal-top-role" value={f.topRoleId ?? ""} onChange={(e) => set({ topRoleId: e.target.value || null })} className={cn(fieldCls, "w-auto max-w-[240px]")}>
+                <option value="">{t("goals.noRole")}</option>
+                {f.topRoleId && !roles.some((r) => r.id === f.topRoleId) && <option value={f.topRoleId}>{t("goals.v2.gone")}</option>}
+                {roles.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    @{r.name}
+                  </option>
+                ))}
+              </select>
+              {f.topRoleId && (
+                <Seg<number> value={f.topCount} onChange={(topCount) => set({ topCount })} options={TOP_COUNTS.map((n) => ({ v: n, label: t("goals.v2.topN", { n }) }))} />
+              )}
+            </div>
+            <p className="text-xs text-white/45">{t(`goals.v2.topHint.${type}`)}</p>
+          </div>
         )}
+        <div className="space-y-2 border-t border-white/5 pt-3">
+          <div className="flex flex-wrap items-center gap-1.5 text-sm text-white/70">
+            {t("goals.v2.gift")}
+            <button type="button" onClick={() => set({ xpGift: 0 })} className={cn("rounded-full border px-2.5 py-0.5 text-xs", f.xpGift === 0 ? "border-amber-300/70 bg-amber-300/10 text-amber-200" : "border-white/15 text-white/70 hover:border-white/30")}>
+              {t("goals.v2.giftNone")}
+            </button>
+            {GIFTS.map((n) => (
+              <button key={n} type="button" onClick={() => set({ xpGift: n })} className={cn("rounded-full border px-2.5 py-0.5 text-xs", f.xpGift === n ? "border-amber-300/70 bg-amber-300/10 text-amber-200" : "border-white/15 text-white/70 hover:border-white/30")}>
+                +{n.toLocaleString(lang)}
+              </button>
+            ))}
+            <input
+              type="number"
+              min={0}
+              max={100000}
+              value={String(f.xpGift)}
+              onChange={(e) => set({ xpGift: Math.min(100000, Math.max(0, Math.floor(Number(e.target.value) || 0))) })}
+              className={cn(fieldCls, "w-[96px] py-1")}
+              aria-label={t("goals.v2.giftAria")}
+            />
+          </div>
+          <p className="text-xs text-white/45">{f.xpGift > 0 ? t("goals.v2.giftHint", { n: f.xpGift.toLocaleString(lang) }) : t("goals.v2.giftOff")}</p>
+        </div>
+        <div className="space-y-1.5 border-t border-white/5 pt-3">
+          <label className="flex flex-wrap items-center gap-2 text-sm text-white/70">
+            {t("goals.v2.note")}
+            <input
+              id="goal-note"
+              maxLength={60}
+              value={f.rewardNote ?? ""}
+              onChange={(e) => set({ rewardNote: e.target.value || null })}
+              placeholder={t("goals.v2.notePh")}
+              className={cn(fieldCls, "min-w-[220px] flex-1")}
+            />
+          </label>
+          <p className="text-xs text-white/45">{t("goals.v2.noteHint")}</p>
+        </div>
       </Section>
 
       <Section title={t("goals.s4")}>
@@ -894,11 +963,15 @@ function Preview({
   const where = cur === "card" ? t("goals.v2.anyChannel") : cur === "ticket" ? t("goals.v2.welcomeChannel") : `# ${chName}`
   const boostOn = f.rewardMultiplier > 1 && f.rewardDays > 0
   const role = roles.find((r) => r.id === f.closerRoleId)?.name
+  const topRole = roles.find((r) => r.id === f.topRoleId)?.name
 
   const sum: { ok: boolean; text: string }[] = [
     { ok: true, text: t("goals.sumCount", { type: t(`goals.type.${f.type}`).toLowerCase(), n: f.target.toLocaleString() }) },
     { ok: boostOn, text: boostOn ? t("goals.v2.sumBoost", { m: f.rewardMultiplier, d: f.rewardDays }) : t("goals.sumNoReward") },
     ...(HAS_CLOSER(f.type) ? [{ ok: !!role, text: role ? t("goals.v2.sumCloser", { role }) : t("goals.v2.sumNoCloser") }] : []),
+    ...(RELATIVE(f.type) && topRole ? [{ ok: true, text: t("goals.v2.sumTop", { n: f.topCount, role: topRole }) }] : []),
+    ...(f.xpGift > 0 ? [{ ok: true, text: t("goals.v2.sumGift", { n: f.xpGift.toLocaleString() }) }] : []),
+    ...(f.rewardNote?.trim() ? [{ ok: true, text: t("goals.v2.sumNote", { note: f.rewardNote.trim() }) }] : []),
     {
       ok: !!chName && (f.announceMilestones || f.announceReached),
       text:
@@ -1024,7 +1097,7 @@ function History({ rows, full, lang, onAgain }: { rows: GoalRow[]; full: boolean
                   <td className="px-3 py-2 text-white/70">{g.reachedAt ? new Date(g.reachedAt).toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric" }) : "—"}</td>
                   <td className="px-3 py-2 text-white/80">{g.closedByName ?? <span className="text-white/40">{t("goals.v2.together")}</span>}</td>
                   <td className="px-3 py-2 text-white/70">{took ? t("goals.v2.nDays", { count: took }) : "—"}</td>
-                  <td className="px-3 py-2 text-white/70">{rewardLabel(g.rewardMultiplier, g.rewardDays, t)}</td>
+                  <td className="px-3 py-2 text-white/70">{rewardLabel(g.rewardMultiplier, g.rewardDays, t, g.rewardNote)}</td>
                   <td className="px-3 py-2 text-right">
                     <button type="button" disabled={full} onClick={() => onAgain(g)} title={full ? t("goals.v2.fullHint") : undefined} className="rounded-lg border border-white/10 px-2.5 py-1 text-xs text-white/80 hover:bg-white/5 disabled:opacity-40">
                       {t("goals.v2.again")}

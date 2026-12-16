@@ -1601,7 +1601,7 @@ function RulesTab({
 
 // ─── Tab: log ─────────────────────────────────────────────────
 
-const EVENT_TYPES: { v: XpEventType | "watch"; color: string }[] = [
+const EVENT_TYPES: { v: XpEventType | "watch" | "goal_gift"; color: string }[] = [
   { v: "chat", color: "bg-blue-500/20 text-blue-300" },
   { v: "voice", color: "bg-cyan-500/20 text-cyan-300" },
   { v: "watch", color: "bg-fuchsia-500/20 text-fuchsia-300" },
@@ -1609,6 +1609,7 @@ const EVENT_TYPES: { v: XpEventType | "watch"; color: string }[] = [
   { v: "admin_remove", color: "bg-amber-500/20 text-amber-300" },
   { v: "admin_set", color: "bg-violet-500/20 text-violet-300" },
   { v: "admin_reset", color: "bg-red-500/20 text-red-300" },
+  { v: "goal_gift", color: "bg-amber-500/20 text-amber-200" },
 ]
 const PAGE = 25
 

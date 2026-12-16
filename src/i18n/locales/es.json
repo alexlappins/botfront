@@ -1487,7 +1487,8 @@
         "admin_remove": "Admin −",
         "admin_set": "Admin: fijado",
         "admin_reset": "Reinicio",
-        "watch": "Tiempo de visionado"
+        "watch": "Tiempo de visionado",
+        "goal_gift": "Regalo de meta"
       }
     },
     "permissions": {
@@ -2312,7 +2313,25 @@
       "typeFixed": "el tipo no cambia después de crearla",
       "undo": "Descartar cambios",
       "usedGoal": "Mika usó /goal",
-      "welcomeChannel": "# canal de bienvenida"
+      "welcomeChannel": "# canal de bienvenida",
+      "topRole": "Rol para los más activos",
+      "topN": "top {{n}}",
+      "topHint": {
+        "messages": "Lo reciben quienes más mensajes escribieron durante la meta.",
+        "voice": "Lo reciben quienes más tiempo pasaron en voz durante la meta.",
+        "xp": "Lo reciben quienes más XP ganaron durante la meta."
+      },
+      "gift": "Regalo de XP a cada activo:",
+      "giftNone": "Nada",
+      "giftAria": "Cuánta XP regalar",
+      "giftHint": "Todos los que escribieron o estuvieron en voz durante la meta reciben +{{n}} XP en silencio, sin mensajes de nivel.",
+      "giftOff": "Sin regalo de XP.",
+      "note": "Premio propio:",
+      "notePh": "p. ej. directo de 12 horas",
+      "noteHint": "El bot no entrega nada, solo lo muestra en las tarjetas y en el anuncio. Lo cumples tú.",
+      "sumTop": "Los {{n}} más activos reciben @{{role}}.",
+      "sumGift": "Cada miembro activo recibe +{{n}} XP.",
+      "sumNote": "Premio propio: {{note}}."
     }
   },
   "purchases": {
