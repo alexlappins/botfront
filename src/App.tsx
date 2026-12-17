@@ -1,11 +1,14 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
-import type { ReactElement } from "react"
+import { lazy, Suspense, type ReactElement } from "react"
 import { AuthProvider } from "@/contexts/auth-context"
 import { useAuth } from "@/contexts/auth-context"
 import { LandingPage } from "@/pages/landing-page"
 import { PublicShopPage } from "@/pages/public-shop-page"
 import { PublicProductPage } from "@/pages/public-product-page"
 import { PurchaseInstallPage } from "@/pages/purchase-install-page"
+const DocsHomePage = lazy(() => import("@/pages/docs/docs-home-page"))
+const DocsArticlePage = lazy(() => import("@/pages/docs/docs-article-page"))
+const docsFallback = <div style={{ minHeight: "100vh", background: "#1C1846" }} />
 import { PrivacyPage, RefundPage, TermsPage } from "@/pages/legal-pages"
 import { LoginPage } from "@/pages/login-page"
 import { GuildPage } from "@/pages/guild-page"
@@ -85,6 +88,8 @@ function App() {
           <Route path="/shop" element={<PublicShopPage />} />
           <Route path="/shop/:id" element={<PublicProductPage />} />
           {/* Legal documents (TZ §11). */}
+          <Route path="/docs" element={<Suspense fallback={docsFallback}><DocsHomePage /></Suspense>} />
+          <Route path="/docs/:slug" element={<Suspense fallback={docsFallback}><DocsArticlePage /></Suspense>} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/refund" element={<RefundPage />} />
