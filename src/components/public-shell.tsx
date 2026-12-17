@@ -67,6 +67,13 @@ export function PublicShell({
               {t("landing.features.title")}
             </NavLink>
             <NavLink
+              to="/docs"
+              onClick={() => setOpen(false)}
+              className={({ isActive }) => "public-nav-link " + (isActive ? "on" : "")}
+            >
+              {t("nav.help")}
+            </NavLink>
+            <NavLink
               to="/shop"
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
@@ -126,6 +133,7 @@ export function PublicShell({
             <a href="/#streamers">{t("landing.streamers.title")}</a>
             <a href="/#faq">{t("landing.faq.title")}</a>
             <Link to="/shop">{t("nav.store")}</Link>
+            <Link to="/docs">{t("nav.help")}</Link>
           </div>
           <div className="public-footer-col">
             <h5>{t("footer.account")}</h5>

@@ -53,7 +53,8 @@
     "groupBot": "Бот",
     "groupShop": "Магазин",
     "adminPanel": "Админка",
-    "backToAdmin": "Назад в админку бота"
+    "backToAdmin": "Назад в админку бота",
+    "help": "Справка"
   },
   "guildSelector": {
     "loading": "Загрузка серверов…",

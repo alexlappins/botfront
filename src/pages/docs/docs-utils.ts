@@ -98,7 +98,7 @@ export const stem = (w: string) =>
   w.length >= 8 ? w.slice(0, Math.max(4, w.length - 5)) : w.length >= 6 ? w.slice(0, -2) : w.length >= 4 ? w.slice(0, -1) : w
 
 /** Small words that only narrow the results down to nothing. */
-export const STOP = new Set(["не", "і", "й", "в", "у", "з", "на", "як", "що", "за", "до", "а", "чи", "не", "и", "как", "что", "the", "a", "an", "to", "of", "is", "how", "do", "i", "my", "el", "la", "de", "como", "o", "e", "no", "não"])
+export const STOP = new Set(["не", "і", "й", "в", "у", "з", "на", "як", "що", "за", "до", "а", "чи", "не", "и", "как", "что", "the", "a", "an", "to", "of", "is", "how", "do", "i", "my", "el", "la", "de", "como", "o", "e", "no", "não", "not", "why", "does", "doesnt", "dont", "por", "que", "qué", "почему", "чому"])
 
 /** Does `text` (normalized) contain a word starting with `w`? */
 const hasWord = (text: string, w: string) => (" " + text).includes(" " + w)

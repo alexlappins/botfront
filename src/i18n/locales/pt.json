@@ -53,7 +53,8 @@
     "groupBot": "Bot",
     "groupShop": "Loja",
     "adminPanel": "Administração",
-    "backToAdmin": "Voltar à administração"
+    "backToAdmin": "Voltar à administração",
+    "help": "Ajuda"
   },
   "guildSelector": {
     "loading": "Carregando servidores…",

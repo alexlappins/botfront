@@ -150,6 +150,7 @@
 .kb .art p{margin:0 0 12px}
 .kb .art p strong,.kb .art li strong{color:var(--cream)}
 .kb .art ul.bl,.kb .art ol.bl{margin:0 0 14px;padding-left:22px}
+.kb .art ul.bl{list-style:disc}.kb .art ol.bl{list-style:decimal}.kb .faq ol{list-style:decimal}
 .kb .art ul.bl li::marker{color:var(--gold)}
 .kb .art ol.bl li::marker{color:var(--gold);font-family:var(--disp);font-weight:700}
 .kb .steps{list-style:none;margin:0 0 6px;padding:0;display:grid;position:relative}
