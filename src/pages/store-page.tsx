@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { ArrowRight, ChevronLeft, ChevronRight, Loader2, Search, ShoppingBag, Sparkles, Star } from "lucide-react"
+import { ArrowRight, ChevronLeft, ChevronRight, CreditCard, Loader2, Package, Search, Server, ShoppingBag, ShoppingCart, Sparkles, Star, Wand2 } from "lucide-react"
 import {
   ApiError,
   getStoreFacets,
@@ -122,9 +122,9 @@ export function StorePage() {
         </div>
         <Link
           to="/purchases"
-          className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 text-sm font-medium text-white/80 hover:border-white/20 hover:text-white"
+          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-sm font-medium text-white/85 hover:bg-white/10 disabled:opacity-50"
         >
-          <ShoppingBag className="h-4 w-4" />
+          <Package className="h-4 w-4" />
           {t("store.v2.myPurchases")}
         </Link>
       </div>
@@ -150,13 +150,13 @@ export function StorePage() {
       <div className="flex flex-wrap items-center gap-2">
         <label className="relative min-w-[220px] flex-1">
           <span className="sr-only">{t("store.v2.search")}</span>
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/35" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-white/40" />
           <input
             id="store-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("store.v2.searchPh")}
-            className="w-full rounded-lg border border-white/10 bg-white/[0.03] py-2 pl-9 pr-3 text-sm text-white placeholder:text-white/35 focus:border-violet-500/60 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-black/40 pl-9 pr-3 py-2 text-sm text-white placeholder:text-white/35 outline-none focus:border-amber-300/60"
           />
         </label>
         <select
@@ -167,7 +167,7 @@ export function StorePage() {
             setSort(e.target.value as StoreSort)
             setPage(0)
           }}
-          className="w-[200px] rounded-lg border border-white/10 bg-[#11111c] px-3 py-2 text-sm text-white focus:border-violet-500/60 focus:outline-none"
+          className="w-[200px] rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-amber-300/60"
         >
           {SORTS.map((s) => (
             <option key={s} value={s}>
@@ -220,7 +220,7 @@ export function StorePage() {
                 disabled={page === 0}
                 onClick={() => setPage((n) => n - 1)}
                 aria-label={t("store.v2.prev")}
-                className="rounded-lg border border-white/10 p-1.5 hover:bg-white/5 disabled:opacity-40"
+                className="rounded-xl border border-white/10 bg-white/5 p-2 hover:bg-white/10 disabled:opacity-40"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -232,7 +232,7 @@ export function StorePage() {
                 disabled={page >= totalPages - 1}
                 onClick={() => setPage((n) => n + 1)}
                 aria-label={t("store.v2.next")}
-                className="rounded-lg border border-white/10 p-1.5 hover:bg-white/5 disabled:opacity-40"
+                className="rounded-xl border border-white/10 bg-white/5 p-2 hover:bg-white/10 disabled:opacity-40"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -277,35 +277,31 @@ function Hero({
   const pct = discountPct(p)
   const desc = descOf(p)
   return (
-    <section className="@container overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-violet-700/15 via-[#11111c] to-[#11111c]">
-      <div className="grid grid-cols-1 @3xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <button type="button" onClick={onOpen} className="relative block aspect-video overflow-hidden bg-black/30" aria-label={shortName(p.name)}>
-          {cover && <img src={cover} alt="" className="h-full w-full object-cover" />}
-          {pct !== null && <SaleBadge pct={pct} className="absolute left-3 top-3 text-sm" />}
+    <section className="@container overflow-hidden rounded-2xl border border-white/10 bg-[#11111c] shadow-[0_16px_34px_rgba(8,5,30,0.28)]">
+      <div className="grid grid-cols-1 @3xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <button type="button" onClick={onOpen} className="group relative block aspect-video overflow-hidden bg-black/30" aria-label={shortName(p.name)}>
+          {cover && <img src={cover} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
+          {pct !== null && <SaleBadge pct={pct} className="absolute left-3 top-3 px-2.5 py-1 text-xs" />}
         </button>
-        <div className="flex min-w-0 flex-col justify-center gap-3 p-5 @3xl:p-7">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
-            {featured ? <Star className="h-3.5 w-3.5 fill-amber-300" /> : <Sparkles className="h-3.5 w-3.5" />}
+        <div className="flex min-w-0 flex-col justify-center gap-3 p-5 @3xl:p-8">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-300/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+            {featured ? <Star className="h-3 w-3 fill-amber-200" /> : <Sparkles className="h-3 w-3" />}
             {featured ? t("store.v2.featured") : t("store.v2.newest")}
           </span>
-          <h2 className="text-2xl font-bold text-white" title={p.name}>{shortName(p.name)}</h2>
-          {desc && <p className="text-sm text-white/65">{desc}</p>}
+          <h2 className="text-3xl font-bold text-white" title={p.name}>{shortName(p.name)}</h2>
+          {desc && <p className="text-sm leading-relaxed text-white/65">{desc}</p>}
           <PriceTag p={p} size="lg" />
           <div className="flex flex-wrap gap-2 pt-1">
             <button
               type="button"
               onClick={onBuy}
               disabled={busy}
-              className="bg-violet-600 hover:bg-violet-500 inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+              className="bg-violet-600 hover:bg-violet-500 inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
             >
-              {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}
               {t("store.v2.buy")}
             </button>
-            <button
-              type="button"
-              onClick={onOpen}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-4 py-2.5 text-sm font-medium text-white/80 hover:border-white/25 hover:text-white"
-            >
+            <button type="button" onClick={onOpen} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 disabled:opacity-50">
               {t("store.v2.whatsInside")} <ArrowRight className="h-4 w-4" />
             </button>
           </div>
@@ -317,15 +313,22 @@ function Hero({
 
 function HowItWorks() {
   const { t } = useTranslation()
-  const steps = [1, 2, 3] as const
+  const steps = [
+    { n: 1, icon: CreditCard },
+    { n: 2, icon: Server },
+    { n: 3, icon: Wand2 },
+  ] as const
   return (
-    <ol className="grid grid-cols-1 gap-2 md:grid-cols-3">
-      {steps.map((n) => (
-        <li key={n} className="flex items-start gap-3 rounded-xl border border-white/5 bg-[#11111c] p-3">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber-300/15 text-sm font-bold text-amber-200">{n}</span>
+    <ol className="grid grid-cols-1 gap-3 rounded-2xl border border-white/5 bg-[#11111c] p-4 md:grid-cols-3 md:gap-0 md:p-0">
+      {steps.map(({ n, icon: Icon }) => (
+        <li key={n} className="flex items-center gap-3 md:border-l md:border-white/10 md:p-4 md:first:border-l-0">
+          <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-amber-200">
+            <Icon className="h-5 w-5" />
+            <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full border-2 border-[#241F45] bg-amber-300 text-[10px] font-bold text-[#241F45]">{n}</span>
+          </span>
           <span className="min-w-0">
-            <b className="block text-sm text-white">{t(`store.v2.how${n}`)}</b>
-            <span className="text-xs text-white/50">{t(`store.v2.how${n}d`)}</span>
+            <b className="block text-sm font-semibold text-white">{t(`store.v2.how${n}`)}</b>
+            <span className="text-xs text-white/55">{t(`store.v2.how${n}d`)}</span>
           </span>
         </li>
       ))}

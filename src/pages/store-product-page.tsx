@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Loader2, Lock, X } from "lucide-react"
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Loader2, Lock, ShoppingCart, Tag, X } from "lucide-react"
 import {
   ApiError,
   checkPromoCode,
@@ -138,7 +138,7 @@ export function StoreProductPage() {
           {contents && <Inside contents={contents} structure={structure} />}
           {product.longDescription && (
             <section className="rounded-2xl border border-white/5 bg-[#11111c] p-5">
-              <h2 className="mb-2 text-sm font-semibold text-white">{t("store.v2.description")}</h2>
+              <h2 className="mb-3 text-base font-semibold text-white">{t("store.v2.description")}</h2>
               <div
                 className="max-w-[70ch] whitespace-pre-wrap text-sm leading-relaxed text-white/75"
                 dangerouslySetInnerHTML={{ __html: simpleMarkdownToHtml(product.longDescription) }}
@@ -147,7 +147,7 @@ export function StoreProductPage() {
           )}
           {related.length > 0 && (
             <section className="space-y-3">
-              <h2 className="text-sm font-semibold text-white">{t("store.v2.related")}</h2>
+              <h2 className="text-base font-semibold text-white">{t("store.v2.related")}</h2>
               <div className="grid grid-cols-2 gap-3 2xl:grid-cols-4">
                 {related.slice(0, 4).map((r) => (
                   <ProductCard key={productKey(r)} p={r} compact onOpen={() => navigate(`/store/${productKey(r)}`)} />
@@ -157,14 +157,14 @@ export function StoreProductPage() {
           )}
         </div>
 
-        <aside className="lc-msg-preview space-y-4 rounded-2xl border border-white/10 bg-[#11111c] p-5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-amber-300">{t("store.v2.readyServer")}</span>
+        <aside className="lc-msg-preview space-y-4 rounded-2xl border-2 border-amber-300/40 bg-[#11111c] p-5 shadow-[0_16px_34px_rgba(8,5,30,0.35)]">
+          <span className="inline-flex w-fit rounded-full bg-amber-300/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-200">{t("store.v2.readyServer")}</span>
           <h1 className="text-xl font-bold leading-snug text-white">{product.name}</h1>
           {product.shortDescription && <p className="text-sm text-white/60">{product.shortDescription}</p>}
 
           {promo ? (
             <div className="flex flex-wrap items-baseline gap-2">
-              <b className="text-3xl font-bold tabular-nums text-white">{money(promo.finalPrice, promo.currency)}</b>
+              <b className="lvl-display text-3xl font-bold tabular-nums text-white">{money(promo.finalPrice, promo.currency)}</b>
               <s className="text-base tabular-nums text-white/40">{money(product.price, product.currency)}</s>
             </div>
           ) : (
@@ -173,7 +173,7 @@ export function StoreProductPage() {
 
           <div className="space-y-1.5">
             {promo ? (
-              <div className="flex items-center justify-between gap-2 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-sm text-emerald-200">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-sm text-emerald-200">
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="h-4 w-4" /> {t("store.v2.promoApplied", { code: promo.code })}
                 </span>
@@ -200,15 +200,16 @@ export function StoreProductPage() {
                   }}
                   onKeyDown={(e) => e.key === "Enter" && void applyPromo()}
                   placeholder={t("store.v2.promoPh")}
-                  className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-white placeholder:text-white/35 focus:border-violet-500/60 focus:outline-none"
+                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/35 outline-none focus:border-amber-300/60"
                 />
                 <button
                   type="button"
                   onClick={() => void applyPromo()}
                   disabled={!promoInput.trim() || promoBusy}
-                  className="rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-white/80 hover:border-white/25 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-white/85 hover:bg-white/10 disabled:opacity-50"
                 >
-                  {promoBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : t("store.v2.promoApply")}
+                  {promoBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Tag className="h-4 w-4" />}
+                  {t("store.v2.promoApply")}
                 </button>
               </div>
             )}
@@ -219,9 +220,9 @@ export function StoreProductPage() {
             type="button"
             onClick={() => void buy(product, promo?.code)}
             disabled={busy}
-            className="bg-violet-600 hover:bg-violet-500 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-white disabled:opacity-60"
+            className="bg-violet-600 hover:bg-violet-500 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-white disabled:opacity-60"
           >
-            {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}
             {t("store.v2.buyFor", { price: money(finalPrice, promo?.currency ?? product.currency) })}
           </button>
           <p className="flex items-center justify-center gap-1.5 text-xs text-white/45">
@@ -321,12 +322,12 @@ function Inside({ contents, structure }: { contents: StoreContents; structure: S
   if (!counts.length && !flags.length) return null
   return (
     <section className="space-y-3 rounded-2xl border border-white/5 bg-[#11111c] p-5">
-      <h2 className="text-sm font-semibold text-white">{t("store.v2.insideTitle")}</h2>
+      <h2 className="text-base font-semibold text-white">{t("store.v2.insideTitle")}</h2>
       {counts.length > 0 && (
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2">
           {counts.map((c) => (
             <div key={c.key} className="rounded-xl border border-white/5 bg-white/[0.03] p-3">
-              <b className="block text-2xl font-bold tabular-nums text-white">{c.n}</b>
+              <b className="lvl-display block text-2xl font-bold tabular-nums text-amber-200">{c.n}</b>
               <span className="text-xs text-white/55">{t(`store.v2.cnt.${c.key}`, { count: c.n })}</span>
             </div>
           ))}
