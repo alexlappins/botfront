@@ -3045,7 +3045,9 @@
         "welcomeVariants_few": "варианта приветствия",
         "welcomeVariants_many": "вариантов приветствия",
         "welcomeVariants_other": "варианта приветствия"
-      }
+      },
+      "more": "Показать всё",
+      "less": "Свернуть"
     }
   }
 }

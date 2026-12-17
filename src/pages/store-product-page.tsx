@@ -32,6 +32,7 @@ export function StoreProductPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [img, setImg] = useState(0)
+  const [descOpen, setDescOpen] = useState(false)
 
   const [promoInput, setPromoInput] = useState("")
   const [promo, setPromo] = useState<{ code: string; finalPrice: number; currency: string } | null>(null)
@@ -132,23 +133,29 @@ export function StoreProductPage() {
         </div>
       )}
 
-      <div className="lc-msg-grid grid grid-cols-1 items-start gap-5">
-        <div className="min-w-0 space-y-5">
+      <div className="lc-msg-grid grid grid-cols-1 items-start gap-4">
+        <div className="min-w-0 space-y-4">
           <Gallery images={images} index={img} onIndex={setImg} name={product.name} />
           {contents && <Inside contents={contents} structure={structure} />}
           {product.longDescription && (
-            <section className="rounded-2xl border border-white/5 bg-[#11111c] p-5">
-              <h2 className="mb-3 text-base font-semibold text-white">{t("store.v2.description")}</h2>
-              <div
-                className="max-w-[70ch] whitespace-pre-wrap text-sm leading-relaxed text-white/75"
-                dangerouslySetInnerHTML={{ __html: simpleMarkdownToHtml(product.longDescription) }}
-              />
+            <section className="rounded-2xl border border-white/5 bg-[#11111c] p-4">
+              <h2 className="mb-2 text-base font-semibold text-white">{t("store.v2.description")}</h2>
+              <div className={cn("relative", !descOpen && "max-h-40 overflow-hidden")}>
+                <div
+                  className="max-w-[75ch] whitespace-pre-line text-[13px] leading-relaxed text-white/75"
+                  dangerouslySetInnerHTML={{ __html: simpleMarkdownToHtml(product.longDescription) }}
+                />
+                {!descOpen && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#231D5C] to-transparent" />}
+              </div>
+              <button type="button" onClick={() => setDescOpen((v) => !v)} className="mt-2 text-xs font-semibold text-amber-200 hover:underline">
+                {descOpen ? t("store.v2.less") : t("store.v2.more")}
+              </button>
             </section>
           )}
           {related.length > 0 && (
             <section className="space-y-3">
               <h2 className="text-base font-semibold text-white">{t("store.v2.related")}</h2>
-              <div className="grid grid-cols-2 gap-3 2xl:grid-cols-4">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-3">
                 {related.slice(0, 4).map((r) => (
                   <ProductCard key={productKey(r)} p={r} compact onOpen={() => navigate(`/store/${productKey(r)}`)} />
                 ))}
@@ -157,14 +164,14 @@ export function StoreProductPage() {
           )}
         </div>
 
-        <aside className="lc-msg-preview space-y-4 rounded-2xl border-2 border-amber-300/40 bg-[#11111c] p-5 shadow-[0_16px_34px_rgba(8,5,30,0.35)]">
+        <aside className="lc-msg-preview space-y-3 rounded-2xl border-2 border-amber-300/40 bg-[#11111c] p-4 shadow-[0_16px_34px_rgba(8,5,30,0.35)]">
           <span className="inline-flex w-fit rounded-full bg-amber-300/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-200">{t("store.v2.readyServer")}</span>
-          <h1 className="text-xl font-bold leading-snug text-white">{product.name}</h1>
-          {product.shortDescription && <p className="text-sm text-white/60">{product.shortDescription}</p>}
+          <h1 className="text-lg font-bold leading-snug text-white">{product.name}</h1>
+          {product.shortDescription && <p className="text-xs leading-relaxed text-white/60">{product.shortDescription}</p>}
 
           {promo ? (
             <div className="flex flex-wrap items-baseline gap-2">
-              <b className="lvl-display text-3xl font-bold tabular-nums text-white">{money(promo.finalPrice, promo.currency)}</b>
+              <b className="lvl-display text-2xl font-bold tabular-nums text-white">{money(promo.finalPrice, promo.currency)}</b>
               <s className="text-base tabular-nums text-white/40">{money(product.price, product.currency)}</s>
             </div>
           ) : (
@@ -220,7 +227,7 @@ export function StoreProductPage() {
             type="button"
             onClick={() => void buy(product, promo?.code)}
             disabled={busy}
-            className="bg-violet-600 hover:bg-violet-500 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-white disabled:opacity-60"
+            className="bg-violet-600 hover:bg-violet-500 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}
             {t("store.v2.buyFor", { price: money(finalPrice, promo?.currency ?? product.currency) })}
@@ -321,14 +328,14 @@ function Inside({ contents, structure }: { contents: StoreContents; structure: S
 
   if (!counts.length && !flags.length) return null
   return (
-    <section className="space-y-3 rounded-2xl border border-white/5 bg-[#11111c] p-5">
+    <section className="space-y-3 rounded-2xl border border-white/5 bg-[#11111c] p-4">
       <h2 className="text-base font-semibold text-white">{t("store.v2.insideTitle")}</h2>
       {counts.length > 0 && (
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-2">
           {counts.map((c) => (
-            <div key={c.key} className="rounded-xl border border-white/5 bg-white/[0.03] p-3">
-              <b className="lvl-display block text-2xl font-bold tabular-nums text-amber-200">{c.n}</b>
-              <span className="text-xs text-white/55">{t(`store.v2.cnt.${c.key}`, { count: c.n })}</span>
+            <div key={c.key} className="rounded-xl border border-white/5 bg-white/[0.04] px-3 py-2">
+              <b className="lvl-display block text-xl font-bold tabular-nums text-amber-200">{c.n}</b>
+              <span className="text-[11px] leading-tight text-white/55">{t(`store.v2.cnt.${c.key}`, { count: c.n })}</span>
             </div>
           ))}
         </div>

@@ -3027,7 +3027,9 @@
         "stickers_other": "stickers",
         "welcomeVariants_one": "variante de bienvenida",
         "welcomeVariants_other": "variantes de bienvenida"
-      }
+      },
+      "more": "Ver más",
+      "less": "Ver menos"
     }
   }
 }

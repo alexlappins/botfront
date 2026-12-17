@@ -3045,7 +3045,9 @@
         "welcomeVariants_few": "варіанти привітання",
         "welcomeVariants_many": "варіантів привітання",
         "welcomeVariants_other": "варіанти привітання"
-      }
+      },
+      "more": "Показати все",
+      "less": "Згорнути"
     }
   }
 }

@@ -3027,7 +3027,9 @@
         "stickers_other": "figurinhas",
         "welcomeVariants_one": "variante de boas-vindas",
         "welcomeVariants_other": "variantes de boas-vindas"
-      }
+      },
+      "more": "Ver mais",
+      "less": "Ver menos"
     }
   }
 }
