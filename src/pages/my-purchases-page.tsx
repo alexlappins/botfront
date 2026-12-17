@@ -7,6 +7,7 @@ import { formatCents } from "@/lib/price"
 import { cn } from "@/lib/utils"
 import { useActiveGuildOptional } from "@/contexts/active-guild-context"
 import { shortName } from "./store-utils"
+import { HelpLink } from "@/components/help-link"
 
 /**
  * My Purchases (owner panel /purchases, /my-purchases).
@@ -83,6 +84,7 @@ export function MyPurchasesPage() {
             {t("purchases.v2.title")}
           </h1>
           <p className="mt-1 max-w-3xl text-sm text-white/50">{t("purchases.v2.sub")}</p>
+          <HelpLink to="install-server" />
         </div>
         <Link to="/store" className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-sm font-medium text-white/85 hover:bg-white/10">
           <ShoppingBag className="h-4 w-4" />

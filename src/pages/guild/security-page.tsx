@@ -40,6 +40,7 @@ import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { usePremium } from "@/contexts/premium-context"
 import { PremiumChip, usePremiumModal } from "@/components/premium"
 import { cn } from "@/lib/utils"
+import { HelpLink } from "@/components/help-link"
 
 /**
  * Security page. Four tabs: overview (presets, Panic Mode options), protection
@@ -51,6 +52,7 @@ import { cn } from "@/lib/utils"
  */
 
 type Tab = "overview" | "rules" | "people" | "restore"
+const HELP_TAB: Record<Tab, string> = { overview: "security#start", rules: "security#rules", people: "security#quarantine", restore: "security#restore" }
 type Preset = "relaxed" | "standard" | "strict"
 type AgeAct = SecuritySettingsWire["ageFilterAction"]
 type RaidAct = SecuritySettingsWire["antiRaidAction"]
@@ -280,6 +282,7 @@ export function SecurityPage() {
           {t("security.title")}
         </h1>
         <p className="mt-1 text-sm text-white/50">{t("security.v2.sub")}</p>
+        <HelpLink to="security" />
       </div>
 
       <div className="flex flex-wrap items-center gap-1 border-b border-white/5" role="tablist">
@@ -296,6 +299,7 @@ export function SecurityPage() {
             {k === "people" && qRows && qRows.length > 0 && <span className="rounded-full bg-amber-300/20 px-2 py-0.5 text-[11px] font-semibold text-amber-200">{qRows.length}</span>}
           </button>
         ))}
+        <HelpLink variant="tab" to={HELP_TAB[tab]} className="ml-auto" />
       </div>
 
       {loading && (

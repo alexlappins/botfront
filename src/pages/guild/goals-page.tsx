@@ -22,6 +22,7 @@ import {
 import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { PremiumChip, PremiumGate } from "@/components/premium"
 import { cn } from "@/lib/utils"
+import { HelpLink } from "@/components/help-link"
 
 /**
  * Server goals. Active goals as cards on top, the picked goal's editor below,
@@ -152,6 +153,7 @@ export function GoalsPage() {
           <PremiumChip />
         </h1>
         <p className="mt-1 text-sm text-white/50">{t("goals.sub")}</p>
+        <HelpLink to="goals" />
       </div>
       <PremiumGate>
         <GoalsEditor key={guildId} guildId={guildId} />
@@ -161,6 +163,7 @@ export function GoalsPage() {
 }
 
 type Tab = "active" | "done"
+const HELP_TAB: Record<Tab, string> = { active: "goals#setup", done: "goals#where" }
 
 function GoalsEditor({ guildId }: { guildId: string }) {
   const { t, i18n } = useTranslation()
@@ -341,6 +344,7 @@ function GoalsEditor({ guildId }: { guildId: string }) {
             </span>
           </button>
         ))}
+        <HelpLink variant="tab" to={HELP_TAB[tab]} className="ml-auto" />
       </div>
 
       {tab === "active" && (

@@ -61,6 +61,7 @@ import { PremiumChip, usePremiumModal } from "@/components/premium"
 import { WordSwitch } from "@/components/word-switch"
 import { ImageUploadField } from "@/components/image-upload-field"
 import { cn } from "@/lib/utils"
+import { HelpLink } from "@/components/help-link"
 
 /**
  * Level system page. Five tabs (main / ladder / card / rules / log), a live
@@ -70,6 +71,7 @@ import { cn } from "@/lib/utils"
  */
 
 type Tab = "main" | "ladder" | "card" | "rules" | "log"
+const HELP_TAB: Record<Tab, string> = { main: "leveling#xp", ladder: "leveling#ranks", card: "leveling#card", rules: "leveling#exceptions", log: "leveling#journal" }
 const TABS: Tab[] = ["main", "ladder", "card", "rules", "log"]
 
 type Where = "channel" | "dm" | "off"
@@ -532,6 +534,7 @@ export function LevelingPage() {
             {t("nav.leveling")}
           </h1>
           <p className="mt-1 text-sm text-white/50">{t("leveling.v2.sub")}</p>
+          <HelpLink to="leveling" />
         </div>
         {ready && <WordSwitch checked={f.enabled} onChange={(enabled) => set({ enabled })} />}
       </div>
@@ -553,6 +556,7 @@ export function LevelingPage() {
             {ready && tabDirty[k] && <span className="h-2 w-2 rounded-full bg-amber-300" aria-hidden="true" />}
           </button>
         ))}
+        <HelpLink variant="tab" to={HELP_TAB[tab]} className="ml-auto" />
       </div>
 
       {loading && !f && (

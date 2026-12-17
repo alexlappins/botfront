@@ -31,6 +31,7 @@ import {
   type GuildRole,
 } from "@/lib/api"
 import { cn } from "@/lib/utils"
+import { HelpLink } from "@/components/help-link"
 
 /**
  * Owner panel: "Role picker". Every message that hands out roles is a panel —
@@ -546,6 +547,7 @@ export function GuildAutoRolesPage() {
           {t("reactionRoles.v2.title")}
         </h1>
         <p className="mt-1 text-sm text-white/50">{t("reactionRoles.v2.sub")}</p>
+        <HelpLink to="role-picker" />
       </div>
 
       {loading && panels.length === 0 && (

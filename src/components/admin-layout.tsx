@@ -22,8 +22,7 @@ import {
   Store,
   TrendingUp,
   Twitch,
-  X,
-} from "lucide-react"
+  X, BookOpen } from "lucide-react"
 import { LOGOUT_URL } from "@/lib/api"
 import { ActiveGuildProvider, useActiveGuild } from "@/contexts/active-guild-context"
 import { PremiumProvider, usePremium } from "@/contexts/premium-context"
@@ -174,6 +173,12 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
         <div className="lc-group lc-div">
           <p className="lc-eyebrow">{t("nav.groupShop")}</p>
           {NAV_SHOP.map(link)}
+        </div>
+        <div className="lc-group lc-div">
+          <a href="/docs" target="_blank" rel="noopener" className="lc-link" onClick={onClose}>
+            <BookOpen />
+            <span>{t("nav.help")}</span>
+          </a>
         </div>
         {/* Bot admins only: the way back to the bot's admin panel. */}
         {user?.role === "admin" && (

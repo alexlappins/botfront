@@ -16,6 +16,7 @@ import { usePremium } from "@/contexts/premium-context"
 import { PremiumChip, PremiumGate } from "@/components/premium"
 import { WordSwitch } from "@/components/word-switch"
 import { cn } from "@/lib/utils"
+import { HelpLink } from "@/components/help-link"
 
 /**
  * Bot personalization: the bot posts on this server under the owner's name and
@@ -143,6 +144,7 @@ export function PersonalizationPage() {
             {!premium && <PremiumChip />}
           </h1>
           <p className="mt-1 text-sm text-white/50">{t("personalization.v2.sub")}</p>
+          <HelpLink to="personalization" />
         </div>
         {ready && premium && <WordSwitch checked={f.enabled} onChange={(enabled) => set({ enabled })} />}
       </div>

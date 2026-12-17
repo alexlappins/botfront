@@ -48,8 +48,10 @@ import { ImageControls } from "@/components/welcome/image-controls"
 import { DiscordPreview, drawsTicket } from "@/components/welcome/discord-preview"
 import { emptyVariant, type VariantState } from "@/components/welcome/variant-editor"
 import { cn } from "@/lib/utils"
+import { HelpLink } from "@/components/help-link"
 
 type Tab = "new" | "returning" | "goodbye"
+const HELP_TAB: Record<Tab, string> = { new: "welcome#setup", returning: "welcome#tabs", goodbye: "welcome#tabs" }
 const TABS: Tab[] = ["new", "returning", "goodbye"]
 const MAX_VARIANTS = 5
 const MAX_FILE_BYTES = 8 * 1024 * 1024
@@ -658,6 +660,7 @@ export function WelcomePage() {
             {t("welcome.title")}
           </h1>
           <p className="mt-1 text-sm text-white/50">{t("welcome.v2.sub")}</p>
+          <HelpLink to="welcome" />
         </div>
         {ready && <WordSwitch checked={tabEnabled(tab)} onChange={setTabEnabled} disabled={locked} />}
       </div>
@@ -684,6 +687,7 @@ export function WelcomePage() {
             {!premium && tk !== "new" && <PremiumChip />}
           </button>
         ))}
+        <HelpLink variant="tab" to={HELP_TAB[tab]} className="ml-auto" />
       </div>
 
       {loading && (

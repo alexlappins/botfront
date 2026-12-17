@@ -3206,5 +3206,10 @@
     "copy": "Copy",
     "copied": "Copied",
     "linkToSection": "Link to section"
+  },
+  "helpLink": {
+    "page": "How it works",
+    "tab": "Help for this tab",
+    "title": "Open the help center in a new tab"
   }
 }

@@ -15,6 +15,7 @@ import {
 import { cn } from "@/lib/utils"
 import { PriceTag, ProductCard, SaleBadge } from "./store-shared"
 import { coverOf, descOf, discountPct, productKey, shortName, useCheckout } from "./store-utils"
+import { HelpLink } from "@/components/help-link"
 
 /**
  * Owner-panel store (/store). Ready-made Discord servers.
@@ -116,6 +117,7 @@ export function StorePage() {
             {t("store.v2.title")}
           </h1>
           <p className="mt-1 max-w-3xl text-sm text-white/50">{t("store.v2.sub")}</p>
+          <HelpLink to="buy-server" />
         </div>
         <Link
           to="/purchases"

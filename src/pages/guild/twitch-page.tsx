@@ -53,6 +53,7 @@ import { WordSwitch } from "@/components/word-switch"
 import { usePremium } from "@/contexts/premium-context"
 import { PremiumChip, usePremiumModal } from "@/components/premium"
 import { cn } from "@/lib/utils"
+import { HelpLink } from "@/components/help-link"
 
 /**
  * Twitch page. Four tabs: stream notifications (tracked channels + the look
@@ -63,6 +64,7 @@ import { cn } from "@/lib/utils"
  */
 
 type Tab = "live" | "events" | "role" | "schedule"
+const HELP_TAB: Record<Tab, string> = { live: "stream-alerts", events: "twitch-events", role: "live-role", schedule: "stream-schedule" }
 type Look = "card" | "embed" | "text" | "image"
 type Ping = "none" | "here" | "everyone" | "role"
 
@@ -405,6 +407,7 @@ export function TwitchPage() {
             Twitch
           </h1>
           <p className="mt-1 text-sm text-white/50">{t("twitch.v2.sub")}</p>
+          <HelpLink to="stream-alerts" />
         </div>
         {ready && (
           <WordSwitch
@@ -435,6 +438,7 @@ export function TwitchPage() {
             {ready && tabDirty[k] && <span className="h-2 w-2 rounded-full bg-amber-300" aria-hidden="true" />}
           </button>
         ))}
+        <HelpLink variant="tab" to={HELP_TAB[tab]} className="ml-auto" />
       </div>
 
       {loading && !f && (

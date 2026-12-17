@@ -43,6 +43,7 @@ import { PremiumChip, usePremiumModal } from "@/components/premium"
 import { friendlyToMentions, mentionsToFriendly } from "@/lib/discord-mentions"
 import { MAX_TEMPLATE_BUTTONS, usableButtons, validateButtonsClientSide } from "@/components/template-buttons-editor"
 import { cn } from "@/lib/utils"
+import { HelpLink } from "@/components/help-link"
 
 /**
  * Owner panel: Messages. Three tabs — write, published, scheduled — and one
@@ -55,6 +56,7 @@ import { cn } from "@/lib/utils"
  */
 
 type Tab = "write" | "posted" | "scheduled"
+const HELP_TAB: Record<Tab, string> = { write: "messages#write", posted: "messages#edit", scheduled: "messages#schedule" }
 type When = "now" | "once" | "daily" | "weekly" | "monthly"
 
 type Draft = {
@@ -499,6 +501,7 @@ export function GuildServerMessagesPage() {
           {t("serverMessages.v2.title")}
         </h1>
         <p className="mt-1 text-sm text-white/50">{t("serverMessages.v2.sub")}</p>
+        <HelpLink to="messages" />
       </div>
 
       <div className="flex flex-wrap items-center gap-1 border-b border-white/5" role="tablist">
@@ -523,6 +526,7 @@ export function GuildServerMessagesPage() {
             )}
           </button>
         ))}
+        <HelpLink variant="tab" to={HELP_TAB[tab]} className="ml-auto" />
       </div>
 
       {flash && (

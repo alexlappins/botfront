@@ -23,6 +23,7 @@ import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { usePremium } from "@/contexts/premium-context"
 import { PremiumChip, usePremiumModal } from "@/components/premium"
 import { cn } from "@/lib/utils"
+import { HelpLink } from "@/components/help-link"
 
 /**
  * Server logs page. Two tabs: logs (7 groups, one channel each or one shared
@@ -34,6 +35,7 @@ import { cn } from "@/lib/utils"
  */
 
 type Tab = "logs" | "alerts"
+const HELP_TAB: Record<Tab, string> = { logs: "server-logs#setup", alerts: "alerts" }
 type Form = {
   single: boolean
   singleCh: string | null
@@ -245,6 +247,7 @@ export function ServerLogsPage() {
           {t("serverLogs.title")}
         </h1>
         <p className="mt-1 text-sm text-white/50">{t("serverLogs.v2.sub")}</p>
+        <HelpLink to="server-logs" />
       </div>
 
       <div className="flex flex-wrap items-center gap-1 border-b border-white/5" role="tablist">
@@ -263,6 +266,7 @@ export function ServerLogsPage() {
             {ready && ((k === "logs" && logsDirty) || (k === "alerts" && alertsDirty)) && <span className="h-2 w-2 rounded-full bg-amber-300" aria-hidden="true" />}
           </button>
         ))}
+        <HelpLink variant="tab" to={HELP_TAB[tab]} className="ml-auto" />
       </div>
 
       {loading && (

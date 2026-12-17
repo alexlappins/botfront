@@ -6,6 +6,7 @@ import { createPremiumCheckout, createPremiumPortal } from "@/lib/api"
 import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { usePremium } from "@/contexts/premium-context"
 import { cn } from "@/lib/utils"
+import { HelpLink } from "@/components/help-link"
 
 /**
  * /pricing — Free vs Premium comparison + Stripe checkout entry point.
@@ -59,6 +60,7 @@ export function PricingPage() {
           {t("pricing.title")}
         </h1>
         <p className="text-sm text-white/50 mt-1">{t("pricing.sub")}</p>
+        <HelpLink to="free-premium" />
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4">

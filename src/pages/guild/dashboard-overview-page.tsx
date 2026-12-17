@@ -42,6 +42,7 @@ import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { usePremiumModal } from "@/components/premium"
 import { useModuleStatus } from "@/contexts/module-status-context"
 import { cn } from "@/lib/utils"
+import { HelpLink } from "@/components/help-link"
 
 const OVERVIEW_POLL_MS = 30_000
 const LIVE_POLL_MS = 10_000
@@ -358,6 +359,7 @@ function SetupStrip({ guildId, data }: { guildId: string; data: GuildOverview })
         <b>{t("overview.setup.progress", { done: doneCount, total: steps.length })}</b>
         <small>{t(`overview.setup.steps.${next.key}`)}</small>
       </p>
+      <HelpLink variant="tab" to="first-setup" className="hidden whitespace-nowrap xl:inline-flex" />
       <Link to={next.to} className="lc-btn">
         {t("overview.setup.cta")}
       </Link>

@@ -3208,5 +3208,10 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "linkToSection": "Enlace a la sección"
+  },
+  "helpLink": {
+    "page": "Cómo funciona",
+    "tab": "Ayuda de esta pestaña",
+    "title": "Abrir la ayuda en una pestaña nueva"
   }
 }
