@@ -54,7 +54,8 @@
     "groupShop": "Shop",
     "adminPanel": "Admin panel",
     "backToAdmin": "Back to bot admin",
-    "help": "Help"
+    "help": "Help",
+    "customOrders": "Made to order"
   },
   "guildSelector": {
     "loading": "Loading servers…",
@@ -3454,6 +3455,225 @@
       "title2": "level up?",
       "sub": "Add the bot in ten seconds. Your community will notice by tonight.",
       "cta2": "Open the dashboard"
+    }
+  },
+  "co": {
+    "offer": {
+      "metaTitle": "Made-to-order Discord server — Level UP",
+      "eyebrow": "Made to order",
+      "h1a": "A Discord server",
+      "h1b": "built for you",
+      "lead": "Tell us about your community and we build the whole server: channels, roles, posts, cards and graphics in one style. Then the Level UP bot installs it in a few clicks.",
+      "cta": "Order for {{price}}",
+      "how": "How it works",
+      "checkoutError": "Could not open checkout. Try again in a minute.",
+      "trust1": "{{days}} days of Premium included",
+      "trust2": "{{n}} round of changes",
+      "trust3": "Any language",
+      "cardTitle": "Custom server",
+      "once": "one-time payment",
+      "included": [
+        "Channels, categories and permissions planned for your community",
+        "Roles, including reaction roles",
+        "Welcome, rules and info posts written for you",
+        "Leveling, welcome cards and server goals set up",
+        "Emojis, stickers and graphics in one style",
+        "You review it first, with one round of changes",
+        "Installed by the Level UP bot in a few clicks",
+        "Premium for {{days}} days"
+      ],
+      "howEyebrow": "How it works",
+      "howTitle": "Four steps to your server",
+      "steps": [
+        {
+          "t": "Pay",
+          "d": "One fixed price, secure Stripe checkout."
+        },
+        {
+          "t": "Fill in the brief",
+          "d": "Theme, audience, what the server needs. Takes about ten minutes."
+        },
+        {
+          "t": "Review it",
+          "d": "We build it and show it to you. One round of changes is included."
+        },
+        {
+          "t": "Install",
+          "d": "The bot sets everything up on your server in a few clicks."
+        }
+      ],
+      "gfxEyebrow": "Graphics",
+      "gfxTitle": "Your graphics, ours, or both",
+      "faqTitle": "Questions",
+      "faq": [
+        {
+          "q": "How long does it take?",
+          "a": "We give you a timeline after reading your brief. The current status is always on your order page, and the bot messages you in Discord when something needs your attention."
+        },
+        {
+          "q": "What if I don't like the result?",
+          "a": "You see the server before it is installed and get one round of changes. You approve it only when it is right."
+        },
+        {
+          "q": "Can you rework a server I already have?",
+          "a": "Yes. Pick “Rework my server” in the brief. We never delete your channels or roles without agreeing it with you first."
+        },
+        {
+          "q": "Which languages do you support?",
+          "a": "Any. Write the brief in your language, and the channels, roles and posts will be in the language you choose."
+        },
+        {
+          "q": "How does Premium work?",
+          "a": "Premium for {{days}} days turns on for the server you install it on. If that server already has a paid subscription, the subscription stays as it is."
+        }
+      ],
+      "finalTitle": "Ready to get your server?",
+      "finalLead": "Pay once, fill in the brief, and we take it from there."
+    },
+    "gfx": {
+      "ours": {
+        "t": "We make the graphics",
+        "d": "Icons, banners, cards and emojis drawn in one style for your server."
+      },
+      "mine": {
+        "t": "I have my own",
+        "d": "Upload your logo, emotes and art. We build the server around them."
+      },
+      "mixed": {
+        "t": "Some of mine, you finish",
+        "d": "Send what you have and we draw the rest to match."
+      }
+    },
+    "status": {
+      "awaiting_brief": "Waiting for your brief",
+      "new": "Brief received",
+      "in_progress": "In progress",
+      "review": "Ready for your review",
+      "changes": "Making changes",
+      "ready": "Ready to install",
+      "installed": "Installed",
+      "cancelled": "Cancelled"
+    },
+    "client": {
+      "title": "Made-to-order servers",
+      "sub": "Servers we build for you: brief, progress, review and install.",
+      "newOrder": "New order",
+      "confirming": "Confirming your payment. This takes a few seconds…",
+      "loadError": "Could not load your orders.",
+      "emptyTitle": "No orders yet",
+      "emptyText": "Order a server built from scratch for your community, or a rework of the one you have.",
+      "learnMore": "See the offer",
+      "untitled": "New server (brief not filled in)",
+      "orderedOn": "Ordered {{date}}",
+      "next": {
+        "awaiting_brief": "Fill in the brief →",
+        "new": "We'll start soon",
+        "in_progress": "We're building",
+        "review": "Review it →",
+        "changes": "Applying changes",
+        "ready": "Install →",
+        "installed": "Done",
+        "cancelled": ""
+      },
+      "back": "All orders",
+      "newServer": "New server",
+      "progress": "Order progress",
+      "stage1": "Brief",
+      "stage2": "Building",
+      "stage3": "Review",
+      "stage4": "Install",
+      "stage5": "Done",
+      "head": {
+        "awaiting_brief": "Tell us about your server",
+        "new": "Brief received",
+        "in_progress": "We're building your server",
+        "review": "Your server is ready for review",
+        "changes": "Applying your changes",
+        "ready": "Ready to install",
+        "installed": "Installed",
+        "cancelled": "Order cancelled"
+      },
+      "body": {
+        "awaiting_brief": "Payment received. Fill in the brief below. The more detail you give, the closer the first version will be.",
+        "new": "We'll read it and start building. You can still edit the brief until we start.",
+        "in_progress": "The bot will message you in Discord when it's ready for your review.",
+        "review": "Check what we built (see our message below). Approve it, or describe what to change.",
+        "changes": "The bot will message you in Discord when the updated version is ready.",
+        "ready": "Install it on your server in a few clicks. Premium for {{days}} days turns on after the install.",
+        "installed": "Your server is set up. Premium for {{days}} days is active on it, unless the server already had a paid plan.",
+        "cancelled": "This order was cancelled. Contact us in our Discord if this is a mistake."
+      },
+      "fromUs": "Message from Level UP",
+      "approve": "Approve",
+      "approved": "Approved. We'll prepare it for install.",
+      "changesLabel": "What should we change? Changes left: {{n}}",
+      "changesPh": "For example: rename the #clips channel, make the welcome card darker, add a role for moderators…",
+      "sendChanges": "Send changes",
+      "changesSent": "Changes sent",
+      "noRevisions": "The round of changes is used. Approve the server to continue.",
+      "install": "Install the server",
+      "editBrief": "Edit the brief",
+      "briefSaved": "Brief saved",
+      "actionError": "Something went wrong. Try again."
+    },
+    "brief": {
+      "title": "Server brief",
+      "sub": "Fields with * are required. Everything else helps us get it right the first time.",
+      "kind": "What do you need?",
+      "kindNew": "A new server",
+      "kindNewHint": "We build it from scratch.",
+      "kindExisting": "Rework my server",
+      "kindExistingHint": "We redo a server you own. Nothing is deleted without your OK.",
+      "pickServer": "Which server?",
+      "pickServerPh": "Choose a server",
+      "noServers": "Add the Level UP bot to the server you own first, then come back here.",
+      "existingSafe": "Only servers you own with the Level UP bot added are listed.",
+      "serverName": "Server name",
+      "serverNamePh": "For example: Moon Café",
+      "audience": "Who is it for?",
+      "aud": {
+        "streamer": "Streamer community",
+        "vtuber": "VTuber community",
+        "gaming": "Gaming community",
+        "community": "General community",
+        "other": "Other"
+      },
+      "theme": "Theme and style",
+      "themePh": "For example: cozy night café, pastel colours, stars",
+      "description": "Describe the server",
+      "descriptionPh": "Who will join, what they do there, which channels and roles you imagine, what to avoid…",
+      "descriptionHint": "At least a few sentences.",
+      "features": "What should it include?",
+      "graphics": "Graphics",
+      "files": "Your files",
+      "filesHint": "PNG, JPG, GIF or WebP, up to 20 files.",
+      "removeFile": "Remove file",
+      "uploadError": "Could not upload the file.",
+      "references": "References",
+      "referencesPh": "Links to servers, streams or pictures you like",
+      "language": "Server language",
+      "languageHint": "Any language. Posts, channels and roles will be in it.",
+      "contact": "Extra contact (optional)",
+      "contactPh": "Email or another way to reach you",
+      "errName": "Enter the server name.",
+      "errDescription": "Describe the server in a few sentences.",
+      "errServer": "Choose the server to rework.",
+      "save": "Save the brief",
+      "submit": "Send the brief",
+      "cancel": "Cancel",
+      "yourBrief": "Your brief"
+    },
+    "feat": {
+      "levels": "Levels and ranks",
+      "welcome": "Welcome cards",
+      "rules": "Rules",
+      "reactionRoles": "Reaction roles",
+      "announcements": "Announcements",
+      "twitch": "Twitch alerts",
+      "goals": "Server goals",
+      "tickets": "Support tickets",
+      "emojis": "Emojis and stickers",
+      "voice": "Voice channels"
     }
   }
 }

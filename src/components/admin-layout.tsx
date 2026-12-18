@@ -22,7 +22,9 @@ import {
   Store,
   TrendingUp,
   Twitch,
-  X, BookOpen } from "lucide-react"
+  X, BookOpen,
+  Wand2,
+} from "lucide-react"
 import { LOGOUT_URL } from "@/lib/api"
 import { ActiveGuildProvider, useActiveGuild } from "@/contexts/active-guild-context"
 import { PremiumProvider, usePremium } from "@/contexts/premium-context"
@@ -75,6 +77,7 @@ const NAV_GROUPS: { labelKey: string | null; items: NavItem[] }[] = [
 const NAV_SHOP: NavItem[] = [
   { to: "/store", labelKey: "nav.store", icon: Store },
   { to: "/my-purchases", labelKey: "nav.purchases", icon: ShoppingBag },
+  { to: "/custom-orders", labelKey: "nav.customOrders", icon: Wand2 },
 ]
 
 export function AdminLayout({ children }: { children?: ReactNode }) {

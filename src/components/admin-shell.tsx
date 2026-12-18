@@ -16,6 +16,7 @@ import {
   ShoppingBag,
   Users,
   X,
+  Wand2,
 } from "lucide-react"
 import { useAuth } from "@/contexts/auth-context"
 import { LOGOUT_URL } from "@/lib/api"
@@ -50,6 +51,7 @@ const GROUPS: { title: string | null; items: NavItem[] }[] = [
       { to: "/server-templates", label: "Шаблони серверів", icon: LayoutTemplate },
       { to: "/admin/store", label: "Магазин", icon: ShoppingBag },
       { to: "/admin/template-access", label: "Доступи", icon: KeyRound },
+      { to: "/admin/custom-orders", label: "На замовлення", icon: Wand2 },
     ],
   },
   {

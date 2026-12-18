@@ -54,7 +54,8 @@
     "groupShop": "Tienda",
     "adminPanel": "Administración",
     "backToAdmin": "Volver a la administración",
-    "help": "Ayuda"
+    "help": "Ayuda",
+    "customOrders": "A medida"
   },
   "guildSelector": {
     "loading": "Cargando servidores…",
@@ -3456,6 +3457,225 @@
       "title2": "subir de nivel?",
       "sub": "Añade el bot en diez segundos. Tu comunidad lo notará esta misma noche.",
       "cta2": "Abrir el panel"
+    }
+  },
+  "co": {
+    "offer": {
+      "metaTitle": "Servidor de Discord a medida — Level UP",
+      "eyebrow": "A medida",
+      "h1a": "Un servidor de Discord",
+      "h1b": "hecho para ti",
+      "lead": "Cuéntanos sobre tu comunidad y montamos todo el servidor: canales, roles, publicaciones, tarjetas y gráficos con un mismo estilo. Luego el bot Level UP lo instala en pocos clics.",
+      "cta": "Pedir por {{price}}",
+      "how": "Cómo funciona",
+      "checkoutError": "No se pudo abrir el pago. Inténtalo de nuevo en un minuto.",
+      "trust1": "{{days}} días de Premium incluidos",
+      "trust2": "{{n}} ronda de cambios",
+      "trust3": "Cualquier idioma",
+      "cardTitle": "Servidor a medida",
+      "once": "pago único",
+      "included": [
+        "Canales, categorías y permisos pensados para tu comunidad",
+        "Roles, incluidos roles por reacción",
+        "Bienvenida, reglas y publicaciones informativas escritas para ti",
+        "Niveles, tarjetas de bienvenida y metas del servidor configurados",
+        "Emojis, stickers y gráficos con un mismo estilo",
+        "Primero lo revisas, con una ronda de cambios",
+        "Lo instala el bot Level UP en pocos clics",
+        "Premium durante {{days}} días"
+      ],
+      "howEyebrow": "Cómo funciona",
+      "howTitle": "Cuatro pasos hasta tu servidor",
+      "steps": [
+        {
+          "t": "Paga",
+          "d": "Un precio fijo, pago seguro con Stripe."
+        },
+        {
+          "t": "Rellena el formulario",
+          "d": "Temática, público y lo que necesita el servidor. Unos diez minutos."
+        },
+        {
+          "t": "Revísalo",
+          "d": "Lo montamos y te lo enseñamos. Incluye una ronda de cambios."
+        },
+        {
+          "t": "Instálalo",
+          "d": "El bot lo configura todo en tu servidor en pocos clics."
+        }
+      ],
+      "gfxEyebrow": "Gráficos",
+      "gfxTitle": "Tus gráficos, los nuestros o ambos",
+      "faqTitle": "Preguntas",
+      "faq": [
+        {
+          "q": "¿Cuánto tarda?",
+          "a": "Te damos un plazo después de leer tu formulario. El estado actual siempre está en la página del pedido, y el bot te escribe en Discord cuando necesitamos algo de ti."
+        },
+        {
+          "q": "¿Y si no me gusta el resultado?",
+          "a": "Ves el servidor antes de instalarlo y tienes una ronda de cambios. Solo lo apruebas cuando está como quieres."
+        },
+        {
+          "q": "¿Podéis rehacer un servidor que ya tengo?",
+          "a": "Sí. Elige «Rehacer mi servidor» en el formulario. Nunca borramos tus canales ni roles sin acordarlo antes contigo."
+        },
+        {
+          "q": "¿Qué idiomas admitís?",
+          "a": "Cualquiera. Escribe el formulario en tu idioma, y los canales, roles y publicaciones estarán en el idioma que elijas."
+        },
+        {
+          "q": "¿Cómo funciona el Premium?",
+          "a": "El Premium de {{days}} días se activa en el servidor donde lo instales. Si ese servidor ya tiene una suscripción de pago, se queda como está."
+        }
+      ],
+      "finalTitle": "¿Listo para tu servidor?",
+      "finalLead": "Pagas una vez, rellenas el formulario y nosotros nos encargamos del resto."
+    },
+    "gfx": {
+      "ours": {
+        "t": "Hacemos los gráficos",
+        "d": "Iconos, banners, tarjetas y emojis con un mismo estilo para tu servidor."
+      },
+      "mine": {
+        "t": "Tengo los míos",
+        "d": "Sube tu logo, emotes y arte. Montamos el servidor a su alrededor."
+      },
+      "mixed": {
+        "t": "Algunos míos, vosotros termináis",
+        "d": "Envía lo que tengas y dibujamos el resto a juego."
+      }
+    },
+    "status": {
+      "awaiting_brief": "Esperando tu formulario",
+      "new": "Formulario recibido",
+      "in_progress": "En curso",
+      "review": "Listo para revisar",
+      "changes": "Aplicando cambios",
+      "ready": "Listo para instalar",
+      "installed": "Instalado",
+      "cancelled": "Cancelado"
+    },
+    "client": {
+      "title": "Servidores a medida",
+      "sub": "Servidores que hacemos para ti: formulario, progreso, revisión e instalación.",
+      "newOrder": "Nuevo pedido",
+      "confirming": "Confirmando tu pago. Tarda unos segundos…",
+      "loadError": "No se pudieron cargar tus pedidos.",
+      "emptyTitle": "Aún no hay pedidos",
+      "emptyText": "Pide un servidor desde cero para tu comunidad o una renovación del que ya tienes.",
+      "learnMore": "Ver la oferta",
+      "untitled": "Servidor nuevo (formulario sin rellenar)",
+      "orderedOn": "Pedido el {{date}}",
+      "next": {
+        "awaiting_brief": "Rellenar el formulario →",
+        "new": "Empezamos pronto",
+        "in_progress": "Lo estamos montando",
+        "review": "Revisar →",
+        "changes": "Aplicando cambios",
+        "ready": "Instalar →",
+        "installed": "Hecho",
+        "cancelled": ""
+      },
+      "back": "Todos los pedidos",
+      "newServer": "Servidor nuevo",
+      "progress": "Progreso del pedido",
+      "stage1": "Formulario",
+      "stage2": "Montaje",
+      "stage3": "Revisión",
+      "stage4": "Instalación",
+      "stage5": "Hecho",
+      "head": {
+        "awaiting_brief": "Cuéntanos sobre tu servidor",
+        "new": "Formulario recibido",
+        "in_progress": "Estamos montando tu servidor",
+        "review": "Tu servidor está listo para revisar",
+        "changes": "Aplicando tus cambios",
+        "ready": "Listo para instalar",
+        "installed": "Instalado",
+        "cancelled": "Pedido cancelado"
+      },
+      "body": {
+        "awaiting_brief": "Pago recibido. Rellena el formulario de abajo. Cuantos más detalles, más cerca estará la primera versión.",
+        "new": "Lo leeremos y empezaremos. Puedes editar el formulario hasta que empecemos.",
+        "in_progress": "El bot te escribirá en Discord cuando esté listo para revisar.",
+        "review": "Mira lo que hemos hecho (nuestro mensaje está abajo). Apruébalo o describe qué cambiar.",
+        "changes": "El bot te escribirá en Discord cuando la versión actualizada esté lista.",
+        "ready": "Instálalo en tu servidor en pocos clics. El Premium de {{days}} días se activa tras la instalación.",
+        "installed": "Tu servidor está configurado. Tiene Premium durante {{days}} días, salvo que ya tuviera un plan de pago.",
+        "cancelled": "Este pedido se canceló. Escríbenos en nuestro Discord si es un error."
+      },
+      "fromUs": "Mensaje de Level UP",
+      "approve": "Aprobar",
+      "approved": "Aprobado. Lo preparamos para instalar.",
+      "changesLabel": "¿Qué cambiamos? Rondas restantes: {{n}}",
+      "changesPh": "Por ejemplo: renombrar el canal #clips, oscurecer la tarjeta de bienvenida, añadir un rol para moderadores…",
+      "sendChanges": "Enviar cambios",
+      "changesSent": "Cambios enviados",
+      "noRevisions": "Ya usaste la ronda de cambios. Aprueba el servidor para continuar.",
+      "install": "Instalar el servidor",
+      "editBrief": "Editar el formulario",
+      "briefSaved": "Formulario guardado",
+      "actionError": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "brief": {
+      "title": "Formulario del servidor",
+      "sub": "Los campos con * son obligatorios. El resto nos ayuda a acertar a la primera.",
+      "kind": "¿Qué necesitas?",
+      "kindNew": "Un servidor nuevo",
+      "kindNewHint": "Lo montamos desde cero.",
+      "kindExisting": "Rehacer mi servidor",
+      "kindExistingHint": "Rehacemos un servidor tuyo. No se borra nada sin tu permiso.",
+      "pickServer": "¿Qué servidor?",
+      "pickServerPh": "Elige un servidor",
+      "noServers": "Primero añade el bot Level UP a un servidor tuyo y vuelve aquí.",
+      "existingSafe": "Solo aparecen servidores tuyos que ya tienen el bot Level UP.",
+      "serverName": "Nombre del servidor",
+      "serverNamePh": "Por ejemplo: Moon Café",
+      "audience": "¿Para quién es?",
+      "aud": {
+        "streamer": "Comunidad de streamer",
+        "vtuber": "Comunidad VTuber",
+        "gaming": "Comunidad gamer",
+        "community": "Comunidad general",
+        "other": "Otro"
+      },
+      "theme": "Temática y estilo",
+      "themePh": "Por ejemplo: café nocturno acogedor, colores pastel, estrellas",
+      "description": "Describe el servidor",
+      "descriptionPh": "Quién entrará, qué hará allí, qué canales y roles imaginas, qué evitar…",
+      "descriptionHint": "Al menos unas frases.",
+      "features": "¿Qué debe incluir?",
+      "graphics": "Gráficos",
+      "files": "Tus archivos",
+      "filesHint": "PNG, JPG, GIF o WebP, hasta 20 archivos.",
+      "removeFile": "Quitar archivo",
+      "uploadError": "No se pudo subir el archivo.",
+      "references": "Referencias",
+      "referencesPh": "Enlaces a servidores, streams o imágenes que te gusten",
+      "language": "Idioma del servidor",
+      "languageHint": "Cualquiera. Publicaciones, canales y roles estarán en él.",
+      "contact": "Contacto adicional (opcional)",
+      "contactPh": "Email u otra forma de contactarte",
+      "errName": "Escribe el nombre del servidor.",
+      "errDescription": "Describe el servidor en unas frases.",
+      "errServer": "Elige el servidor que rehacer.",
+      "save": "Guardar el formulario",
+      "submit": "Enviar el formulario",
+      "cancel": "Cancelar",
+      "yourBrief": "Tu formulario"
+    },
+    "feat": {
+      "levels": "Niveles y rangos",
+      "welcome": "Tarjetas de bienvenida",
+      "rules": "Reglas",
+      "reactionRoles": "Roles por reacción",
+      "announcements": "Anuncios",
+      "twitch": "Alertas de Twitch",
+      "goals": "Metas del servidor",
+      "tickets": "Tickets de soporte",
+      "emojis": "Emojis y stickers",
+      "voice": "Canales de voz"
     }
   }
 }

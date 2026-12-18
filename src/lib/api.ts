@@ -4256,3 +4256,127 @@ export async function fetchGoalPreview(guildId: string, form: GoalForm): Promise
   if (!res.ok) await throwApiError(res, "Failed to render the preview")
   return res.blob()
 }
+
+// ─── Custom (made-to-order) servers ──────────────────────
+
+export type CustomOrderStatus =
+  | "awaiting_brief"
+  | "new"
+  | "in_progress"
+  | "review"
+  | "changes"
+  | "ready"
+  | "installed"
+  | "cancelled"
+
+export type CustomOrderBrief = {
+  kind: "new" | "existing"
+  serverName: string
+  existingGuildId: string | null
+  existingGuildName: string | null
+  audience: string
+  theme: string
+  description: string
+  features: string[]
+  references: string
+  graphics: "ours" | "mine" | "mixed"
+  files: string[]
+  language: string
+  contact: string
+}
+
+export type CustomOrderView = {
+  id: string
+  status: CustomOrderStatus
+  brief: CustomOrderBrief | null
+  amount: number
+  currency: string
+  revisionsUsed: number
+  revisionsLeft: number
+  messageToClient: string | null
+  clientNote: string | null
+  purchaseId: string | null
+  guildId: string | null
+  premiumGranted: boolean
+  premiumDays: number
+  createdAt: string
+  updatedAt: string
+}
+
+export type AdminCustomOrder = CustomOrderView & {
+  userId: string
+  userName: string | null
+  templateId: string | null
+  templateName: string | null
+  adminNote: string | null
+  premiumNote: string | null
+  briefAt: string | null
+}
+
+export type CustomOrderOffer = { amount: number; currency: string; premiumDays: number; revisions: number }
+
+const CO = `${API_BASE}/custom-orders`
+
+async function coJson<T>(res: Response, fallback: string): Promise<T> {
+  if (!res.ok) await throwApiError(res, fallback)
+  return res.json() as Promise<T>
+}
+
+export async function getCustomOrderOffer(): Promise<CustomOrderOffer> {
+  return coJson(await fetch(`${CO}/offer`, { ...fetchOptions, method: "GET" }), "Failed to load the offer")
+}
+
+export async function startCustomOrderCheckout(): Promise<{ url: string }> {
+  return coJson(await fetch(`${CO}/checkout`, { ...fetchOptions, method: "POST" }), "Failed to start checkout")
+}
+
+export async function getMyCustomOrders(): Promise<CustomOrderView[]> {
+  return coJson(await fetch(CO, { ...fetchOptions, method: "GET" }), "Failed to load orders")
+}
+
+export async function getMyCustomOrder(id: string): Promise<CustomOrderView> {
+  return coJson(await fetch(`${CO}/${id}`, { ...fetchOptions, method: "GET" }), "Failed to load the order")
+}
+
+export async function getCustomOrderServers(): Promise<{ id: string; name: string; iconUrl: string | null }[]> {
+  return coJson(await fetch(`${CO}/my-servers`, { ...fetchOptions, method: "GET" }), "Failed to load servers")
+}
+
+export async function submitCustomOrderBrief(id: string, brief: Partial<CustomOrderBrief>): Promise<CustomOrderView> {
+  return coJson(
+    await fetch(`${CO}/${id}/brief`, { ...fetchOptions, method: "PUT", body: JSON.stringify(brief) }),
+    "Failed to save the brief",
+  )
+}
+
+export async function approveCustomOrder(id: string): Promise<CustomOrderView> {
+  return coJson(await fetch(`${CO}/${id}/approve`, { ...fetchOptions, method: "POST" }), "Failed to approve")
+}
+
+export async function requestCustomOrderChanges(id: string, note: string): Promise<CustomOrderView> {
+  return coJson(
+    await fetch(`${CO}/${id}/changes`, { ...fetchOptions, method: "POST", body: JSON.stringify({ note }) }),
+    "Failed to send the changes",
+  )
+}
+
+export async function adminCustomOrders(): Promise<AdminCustomOrder[]> {
+  return coJson(await fetch(`${API_BASE}/admin/custom-orders`, { ...fetchOptions, method: "GET" }), "Failed to load orders")
+}
+
+export async function adminUpdateCustomOrder(
+  id: string,
+  body: { status?: CustomOrderStatus; adminNote?: string | null; messageToClient?: string | null; templateId?: string | null },
+): Promise<AdminCustomOrder> {
+  return coJson(
+    await fetch(`${API_BASE}/admin/custom-orders/${id}`, { ...fetchOptions, method: "PATCH", body: JSON.stringify(body) }),
+    "Failed to save the order",
+  )
+}
+
+export async function adminCustomOrderReady(id: string): Promise<AdminCustomOrder> {
+  return coJson(
+    await fetch(`${API_BASE}/admin/custom-orders/${id}/ready`, { ...fetchOptions, method: "POST" }),
+    "Failed to mark the order ready",
+  )
+}

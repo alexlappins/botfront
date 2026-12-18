@@ -170,6 +170,7 @@ export function SiteFooter() {
         <div className="public-footer-col">
           <h5>{t("footer.companion")}</h5>
           <SiteNavLinks className="" />
+          <Link to="/custom-server">{t("nav.customOrders")}</Link>
         </div>
         <div className="public-footer-col">
           <h5>{t("footer.account")}</h5>

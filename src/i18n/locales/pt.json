@@ -54,7 +54,8 @@
     "groupShop": "Loja",
     "adminPanel": "Administração",
     "backToAdmin": "Voltar à administração",
-    "help": "Ajuda"
+    "help": "Ajuda",
+    "customOrders": "Sob encomenda"
   },
   "guildSelector": {
     "loading": "Carregando servidores…",
@@ -3456,6 +3457,225 @@
       "title2": "subir de nível?",
       "sub": "Adicione o bot em dez segundos. Sua comunidade vai notar ainda hoje.",
       "cta2": "Abrir o painel"
+    }
+  },
+  "co": {
+    "offer": {
+      "metaTitle": "Servidor de Discord sob encomenda — Level UP",
+      "eyebrow": "Sob encomenda",
+      "h1a": "Um servidor de Discord",
+      "h1b": "feito para você",
+      "lead": "Conte sobre sua comunidade e montamos o servidor inteiro: canais, cargos, posts, cards e artes num só estilo. Depois o bot Level UP instala tudo em poucos cliques.",
+      "cta": "Encomendar por {{price}}",
+      "how": "Como funciona",
+      "checkoutError": "Não foi possível abrir o pagamento. Tente de novo em um minuto.",
+      "trust1": "{{days}} dias de Premium inclusos",
+      "trust2": "{{n}} rodada de ajustes",
+      "trust3": "Qualquer idioma",
+      "cardTitle": "Servidor sob encomenda",
+      "once": "pagamento único",
+      "included": [
+        "Canais, categorias e permissões planejados para sua comunidade",
+        "Cargos, incluindo cargos por reação",
+        "Boas-vindas, regras e posts informativos escritos para você",
+        "Níveis, cards de boas-vindas e metas do servidor configurados",
+        "Emojis, figurinhas e artes num só estilo",
+        "Você revisa antes, com uma rodada de ajustes",
+        "Instalado pelo bot Level UP em poucos cliques",
+        "Premium por {{days}} dias"
+      ],
+      "howEyebrow": "Como funciona",
+      "howTitle": "Quatro passos até o seu servidor",
+      "steps": [
+        {
+          "t": "Pague",
+          "d": "Um preço fixo, pagamento seguro pelo Stripe."
+        },
+        {
+          "t": "Preencha o briefing",
+          "d": "Tema, público e o que o servidor precisa. Uns dez minutos."
+        },
+        {
+          "t": "Revise",
+          "d": "Montamos e mostramos para você. Uma rodada de ajustes está inclusa."
+        },
+        {
+          "t": "Instale",
+          "d": "O bot configura tudo no seu servidor em poucos cliques."
+        }
+      ],
+      "gfxEyebrow": "Artes",
+      "gfxTitle": "Suas artes, as nossas ou as duas",
+      "faqTitle": "Perguntas",
+      "faq": [
+        {
+          "q": "Quanto tempo leva?",
+          "a": "Passamos o prazo depois de ler seu briefing. O status atual fica sempre na página do pedido, e o bot avisa você no Discord quando precisarmos de algo."
+        },
+        {
+          "q": "E se eu não gostar do resultado?",
+          "a": "Você vê o servidor antes da instalação e tem uma rodada de ajustes. Só aprova quando estiver do jeito certo."
+        },
+        {
+          "q": "Vocês refazem um servidor que eu já tenho?",
+          "a": "Sim. Escolha «Refazer meu servidor» no briefing. Nunca apagamos seus canais ou cargos sem combinar antes com você."
+        },
+        {
+          "q": "Quais idiomas vocês atendem?",
+          "a": "Qualquer um. Escreva o briefing no seu idioma, e canais, cargos e posts ficam no idioma que você escolher."
+        },
+        {
+          "q": "Como funciona o Premium?",
+          "a": "O Premium de {{days}} dias é ativado no servidor onde você instalar. Se esse servidor já tiver uma assinatura paga, ela continua como está."
+        }
+      ],
+      "finalTitle": "Pronto para ter seu servidor?",
+      "finalLead": "Pague uma vez, preencha o briefing e a gente cuida do resto."
+    },
+    "gfx": {
+      "ours": {
+        "t": "Nós fazemos as artes",
+        "d": "Ícones, banners, cards e emojis num só estilo para o seu servidor."
+      },
+      "mine": {
+        "t": "Tenho as minhas",
+        "d": "Envie seu logo, emotes e artes. Montamos o servidor em volta deles."
+      },
+      "mixed": {
+        "t": "Parte minha, vocês completam",
+        "d": "Mande o que tiver e desenhamos o resto combinando."
+      }
+    },
+    "status": {
+      "awaiting_brief": "Aguardando seu briefing",
+      "new": "Briefing recebido",
+      "in_progress": "Em andamento",
+      "review": "Pronto para revisar",
+      "changes": "Aplicando ajustes",
+      "ready": "Pronto para instalar",
+      "installed": "Instalado",
+      "cancelled": "Cancelado"
+    },
+    "client": {
+      "title": "Servidores sob encomenda",
+      "sub": "Servidores que fazemos para você: briefing, andamento, revisão e instalação.",
+      "newOrder": "Nova encomenda",
+      "confirming": "Confirmando seu pagamento. Leva alguns segundos…",
+      "loadError": "Não foi possível carregar suas encomendas.",
+      "emptyTitle": "Nenhuma encomenda ainda",
+      "emptyText": "Encomende um servidor do zero para sua comunidade ou a reforma do que você já tem.",
+      "learnMore": "Ver a oferta",
+      "untitled": "Servidor novo (briefing não preenchido)",
+      "orderedOn": "Encomendado em {{date}}",
+      "next": {
+        "awaiting_brief": "Preencher o briefing →",
+        "new": "Começamos em breve",
+        "in_progress": "Estamos montando",
+        "review": "Revisar →",
+        "changes": "Aplicando ajustes",
+        "ready": "Instalar →",
+        "installed": "Pronto",
+        "cancelled": ""
+      },
+      "back": "Todas as encomendas",
+      "newServer": "Servidor novo",
+      "progress": "Andamento da encomenda",
+      "stage1": "Briefing",
+      "stage2": "Montagem",
+      "stage3": "Revisão",
+      "stage4": "Instalação",
+      "stage5": "Pronto",
+      "head": {
+        "awaiting_brief": "Conte sobre o seu servidor",
+        "new": "Briefing recebido",
+        "in_progress": "Estamos montando seu servidor",
+        "review": "Seu servidor está pronto para revisar",
+        "changes": "Aplicando seus ajustes",
+        "ready": "Pronto para instalar",
+        "installed": "Instalado",
+        "cancelled": "Encomenda cancelada"
+      },
+      "body": {
+        "awaiting_brief": "Pagamento recebido. Preencha o briefing abaixo. Quanto mais detalhes, mais perto fica a primeira versão.",
+        "new": "Vamos ler e começar. Você pode editar o briefing até começarmos.",
+        "in_progress": "O bot vai te avisar no Discord quando estiver pronto para revisar.",
+        "review": "Veja o que fizemos (nossa mensagem está abaixo). Aprove ou descreva o que mudar.",
+        "changes": "O bot vai te avisar no Discord quando a versão atualizada estiver pronta.",
+        "ready": "Instale no seu servidor em poucos cliques. O Premium de {{days}} dias é ativado depois da instalação.",
+        "installed": "Seu servidor está configurado. Ele tem Premium por {{days}} dias, a menos que já tivesse um plano pago.",
+        "cancelled": "Esta encomenda foi cancelada. Fale com a gente no nosso Discord se for um engano."
+      },
+      "fromUs": "Mensagem da Level UP",
+      "approve": "Aprovar",
+      "approved": "Aprovado. Vamos preparar para instalar.",
+      "changesLabel": "O que devemos mudar? Rodadas restantes: {{n}}",
+      "changesPh": "Por exemplo: renomear o canal #clips, escurecer o card de boas-vindas, adicionar um cargo para moderadores…",
+      "sendChanges": "Enviar ajustes",
+      "changesSent": "Ajustes enviados",
+      "noRevisions": "A rodada de ajustes já foi usada. Aprove o servidor para continuar.",
+      "install": "Instalar o servidor",
+      "editBrief": "Editar o briefing",
+      "briefSaved": "Briefing salvo",
+      "actionError": "Algo deu errado. Tente de novo."
+    },
+    "brief": {
+      "title": "Briefing do servidor",
+      "sub": "Campos com * são obrigatórios. O resto nos ajuda a acertar de primeira.",
+      "kind": "Do que você precisa?",
+      "kindNew": "Um servidor novo",
+      "kindNewHint": "Montamos do zero.",
+      "kindExisting": "Refazer meu servidor",
+      "kindExistingHint": "Refazemos um servidor seu. Nada é apagado sem o seu OK.",
+      "pickServer": "Qual servidor?",
+      "pickServerPh": "Escolha um servidor",
+      "noServers": "Primeiro adicione o bot Level UP a um servidor seu e volte aqui.",
+      "existingSafe": "Só aparecem servidores seus que já têm o bot Level UP.",
+      "serverName": "Nome do servidor",
+      "serverNamePh": "Por exemplo: Moon Café",
+      "audience": "Para quem é?",
+      "aud": {
+        "streamer": "Comunidade de streamer",
+        "vtuber": "Comunidade VTuber",
+        "gaming": "Comunidade gamer",
+        "community": "Comunidade geral",
+        "other": "Outro"
+      },
+      "theme": "Tema e estilo",
+      "themePh": "Por exemplo: café noturno aconchegante, cores pastel, estrelas",
+      "description": "Descreva o servidor",
+      "descriptionPh": "Quem vai entrar, o que vão fazer lá, quais canais e cargos você imagina, o que evitar…",
+      "descriptionHint": "Pelo menos algumas frases.",
+      "features": "O que deve ter?",
+      "graphics": "Artes",
+      "files": "Seus arquivos",
+      "filesHint": "PNG, JPG, GIF ou WebP, até 20 arquivos.",
+      "removeFile": "Remover arquivo",
+      "uploadError": "Não foi possível enviar o arquivo.",
+      "references": "Referências",
+      "referencesPh": "Links de servidores, lives ou imagens de que você gosta",
+      "language": "Idioma do servidor",
+      "languageHint": "Qualquer um. Posts, canais e cargos ficam nele.",
+      "contact": "Contato extra (opcional)",
+      "contactPh": "Email ou outra forma de falar com você",
+      "errName": "Informe o nome do servidor.",
+      "errDescription": "Descreva o servidor em algumas frases.",
+      "errServer": "Escolha o servidor para refazer.",
+      "save": "Salvar o briefing",
+      "submit": "Enviar o briefing",
+      "cancel": "Cancelar",
+      "yourBrief": "Seu briefing"
+    },
+    "feat": {
+      "levels": "Níveis e ranks",
+      "welcome": "Cards de boas-vindas",
+      "rules": "Regras",
+      "reactionRoles": "Cargos por reação",
+      "announcements": "Anúncios",
+      "twitch": "Alertas da Twitch",
+      "goals": "Metas do servidor",
+      "tickets": "Tickets de suporte",
+      "emojis": "Emojis e figurinhas",
+      "voice": "Canais de voz"
     }
   }
 }

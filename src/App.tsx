@@ -51,6 +51,9 @@ import { PersonalizationPage } from "@/pages/guild/personalization-page"
 import { SecurityPage } from "@/pages/guild/security-page"
 import { DashboardOverviewPage } from "@/pages/guild/dashboard-overview-page"
 import { PremiumSuccessPage, PricingPage } from "@/pages/pricing-page"
+import { CustomServerPage } from "@/pages/custom-server-page"
+import { CustomOrderPage, CustomOrdersPage } from "@/pages/custom-orders-page"
+import { AdminCustomOrdersPage } from "@/pages/admin-custom-orders-page"
 
 /** Classic admin page: admin-only + the shared brand sidebar. */
 function AdminRoute({ children }: { children: ReactElement }) {
@@ -94,6 +97,7 @@ function App() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/refund" element={<RefundPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/custom-server" element={<CustomServerPage />} />
 
           <Route
             path="/server-templates"
@@ -124,6 +128,14 @@ function App() {
             element={
               <AdminRoute>
                 <AdminTemplateAccessPage />
+              </AdminRoute>
+            }
+          />
+          <Route
+            path="/admin/custom-orders"
+            element={
+              <AdminRoute>
+                <AdminCustomOrdersPage />
               </AdminRoute>
             }
           />
@@ -194,6 +206,8 @@ function App() {
             <Route path="/store/:id" element={<StoreProductPage />} />
             <Route path="/dashboard" element={<DashboardOverviewPage />} />
             <Route path="/my-purchases" element={<MyPurchasesPage />} />
+            <Route path="/custom-orders" element={<CustomOrdersPage />} />
+            <Route path="/custom-orders/:id" element={<CustomOrderPage />} />
             {/* Stripe success_url lands here (TZ-1 §4.4). */}
             <Route path="/purchases" element={<MyPurchasesPage />} />
             <Route path="/server-messages" element={<GuildServerMessagesPage />} />
