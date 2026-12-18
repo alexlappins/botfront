@@ -3213,5 +3213,245 @@
     "title": "Open the help center in a new tab",
     "pageSub": "Step by step: how to set it up and what to do if something doesn't work",
     "open": "Open"
+  },
+  "lb": {
+    "nav": {
+      "features": "Features",
+      "streamers": "Streamers",
+      "security": "Security",
+      "pricing": "Pricing"
+    },
+    "hero": {
+      "pillTag": "NEW",
+      "pill": "Help center in 5 languages is live",
+      "title1": "Your Discord,",
+      "title2": "leveled up.",
+      "sub": "Welcome cards, levels and ranks, live alerts for Twitch, raid protection and logs. One bot for streamers and their communities, set up in a few clicks from your browser.",
+      "cta": "Add to Discord — free",
+      "cta2": "Browse ready servers",
+      "trust": [
+        "Free plan, no time limit",
+        "No commands to learn",
+        "5 languages"
+      ]
+    },
+    "mock": {
+      "catWelcome": "Welcome",
+      "catStream": "Stream",
+      "catCommunity": "Community",
+      "alerts": "stream alerts",
+      "today": "Today at {{time}}",
+      "live": "{{name}} is live! Come hang out ✨",
+      "level": "reached level {{level}}! Rank: Shooting Star",
+      "liveAlt": "Live stream card drawn by the bot",
+      "levelAlt": "Level-up card drawn by the bot",
+      "xpFor": "for a chat message",
+      "raidT": "Raid stopped",
+      "raidD": "14 new accounts quarantined",
+      "goalT": "Road to 250",
+      "goalD": "server goal · 2× XP reward"
+    },
+    "marquee": [
+      "Welcome cards",
+      "Levels & ranks",
+      "Twitch alerts",
+      "Anti-raid",
+      "Server goals",
+      "Reaction roles",
+      "Server logs",
+      "Announcements",
+      "Server shop",
+      "Help center"
+    ],
+    "features": {
+      "eyebrow": "Everything in one bot",
+      "title1": "Built for servers that",
+      "title2": "actually grow",
+      "sub": "Every feature is set up in the dashboard with a live Discord preview, so you see the result before your members do.",
+      "levels": {
+        "t": "Levels & ranks",
+        "d": "XP for chat, voice and even watching your stream. Ranks, reward roles and a rank card your members will want to show off."
+      },
+      "goals": {
+        "t": "Server goals",
+        "d": "Rally the whole server around a members or messages goal. A live board, milestone posts and a reward when you get there."
+      },
+      "welcome": {
+        "t": "Welcome cards",
+        "d": "Every newcomer gets a boarding pass with their avatar and member number."
+      },
+      "roles": {
+        "t": "Reaction roles",
+        "d": "Members pick games, regions and pings in one click.",
+        "chips": [
+          "🎮 Valorant",
+          "🌙 Night owls",
+          "🔔 Stream pings",
+          "🇪🇺 EU",
+          "🎨 Artists"
+        ]
+      },
+      "persona": {
+        "t": "Your own bot",
+        "d": "Post under your mascot's name and avatar on your server. Premium.",
+        "msg": "Welcome aboard, {{user}}! 🌟"
+      },
+      "logs": {
+        "t": "Server logs",
+        "d": "Seven log groups: joins, deleted messages, bans, channels and more. Know who did what.",
+        "feed": [
+          [
+            "Message deleted",
+            "in #general by a moderator"
+          ],
+          [
+            "Member banned",
+            "reason: spam links"
+          ],
+          [
+            "Member joined",
+            "via invite aBc12"
+          ]
+        ]
+      }
+    },
+    "streamers": {
+      "eyebrow": "For streamers",
+      "title1": "Your stream,",
+      "title2": "felt on Discord",
+      "sub": "From the moment you go live to the last raid, the bot keeps your community in the loop.",
+      "steps": [
+        {
+          "time": "20:00",
+          "t": "You go live",
+          "d": "A live card lands in #going-live and pings your stream role.",
+          "cap": "Title, game and a Watch button, seconds after you go live."
+        },
+        {
+          "time": "20:42",
+          "t": "Subs & raids",
+          "d": "Follows, subs, bits and raids show up in Discord.",
+          "cap": "Follows, subs, bits, raids and Hype Train, posted as they happen. Premium."
+        },
+        {
+          "time": "21:30",
+          "t": "Viewers earn XP",
+          "d": "Watch time turns into levels and ranks.",
+          "cap": "Viewers who linked Twitch earn XP for watching. Premium."
+        },
+        {
+          "time": "22:10",
+          "t": "Goal reached",
+          "d": "A gold card, a reward and 2× XP for everyone.",
+          "cap": "Hit a goal during the stream and the whole server celebrates."
+        }
+      ],
+      "events": [
+        {
+          "t": "⚔️ Raid incoming",
+          "d": "StarNova raided with 42 viewers"
+        },
+        {
+          "t": "💜 New sub",
+          "d": "nova subscribed · Tier 1 · 6 months"
+        },
+        {
+          "t": "💎 Cheer",
+          "d": "pixelfox cheered 500 bits"
+        }
+      ]
+    },
+    "security": {
+      "eyebrow": "Protection",
+      "title1": "Raids happen at 3 a.m.",
+      "title2": "You'll be asleep.",
+      "sub": "The bot watches every join and every admin action, steps in on its own and sends you an alert with buttons to act right from Discord.",
+      "items": [
+        {
+          "t": "Anti-raid",
+          "d": "A wave of fresh accounts at once? Quarantine, kick or ban automatically."
+        },
+        {
+          "t": "Anti-nuke",
+          "d": "Someone deleting channels or mass-banning loses their roles."
+        },
+        {
+          "t": "Panic Mode",
+          "d": "One button locks the server down while a raid is on."
+        },
+        {
+          "t": "Snapshots",
+          "d": "Backups of roles and channels. Restore in a click."
+        }
+      ],
+      "alertT": "Raid detected on Cozy Star Field",
+      "alertD": "14 new accounts quarantined · Panic Mode on"
+    },
+    "dash": {
+      "eyebrow": "The dashboard",
+      "title1": "Set it up in the browser,",
+      "title2": "see it in Discord",
+      "sub": "Every page has a live preview, one Save button and a link to the help article. No commands, no guesswork.",
+      "alt": "Level UP dashboard, Leveling page",
+      "stats": [
+        "slash commands, all optional",
+        "watchdog alerts for raids and nukes",
+        "help articles, step by step",
+        "languages: EN, UK, RU, ES, PT"
+      ]
+    },
+    "how": {
+      "eyebrow": "Beginner quest",
+      "title1": "Server ready in",
+      "title2": "3 steps",
+      "steps": [
+        {
+          "t": "Add the bot",
+          "d": "One button. The permissions are already set."
+        },
+        {
+          "t": "Open the dashboard",
+          "d": "Sign in with Discord and pick your server."
+        },
+        {
+          "t": "Turn on what you need",
+          "d": "Welcome, levels, alerts, protection, logs. A minute each."
+        }
+      ]
+    },
+    "shop": {
+      "eyebrow": "Server shop",
+      "title1": "Skip the setup.",
+      "title2": "Install a whole server.",
+      "sub": "Channels, roles, rules, emoji and a configured bot, installed on a new server in a few minutes.",
+      "all": "See all servers",
+      "allSub": "Every theme in one catalog"
+    },
+    "plans": {
+      "title1": "Free to start.",
+      "title2": "Premium when you grow.",
+      "forever": "forever",
+      "free": [
+        "Welcome messages with ready image cards",
+        "Levels for chat and voice",
+        "Reaction roles and message templates",
+        "1 Twitch channel alert and Live Role",
+        "7 log groups, Panic Mode, account-age filter"
+      ],
+      "premium": [
+        "Everything in Free",
+        "Unlimited Twitch alerts, event cards, schedule sync",
+        "Watch-time XP and leveling role rewards",
+        "Anti-raid auto-actions, quarantine, snapshots",
+        "Your own bot name and avatar, priority support"
+      ],
+      "compare": "Compare all features"
+    },
+    "final": {
+      "title1": "Ready to",
+      "title2": "level up?",
+      "sub": "Add the bot in ten seconds. Your community will notice by tonight.",
+      "cta2": "Open the dashboard"
+    }
   }
 }

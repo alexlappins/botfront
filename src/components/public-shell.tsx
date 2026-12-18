@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { Link, NavLink } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { useAuth } from "@/contexts/auth-context"
@@ -20,14 +20,26 @@ import { LanguageSwitcher } from "@/components/language-switcher"
 export function PublicShell({
   children,
   activeNav,
+  brand = false,
 }: {
   children: ReactNode
+  /** Level UP brand-kit look (used by the landing): fixed transparent nav,
+   *  star logo, section anchors. Styles live in landing-brand.css. */
+  brand?: boolean
   /** Which nav link should be highlighted as current section. Falls back to none. */
   activeNav?: "home" | "shop"
 }) {
   const { user } = useAuth()
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    if (!brand) return
+    const on = () => setScrolled(window.scrollY > 20)
+    on()
+    window.addEventListener("scroll", on, { passive: true })
+    return () => window.removeEventListener("scroll", on)
+  }, [brand])
 
   // Discord bot install URL — same env var the existing dashboard uses. Static
   // string + window.location.host fallback so the landing works in any env
@@ -43,18 +55,46 @@ export function PublicShell({
   const dashboardHref = user?.role === "admin" ? "/server-templates" : "/server-messages"
 
   return (
-    <div className="public-shell">
+    <div className={"public-shell" + (brand ? " pb" : "")}>
       <PublicTheme />
 
-      <nav className={"public-nav " + (open ? "open" : "")}>
+      <nav className={"public-nav " + (open ? "open " : "") + (brand && scrolled ? "scrolled" : "")}>
         <div className="public-wrap public-nav-in">
           <Link to="/" className="public-logo" onClick={() => setOpen(false)}>
             <span className="public-crest">
-              <img className="public-crest-img" src="/mascot.webp" alt="" />
+              <img className="public-crest-img" src={brand ? "/brand/star-up.svg" : "/mascot.webp"} alt="" />
             </span>
-            <span>Level Up</span>
+            {brand ? (
+              <span>
+                Level <b>UP</b>
+              </span>
+            ) : (
+              <span>Level Up</span>
+            )}
           </Link>
 
+          {brand ? (
+            <div className="public-nav-links">
+              {(
+                [
+                  ["#features", t("lb.nav.features")],
+                  ["#streamers", t("lb.nav.streamers")],
+                  ["#security", t("lb.nav.security")],
+                  ["#plans", t("lb.nav.pricing")],
+                ] as const
+              ).map(([href, label]) => (
+                <a key={href} href={href} className="public-nav-link" onClick={() => setOpen(false)}>
+                  {label}
+                </a>
+              ))}
+              <NavLink to="/shop" onClick={() => setOpen(false)} className="public-nav-link">
+                {t("nav.store")}
+              </NavLink>
+              <NavLink to="/docs" onClick={() => setOpen(false)} className="public-nav-link">
+                {t("nav.help")}
+              </NavLink>
+            </div>
+          ) : (
           <div className="public-nav-links">
             <NavLink
               to="/"
@@ -83,11 +123,12 @@ export function PublicShell({
               {t("nav.store")}
             </NavLink>
           </div>
+          )}
 
           <div className="public-nav-cta">
             <LanguageSwitcher variant="publicNav" />
             {user ? (
-              <Link to={dashboardHref} className="public-btn public-btn-sm public-btn-fill">
+              <Link to={dashboardHref} className={brand ? "pb-btn sm" : "public-btn public-btn-sm public-btn-fill"}>
                 {t("common.openDashboard")}
               </Link>
             ) : (
@@ -95,7 +136,12 @@ export function PublicShell({
                 <a href={loginHref} className="public-ghost">
                   {t("common.signIn")}
                 </a>
-                <a href={botInvite} target="_blank" rel="noopener noreferrer" className="public-btn public-btn-sm">
+                <a
+                  href={botInvite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={brand ? "pb-btn sm" : "public-btn public-btn-sm"}
+                >
                   {t("common.addToDiscord")}
                 </a>
               </>
@@ -120,9 +166,15 @@ export function PublicShell({
           <div className="public-footer-col public-footer-brand">
             <Link to="/" className="public-logo">
               <span className="public-crest">
-                <img className="public-crest-img" src="/mascot.webp" alt="" />
+                <img className="public-crest-img" src={brand ? "/brand/star-up.svg" : "/mascot.webp"} alt="" />
               </span>
-              <span>Level Up</span>
+              {brand ? (
+                <span>
+                  Level <b>UP</b>
+                </span>
+              ) : (
+                <span>Level Up</span>
+              )}
             </Link>
             <p className="public-footer-tag">{t("footer.tag")}</p>
           </div>

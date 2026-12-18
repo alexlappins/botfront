@@ -3215,5 +3215,245 @@
     "title": "Abrir a ajuda numa nova aba",
     "pageSub": "Passo a passo: como configurar e o que fazer se algo não funcionar",
     "open": "Abrir"
+  },
+  "lb": {
+    "nav": {
+      "features": "Recursos",
+      "streamers": "Streamers",
+      "security": "Segurança",
+      "pricing": "Preços"
+    },
+    "hero": {
+      "pillTag": "NOVO",
+      "pill": "Central de ajuda em 5 idiomas já no ar",
+      "title1": "Seu Discord,",
+      "title2": "no próximo nível.",
+      "sub": "Cartões de boas-vindas, níveis e patentes, alertas de live da Twitch, proteção contra raids e logs. Um só bot para streamers e suas comunidades, configurado em poucos cliques no navegador.",
+      "cta": "Adicionar ao Discord — grátis",
+      "cta2": "Ver servidores prontos",
+      "trust": [
+        "Plano grátis sem limite de tempo",
+        "Sem comandos para aprender",
+        "5 idiomas"
+      ]
+    },
+    "mock": {
+      "catWelcome": "Boas-vindas",
+      "catStream": "Live",
+      "catCommunity": "Comunidade",
+      "alerts": "alertas de live",
+      "today": "Hoje às {{time}}",
+      "live": "{{name}} está ao vivo! Chega mais ✨",
+      "level": "chegou ao nível {{level}}! Patente: Shooting Star",
+      "liveAlt": "Cartão de live desenhado pelo bot",
+      "levelAlt": "Cartão de subida de nível desenhado pelo bot",
+      "xpFor": "por uma mensagem no chat",
+      "raidT": "Raid contida",
+      "raidD": "14 contas novas em quarentena",
+      "goalT": "Rumo a 250",
+      "goalD": "meta do servidor · prêmio 2× XP"
+    },
+    "marquee": [
+      "Cartões de boas-vindas",
+      "Níveis e patentes",
+      "Alertas da Twitch",
+      "Anti-raid",
+      "Metas do servidor",
+      "Cargos por reação",
+      "Logs do servidor",
+      "Anúncios",
+      "Loja de servidores",
+      "Central de ajuda"
+    ],
+    "features": {
+      "eyebrow": "Tudo em um bot",
+      "title1": "Feito para servidores que",
+      "title2": "crescem de verdade",
+      "sub": "Cada recurso é configurado no painel com uma prévia do Discord ao vivo, então você vê o resultado antes dos membros.",
+      "levels": {
+        "t": "Níveis e patentes",
+        "d": "XP por chat, voz e até por assistir à sua live. Patentes, cargos de recompensa e um cartão de rank que os membros vão querer mostrar."
+      },
+      "goals": {
+        "t": "Metas do servidor",
+        "d": "Una o servidor inteiro em torno de uma meta de membros ou mensagens. Placar ao vivo, posts por etapa e um prêmio no final."
+      },
+      "welcome": {
+        "t": "Cartões de boas-vindas",
+        "d": "Cada novato recebe um cartão de embarque com seu avatar e número de membro."
+      },
+      "roles": {
+        "t": "Cargos por reação",
+        "d": "Os membros escolhem jogos, regiões e avisos com um clique.",
+        "chips": [
+          "🎮 Valorant",
+          "🌙 Corujas",
+          "🔔 Avisos de live",
+          "🇪🇺 EU",
+          "🎨 Artistas"
+        ]
+      },
+      "persona": {
+        "t": "Seu próprio bot",
+        "d": "Poste com o nome e o avatar do seu mascote no seu servidor. Premium.",
+        "msg": "Bem-vindo a bordo, {{user}}! 🌟"
+      },
+      "logs": {
+        "t": "Logs do servidor",
+        "d": "Sete grupos de logs: entradas, mensagens apagadas, banimentos, canais e mais. Saiba quem fez o quê.",
+        "feed": [
+          [
+            "Mensagem apagada",
+            "em #general por um moderador"
+          ],
+          [
+            "Membro banido",
+            "motivo: links de spam"
+          ],
+          [
+            "Novo membro",
+            "pelo convite aBc12"
+          ]
+        ]
+      }
+    },
+    "streamers": {
+      "eyebrow": "Para streamers",
+      "title1": "Sua live,",
+      "title2": "também no Discord",
+      "sub": "Do momento em que você entra ao vivo até a última raid, o bot mantém a comunidade por dentro.",
+      "steps": [
+        {
+          "time": "20:00",
+          "t": "Você entra ao vivo",
+          "d": "Um cartão chega em #going-live e avisa o cargo de lives.",
+          "cap": "Título, jogo e um botão Assistir, segundos depois de começar."
+        },
+        {
+          "time": "20:42",
+          "t": "Subs e raids",
+          "d": "Follows, subs, bits e raids aparecem no Discord.",
+          "cap": "Follows, subs, bits, raids e Hype Train, postados na hora. Premium."
+        },
+        {
+          "time": "21:30",
+          "t": "Espectadores ganham XP",
+          "d": "Tempo assistido vira níveis e patentes.",
+          "cap": "Quem vincula a Twitch ganha XP por assistir. Premium."
+        },
+        {
+          "time": "22:10",
+          "t": "Meta alcançada",
+          "d": "Um cartão dourado, um prêmio e 2× XP para todos.",
+          "cap": "Bata uma meta durante a live e o servidor inteiro comemora."
+        }
+      ],
+      "events": [
+        {
+          "t": "⚔️ Raid chegando",
+          "d": "StarNova fez raid com 42 espectadores"
+        },
+        {
+          "t": "💜 Novo sub",
+          "d": "nova se inscreveu · Tier 1 · 6 meses"
+        },
+        {
+          "t": "💎 Bits",
+          "d": "pixelfox enviou 500 bits"
+        }
+      ]
+    },
+    "security": {
+      "eyebrow": "Proteção",
+      "title1": "Raids acontecem às 3 da manhã.",
+      "title2": "Você estará dormindo.",
+      "sub": "O bot vigia cada entrada e cada ação dos admins, age sozinho e envia um alerta com botões para você agir direto do Discord.",
+      "items": [
+        {
+          "t": "Anti-raid",
+          "d": "Uma onda de contas novas de uma vez? Quarentena, expulsão ou banimento automáticos."
+        },
+        {
+          "t": "Anti-nuke",
+          "d": "Quem apaga canais ou bane em massa perde os cargos."
+        },
+        {
+          "t": "Modo pânico",
+          "d": "Um botão tranca o servidor enquanto a raid acontece."
+        },
+        {
+          "t": "Snapshots",
+          "d": "Backups de cargos e canais. Restaure com um clique."
+        }
+      ],
+      "alertT": "Raid detectada em Cozy Star Field",
+      "alertD": "14 contas novas em quarentena · Modo pânico ligado"
+    },
+    "dash": {
+      "eyebrow": "O painel",
+      "title1": "Configure no navegador,",
+      "title2": "veja no Discord",
+      "sub": "Cada página tem prévia ao vivo, um botão Salvar e um link para o artigo de ajuda. Sem comandos, sem adivinhação.",
+      "alt": "Painel do Level UP, página de Níveis",
+      "stats": [
+        "comandos de barra, todos opcionais",
+        "alertas de vigilância contra raids e nukes",
+        "artigos de ajuda passo a passo",
+        "idiomas: EN, UK, RU, ES, PT"
+      ]
+    },
+    "how": {
+      "eyebrow": "Missão de iniciante",
+      "title1": "Servidor pronto em",
+      "title2": "3 passos",
+      "steps": [
+        {
+          "t": "Adicione o bot",
+          "d": "Um botão. As permissões já estão definidas."
+        },
+        {
+          "t": "Abra o painel",
+          "d": "Entre com o Discord e escolha seu servidor."
+        },
+        {
+          "t": "Ligue o que precisar",
+          "d": "Boas-vindas, níveis, alertas, proteção, logs. Um minuto cada."
+        }
+      ]
+    },
+    "shop": {
+      "eyebrow": "Loja de servidores",
+      "title1": "Pule a configuração.",
+      "title2": "Instale um servidor inteiro.",
+      "sub": "Canais, cargos, regras, emojis e um bot configurado, instalados em um servidor novo em poucos minutos.",
+      "all": "Ver todos os servidores",
+      "allSub": "Todos os temas em um catálogo"
+    },
+    "plans": {
+      "title1": "Comece grátis.",
+      "title2": "Premium quando crescer.",
+      "forever": "para sempre",
+      "free": [
+        "Boas-vindas com cartões prontos",
+        "Níveis por chat e voz",
+        "Cargos por reação e modelos de mensagem",
+        "Alerta de 1 canal da Twitch e Live Role",
+        "7 grupos de logs, modo pânico, filtro de idade da conta"
+      ],
+      "premium": [
+        "Tudo do plano grátis",
+        "Alertas da Twitch ilimitados, cartões de eventos, sincronização da agenda",
+        "XP por assistir e cargos de recompensa por nível",
+        "Ações automáticas anti-raid, quarentena, snapshots",
+        "Nome e avatar próprios do bot, suporte prioritário"
+      ],
+      "compare": "Comparar todos os recursos"
+    },
+    "final": {
+      "title1": "Pronto para",
+      "title2": "subir de nível?",
+      "sub": "Adicione o bot em dez segundos. Sua comunidade vai notar ainda hoje.",
+      "cta2": "Abrir o painel"
+    }
   }
 }
