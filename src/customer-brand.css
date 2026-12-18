@@ -204,6 +204,6 @@ textarea.lc-grow-lg { min-height: 190px; }
 .lc-help.tab .lc-help-go { padding: 3px 9px; font-size: 12px; }
 
 /* Save bar: no dark slab around it; the bar itself is solid with a soft lift. */
-.lc-savewrap > div { background-color: var(--lvl-bg-3) !important; box-shadow: 0 -10px 28px rgba(14, 10, 40, 0.45), 0 10px 24px rgba(14, 10, 40, 0.35) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important; }
+.lc-savewrap > div { background-color: var(--lvl-surface) !important; box-shadow: none !important;
+  border-color: rgba(255, 255, 255, 0.2) !important; }
 .lc-savewrap { background: linear-gradient(to top, rgb(31, 25, 80) 62%, rgba(31, 25, 80, 0)); }
