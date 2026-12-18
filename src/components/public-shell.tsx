@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react"
-import { Link, NavLink } from "react-router-dom"
+import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { useAuth } from "@/contexts/auth-context"
 import { LanguageSwitcher } from "@/components/language-switcher"
+import "@/pages/landing-brand.css"
 
 /**
  * Public site shell — sticky nav with conditional auth CTA + scrollable content +
@@ -17,118 +18,100 @@ import { LanguageSwitcher } from "@/components/language-switcher"
  *   - guests see "Sign in" + "Add to Discord"
  *   - logged-in users see "Open dashboard" pointing at their home
  */
+type NavKey = "features" | "streamers" | "security" | "pricing" | "shop" | "help"
+
+/**
+ * The one site menu: the landing's sections, the shop and the help center.
+ * Shared by PublicShell and the docs top bar so every public page has the
+ * same navigation. Section links go to `/#id`; the landing scrolls to the
+ * hash on arrival.
+ */
+export function SiteNavLinks({
+  current,
+  onNavigate,
+  className = "public-nav-link",
+}: {
+  current?: NavKey
+  onNavigate?: () => void
+  className?: string
+}) {
+  const { t } = useTranslation()
+  const items: [NavKey, string, string][] = [
+    ["features", "/#features", t("lb.nav.features")],
+    ["streamers", "/#streamers", t("lb.nav.streamers")],
+    ["security", "/#security", t("lb.nav.security")],
+    ["pricing", "/#plans", t("lb.nav.pricing")],
+    ["shop", "/shop", t("nav.store")],
+    ["help", "/docs", t("nav.help")],
+  ]
+  return (
+    <>
+      {items.map(([key, to, label]) => (
+        <Link
+          key={key}
+          to={to}
+          onClick={onNavigate}
+          className={className + (current === key ? " on" : "")}
+          aria-current={current === key ? "page" : undefined}
+        >
+          {label}
+        </Link>
+      ))}
+    </>
+  )
+}
+
 export function PublicShell({
   children,
   activeNav,
-  brand = false,
+  overlay = false,
 }: {
   children: ReactNode
-  /** Level UP brand-kit look (used by the landing): fixed transparent nav,
-   *  star logo, section anchors. Styles live in landing-brand.css. */
-  brand?: boolean
-  /** Which nav link should be highlighted as current section. Falls back to none. */
+  /** Which menu item is the current page. */
   activeNav?: "home" | "shop"
+  /** Landing only: the nav floats transparent over the hero until scrolled. */
+  overlay?: boolean
 }) {
   const { user } = useAuth()
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
-    if (!brand) return
     const on = () => setScrolled(window.scrollY > 20)
     on()
     window.addEventListener("scroll", on, { passive: true })
     return () => window.removeEventListener("scroll", on)
-  }, [brand])
+  }, [])
 
-  // Discord bot install URL — same env var the existing dashboard uses. Static
-  // string + window.location.host fallback so the landing works in any env
-  // without configuration.
   const botInvite =
     (import.meta.env.VITE_BOT_INVITE_URL as string | undefined) ?? "https://discord.com/oauth2/authorize"
-
-  // OAuth login is started by hitting /api/auth/discord — let the browser do
-  // the redirect dance rather than calling fetch (server returns a 302).
+  // OAuth login is started by hitting /api/auth/discord (server returns a 302).
   const loginHref = `/api/auth/discord`
-  // Where logged-in users want to land. Admins → template management area.
-  // Customers → message templates page; admins → template management.
-  const dashboardHref = user?.role === "admin" ? "/server-templates" : "/server-messages"
+  const dashboardHref = user?.role === "admin" ? "/server-templates" : "/dashboard"
 
   return (
-    <div className={"public-shell" + (brand ? " pb" : "")}>
+    <div className={"public-shell pb" + (overlay ? " pb-overlay" : "")}>
       <PublicTheme />
 
-      <nav className={"public-nav " + (open ? "open " : "") + (brand && scrolled ? "scrolled" : "")}>
+      <nav className={"public-nav " + (open ? "open " : "") + (scrolled ? "scrolled" : "")}>
         <div className="public-wrap public-nav-in">
           <Link to="/" className="public-logo" onClick={() => setOpen(false)}>
             <span className="public-crest">
-              <img className="public-crest-img" src={brand ? "/brand/star-up.svg" : "/mascot.webp"} alt="" />
+              <img className="public-crest-img" src="/brand/star-up.svg" alt="" />
             </span>
-            {brand ? (
-              <span>
-                Level <b>UP</b>
-              </span>
-            ) : (
-              <span>Level Up</span>
-            )}
+            <span>
+              Level <b>UP</b>
+            </span>
           </Link>
 
-          {brand ? (
-            <div className="public-nav-links">
-              {(
-                [
-                  ["#features", t("lb.nav.features")],
-                  ["#streamers", t("lb.nav.streamers")],
-                  ["#security", t("lb.nav.security")],
-                  ["#plans", t("lb.nav.pricing")],
-                ] as const
-              ).map(([href, label]) => (
-                <a key={href} href={href} className="public-nav-link" onClick={() => setOpen(false)}>
-                  {label}
-                </a>
-              ))}
-              <NavLink to="/shop" onClick={() => setOpen(false)} className="public-nav-link">
-                {t("nav.store")}
-              </NavLink>
-              <NavLink to="/docs" onClick={() => setOpen(false)} className="public-nav-link">
-                {t("nav.help")}
-              </NavLink>
-            </div>
-          ) : (
           <div className="public-nav-links">
-            <NavLink
-              to="/"
-              end
-              onClick={() => setOpen(false)}
-              className={({ isActive }) =>
-                "public-nav-link " + (isActive || activeNav === "home" ? "on" : "")
-              }
-            >
-              {t("landing.features.title")}
-            </NavLink>
-            <NavLink
-              to="/docs"
-              onClick={() => setOpen(false)}
-              className={({ isActive }) => "public-nav-link " + (isActive ? "on" : "")}
-            >
-              {t("nav.help")}
-            </NavLink>
-            <NavLink
-              to="/shop"
-              onClick={() => setOpen(false)}
-              className={({ isActive }) =>
-                "public-nav-link public-nav-shop " + (isActive || activeNav === "shop" ? "on" : "")
-              }
-            >
-              {t("nav.store")}
-            </NavLink>
+            <SiteNavLinks current={activeNav === "shop" ? "shop" : undefined} onNavigate={() => setOpen(false)} />
           </div>
-          )}
 
           <div className="public-nav-cta">
             <LanguageSwitcher variant="publicNav" />
             {user ? (
-              <Link to={dashboardHref} className={brand ? "pb-btn sm" : "public-btn public-btn-sm public-btn-fill"}>
+              <Link to={dashboardHref} className="pb-btn sm">
                 {t("common.openDashboard")}
               </Link>
             ) : (
@@ -136,12 +119,7 @@ export function PublicShell({
                 <a href={loginHref} className="public-ghost">
                   {t("common.signIn")}
                 </a>
-                <a
-                  href={botInvite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={brand ? "pb-btn sm" : "public-btn public-btn-sm"}
-                >
+                <a href={botInvite} target="_blank" rel="noopener noreferrer" className="pb-btn sm">
                   {t("common.addToDiscord")}
                 </a>
               </>
@@ -153,6 +131,7 @@ export function PublicShell({
             className="public-nav-toggle"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
             <span />
           </button>
@@ -161,55 +140,60 @@ export function PublicShell({
 
       <main>{children}</main>
 
-      <footer className="public-footer">
-        <div className="public-wrap public-footer-in">
-          <div className="public-footer-col public-footer-brand">
-            <Link to="/" className="public-logo">
-              <span className="public-crest">
-                <img className="public-crest-img" src={brand ? "/brand/star-up.svg" : "/mascot.webp"} alt="" />
-              </span>
-              {brand ? (
-                <span>
-                  Level <b>UP</b>
-                </span>
-              ) : (
-                <span>Level Up</span>
-              )}
-            </Link>
-            <p className="public-footer-tag">{t("footer.tag")}</p>
-          </div>
-          <div className="public-footer-col">
-            <h5>{t("footer.companion")}</h5>
-            <a href="/#features">{t("landing.what.title")}</a>
-            <a href="/#security">{t("landing.security.title")}</a>
-            <a href="/#streamers">{t("landing.streamers.title")}</a>
-            <a href="/#faq">{t("landing.faq.title")}</a>
-            <Link to="/shop">{t("nav.store")}</Link>
-            <Link to="/docs">{t("nav.help")}</Link>
-          </div>
-          <div className="public-footer-col">
-            <h5>{t("footer.account")}</h5>
-            {user ? (
-              <Link to={dashboardHref}>{t("common.openDashboard")}</Link>
-            ) : (
-              <a href={loginHref}>{t("common.signIn")}</a>
-            )}
-            <a href={botInvite} target="_blank" rel="noopener noreferrer">
-              {t("common.addToDiscord")}
-            </a>
-          </div>
-          <div className="public-footer-col">
-            <h5>{t("footer.legal")}</h5>
-            <Link to="/terms">{t("footer.terms")}</Link>
-            <Link to="/privacy">{t("footer.privacy")}</Link>
-            <Link to="/refund">{t("footer.refund")}</Link>
-          </div>
-        </div>
-        <div className="public-wrap public-footer-bottom">
-          <span>{t("footer.bottom")}</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
+  )
+}
+
+/** Site footer — same on every public page, the help center included. */
+export function SiteFooter() {
+  const { user } = useAuth()
+  const { t } = useTranslation()
+  const botInvite =
+    (import.meta.env.VITE_BOT_INVITE_URL as string | undefined) ?? "https://discord.com/oauth2/authorize"
+  const loginHref = `/api/auth/discord`
+  const dashboardHref = user?.role === "admin" ? "/server-templates" : "/dashboard"
+  return (
+    <footer className="public-footer">
+      <div className="public-wrap public-footer-in">
+        <div className="public-footer-col public-footer-brand">
+          <Link to="/" className="public-logo">
+            <span className="public-crest">
+              <img className="public-crest-img" src="/brand/star-up.svg" alt="" />
+            </span>
+            <span>
+              Level <b>UP</b>
+            </span>
+          </Link>
+          <p className="public-footer-tag">{t("footer.tag")}</p>
+        </div>
+        <div className="public-footer-col">
+          <h5>{t("footer.companion")}</h5>
+          <SiteNavLinks className="" />
+        </div>
+        <div className="public-footer-col">
+          <h5>{t("footer.account")}</h5>
+          {user ? (
+            <Link to={dashboardHref}>{t("common.openDashboard")}</Link>
+          ) : (
+            <a href={loginHref}>{t("common.signIn")}</a>
+          )}
+          <a href={botInvite} target="_blank" rel="noopener noreferrer">
+            {t("common.addToDiscord")}
+          </a>
+          <Link to="/docs/commands">{t("docs.navCommands")}</Link>
+        </div>
+        <div className="public-footer-col">
+          <h5>{t("footer.legal")}</h5>
+          <Link to="/terms">{t("footer.terms")}</Link>
+          <Link to="/privacy">{t("footer.privacy")}</Link>
+          <Link to="/refund">{t("footer.refund")}</Link>
+        </div>
+      </div>
+      <div className="public-wrap public-footer-bottom">
+        <span>{t("footer.bottom")}</span>
+      </div>
+    </footer>
   )
 }
 
@@ -222,7 +206,7 @@ export function PublicShell({
  * cyan accents, Space Grotesk display + Manrope body. The legacy --pub-gold
  * tokens are kept as aliases so any leftover consumers keep rendering.
  */
-function PublicTheme() {
+export function PublicTheme() {
   return (
     <style>{`
       :root {

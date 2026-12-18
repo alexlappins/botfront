@@ -486,7 +486,8 @@
       "serverStats": "Estatísticas do servidor",
       "welcome": "Boas-vindas",
       "goodbye": "Despedidas",
-      "leveling": "Sistema de níveis"
+      "leveling": "Sistema de níveis",
+      "categories": "categorias"
     },
     "buyDeploy": "Comprar e implantar",
     "trustLine": "⚡ Implantação instantânea · 🔁 Tentativas de instalação ilimitadas · 🔒 Pagamento seguro via Stripe",
@@ -2061,7 +2062,7 @@
   },
   "footer": {
     "tag": "Um companheiro do Discord forjado para streamers — alertas ao vivo, moderação protetora, reinos prontos.",
-    "companion": "Companheiro",
+    "companion": "Produto",
     "account": "Conta",
     "legal": "Legal",
     "terms": "Termos",
@@ -3207,7 +3208,8 @@
     "sections": "Seções da ajuda",
     "copy": "Copiar",
     "copied": "Copiado",
-    "linkToSection": "Link para a seção"
+    "linkToSection": "Link para a seção",
+    "siteMenu": "Menu do site"
   },
   "helpLink": {
     "page": "Como funciona",

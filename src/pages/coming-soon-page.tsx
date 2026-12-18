@@ -12,7 +12,7 @@ export function ComingSoonPage() {
         <h1
           className="text-4xl sm:text-5xl font-bold uppercase"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "'Fredoka', 'Nunito', sans-serif",
             background: "linear-gradient(120deg, #8b92ff, #56e6ff)",
             WebkitBackgroundClip: "text",
             backgroundClip: "text",

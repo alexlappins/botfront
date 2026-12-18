@@ -11,15 +11,27 @@
   --ggold: linear-gradient(180deg,#FFE7A3 0%,#FFD066 52%,#F2A93B 100%);
   --disp: 'Fredoka','Nunito',system-ui,sans-serif; --body: 'Poppins','Montserrat',system-ui,sans-serif;
 }
+/* Legacy public-page tokens (shop, product, legal) remapped to the brand kit,
+   so those pages pick up the same palette without per-page rewrites. */
+.pb {
+  --pub-bg: #120F33; --pub-bg-2: #1C1846; --pub-panel: #231D5C; --pub-panel-2: #2B2468; --pub-panel-hi: #342C78;
+  --pub-blurple: #FFC94F; --pub-blurple-br: #FFDA78; --pub-blurple-deep: #E8A63E; --pub-cyan: #B4A6FF;
+  --pub-ink: #FFF6E6; --pub-ink-soft: #E6DEFF; --pub-ink-mut: #A99FE0; --pub-ink-faint: #8178C0;
+  --pub-line: rgba(255,255,255,.1); --pub-line-2: rgba(255,255,255,.2); --pub-line-v: rgba(255,255,255,.12);
+  --pub-gold: #FFDA78; --pub-gold-br: #FFE7A3; --pub-gold-deep: #E8A63E; --pub-violet: #B4A6FF; --pub-violet-br: #DCD3FF; --pub-violet-deep: #5148B0;
+}
 .pb.public-shell { background: var(--deep); color: var(--cream); font-family: var(--body); font-size: 16px; overflow-x: clip; }
-.pb.public-shell::before { content: none; }
+.pb.public-shell:not(.pb-overlay) { background: radial-gradient(120% 70% at 50% 0%, rgba(81,72,176,.55) 0%, rgba(43,36,104,.3) 40%, transparent 75%) no-repeat, var(--deep); background-size: 100% 1400px, auto; }
+.pb.public-shell:not(.pb-overlay)::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: url(/brand/pattern-stars.svg) 0 0/520px 520px; opacity: .35; }
+.pb.public-shell.pb-overlay::before { content: none; }
 .pb.public-shell h1, .pb.public-shell h2, .pb.public-shell h3, .pb.public-shell h4 {
   font-family: var(--disp); text-transform: none; letter-spacing: -.01em; color: var(--cream); text-wrap: balance;
 }
 
 /* ── nav (brand mode) ── */
-.pb .public-nav { position: fixed; left: 0; right: 0; top: 0; background: transparent; border-bottom: 1px solid transparent; backdrop-filter: none; transition: background .25s, border-color .25s; }
-.pb .public-nav.scrolled, .pb .public-nav.open { background: rgba(18,15,51,.78); backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: var(--line); }
+.pb .public-nav { position: sticky; top: 0; background: rgba(18,15,51,.86); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--line); transition: background .25s, border-color .25s; }
+.pb.pb-overlay .public-nav { position: fixed; left: 0; right: 0; background: transparent; border-bottom-color: transparent; backdrop-filter: none; }
+.pb.pb-overlay .public-nav.scrolled, .pb.pb-overlay .public-nav.open { background: rgba(18,15,51,.78); backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: var(--line); }
 .pb .public-logo { font-family: var(--disp); font-size: 23px; letter-spacing: 0; text-transform: none; color: var(--cream); gap: 10px; }
 .pb .public-logo b { color: var(--gold); font-weight: 700; }
 .pb .public-crest-img { height: 44px; width: 44px; filter: none; transition: transform .5s cubic-bezier(.3,1.4,.4,1); }
@@ -30,6 +42,18 @@
 .pb .public-nav-link.on { color: var(--cream); }
 .pb .public-ghost { font-family: var(--body); text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--soft); }
 .pb .public-ghost:hover { color: var(--cream); }
+
+/* legacy buttons on other public pages → brand pills */
+.pb .public-btn { font-family: var(--disp); font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 15px; border: 2px solid rgba(255,255,255,.28); color: var(--cream); background: rgba(255,255,255,.04); }
+.pb .public-btn:hover { border-color: var(--gold); background: rgba(255,218,120,.08); }
+.pb .public-btn-fill, .pb .public-btn-fill:hover { border: 2px solid var(--ink); color: var(--ink); font-weight: 700; background: linear-gradient(180deg,var(--gold),var(--gold2)); box-shadow: inset 0 -3px 0 var(--goldsh), -3px 3px 0 var(--peach), 3px 2px 0 var(--lav); }
+.pb .public-btn-fill:hover { transform: translateY(-2px); }
+.pb .public-head .eyebrow { font-family: var(--body); color: var(--goldtx); }
+.pb .public-head h2 { text-shadow: none; }
+.pb .public-card { background: linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015)), var(--surf); border-radius: 22px; }
+.pb .public-card:hover { border-color: rgba(255,218,120,.4); box-shadow: 0 16px 40px rgba(5,3,25,.4); }
+.pb main { min-height: 60vh; }
+.lb section[id] { scroll-margin-top: 70px; }
 
 /* brand pill button — reused by nav and the landing */
 .pb .pb-btn {
@@ -54,6 +78,8 @@
 .pb .public-footer-col h5 { font-family: var(--disp); font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--cream); }
 .pb .public-footer-col a, .pb .public-footer-brand .public-footer-tag, .pb .public-footer-bottom { font-family: var(--body); color: var(--mute); }
 .pb .public-footer-col a:hover { color: var(--gold); }
+.pb .public-footer-brand .public-logo { display: flex; color: var(--cream); padding: 0; }
+.pb .public-footer-brand .public-logo:hover { color: var(--cream); }
 .pb .public-footer-bottom { border-top-color: var(--line); letter-spacing: 0; }
 
 @media (max-width: 720px) {

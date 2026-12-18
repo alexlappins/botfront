@@ -353,14 +353,14 @@ function Linkify({ text }: { text: string }) {
         if (!part) return null
         if (/^https?:\/\//.test(part)) {
           return (
-            <a key={i} href={part} target="_blank" rel="noopener noreferrer" style={{ color: "var(--pub-accent, #a78bfa)" }}>
+            <a key={i} href={part} target="_blank" rel="noopener noreferrer" style={{ color: "var(--pub-gold, #FFDA78)" }}>
               {part}
             </a>
           )
         }
         if (/^[\w.+-]+@[\w-]+\.[\w.-]+$/.test(part)) {
           return (
-            <a key={i} href={`mailto:${part}`} style={{ color: "var(--pub-accent, #a78bfa)" }}>
+            <a key={i} href={`mailto:${part}`} style={{ color: "var(--pub-gold, #FFDA78)" }}>
               {part}
             </a>
           )
@@ -376,7 +376,7 @@ function LegalBlock({ block }: { block: string }) {
     return (
       <h3
         style={{
-          fontFamily: "'Space Grotesk', sans-serif",
+          fontFamily: "'Fredoka', 'Nunito', sans-serif",
           fontSize: 17,
           color: "var(--pub-ink, #fff)",
           marginTop: 8,
@@ -390,7 +390,7 @@ function LegalBlock({ block }: { block: string }) {
     return (
       <h2
         style={{
-          fontFamily: "'Space Grotesk', sans-serif",
+          fontFamily: "'Fredoka', 'Nunito', sans-serif",
           fontSize: 22,
           color: "var(--pub-ink, #fff)",
           marginTop: 20,
@@ -433,7 +433,7 @@ function LegalPage({ title, body }: { title: string; body: string }) {
       <div className="public-wrap" style={{ padding: "80px 28px", maxWidth: 860 }}>
         <h1
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "'Fredoka', 'Nunito', sans-serif",
             fontSize: "clamp(28px, 4vw, 40px)",
             marginBottom: 28,
           }}
@@ -442,7 +442,7 @@ function LegalPage({ title, body }: { title: string; body: string }) {
         </h1>
         <div
           style={{
-            fontFamily: "'Manrope', sans-serif",
+            fontFamily: "'Poppins', 'Montserrat', sans-serif",
             fontSize: 15.5,
             lineHeight: 1.75,
             color: "var(--pub-ink-soft)",

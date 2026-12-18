@@ -486,7 +486,8 @@
       "serverStats": "Server stats",
       "welcome": "Welcome flow",
       "goodbye": "Goodbye flow",
-      "leveling": "Leveling system"
+      "leveling": "Leveling system",
+      "categories": "categories"
     },
     "buyDeploy": "Buy & Deploy",
     "trustLine": "⚡ Instant deploy · 🔁 Unlimited install attempts · 🔒 Secure checkout via Stripe",
@@ -2061,7 +2062,7 @@
   },
   "footer": {
     "tag": "A Discord companion forged for streamers — live alerts, guardian moderation, ready-made realms.",
-    "companion": "Companion",
+    "companion": "Product",
     "account": "Account",
     "legal": "Legal",
     "terms": "Terms",
@@ -3205,7 +3206,8 @@
     "sections": "Help sections",
     "copy": "Copy",
     "copied": "Copied",
-    "linkToSection": "Link to section"
+    "linkToSection": "Link to section",
+    "siteMenu": "Site menu"
   },
   "helpLink": {
     "page": "How it works",

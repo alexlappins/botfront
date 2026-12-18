@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from "react"
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { useAuth } from "@/contexts/auth-context"
 import { PublicShell } from "@/components/public-shell"
@@ -7,7 +7,6 @@ import { useSeo } from "@/lib/seo"
 import { getStoreTemplates } from "@/lib/api"
 import type { StoreTemplateProduct } from "@/lib/api"
 import { faqJsonLd, organizationJsonLd, useFaqItems } from "@/pages/landing-sections"
-import "./landing-brand.css"
 
 /**
  * Public landing at `/` — Level UP brand-kit design (starry violet sky, gold
@@ -787,13 +786,23 @@ export function LandingPage() {
   const lang = (i18n.resolvedLanguage || i18n.language || "en").slice(0, 2)
   useReveal(lang)
 
+  // Menu links point at "/#section" from every page; scroll there on arrival.
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (!hash) return
+    const id = window.setTimeout(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth" })
+    }, 60)
+    return () => window.clearTimeout(id)
+  }, [hash])
+
   const botInvite =
     (import.meta.env.VITE_BOT_INVITE_URL as string | undefined) ?? "https://discord.com/oauth2/authorize"
   const loginHref = "/api/auth/discord"
   const dashboardHref = user?.role === "admin" ? "/server-templates" : "/dashboard"
 
   return (
-    <PublicShell activeNav="home" brand>
+    <PublicShell activeNav="home" overlay>
       <div className="lb">
         <Hero addHref={botInvite} dashHref={user ? dashboardHref : null} />
         <Marquee />

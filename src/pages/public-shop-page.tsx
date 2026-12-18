@@ -425,7 +425,7 @@ function ShopStyles() {
       }
       .shop-eyebrow {
         display: inline-block;
-        font-family: 'Cinzel'; font-size: 11px; letter-spacing: .32em;
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 11px; letter-spacing: .32em;
         text-transform: uppercase; color: var(--pub-gold); margin-bottom: 14px;
       }
       .shop-hero h1 {
@@ -448,11 +448,11 @@ function ShopStyles() {
       .featured-tile:hover .ft-img img { transform: scale(1.04); }
       .ft-fallback {
         position: absolute; inset: 0; display: grid; place-items: center;
-        font-family: 'Cinzel'; font-size: 64px; color: rgba(255,255,255,.2);
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 64px; color: rgba(255,255,255,.2);
       }
       .ft-badge {
         position: absolute; top: 10px; left: 10px;
-        font-family: 'Cinzel'; font-size: 9px; letter-spacing: .2em;
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 9px; letter-spacing: .2em;
         padding: 3px 8px; border-radius: 4px;
         background: linear-gradient(180deg, var(--pub-gold-br), var(--pub-gold));
         color: #1a1428; font-weight: 700;
@@ -469,10 +469,10 @@ function ShopStyles() {
         padding-top: 12px; border-top: 1px solid var(--pub-line);
       }
       .ft-price {
-        font-family: 'Cinzel'; font-size: 16px; color: var(--pub-gold-br);
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 16px; color: var(--pub-gold-br);
       }
       .ft-cat {
-        font-family: 'Cinzel'; font-size: 10px; letter-spacing: .18em;
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 10px; letter-spacing: .18em;
         text-transform: uppercase; color: var(--pub-ink-mut);
       }
       @media (max-width: 820px) { .featured-strip { grid-template-columns: 1fr 1fr; } }
@@ -500,13 +500,13 @@ function ShopStyles() {
       .shop-select {
         height: 44px; padding: 0 18px;
         background: var(--pub-panel); border: 1px solid var(--pub-line); border-radius: 30px;
-        color: var(--pub-ink); font-family: 'Cinzel'; font-size: 11px;
+        color: var(--pub-ink); font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 11px;
         letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
       }
       .shop-clear {
         height: 44px; padding: 0 16px;
         background: transparent; border: 1px solid var(--pub-line); border-radius: 30px;
-        color: var(--pub-ink-mut); font-family: 'Cinzel'; font-size: 11px;
+        color: var(--pub-ink-mut); font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 11px;
         letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: .2s;
       }
       .shop-clear:hover { color: var(--pub-gold-br); border-color: var(--pub-line-2); }
@@ -517,12 +517,12 @@ function ShopStyles() {
       }
       .shop-chips-tags { margin-bottom: 28px; }
       .shop-chip {
-        font-family: 'Cinzel'; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
         padding: 8px 16px; border-radius: 30px;
         background: transparent; border: 1px solid var(--pub-line);
         color: var(--pub-ink-soft); cursor: pointer; transition: .2s;
       }
-      .shop-chip-sm { font-size: 10px; padding: 6px 12px; letter-spacing: .08em; text-transform: none; font-family: 'Hanken Grotesk', sans-serif; }
+      .shop-chip-sm { font-size: 10px; padding: 6px 12px; letter-spacing: .08em; text-transform: none; font-family: 'Poppins', 'Montserrat', sans-serif; }
       .shop-chip:hover { border-color: var(--pub-line-2); color: #fff; }
       .shop-chip.on {
         background: linear-gradient(180deg, var(--pub-violet), var(--pub-violet-deep));
@@ -558,16 +558,17 @@ function ShopStyles() {
         display: flex; align-items: center; justify-content: space-between;
         padding-top: 10px; border-top: 1px solid var(--pub-line); margin-top: 4px;
       }
-      .prod-price { font-family: 'Cinzel'; font-size: 14px; color: var(--pub-gold-br); display: flex; align-items: baseline; gap: 8px; }
+      .prod-price { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 14px; color: var(--pub-gold-br); display: flex; align-items: baseline; gap: 8px; }
       .prod-old { font-size: 11px; color: var(--pub-ink-mut); text-decoration: line-through; }
       .prod-tag-cat { background: rgba(201,164,74,.12); color: var(--pub-gold-br); border-color: rgba(201,164,74,.3); }
       .prod-buy {
-        font-family: 'Cinzel'; font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
         padding: 7px 16px; border-radius: 20px; cursor: pointer; transition: .2s;
-        background: linear-gradient(180deg, var(--pub-violet), var(--pub-violet-deep));
-        border: 1px solid var(--pub-violet-br); color: #fff;
+        background: linear-gradient(180deg, #FFDA78, #FFC94F);
+        border: 2px solid #241F45; color: #241F45; font-weight: 700;
+        box-shadow: inset 0 -2px 0 #E8A63E, -2px 2px 0 #FFB58A, 2px 2px 0 #B4A6FF;
       }
-      .prod-buy:hover { filter: brightness(1.15); }
+      .prod-buy:hover { filter: brightness(1.05); transform: translateY(-1px); }
       .prod-buy:disabled { opacity: .5; cursor: wait; }
       @media (max-width: 980px) { .catalogue-grid { grid-template-columns: repeat(3, 1fr); } }
       @media (max-width: 720px) { .catalogue-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -577,7 +578,7 @@ function ShopStyles() {
       .shop-pager {
         display: flex; align-items: center; justify-content: space-between;
         margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--pub-line);
-        font-family: 'Cinzel'; font-size: 11px; letter-spacing: .14em;
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 11px; letter-spacing: .14em;
         text-transform: uppercase; color: var(--pub-ink-mut);
       }
       .pager-buttons { display: flex; gap: 8px; }
@@ -592,7 +593,7 @@ function ShopStyles() {
 
       .shop-loading {
         text-align: center; padding: 60px 20px; color: var(--pub-ink-mut);
-        font-family: 'Cinzel'; letter-spacing: .14em;
+        font-family: 'Fredoka', 'Nunito', sans-serif; letter-spacing: .14em;
       }
       .shop-error {
         margin: 16px 0; padding: 14px 18px; border-radius: 8px;

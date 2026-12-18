@@ -1,9 +1,10 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { ExternalLink, Menu, Search } from "lucide-react"
+import { ExternalLink, Menu, MoreHorizontal, Search } from "lucide-react"
 import { useAuth } from "@/contexts/auth-context"
 import { LanguageSwitcher } from "@/components/language-switcher"
+import { PublicTheme, SiteFooter, SiteNavLinks } from "@/components/public-shell"
 import type { Block, DocsContent } from "./content/types"
 import { buildIndex, norm, search, starSrc, stem, STOP, type Hit } from "./docs-utils"
 import "./docs.css"
@@ -310,13 +311,13 @@ export function SearchPalette({ content, initial, onClose }: { content: DocsCont
 
 export function DocsShell({
   content,
-  active,
   onMenu,
   children,
   palette,
 }: {
   content: DocsContent | null
-  active: "kb" | "commands"
+  /** Kept for callers; the site menu marks "Help" as current on every docs page. */
+  active?: "kb" | "commands"
   onMenu?: () => void
   children: ReactNode
   palette: { open: boolean; q: string; set: (o: { open: boolean; q: string }) => void }
@@ -344,7 +345,7 @@ export function DocsShell({
             <Menu className="ic" />
           </button>
         )}
-        <Link to="/docs" className="brand">
+        <Link to="/" className="brand">
           <img src="/brand/star-up.svg" alt="" />
           <span>
             <span className="nm">Level <b>UP</b></span>
@@ -352,9 +353,7 @@ export function DocsShell({
           </span>
         </Link>
         <nav className="tnav">
-          <Link to="/docs" className={active === "kb" ? "on" : ""}>{t("docs.navKb")}</Link>
-          <Link to="/docs/commands" className={active === "commands" ? "on" : ""}>{t("docs.navCommands")}</Link>
-          <Link to="/shop">{t("docs.navShop")}</Link>
+          <SiteNavLinks current="help" className="" />
         </nav>
         <button type="button" className="tsearch" aria-label={t("docs.search")} onClick={() => set({ open: true, q: "" })}>
           <Search className="ic" />
@@ -366,8 +365,20 @@ export function DocsShell({
           <ExternalLink className="ic" />
           <span>{t("docs.openPanel")}</span>
         </Link>
+        <details className="sitemenu">
+          <summary aria-label={t("docs.siteMenu")}>
+            <MoreHorizontal className="ic" />
+          </summary>
+          <div className="sitemenu-pop">
+            <SiteNavLinks current="help" className="" />
+          </div>
+        </details>
       </header>
       {children}
+      <div className="pb">
+        <PublicTheme />
+        <SiteFooter />
+      </div>
       {palette.open && content && <SearchPalette content={content} initial={palette.q} onClose={() => set({ open: false, q: "" })} />}
     </div>
   )

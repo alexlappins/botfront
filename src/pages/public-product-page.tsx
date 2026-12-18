@@ -584,7 +584,7 @@ function ProductStyles() {
       .product-wrap { padding-top: 40px; padding-bottom: 80px; position: relative; z-index: 2; }
       .back-link {
         display: inline-block; margin-bottom: 20px;
-        font-family: 'Cinzel'; font-size: 11px; letter-spacing: .2em;
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 11px; letter-spacing: .2em;
         text-transform: uppercase; color: var(--pub-ink-mut); transition: color .2s;
       }
       .back-link:hover { color: var(--pub-gold-br); }
@@ -609,7 +609,7 @@ function ProductStyles() {
       .gallery-main img { width: 100%; height: 100%; object-fit: contain; }
       .gallery-empty {
         aspect-ratio: 16/10; border: 1px solid var(--pub-line); border-radius: 12px;
-        display: grid; place-items: center; font-family: 'Cinzel'; font-size: 80px;
+        display: grid; place-items: center; font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 80px;
         color: rgba(255,255,255,.2);
         background: linear-gradient(135deg, rgba(155,107,255,.15), rgba(201,164,74,.05));
       }
@@ -627,7 +627,7 @@ function ProductStyles() {
         position: absolute; bottom: 10px; right: 10px;
         padding: 4px 12px; border-radius: 12px;
         background: rgba(20,15,30,.7); color: var(--pub-ink-soft);
-        font-family: 'Cinzel'; font-size: 11px; letter-spacing: .12em;
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 11px; letter-spacing: .12em;
       }
       .gallery-strip {
         display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
@@ -667,7 +667,7 @@ function ProductStyles() {
       /* Side */
       .product-side { display: flex; flex-direction: column; gap: 14px; }
       .product-eyebrow {
-        font-family: 'Cinzel'; font-size: 10px; letter-spacing: .26em;
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 10px; letter-spacing: .26em;
         color: var(--pub-gold);
       }
       .product-side h1 {
@@ -707,11 +707,11 @@ function ProductStyles() {
       .promo-row button:disabled { opacity: .5; cursor: default; }
       .promo-ok { font-size: 12px; color: #6ee7b7; margin: -4px 0 10px; }
       .buy-price .big {
-        font-family: 'Cinzel'; font-size: 32px; color: var(--pub-gold-br);
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 32px; color: var(--pub-gold-br);
         text-shadow: 0 0 24px rgba(201,164,74,.4);
       }
       .buy-price .old {
-        font-family: 'Cinzel'; font-size: 18px; color: var(--pub-ink-mut);
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 18px; color: var(--pub-ink-mut);
         text-decoration: line-through;
       }
       .buy-btn { width: 100%; justify-content: center; }
@@ -732,7 +732,7 @@ function ProductStyles() {
         padding: 8px 14px; border-radius: 30px;
         background: var(--pub-panel); border: 1px solid var(--pub-line);
       }
-      .inside-count b { color: #fff; font-family: 'Cinzel'; }
+      .inside-count b { color: #fff; font-family: 'Fredoka', 'Nunito', sans-serif; }
       .inside-ic {
         width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center;
         background: rgba(155,107,255,.15); border: 1px solid var(--pub-line-v);
@@ -755,7 +755,7 @@ function ProductStyles() {
       @media (max-width: 720px) { .tree-grid { grid-template-columns: 1fr; } }
       .tree-cat { margin-bottom: 14px; }
       .tree-cat-name {
-        font-family: 'Cinzel'; font-size: 11px; letter-spacing: .16em;
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 11px; letter-spacing: .16em;
         text-transform: uppercase; color: var(--pub-gold); margin-bottom: 6px;
       }
       .tree-ch { font-size: 13px; color: var(--pub-ink-soft); padding: 2px 0 2px 14px; }
@@ -772,7 +772,7 @@ function ProductStyles() {
       .hiw-card { padding: 22px; position: relative; }
       .hiw-num {
         position: absolute; top: 14px; right: 16px;
-        font-family: 'Cinzel'; font-size: 30px; color: rgba(255,255,255,.08);
+        font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 30px; color: rgba(255,255,255,.08);
       }
       .hiw-icon { font-size: 26px; display: block; margin-bottom: 10px; }
       .hiw-card h4 { font-size: 16px; margin-bottom: 8px; }
@@ -818,7 +818,7 @@ function ProductStyles() {
       .also-card:hover .also-img img { transform: scale(1.04); }
       .also-body { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
       .also-body h4 { font-size: 14px; }
-      .also-price { font-family: 'Cinzel'; font-size: 13px; color: var(--pub-gold-br); white-space: nowrap; }
+      .also-price { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 13px; color: var(--pub-gold-br); white-space: nowrap; }
 
       /* Mobile sticky buy */
       .sticky-buy {
@@ -829,12 +829,12 @@ function ProductStyles() {
         border-top: 1px solid var(--pub-line-2);
         align-items: center; justify-content: space-between; gap: 12px;
       }
-      .sticky-price { font-family: 'Cinzel'; font-size: 18px; color: var(--pub-gold-br); }
+      .sticky-price { font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 18px; color: var(--pub-gold-br); }
       @media (max-width: 720px) { .sticky-buy { display: flex; } }
 
       .shop-loading {
         text-align: center; padding: 60px 20px; color: var(--pub-ink-mut);
-        font-family: 'Cinzel'; letter-spacing: .14em;
+        font-family: 'Fredoka', 'Nunito', sans-serif; letter-spacing: .14em;
       }
       .shop-error {
         margin: 16px 0; padding: 14px 18px; border-radius: 8px;
