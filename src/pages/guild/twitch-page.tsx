@@ -482,7 +482,7 @@ export function TwitchPage() {
       {ready && tab === "schedule" && <ScheduleTab guildId={guildId} form={f} set={set} sched={sched} premium={premium} say={say} schedDirty={schedDirty} />}
 
       {ready && (
-        <div className="sticky bottom-[-24px] z-20 pb-6 pt-3" style={{ background: "linear-gradient(to top, #1c1846 72%, rgba(28,24,70,0))" }}>
+        <div className="lc-savewrap sticky bottom-[-24px] z-20 pb-6 pt-3">
           <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-[#15151f] px-4 py-2.5 shadow-2xl">
             <span role="status" className={cn("flex min-w-0 flex-1 basis-full items-center gap-2 text-sm font-medium sm:basis-0", flash ? (flash.ok ? "text-emerald-300" : "text-red-300") : dirty ? "text-amber-300" : "text-white/50")}>
               {flash ? flash.ok ? <Check className="h-4 w-4 shrink-0" /> : <X className="h-4 w-4 shrink-0" /> : <span className={cn("h-2 w-2 shrink-0 rounded-full", dirty ? "bg-amber-300" : "bg-emerald-400")} />}

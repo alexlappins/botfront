@@ -704,7 +704,7 @@ export function WelcomePage() {
       {ready && (locked ? <PremiumGate>{body}</PremiumGate> : body)}
 
       {ready && (
-        <div className="sticky bottom-[-24px] z-20 pb-6 pt-3" style={{ background: "linear-gradient(to top, #1c1846 72%, rgba(28,24,70,0))" }}>
+        <div className="lc-savewrap sticky bottom-[-24px] z-20 pb-6 pt-3">
         <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-[#15151f] px-4 py-2.5 shadow-2xl">
           <span
             className={cn(
