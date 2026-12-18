@@ -204,7 +204,7 @@ export function StorePage() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-3">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(315px,1fr))] gap-4">
             {gridItems.map((p) => (
               <ProductCard
                 key={productKey(p)}

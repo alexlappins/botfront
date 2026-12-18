@@ -50,7 +50,7 @@ export function ProductCard({
   const desc = descOf(p)
   return (
     <article
-      className="group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-xl border border-white/5 bg-[#11111c] transition hover:-translate-y-0.5 hover:border-amber-300/40"
+      className="group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/5 bg-[#11111c] transition hover:-translate-y-0.5 hover:border-amber-300/40"
       onClick={onOpen}
     >
       <div className="relative aspect-video overflow-hidden bg-black/30">
@@ -61,12 +61,12 @@ export function ProductCard({
             {p.name[0]?.toUpperCase() ?? "?"}
           </span>
         )}
-        {pct !== null && <SaleBadge pct={pct} className="absolute left-2 top-2 px-1.5 text-[10px]" />}
+        {pct !== null && <SaleBadge pct={pct} className="absolute left-3 top-3 px-2 text-xs" />}
       </div>
-      <div className="flex flex-1 flex-col gap-1 p-3">
-        <h3 className="truncate text-sm font-semibold text-white" title={p.name}>{shortName(p.name)}</h3>
-        {!compact && desc && <p className="line-clamp-1 text-[11px] text-white/50">{desc}</p>}
-        <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
+      <div className={cn("flex flex-1 flex-col", compact ? "gap-1 p-3" : "gap-1.5 p-4")}>
+        <h3 className={cn("truncate font-semibold text-white", compact ? "text-sm" : "text-[17px]")} title={p.name}>{shortName(p.name)}</h3>
+        {!compact && desc && <p className="line-clamp-2 text-[13px] leading-relaxed text-white/55">{desc}</p>}
+        <div className={cn("mt-auto flex items-center justify-between gap-2", compact ? "pt-1.5" : "pt-3")}>
           <PriceTag p={p} />
           {onBuy && (
             <button
@@ -76,7 +76,7 @@ export function ProductCard({
                 onBuy()
               }}
               disabled={busy}
-              className="bg-violet-600 hover:bg-violet-500 inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-white disabled:opacity-60"
+              className="bg-violet-600 hover:bg-violet-500 inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
             >
               {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ShoppingCart className="h-3.5 w-3.5" />}
               {t("store.v2.buy")}
