@@ -3530,7 +3530,16 @@
         }
       ],
       "finalTitle": "Pronto para ter seu servidor?",
-      "finalLead": "Pague uma vez, preencha o briefing e a gente cuida do resto."
+      "finalLead": "Pague uma vez, preencha o briefing e a gente cuida do resto.",
+      "showEyebrow": "O que você recebe",
+      "showTitle": "Um servidor que parece pronto desde o primeiro dia",
+      "showLead": "Todo servidor vem com os cards do bot no seu estilo: tickets de boas-vindas, subidas de nível, metas do servidor e alertas de live.",
+      "shot": {
+        "welcome": "Ticket de boas-vindas para novos membros",
+        "level": "Card de subida de nível",
+        "goal": "Painel de meta do servidor",
+        "live": "Alerta de live"
+      }
     },
     "gfx": {
       "ours": {

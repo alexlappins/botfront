@@ -3,11 +3,20 @@ import { useSearchParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { Check, Loader2 } from "lucide-react"
 import { PublicShell } from "@/components/public-shell"
+import { Starfield } from "@/components/starfield"
 import { API_BASE, ApiError, getCustomOrderOffer, startCustomOrderCheckout, type CustomOrderOffer } from "@/lib/api"
 import { formatCents } from "@/lib/price"
 import "./custom-order.css"
 
 const ICON = (n: string) => `/brand/icons/${n}.svg`
+const GFX_ICON = { ours: "star-stream-scenes", mine: "star-reviews", mixed: "star-chat" } as const
+/** Real renders of the bot's cards — what a finished server shows its members. */
+const SHOTS = [
+  { src: "/brand/goal-sample-ticket.jpg", key: "co.offer.shot.welcome" },
+  { src: "/brand/levelup-sample.jpg", key: "co.offer.shot.level" },
+  { src: "/brand/goal-sample-board.jpg", key: "co.offer.shot.goal" },
+  { src: "/brand/live-sample.jpg", key: "co.offer.shot.live" },
+]
 
 /**
  * Public offer for a made-to-order server (/custom-server). One fixed price,
@@ -64,9 +73,12 @@ export function CustomServerPage() {
   )
 
   return (
-    <PublicShell activeNav="shop">
+    <PublicShell activeNav="shop" overlay>
       <div className="lb co">
-        <section className="co-hero">
+        <section className="hero co-hero">
+          <div className="hero-bg" />
+          <div className="hero-veil" />
+          <Starfield />
           <div className="wrap co-hero-grid">
             <div>
               <span className="eyebrow">{t("co.offer.eyebrow")}</span>
@@ -118,6 +130,26 @@ export function CustomServerPage() {
           </div>
         </section>
 
+        <section className="co-show">
+          <div className="wrap">
+            <div className="shead">
+              <div>
+                <span className="eyebrow">{t("co.offer.showEyebrow")}</span>
+                <h2>{t("co.offer.showTitle")}</h2>
+              </div>
+              <p className="lead">{t("co.offer.showLead")}</p>
+            </div>
+            <div className="co-shots">
+              {SHOTS.map((sh, i) => (
+                <figure key={sh.src} className={`co-shot s${i}`}>
+                  <img src={sh.src} alt={t(sh.key)} loading="lazy" />
+                  <figcaption>{t(sh.key)}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="how" className="sky">
           <div className="wrap">
             <div className="shead center">
@@ -141,7 +173,7 @@ export function CustomServerPage() {
           </div>
         </section>
 
-        <section>
+        <section className="co-band">
           <div className="wrap">
             <div className="shead center">
               <div>
@@ -152,6 +184,7 @@ export function CustomServerPage() {
             <div className="co-gfx">
               {(["ours", "mine", "mixed"] as const).map((g) => (
                 <div className="co-gfx-card" key={g}>
+                  <img src={ICON(GFX_ICON[g])} alt="" />
                   <b>{t(`co.gfx.${g}.t`)}</b>
                   <span>{t(`co.gfx.${g}.d`)}</span>
                 </div>
@@ -160,7 +193,7 @@ export function CustomServerPage() {
           </div>
         </section>
 
-        <section className="sky">
+        <section>
           <div className="wrap">
             <div className="shead center">
               <div>
@@ -179,8 +212,9 @@ export function CustomServerPage() {
           </div>
         </section>
 
-        <section className="co-final">
+        <section className="final">
           <div className="wrap">
+            <img className="big" src="/brand/star-up.svg" alt="" />
             <h2>{t("co.offer.finalTitle")}</h2>
             <p className="lead">{t("co.offer.finalLead")}</p>
             <div className="cta" style={{ justifyContent: "center", marginTop: 26 }}>

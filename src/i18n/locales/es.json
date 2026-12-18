@@ -3530,7 +3530,16 @@
         }
       ],
       "finalTitle": "¿Listo para tu servidor?",
-      "finalLead": "Pagas una vez, rellenas el formulario y nosotros nos encargamos del resto."
+      "finalLead": "Pagas una vez, rellenas el formulario y nosotros nos encargamos del resto.",
+      "showEyebrow": "Qué recibes",
+      "showTitle": "Un servidor que parece terminado desde el primer día",
+      "showLead": "Cada servidor incluye las tarjetas del bot con tu estilo: tickets de bienvenida, subidas de nivel, metas del servidor y alertas de directo.",
+      "shot": {
+        "welcome": "Ticket de bienvenida para nuevos miembros",
+        "level": "Tarjeta de subida de nivel",
+        "goal": "Panel de meta del servidor",
+        "live": "Alerta de directo"
+      }
     },
     "gfx": {
       "ours": {

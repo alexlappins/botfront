@@ -3528,7 +3528,16 @@
         }
       ],
       "finalTitle": "Ready to get your server?",
-      "finalLead": "Pay once, fill in the brief, and we take it from there."
+      "finalLead": "Pay once, fill in the brief, and we take it from there.",
+      "showEyebrow": "What you get",
+      "showTitle": "A server that looks finished from day one",
+      "showLead": "Every server comes with the bot's cards in your style: welcome tickets, level-ups, server goals and live alerts.",
+      "shot": {
+        "welcome": "Welcome ticket for new members",
+        "level": "Level-up card",
+        "goal": "Server goal board",
+        "live": "Stream live alert"
+      }
     },
     "gfx": {
       "ours": {
