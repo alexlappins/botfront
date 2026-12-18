@@ -3,29 +3,32 @@ import { ExternalLink } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /**
- * Link from a panel page to its article in the knowledge base (/docs).
- * Opens in a new tab so unsaved changes on the page are never lost.
- *   page — under the page subtitle: "How it works ↗"
- *   tab  — at the end of the tab bar: "Help for this tab ↗"
+ * Block that leads from a panel page to its article in the help center (/docs),
+ * styled like the dashboard "finish setup" strip. Opens in a new tab so unsaved
+ * changes on the page are never lost.
+ *   page — under the page subtitle
+ *   tab  — at the end of the tab bar, points to the current tab's section
  */
 export function HelpLink({ to, variant = "page", className }: { to: string; variant?: "page" | "tab"; className?: string }) {
   const { t } = useTranslation()
-  const label = variant === "page" ? t("helpLink.page") : t("helpLink.tab")
+  const page = variant === "page"
   return (
     <a
       href={`/docs/${to}`}
       target="_blank"
       rel="noopener"
       title={t("helpLink.title")}
-      className={cn(
-        "group inline-flex items-center gap-1.5 rounded-full font-medium text-[#FFD66E] transition-colors hover:text-[#FFE7A3]",
-        variant === "page" ? "mt-2 text-sm" : "mb-1 px-2 py-1 text-xs",
-        className,
-      )}
+      className={cn("lc-help", page ? "mt-3 inline-flex" : "tab", className)}
     >
-      <img src="/brand/icons/star-info.svg" alt="" className={variant === "page" ? "h-5 w-5" : "h-4 w-4"} />
-      <span className="underline decoration-[#FFD66E]/40 underline-offset-4 group-hover:decoration-[#FFD66E]">{label}</span>
-      <ExternalLink className="h-3.5 w-3.5 opacity-70" />
+      <img src="/brand/icons/star-info.svg" alt="" />
+      <span className="lc-help-text">
+        <b>{page ? t("helpLink.page") : t("helpLink.tab")}</b>
+        {page && <small>{t("helpLink.pageSub")}</small>}
+      </span>
+      <span className="lc-help-go">
+        {t("helpLink.open")}
+        <ExternalLink className="h-3.5 w-3.5" />
+      </span>
     </a>
   )
 }

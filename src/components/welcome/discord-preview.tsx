@@ -12,6 +12,7 @@ import {
 } from "@/lib/api"
 import type { VariantState } from "@/components/welcome/variant-editor"
 import { cn } from "@/lib/utils"
+import { BOT_AVATAR } from "@/lib/bot-avatar"
 
 // Same defaults the bot uses (botback: welcome/image-config.types.ts). They
 // decide whether a variant counts as "the owner's own design".
@@ -260,9 +261,7 @@ export function DiscordPreview({
         </div>
 
         <div className="flex gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold" style={{ background: "#5865f2", color: "#fff" }}>
-            UP
-          </div>
+          <img src={BOT_AVATAR} alt="Level UP" className="h-10 w-10 shrink-0 rounded-full object-cover" />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5 text-[15px] font-semibold" style={{ color: "#f2f3f5" }}>
               Level UP

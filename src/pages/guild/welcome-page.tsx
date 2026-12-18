@@ -533,8 +533,8 @@ export function WelcomePage() {
                 value={cur.text}
                 onChange={(e) => patch({ text: e.target.value })}
                 placeholder={t("welcome.editor.textPlaceholder", { user: "{user}" })}
-                rows={3}
-                className="w-full resize-y rounded-xl border border-white/10 bg-black/40 p-3 text-sm text-white outline-none focus:border-violet-500/60"
+                rows={8}
+                className="lc-grow lc-grow-lg w-full resize-y rounded-xl border border-white/10 bg-black/40 p-3 text-sm text-white outline-none focus:border-violet-500/60"
               />
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 <span className="text-xs text-white/45">{t("welcome.v2.insert")}</span>
@@ -665,11 +665,13 @@ export function WelcomePage() {
         {ready && <WordSwitch checked={tabEnabled(tab)} onChange={setTabEnabled} disabled={locked} />}
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 border-b border-white/5">
+      <div className="lc-tabs" role="tablist">
         {TABS.map((tk) => (
           <button
             key={tk}
             type="button"
+            role="tab"
+            aria-selected={tab === tk}
             onClick={() => selectTab(tk)}
             className={cn(
               "-mb-px flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-colors",

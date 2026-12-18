@@ -32,6 +32,7 @@ import {
 } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import { HelpLink } from "@/components/help-link"
+import { BOT_AVATAR } from "@/lib/bot-avatar"
 
 /**
  * Owner panel: "Role picker". Every message that hands out roles is a panel —
@@ -846,10 +847,10 @@ function Editor({
             <textarea
               value={p.text}
               onChange={(e) => patch({ text: e.target.value })}
-              rows={2}
+              rows={6}
               maxLength={4000}
               placeholder={t("reactionRoles.v2.textPh")}
-              className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-black/40 p-3 text-sm text-white outline-none focus:border-violet-500/60"
+              className="lc-grow lc-grow-lg mt-2 w-full resize-y rounded-xl border border-white/10 bg-black/40 p-3 text-sm text-white outline-none focus:border-violet-500/60"
             />
           </>
         ) : (
@@ -1310,9 +1311,7 @@ function Preview({ panel: p, roleName, channelName }: { panel: Panel; roleName: 
           # {channelName(p.channelId)}
         </div>
         <div className="flex gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold" style={{ background: "#5865f2", color: "#fff" }}>
-            UP
-          </div>
+          <img src={BOT_AVATAR} alt="Level UP" className="h-10 w-10 shrink-0 rounded-full object-cover" />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 text-[15px] font-semibold" style={{ color: "#f2f3f5" }}>
               Level UP

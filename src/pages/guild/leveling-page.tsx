@@ -62,6 +62,7 @@ import { WordSwitch } from "@/components/word-switch"
 import { ImageUploadField } from "@/components/image-upload-field"
 import { cn } from "@/lib/utils"
 import { HelpLink } from "@/components/help-link"
+import { BOT_AVATAR } from "@/lib/bot-avatar"
 
 /**
  * Level system page. Five tabs (main / ladder / card / rules / log), a live
@@ -539,7 +540,7 @@ export function LevelingPage() {
         {ready && <WordSwitch checked={f.enabled} onChange={(enabled) => set({ enabled })} />}
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 border-b border-white/5" role="tablist">
+      <div className="lc-tabs" role="tablist">
         {TABS.map((k) => (
           <button
             key={k}
@@ -830,7 +831,7 @@ function MainTab({ f, set, channels, premium, openPremium }: { f: Form; set: (p:
           <p className="mt-3 text-sm text-white/45">{t("leveling.v2.notify.offHint")}</p>
         ) : (
           <>
-            <textarea ref={ta} value={f.template} rows={2} onChange={(e) => set({ template: e.target.value })} className={cn(fieldCls, "mt-3 resize-y")} placeholder={t("leveling.v2.notify.placeholder")} />
+            <textarea ref={ta} value={f.template} rows={4} onChange={(e) => set({ template: e.target.value })} className={cn(fieldCls, "lc-grow lc-grow-md mt-3 resize-y")} placeholder={t("leveling.v2.notify.placeholder")} />
             <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-white/45">
               {t("leveling.v2.insert")}
               {VARS.map((v) => (
@@ -1021,9 +1022,7 @@ function LevelupPreview({ f, channelName, guildName }: { f: Form; channelName: s
           </p>
         ) : (
           <div className="flex gap-3">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold" style={{ background: "#5865f2", color: "#fff" }}>
-              UP
-            </div>
+            <img src={BOT_AVATAR} alt="Level UP" className="h-10 w-10 shrink-0 rounded-full object-cover" />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5 text-[15px] font-semibold" style={{ color: "#f2f3f5" }}>
                 Level UP
@@ -1281,7 +1280,7 @@ function LadderTab({
                     </label>
                     <label className="flex min-w-0 flex-col gap-1 text-xs text-white/50">
                       {t("leveling.v2.ladder.ownMsg")}
-                      <textarea value={tier.msg} rows={2} onChange={(e) => patchTier(tier.k, { msg: e.target.value })} placeholder={t("leveling.v2.ladder.ownMsgPh")} className={cn(fieldCls, "resize-y")} />
+                      <textarea value={tier.msg} rows={3} onChange={(e) => patchTier(tier.k, { msg: e.target.value })} placeholder={t("leveling.v2.ladder.ownMsgPh")} className={cn(fieldCls, "lc-grow lc-grow-sm resize-y")} />
                     </label>
                   </div>
                 )}

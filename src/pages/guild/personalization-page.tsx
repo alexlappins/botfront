@@ -17,6 +17,7 @@ import { PremiumChip, PremiumGate } from "@/components/premium"
 import { WordSwitch } from "@/components/word-switch"
 import { cn } from "@/lib/utils"
 import { HelpLink } from "@/components/help-link"
+import { BOT_AVATAR } from "@/lib/bot-avatar"
 
 /**
  * Bot personalization: the bot posts on this server under the owner's name and
@@ -29,7 +30,6 @@ const AVATAR_MAX_BYTES = 256 * 1024
 const AVATAR_MIN_SIZE = 128
 const AVATAR_TYPES = new Set(["image/png", "image/jpeg", "image/jpg", "image/gif"])
 const fieldCls = "rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-amber-300/60"
-const LOGO = "/brand/mark.svg"
 
 type Form = { enabled: boolean; name: string; avatar: string }
 
@@ -244,7 +244,7 @@ function Identity({ form: f, set, problemText, say }: { form: Form; set: (p: Par
       <div className="grid gap-4 sm:grid-cols-[104px_minmax(0,1fr)]">
         <div className="flex flex-col items-center gap-1.5">
           <span className={cn("grid h-24 w-24 place-items-center overflow-hidden rounded-full", f.avatar ? "border-2 border-white/15" : "border-2 border-dashed border-white/20 bg-[radial-gradient(circle_at_50%_35%,#3a3290,#1d1752_70%)]")}>
-            {f.avatar ? <img src={f.avatar} alt="" className="h-full w-full object-cover" /> : <img src={LOGO} alt="" className="h-16 w-16 object-contain" />}
+            {f.avatar ? <img src={f.avatar} alt="" className="h-full w-full object-cover" /> : <img src={BOT_AVATAR} alt="" className="h-full w-full object-cover" />}
           </span>
           <span className="text-center text-[11px] text-white/45">{f.avatar ? t("personalization.v2.yourAvatar") : t("personalization.v2.luAvatar")}</span>
         </div>
@@ -335,7 +335,7 @@ function Preview({ form: f, problem }: { form: Form; problem: boolean }) {
         </div>
         <div className="flex gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full" style={{ background: on && f.avatar ? "transparent" : "#241f45" }}>
-            {on && f.avatar ? <img src={f.avatar} alt="" className="h-full w-full object-cover" /> : <img src={LOGO} alt="" className="h-7 w-7 object-contain" />}
+            {on && f.avatar ? <img src={f.avatar} alt="" className="h-full w-full object-cover" /> : <img src={BOT_AVATAR} alt="" className="h-full w-full object-cover" />}
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline gap-1.5">

@@ -54,6 +54,7 @@ import { usePremium } from "@/contexts/premium-context"
 import { PremiumChip, usePremiumModal } from "@/components/premium"
 import { cn } from "@/lib/utils"
 import { HelpLink } from "@/components/help-link"
+import { BOT_AVATAR } from "@/lib/bot-avatar"
 
 /**
  * Twitch page. Four tabs: stream notifications (tracked channels + the look
@@ -419,7 +420,7 @@ export function TwitchPage() {
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 border-b border-white/5" role="tablist">
+      <div className="lc-tabs" role="tablist">
         {(["live", "events", "role", "schedule"] as Tab[]).map((k) => (
           <button
             key={k}
@@ -828,7 +829,7 @@ function SubEditor({ s, setSub, channels, roles, premium, openPremium }: { s: Su
         {s.look !== "image" && (
           <div className="space-y-2">
             <p className="text-xs text-white/50">{s.look === "text" ? t("twitch.v2.textLabel") : t("twitch.v2.aboveLabel")}</p>
-            <textarea ref={ta} value={body} rows={2} maxLength={1970} onChange={(e) => setBody(e.target.value)} placeholder={t("twitch.v2.textPh")} className={cn(fieldCls, "resize-y")} />
+            <textarea ref={ta} value={body} rows={5} maxLength={1970} onChange={(e) => setBody(e.target.value)} placeholder={t("twitch.v2.textPh")} className={cn(fieldCls, "lc-grow lc-grow-md resize-y")} />
             <div className="flex flex-wrap items-center gap-1.5 text-xs text-white/45">
               {t("twitch.v2.insert")}
               {["{streamer}", "{title}", "{game}", "{viewers}", "{url}"].map((v) => (
@@ -909,7 +910,7 @@ function FrameEditor({ form, legacy, onChange }: { form: EmbedFormState; legacy:
       </div>
       <label className="flex flex-col gap-1 text-xs text-white/50">
         {t("twitch.v2.frameDesc")}
-        <textarea value={form.description} rows={3} maxLength={4000} onChange={(e) => p({ description: e.target.value })} placeholder="**{title}**&#10;{game} · {viewers}" className={cn(fieldCls, "resize-y")} />
+        <textarea value={form.description} rows={6} maxLength={4000} onChange={(e) => p({ description: e.target.value })} placeholder="**{title}**&#10;{game} · {viewers}" className={cn(fieldCls, "lc-grow lc-grow-lg resize-y")} />
       </label>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="space-y-1 text-xs text-white/50">
@@ -964,9 +965,7 @@ function LivePreview({ sub, s, pv, setPv, channels, roles }: { sub: TwitchSubscr
           # {channels.find((c) => c.id === s.channelId)?.name ?? "…"}
         </div>
         <div className="flex gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold" style={{ background: "#5865f2", color: "#fff" }}>
-            UP
-          </div>
+          <img src={BOT_AVATAR} alt="Level UP" className="h-10 w-10 shrink-0 rounded-full object-cover" />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5 text-[15px] font-semibold" style={{ color: "#f2f3f5" }}>
               Level UP

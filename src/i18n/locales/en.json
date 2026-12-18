@@ -3210,6 +3210,8 @@
   "helpLink": {
     "page": "How it works",
     "tab": "Help for this tab",
-    "title": "Open the help center in a new tab"
+    "title": "Open the help center in a new tab",
+    "pageSub": "Step by step: how to set it up and what to do if something doesn't work",
+    "open": "Open"
   }
 }

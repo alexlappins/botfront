@@ -3212,6 +3212,8 @@
   "helpLink": {
     "page": "Cómo funciona",
     "tab": "Ayuda de esta pestaña",
-    "title": "Abrir la ayuda en una pestaña nueva"
+    "title": "Abrir la ayuda en una pestaña nueva",
+    "pageSub": "Paso a paso: cómo configurarlo y qué hacer si algo no funciona",
+    "open": "Abrir"
   }
 }

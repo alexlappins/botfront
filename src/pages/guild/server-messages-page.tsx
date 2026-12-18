@@ -44,6 +44,7 @@ import { friendlyToMentions, mentionsToFriendly } from "@/lib/discord-mentions"
 import { MAX_TEMPLATE_BUTTONS, usableButtons, validateButtonsClientSide } from "@/components/template-buttons-editor"
 import { cn } from "@/lib/utils"
 import { HelpLink } from "@/components/help-link"
+import { BOT_AVATAR } from "@/lib/bot-avatar"
 
 /**
  * Owner panel: Messages. Three tabs — write, published, scheduled — and one
@@ -504,7 +505,7 @@ export function GuildServerMessagesPage() {
         <HelpLink to="messages" />
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 border-b border-white/5" role="tablist">
+      <div className="lc-tabs" role="tablist">
         {(["write", "posted", "scheduled"] as Tab[]).map((k) => (
           <button
             key={k}
@@ -719,11 +720,11 @@ function Composer({
           ref={textRef}
           value={d.text}
           onChange={(e) => set({ text: e.target.value })}
-          rows={5}
+          rows={8}
           maxLength={card ? 4096 : 2000}
           placeholder={t("serverMessages.v2.textPh")}
           aria-label={t("serverMessages.v2.textLabel")}
-          className="w-full resize-y rounded-xl border border-white/10 bg-black/40 p-3 text-sm leading-relaxed text-white outline-none focus:border-amber-300/60"
+          className="lc-grow lc-grow-lg w-full resize-y rounded-xl border border-white/10 bg-black/40 p-3 text-sm leading-relaxed text-white outline-none focus:border-amber-300/60"
         />
         <p className="-mt-1 text-xs text-white/40">{card ? t("serverMessages.v2.textHintCard") : t("serverMessages.v2.textHintPlain")}</p>
 
@@ -1054,9 +1055,7 @@ function Preview({ draft: d, channelName, roleButtons, lang }: { draft: Draft; c
           # {channelName}
         </div>
         <div className="flex gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold" style={{ background: "#5865f2", color: "#fff" }}>
-            UP
-          </div>
+          <img src={BOT_AVATAR} alt="Level UP" className="h-10 w-10 shrink-0 rounded-full object-cover" />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 text-[15px] font-semibold" style={{ color: "#f2f3f5" }}>
               Level UP

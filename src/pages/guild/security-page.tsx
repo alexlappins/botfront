@@ -285,7 +285,7 @@ export function SecurityPage() {
         <HelpLink to="security" />
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 border-b border-white/5" role="tablist">
+      <div className="lc-tabs" role="tablist">
         {(["overview", "rules", "people", "restore"] as Tab[]).map((k) => (
           <button
             key={k}
@@ -696,7 +696,7 @@ function RulesTab({
             {f.ageAct === "kick" && (
               <div className="space-y-1.5 rounded-xl border border-white/5 bg-black/20 p-3">
                 <p className="text-sm font-medium text-white">{t("security.v2.age.dm")}</p>
-                <textarea value={f.ageMsg} rows={2} maxLength={1000} onChange={(e) => set({ ageMsg: e.target.value })} placeholder="This server requires accounts older than {days} days. Please try again later." className={cn(fieldCls, "w-full resize-y")} />
+                <textarea value={f.ageMsg} rows={3} maxLength={1000} onChange={(e) => set({ ageMsg: e.target.value })} placeholder="This server requires accounts older than {days} days. Please try again later." className={cn(fieldCls, "lc-grow lc-grow-sm w-full resize-y")} />
                 <p className="text-xs text-white/45">{t("security.v2.age.dmHint")}</p>
               </div>
             )}

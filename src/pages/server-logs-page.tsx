@@ -24,6 +24,7 @@ import { usePremium } from "@/contexts/premium-context"
 import { PremiumChip, usePremiumModal } from "@/components/premium"
 import { cn } from "@/lib/utils"
 import { HelpLink } from "@/components/help-link"
+import { BOT_AVATAR } from "@/lib/bot-avatar"
 
 /**
  * Server logs page. Two tabs: logs (7 groups, one channel each or one shared
@@ -250,7 +251,7 @@ export function ServerLogsPage() {
         <HelpLink to="server-logs" />
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 border-b border-white/5" role="tablist">
+      <div className="lc-tabs" role="tablist">
         {(["logs", "alerts"] as Tab[]).map((k) => (
           <button
             key={k}
@@ -370,9 +371,7 @@ function DiscordShell({ head, children }: { head: string; children: ReactNode })
         {head}
       </div>
       <div className="flex gap-3">
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold" style={{ background: "#5865f2", color: "#fff" }}>
-          UP
-        </div>
+        <img src={BOT_AVATAR} alt="Level UP" className="h-10 w-10 shrink-0 rounded-full object-cover" />
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-1.5">
             <span className="text-[15px] font-semibold" style={{ color: "#f2f3f5" }}>

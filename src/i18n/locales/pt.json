@@ -3212,6 +3212,8 @@
   "helpLink": {
     "page": "Como funciona",
     "tab": "Ajuda desta aba",
-    "title": "Abrir a ajuda numa nova aba"
+    "title": "Abrir a ajuda numa nova aba",
+    "pageSub": "Passo a passo: como configurar e o que fazer se algo não funcionar",
+    "open": "Abrir"
   }
 }
