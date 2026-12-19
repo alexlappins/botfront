@@ -3482,8 +3482,8 @@
         "Welcome, rules and info posts written for you",
         "Leveling, welcome cards and server goals set up",
         "Emojis, stickers and graphics in one style",
-        "You review it first, with one round of changes",
-        "Installed by the Level UP bot in a few clicks",
+        "You see it live on Discord first, with one round of changes",
+        "We transfer the server to you, with the bot already set up",
         "Premium for {{days}} days"
       ],
       "howEyebrow": "How it works",
@@ -3498,12 +3498,12 @@
           "d": "Theme, audience, what the server needs. Takes about ten minutes."
         },
         {
-          "t": "Review it",
-          "d": "We build it and show it to you. One round of changes is included."
+          "t": "See it live",
+          "d": "We invite you to the finished server on Discord. One round of changes is included."
         },
         {
-          "t": "Install",
-          "d": "The bot sets everything up on your server in a few clicks."
+          "t": "It's yours",
+          "d": "We transfer server ownership to you, with the bot already set up."
         }
       ],
       "gfxEyebrow": "Graphics",
@@ -3515,12 +3515,16 @@
           "a": "We give you a timeline after reading your brief. The current status is always on your order page, and the bot messages you in Discord when something needs your attention."
         },
         {
+          "q": "How do I get the server?",
+          "a": "We talk on Discord. When it's ready, we invite you, make the changes you ask for and then transfer server ownership to you. Premium for {{days}} days turns on right after."
+        },
+        {
           "q": "What if I don't like the result?",
-          "a": "You see the server before it is installed and get one round of changes. You approve it only when it is right."
+          "a": "We invite you to the finished server on Discord before it's yours, and you get one round of changes. You take it only when it's right."
         },
         {
           "q": "Can you rework a server I already have?",
-          "a": "Yes. Pick “Rework my server” in the brief. We never delete your channels or roles without agreeing it with you first."
+          "a": "Yes. Pick “Rework my server” in the brief and give us admin access on Discord. We save a snapshot of the server first and never delete channels or roles without agreeing it with you."
         },
         {
           "q": "Which languages do you support?",
@@ -3582,7 +3586,7 @@
         "awaiting_brief": "Fill in the brief →",
         "new": "We'll start soon",
         "in_progress": "We're building",
-        "review": "Review it →",
+        "review": "Look at the server →",
         "changes": "Applying changes",
         "ready": "Install →",
         "installed": "Done",
@@ -3593,27 +3597,26 @@
       "progress": "Order progress",
       "stage1": "Brief",
       "stage2": "Building",
-      "stage3": "Review",
-      "stage4": "Install",
-      "stage5": "Done",
+      "stage3": "Your review",
+      "stage4": "Done",
       "head": {
         "awaiting_brief": "Tell us about your server",
         "new": "Brief received",
         "in_progress": "We're building your server",
-        "review": "Your server is ready for review",
-        "changes": "Applying your changes",
+        "review": "Your server is ready to look at",
+        "changes": "We're applying your changes",
         "ready": "Ready to install",
-        "installed": "Installed",
+        "installed": "The server is yours",
         "cancelled": "Order cancelled"
       },
       "body": {
         "awaiting_brief": "Payment received. Fill in the brief below. The more detail you give, the closer the first version will be.",
-        "new": "We'll read it and start building. You can still edit the brief until we start.",
-        "in_progress": "The bot will message you in Discord when it's ready for your review.",
-        "review": "Check what we built (see our message below). Approve it, or describe what to change.",
-        "changes": "The bot will message you in Discord when the updated version is ready.",
+        "new": "We'll message you on Discord to talk it through. You can still edit the brief until we start.",
+        "in_progress": "We'll message you on Discord with an invite when it's ready to look at.",
+        "review": "Join it with the invite we sent you on Discord and tell us there what to change.",
+        "changes": "We'll message you on Discord when the updated version is ready.",
         "ready": "Install it on your server in a few clicks. Premium for {{days}} days turns on after the install.",
-        "installed": "Your server is set up. Premium for {{days}} days is active on it, unless the server already had a paid plan.",
+        "installed": "Ownership is transferred and Premium is on for {{days}} days, unless the server already had a paid plan.",
         "cancelled": "This order was cancelled. Contact us in our Discord if this is a mistake."
       },
       "fromUs": "Message from Level UP",
@@ -3627,7 +3630,12 @@
       "install": "Install the server",
       "editBrief": "Edit the brief",
       "briefSaved": "Brief saved",
-      "actionError": "Something went wrong. Try again."
+      "actionError": "Something went wrong. Try again.",
+      "contactTitle": "Your contact on Discord",
+      "contactText": "{{name}} will message you on Discord.",
+      "contactNoName": "We'll message you on Discord.",
+      "contactHint": "To make sure our messages reach you, join our server or accept the friend request.",
+      "contactJoin": "Join the Level UP server"
     },
     "brief": {
       "title": "Server brief",

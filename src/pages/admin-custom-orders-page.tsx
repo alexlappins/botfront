@@ -1,16 +1,13 @@
 import { useEffect, useMemo, useState } from "react"
-import { Link } from "react-router-dom"
-import { ExternalLink, Loader2, Wand2 } from "lucide-react"
+import { Loader2, Wand2 } from "lucide-react"
 import { AdminHeader } from "@/components/admin-header"
 import {
-  adminCustomOrderReady,
   adminCustomOrders,
+  adminDeliverCustomOrder,
   adminUpdateCustomOrder,
   ApiError,
-  getServerTemplates,
   type AdminCustomOrder,
   type CustomOrderStatus,
-  type ServerTemplate,
 } from "@/lib/api"
 import { formatCents } from "@/lib/price"
 import { cn } from "@/lib/utils"
@@ -20,10 +17,10 @@ const LABEL: Record<CustomOrderStatus, string> = {
   awaiting_brief: "Чекає анкету",
   new: "Нове",
   in_progress: "В роботі",
-  review: "На перевірці у клієнта",
+  review: "Клієнт дивиться сервер",
   changes: "Правки",
   ready: "Готово до установки",
-  installed: "Встановлено",
+  installed: "Здано",
   cancelled: "Скасовано",
 }
 /** Statuses an admin may set by hand; ready/installed come from their own actions. */
@@ -43,14 +40,13 @@ const FEAT: Record<string, string> = {
 const GFX: Record<string, string> = { ours: "Наша графіка", mine: "Графіка клієнта", mixed: "Частково клієнта, доробляємо" }
 
 /**
- * Admin queue for made-to-order servers (/admin/custom-orders). The admin
- * builds the template in the normal template editor, attaches it here, sends
- * it for review, and finally presses «Готово до установки», which issues the
- * client a private purchase they install like any shop order.
+ * Admin queue for made-to-order servers (/admin/custom-orders). The work
+ * itself happens on Discord: Mike builds the server, invites the client,
+ * takes one round of changes and transfers ownership. «Здано» then checks
+ * that the client owns the server and the bot is on it, and gifts Premium.
  */
 export function AdminCustomOrdersPage() {
   const [rows, setRows] = useState<AdminCustomOrder[] | null>(null)
-  const [templates, setTemplates] = useState<ServerTemplate[]>([])
   const [error, setError] = useState<string | null>(null)
   const [openId, setOpenId] = useState<string | null>(null)
   const [filter, setFilter] = useState<"active" | "all">("active")
@@ -59,7 +55,6 @@ export function AdminCustomOrdersPage() {
     adminCustomOrders()
       .then(setRows)
       .catch((e) => setError(e instanceof ApiError ? e.message : "Не вдалося завантажити замовлення"))
-    getServerTemplates().then(setTemplates).catch(() => null)
   }, [])
 
   const shown = useMemo(
@@ -102,11 +97,12 @@ export function AdminCustomOrdersPage() {
                   <div className="text-xs text-white/45">
                     {o.userName ?? o.userId} · {new Date(o.createdAt).toLocaleString("uk")} · {formatCents(o.amount, o.currency)}
                     {o.brief?.kind === "existing" && " · переробка наявного"}
+                    {o.contactDmOk === false && <span className="text-amber-300"> · бот не зміг написати клієнту</span>}
                   </div>
                 </div>
                 <span className={cn("rounded-full border px-2.5 py-0.5 text-xs font-semibold", statusTone(o.status))}>{LABEL[o.status]}</span>
               </button>
-              {openId === o.id && <OrderPanel order={o} templates={templates} onSaved={(n) => setRows((rs) => (rs ?? []).map((r) => (r.id === n.id ? n : r)))} />}
+              {openId === o.id && <OrderPanel order={o} onSaved={(n) => setRows((rs) => (rs ?? []).map((r) => (r.id === n.id ? n : r)))} />}
             </div>
           ))}
         </div>
@@ -115,19 +111,19 @@ export function AdminCustomOrdersPage() {
   )
 }
 
-function OrderPanel({ order, templates, onSaved }: { order: AdminCustomOrder; templates: ServerTemplate[]; onSaved: (o: AdminCustomOrder) => void }) {
+function OrderPanel({ order, onSaved }: { order: AdminCustomOrder; onSaved: (o: AdminCustomOrder) => void }) {
   const [status, setStatus] = useState<CustomOrderStatus>(order.status)
-  const [templateId, setTemplateId] = useState(order.templateId ?? "")
   const [msg, setMsg] = useState(order.messageToClient ?? "")
   const [adminNote, setAdminNote] = useState(order.adminNote ?? "")
+  const [guildId, setGuildId] = useState(order.guildId ?? "")
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [ok, setOk] = useState<string | null>(null)
-  const [confirmReady, setConfirmReady] = useState(false)
-  const locked = order.status === "ready" || order.status === "installed"
+  const [confirmDeliver, setConfirmDeliver] = useState(false)
+  const done = order.status === "installed"
   const b = order.brief
 
-  async function run(fn: () => Promise<AdminCustomOrder>, done: string) {
+  async function run(fn: () => Promise<AdminCustomOrder>, doneMsg: string) {
     setBusy(true)
     setError(null)
     setOk(null)
@@ -135,12 +131,12 @@ function OrderPanel({ order, templates, onSaved }: { order: AdminCustomOrder; te
       const n = await fn()
       onSaved(n)
       setStatus(n.status)
-      setOk(done)
+      setOk(doneMsg)
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Помилка")
     } finally {
       setBusy(false)
-      setConfirmReady(false)
+      setConfirmDeliver(false)
     }
   }
 
@@ -149,6 +145,17 @@ function OrderPanel({ order, templates, onSaved }: { order: AdminCustomOrder; te
   return (
     <div className="grid gap-5 border-t border-white/10 px-4 py-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]">
       <div className="min-w-0 space-y-3 text-sm">
+        <div className="rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-white/80">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-white/40">Клієнт у Discord</div>
+          <div>
+            {order.userName ?? "—"} · ID <span className="select-all font-mono">{order.userId}</span>
+          </div>
+          <div className={order.contactDmOk === false ? "text-amber-300" : "text-white/50"}>
+            {order.contactDmOk === true && "Бот написав клієнту, що ти з ним зв'яжешся."}
+            {order.contactDmOk === false && "Бот не зміг написати клієнту (немає спільного сервера або закриті особисті). Додай його в друзі й напиши першим."}
+            {order.contactDmOk == null && "Анкети ще немає — бот напише клієнту після неї."}
+          </div>
+        </div>
         {!b ? (
           <p className="text-white/50">Клієнт ще не заповнив анкету.</p>
         ) : (
@@ -164,7 +171,6 @@ function OrderPanel({ order, templates, onSaved }: { order: AdminCustomOrder; te
                 ["Референси", b.references],
                 ["Мова сервера", b.language],
                 ["Контакт", b.contact],
-                ["Правки клієнта", order.clientNote ?? ""],
                 ["Преміум", order.premiumNote ?? (order.premiumGranted ? "видано" : "")],
               ] as [string, string][]
             )
@@ -186,51 +192,28 @@ function OrderPanel({ order, templates, onSaved }: { order: AdminCustomOrder; te
             ))}
           </div>
         )}
-        <p className="text-xs text-white/35">
-          Правок використано: {order.revisionsUsed} з 1 · ID {order.id}
-        </p>
+        <p className="text-xs text-white/35">ID замовлення {order.id}</p>
       </div>
 
       <div className="min-w-0 space-y-3">
         <div>
           <label className="mb-1 block text-xs font-semibold text-white/60" htmlFor={`st-${order.id}`}>
-            Статус
+            Статус (клієнт бачить його на сайті)
           </label>
-          <select id={`st-${order.id}`} className={field} value={status} disabled={locked} onChange={(e) => setStatus(e.target.value as CustomOrderStatus)}>
-            {locked && <option value={order.status}>{LABEL[order.status]}</option>}
+          <select id={`st-${order.id}`} className={field} value={status} disabled={done} onChange={(e) => setStatus(e.target.value as CustomOrderStatus)}>
+            {done && <option value={order.status}>{LABEL[order.status]}</option>}
             {MANUAL.map((s) => (
               <option key={s} value={s}>
                 {LABEL[s]}
               </option>
             ))}
           </select>
-          <p className="mt-1 text-[11px] text-white/40">«На перевірці» — клієнт отримає повідомлення в Discord і зможе погодити або попросити правки.</p>
-        </div>
-        <div>
-          <label className="mb-1 block text-xs font-semibold text-white/60" htmlFor={`tp-${order.id}`}>
-            Шаблон
-          </label>
-          <div className="flex gap-2">
-            <select id={`tp-${order.id}`} className={field} value={templateId} disabled={locked} onChange={(e) => setTemplateId(e.target.value)}>
-              <option value="">— не вибрано —</option>
-              {templates.map((tp) => (
-                <option key={tp.id} value={tp.id}>
-                  {tp.name}
-                </option>
-              ))}
-            </select>
-            {templateId && (
-              <Link to={`/server-templates/${templateId}`} className="grid shrink-0 place-items-center rounded-lg border border-white/10 px-2.5 text-white/60 hover:text-white" title="Відкрити в редакторі">
-                <ExternalLink className="h-4 w-4" />
-              </Link>
-            )}
-          </div>
         </div>
         <div>
           <label className="mb-1 block text-xs font-semibold text-white/60" htmlFor={`mc-${order.id}`}>
-            Повідомлення клієнту (видно на сторінці замовлення)
+            Повідомлення клієнту на сайті (необов'язково)
           </label>
-          <textarea id={`mc-${order.id}`} rows={3} className={field} value={msg} onChange={(e) => setMsg(e.target.value)} />
+          <textarea id={`mc-${order.id}`} rows={2} className={field} value={msg} onChange={(e) => setMsg(e.target.value)} />
         </div>
         <div>
           <label className="mb-1 block text-xs font-semibold text-white/60" htmlFor={`an-${order.id}`}>
@@ -238,56 +221,70 @@ function OrderPanel({ order, templates, onSaved }: { order: AdminCustomOrder; te
           </label>
           <textarea id={`an-${order.id}`} rows={2} className={field} value={adminNote} onChange={(e) => setAdminNote(e.target.value)} />
         </div>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() =>
+            void run(
+              () =>
+                adminUpdateCustomOrder(order.id, {
+                  ...(done ? {} : { status }),
+                  messageToClient: msg || null,
+                  adminNote: adminNote || null,
+                }),
+              "Збережено",
+            )
+          }
+          className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500 disabled:opacity-60"
+        >
+          {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+          Зберегти
+        </button>
 
-        {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
-        {ok && <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">{ok}</p>}
-
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() =>
-              void run(
-                () =>
-                  adminUpdateCustomOrder(order.id, {
-                    ...(locked ? {} : { status, templateId: templateId || null }),
-                    messageToClient: msg || null,
-                    adminNote: adminNote || null,
-                  }),
-                "Збережено",
-              )
-            }
-            className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500 disabled:opacity-60"
-          >
-            {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-            Зберегти
-          </button>
-          {!locked && order.status === "in_progress" && order.templateId && (
-            confirmReady ? (
-              <>
+        {!done && order.status !== "cancelled" && (
+          <div className="space-y-2 rounded-xl border border-amber-300/30 bg-amber-300/[0.06] p-3">
+            <div className="text-sm font-semibold text-amber-100">Здати замовлення</div>
+            <p className="text-[11px] leading-relaxed text-white/55">
+              Коли права власника передані клієнту: встав ID сервера (ПКМ по серверу → «Копіювати ID»). Перевіримо, що бот на сервері і власник —
+              цей клієнт, увімкнемо Premium на 90 днів і закриємо замовлення.
+            </p>
+            <input
+              className={field + " font-mono"}
+              inputMode="numeric"
+              placeholder="ID сервера"
+              value={guildId}
+              onChange={(e) => setGuildId(e.target.value.replace(/\D/g, ""))}
+            />
+            {confirmDeliver ? (
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   disabled={busy}
-                  onClick={() => void run(() => adminCustomOrderReady(order.id), "Клієнт отримав доступ до установки")}
+                  onClick={() => void run(() => adminDeliverCustomOrder(order.id, guildId), "Здано: Premium увімкнено, клієнт отримав повідомлення")}
                   className="rounded-lg bg-amber-300 px-4 py-2 text-sm font-bold text-[#241F45] hover:bg-amber-200 disabled:opacity-60"
                 >
-                  Так, видати клієнту
+                  Так, здати
                 </button>
-                <button type="button" onClick={() => setConfirmReady(false)} className="rounded-lg border border-white/15 px-3 py-2 text-sm text-white/70">
+                <button type="button" onClick={() => setConfirmDeliver(false)} className="rounded-lg border border-white/15 px-3 py-2 text-sm text-white/70">
                   Ні
                 </button>
-              </>
+              </div>
             ) : (
-              <button type="button" onClick={() => setConfirmReady(true)} className="rounded-lg border border-amber-300/50 px-4 py-2 text-sm font-semibold text-amber-100 hover:bg-amber-300/10">
-                Готово до установки
+              <button
+                type="button"
+                disabled={guildId.length < 17}
+                onClick={() => setConfirmDeliver(true)}
+                className="rounded-lg border border-amber-300/50 px-4 py-2 text-sm font-semibold text-amber-100 hover:bg-amber-300/10 disabled:opacity-40"
+              >
+                Здано
               </button>
-            )
-          )}
-        </div>
-        {!locked && order.status === "in_progress" && !order.templateId && (
-          <p className="text-[11px] text-white/40">«Готово до установки» з'явиться, коли шаблон буде вибраний і збережений.</p>
+            )}
+          </div>
         )}
-        {confirmReady && <p className="text-[11px] text-amber-100/80">Шаблон заблокується, клієнт отримає покупку і зможе встановити сервер.</p>}
+        {done && order.guildId && <p className="text-xs text-white/50">Сервер: <span className="font-mono">{order.guildId}</span></p>}
+
+        {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
+        {ok && <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">{ok}</p>}
       </div>
     </div>
   )

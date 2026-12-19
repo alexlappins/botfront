@@ -3484,8 +3484,8 @@
         "Bienvenida, reglas y publicaciones informativas escritas para ti",
         "Niveles, tarjetas de bienvenida y metas del servidor configurados",
         "Emojis, stickers y gráficos con un mismo estilo",
-        "Primero lo revisas, con una ronda de cambios",
-        "Lo instala el bot Level UP en pocos clics",
+        "Primero lo ves en vivo en Discord, con una ronda de cambios",
+        "Te transferimos el servidor, con el bot ya configurado",
         "Premium durante {{days}} días"
       ],
       "howEyebrow": "Cómo funciona",
@@ -3500,12 +3500,12 @@
           "d": "Temática, público y lo que necesita el servidor. Unos diez minutos."
         },
         {
-          "t": "Revísalo",
-          "d": "Lo montamos y te lo enseñamos. Incluye una ronda de cambios."
+          "t": "Míralo en vivo",
+          "d": "Te invitamos al servidor terminado en Discord. Incluye una ronda de cambios."
         },
         {
-          "t": "Instálalo",
-          "d": "El bot lo configura todo en tu servidor en pocos clics."
+          "t": "Es tuyo",
+          "d": "Te transferimos la propiedad del servidor, con el bot ya configurado."
         }
       ],
       "gfxEyebrow": "Gráficos",
@@ -3517,12 +3517,16 @@
           "a": "Te damos un plazo después de leer tu formulario. El estado actual siempre está en la página del pedido, y el bot te escribe en Discord cuando necesitamos algo de ti."
         },
         {
+          "q": "¿Cómo recibo el servidor?",
+          "a": "Hablamos por Discord. Cuando está listo, te invitamos, hacemos los cambios que pidas y te transferimos la propiedad del servidor. El Premium de {{days}} días se activa justo después."
+        },
+        {
           "q": "¿Y si no me gusta el resultado?",
-          "a": "Ves el servidor antes de instalarlo y tienes una ronda de cambios. Solo lo apruebas cuando está como quieres."
+          "a": "Te invitamos al servidor terminado en Discord antes de que sea tuyo, y tienes una ronda de cambios. Solo te lo quedas cuando está como quieres."
         },
         {
           "q": "¿Podéis rehacer un servidor que ya tengo?",
-          "a": "Sí. Elige «Rehacer mi servidor» en el formulario. Nunca borramos tus canales ni roles sin acordarlo antes contigo."
+          "a": "Sí. Elige «Rehacer mi servidor» en el formulario y danos acceso de administrador en Discord. Primero guardamos una instantánea del servidor y nunca borramos canales ni roles sin acordarlo contigo."
         },
         {
           "q": "¿Qué idiomas admitís?",
@@ -3584,7 +3588,7 @@
         "awaiting_brief": "Rellenar el formulario →",
         "new": "Empezamos pronto",
         "in_progress": "Lo estamos montando",
-        "review": "Revisar →",
+        "review": "Ver el servidor →",
         "changes": "Aplicando cambios",
         "ready": "Instalar →",
         "installed": "Hecho",
@@ -3596,26 +3600,25 @@
       "stage1": "Formulario",
       "stage2": "Montaje",
       "stage3": "Revisión",
-      "stage4": "Instalación",
-      "stage5": "Hecho",
+      "stage4": "Hecho",
       "head": {
         "awaiting_brief": "Cuéntanos sobre tu servidor",
         "new": "Formulario recibido",
         "in_progress": "Estamos montando tu servidor",
-        "review": "Tu servidor está listo para revisar",
+        "review": "Tu servidor está listo para verlo",
         "changes": "Aplicando tus cambios",
         "ready": "Listo para instalar",
-        "installed": "Instalado",
+        "installed": "El servidor es tuyo",
         "cancelled": "Pedido cancelado"
       },
       "body": {
         "awaiting_brief": "Pago recibido. Rellena el formulario de abajo. Cuantos más detalles, más cerca estará la primera versión.",
-        "new": "Lo leeremos y empezaremos. Puedes editar el formulario hasta que empecemos.",
-        "in_progress": "El bot te escribirá en Discord cuando esté listo para revisar.",
-        "review": "Mira lo que hemos hecho (nuestro mensaje está abajo). Apruébalo o describe qué cambiar.",
-        "changes": "El bot te escribirá en Discord cuando la versión actualizada esté lista.",
+        "new": "Te escribiremos por Discord para hablarlo. Puedes editar el formulario hasta que empecemos.",
+        "in_progress": "Te escribiremos por Discord con una invitación cuando esté listo para verlo.",
+        "review": "Entra con la invitación que te enviamos por Discord y dinos allí qué cambiar.",
+        "changes": "Te escribiremos por Discord cuando la versión actualizada esté lista.",
         "ready": "Instálalo en tu servidor en pocos clics. El Premium de {{days}} días se activa tras la instalación.",
-        "installed": "Tu servidor está configurado. Tiene Premium durante {{days}} días, salvo que ya tuviera un plan de pago.",
+        "installed": "La propiedad está transferida y el Premium está activo durante {{days}} días, salvo que el servidor ya tuviera un plan de pago.",
         "cancelled": "Este pedido se canceló. Escríbenos en nuestro Discord si es un error."
       },
       "fromUs": "Mensaje de Level UP",
@@ -3629,7 +3632,12 @@
       "install": "Instalar el servidor",
       "editBrief": "Editar el formulario",
       "briefSaved": "Formulario guardado",
-      "actionError": "Algo salió mal. Inténtalo de nuevo."
+      "actionError": "Algo salió mal. Inténtalo de nuevo.",
+      "contactTitle": "Tu contacto en Discord",
+      "contactText": "{{name}} te escribirá por Discord.",
+      "contactNoName": "Te escribiremos por Discord.",
+      "contactHint": "Para que te lleguen nuestros mensajes, únete a nuestro servidor o acepta la solicitud de amistad.",
+      "contactJoin": "Unirme al servidor de Level UP"
     },
     "brief": {
       "title": "Formulario del servidor",

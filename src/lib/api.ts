@@ -4299,6 +4299,7 @@ export type CustomOrderView = {
   guildId: string | null
   premiumGranted: boolean
   premiumDays: number
+  contact?: { username: string | null; invite: string }
   createdAt: string
   updatedAt: string
 }
@@ -4311,6 +4312,7 @@ export type AdminCustomOrder = CustomOrderView & {
   adminNote: string | null
   premiumNote: string | null
   briefAt: string | null
+  contactDmOk: boolean | null
 }
 
 export type CustomOrderOffer = { amount: number; currency: string; premiumDays: number; revisions: number }
@@ -4371,6 +4373,17 @@ export async function adminUpdateCustomOrder(
   return coJson(
     await fetch(`${API_BASE}/admin/custom-orders/${id}`, { ...fetchOptions, method: "PATCH", body: JSON.stringify(body) }),
     "Failed to save the order",
+  )
+}
+
+export async function adminDeliverCustomOrder(id: string, guildId: string): Promise<AdminCustomOrder> {
+  return coJson(
+    await fetch(`${API_BASE}/admin/custom-orders/${id}/deliver`, {
+      ...fetchOptions,
+      method: "POST",
+      body: JSON.stringify({ guildId }),
+    }),
+    "Failed to close the order",
   )
 }
 

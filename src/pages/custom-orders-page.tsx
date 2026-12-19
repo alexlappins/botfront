@@ -13,11 +13,9 @@ import {
 } from "lucide-react"
 import {
   ApiError,
-  approveCustomOrder,
   getCustomOrderServers,
   getMyCustomOrder,
   getMyCustomOrders,
-  requestCustomOrderChanges,
   submitCustomOrderBrief,
   uploadFile,
   type CustomOrderBrief,
@@ -30,8 +28,7 @@ import { CO_FEATURES, statusTone } from "@/lib/custom-orders"
 const STAGES: CustomOrderStatus[][] = [
   ["awaiting_brief", "new"],
   ["in_progress", "changes"],
-  ["review"],
-  ["ready"],
+  ["review", "ready"],
   ["installed"],
 ]
 
@@ -192,8 +189,6 @@ export function CustomOrderPage() {
   const [order, setOrder] = useState<CustomOrderView | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [note, setNote] = useState("")
   const [toast, setToast] = useState<string | null>(null)
 
   useEffect(() => {
@@ -214,18 +209,7 @@ export function CustomOrderPage() {
     setTimeout(() => setToast(null), 5000)
   }
 
-  async function act(fn: () => Promise<CustomOrderView>, ok: string) {
-    setBusy(true)
-    setError(null)
-    try {
-      setOrder(await fn())
-      flash(ok)
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message : t("co.client.actionError"))
-    } finally {
-      setBusy(false)
-    }
-  }
+
 
   if (!order) {
     return error ? (
@@ -262,7 +246,7 @@ export function CustomOrderPage() {
       </div>
 
       {order.status !== "cancelled" && (
-        <ol className="grid grid-cols-5 gap-2" aria-label={t("co.client.progress")}>
+        <ol className="grid grid-cols-4 gap-2" aria-label={t("co.client.progress")}>
           {STAGES.map((_, i) => (
             <li key={i} className="min-w-0">
               <div className={cn("h-1.5 rounded-full", i < stageIdx ? "bg-emerald-400/70" : i === stageIdx ? "bg-amber-300" : "bg-white/10")} />
@@ -296,54 +280,8 @@ export function CustomOrderPage() {
           </div>
         )}
 
-        {order.status === "review" && (
-          <div className="mt-5 space-y-4">
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void act(() => approveCustomOrder(order.id), t("co.client.approved"))}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-60"
-            >
-              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
-              {t("co.client.approve")}
-            </button>
-            {order.revisionsLeft > 0 ? (
-              <div className="space-y-2">
-                <label htmlFor="co-changes" className="block text-sm font-medium text-white/80">
-                  {t("co.client.changesLabel", { n: order.revisionsLeft })}
-                </label>
-                <textarea
-                  id="co-changes"
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  rows={4}
-                  maxLength={4000}
-                  placeholder={t("co.client.changesPh")}
-                  className="w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-amber-300/60 focus:outline-none"
-                />
-                <button
-                  type="button"
-                  disabled={busy || note.trim().length < 3}
-                  onClick={() => void act(() => requestCustomOrderChanges(order.id, note), t("co.client.changesSent"))}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/85 hover:bg-white/10 disabled:opacity-50"
-                >
-                  {t("co.client.sendChanges")}
-                </button>
-              </div>
-            ) : (
-              <p className="text-xs text-white/45">{t("co.client.noRevisions")}</p>
-            )}
-          </div>
-        )}
-
-        {order.status === "ready" && order.purchaseId && (
-          <Link
-            to={`/install/${order.purchaseId}`}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-amber-300 px-5 py-2.5 text-sm font-bold text-[#241F45] hover:bg-amber-200"
-          >
-            <Wand2 className="h-4 w-4" />
-            {t("co.client.install")}
-          </Link>
+        {order.status !== "awaiting_brief" && order.status !== "installed" && order.status !== "cancelled" && (
+          <ContactCard contact={order.contact} />
         )}
 
         {order.status === "new" && !editing && (
@@ -371,6 +309,34 @@ export function CustomOrderPage() {
         />
       ) : (
         order.brief && <BriefSummary brief={order.brief} lang={i18n.language} />
+      )}
+    </div>
+  )
+}
+
+function ContactCard({ contact }: { contact?: { username: string | null; invite: string } }) {
+  const { t } = useTranslation()
+  return (
+    <div className="mt-5 flex flex-wrap items-center gap-4 rounded-xl border border-white/10 bg-black/20 px-4 py-3">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#5865F2]/20 text-[#c9cdfb]">
+        <MessageSquareText className="h-5 w-5" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="text-xs font-semibold uppercase tracking-wider text-white/45">{t("co.client.contactTitle")}</div>
+        <div className="text-sm font-medium text-white">
+          {contact?.username ? t("co.client.contactText", { name: `@${contact.username}` }) : t("co.client.contactNoName")}
+        </div>
+        <div className="mt-0.5 text-xs text-white/50">{t("co.client.contactHint")}</div>
+      </div>
+      {contact?.invite && (
+        <a
+          href={contact.invite}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#5865F2] px-4 py-2 text-sm font-semibold text-white hover:bg-[#4752c4]"
+        >
+          {t("co.client.contactJoin")}
+        </a>
       )}
     </div>
   )
