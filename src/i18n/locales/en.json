@@ -3695,6 +3695,214 @@
       "tickets": "Support tickets",
       "emojis": "Emojis and stickers",
       "voice": "Voice channels"
+    },
+    "land": {
+      "incEyebrow": "What's included",
+      "incTitle": "Everything a finished server needs",
+      "incLead": "Not just channels. We set up the structure, roles, posts, the bot and the graphics, so the server is ready for members on day one.",
+      "inc": [
+        {
+          "t": "Server structure",
+          "d": "Categories and channels planned around how your community talks.",
+          "items": [
+            "Text and voice channels",
+            "Permissions for every role",
+            "Private staff area",
+            "Welcome and rules area"
+          ]
+        },
+        {
+          "t": "Roles",
+          "d": "A role system members understand at a glance.",
+          "items": [
+            "Staff and member roles",
+            "Level ranks",
+            "Roles members pick themselves, by buttons or reactions",
+            "Colours and order"
+          ]
+        },
+        {
+          "t": "Ready posts",
+          "d": "Every info post written and styled for you.",
+          "items": [
+            "Welcome and rules",
+            "Info and links",
+            "Role picker posts",
+            "Announcement template"
+          ]
+        },
+        {
+          "t": "The Level UP bot, set up",
+          "d": "The bot is configured, not just added.",
+          "items": [
+            "Welcome tickets for new members",
+            "Levels and rank cards",
+            "Server logs",
+            "Twitch live alerts",
+            "Server goals",
+            "Protection and Panic Mode",
+            "Member counters"
+          ]
+        },
+        {
+          "t": "Graphics in one style",
+          "d": "Ours, yours, or yours finished by us.",
+          "items": [
+            "Server icon",
+            "Emoji and stickers",
+            "Backgrounds for the bot's cards",
+            "Images for the posts"
+          ]
+        },
+        {
+          "t": "Your language",
+          "d": "Write the brief in any language.",
+          "items": [
+            "Channel and role names",
+            "All posts and bot messages",
+            "Help in English, Ukrainian, Russian, Spanish or Portuguese"
+          ]
+        }
+      ],
+      "audEyebrow": "Who it's for",
+      "audTitle": "Made for communities like yours",
+      "aud": [
+        {
+          "t": "Streamers",
+          "d": "A home for your viewers: live alerts, ranks for regulars, a place for clips."
+        },
+        {
+          "t": "VTubers",
+          "d": "A themed server that matches your model and lore."
+        },
+        {
+          "t": "Gaming groups",
+          "d": "Channels for each game, team roles and voice rooms."
+        },
+        {
+          "t": "Any community",
+          "d": "Clubs, creators, study groups and fan servers."
+        }
+      ],
+      "stepsEyebrow": "How it works",
+      "stepsTitle": "From payment to your own server",
+      "steps": [
+        {
+          "t": "Pay",
+          "d": "One fixed price, secure Stripe checkout."
+        },
+        {
+          "t": "Fill in the brief",
+          "d": "Theme, audience and what the server needs. About ten minutes."
+        },
+        {
+          "t": "We talk on Discord",
+          "d": "The bot sends you our contact, and we message you to go over the details."
+        },
+        {
+          "t": "We build it",
+          "d": "We create the server, set up the bot and prepare the graphics."
+        },
+        {
+          "t": "You see it live",
+          "d": "We invite you to the finished server. One round of changes is included."
+        },
+        {
+          "t": "It's yours",
+          "d": "We transfer server ownership to you and turn on {{days}} days of Premium."
+        }
+      ],
+      "needTitle": "What we need from you",
+      "need": [
+        "A Discord account: you sign in with it",
+        "About ten minutes for the brief",
+        "Your logo or art, if you want to use your own",
+        "To join the finished server and accept ownership",
+        "For a rework: an admin role on your server for our account"
+      ],
+      "notTitle": "What's not included",
+      "not": [
+        "Growing members or advertising the server",
+        "Moderating or running the server for you",
+        "Custom bot code",
+        "Nitro boosts and boost-only features, such as role icons",
+        "More than one round of changes (later you can change anything yourself in the dashboard)"
+      ],
+      "premEyebrow": "Premium included",
+      "premTitle": "{{days}} days of Premium, on us",
+      "premLead": "Premium turns on for your server as soon as it's yours.",
+      "prem": [
+        "Unlimited Twitch channels",
+        "Stream event alerts: subs, bits, raids, Hype Train",
+        "Server goals",
+        "Watch Time XP",
+        "Reward roles for levels",
+        "Custom welcome images",
+        "Anti-raid and anti-nuke with auto-actions",
+        "Stream Shield and quarantine",
+        "Server snapshots",
+        "Your own bot name and avatar"
+      ],
+      "premAfter": "After {{days}} days the server keeps working on the Free plan. Premium features switch off unless you subscribe.",
+      "cmpEyebrow": "Template or custom",
+      "cmpTitle": "Which one do you need?",
+      "cmpTpl": "Ready-made template",
+      "cmpCustom": "Custom server",
+      "cmp": [
+        {
+          "k": "Who builds it",
+          "a": "You install it with the bot",
+          "b": "We build it for you"
+        },
+        {
+          "k": "Design",
+          "a": "A ready theme from the shop",
+          "b": "Made around your brief"
+        },
+        {
+          "k": "Graphics",
+          "a": "The theme's graphics",
+          "b": "Ours, yours, or both"
+        },
+        {
+          "k": "Changes",
+          "a": "You edit in the dashboard",
+          "b": "One round of changes with us"
+        },
+        {
+          "k": "Start",
+          "a": "In minutes",
+          "b": "After a short talk on Discord"
+        },
+        {
+          "k": "Price",
+          "a": "Shop price",
+          "b": "{{price}}, one-time"
+        }
+      ],
+      "cmpShop": "Browse templates",
+      "faq": [
+        {
+          "q": "Do you need my Discord password?",
+          "a": "Never. We work through invites and Discord's own ownership transfer. For a rework you give our account a role on your server, not your login."
+        },
+        {
+          "q": "I don't have a server yet. Is that fine?",
+          "a": "Yes, that's the usual case. We create the server, set it up and transfer it to you."
+        },
+        {
+          "q": "Can I change things later myself?",
+          "a": "Yes. Everything the bot does is in the web dashboard: texts, cards, roles and alert channels."
+        },
+        {
+          "q": "What happens after the {{days}} days of Premium?",
+          "a": "The server keeps working on the Free plan. Premium features switch off unless you subscribe."
+        }
+      ],
+      "panelTitle": "A Discord server, built for you",
+      "panelLead": "Tell us about your community: we build the whole server, set up the bot and hand the server over to you. Premium for {{days}} days is included.",
+      "panelOrder": "Order for {{price}}",
+      "panelMore": "All details"
     }
   }
 }

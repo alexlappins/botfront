@@ -24,6 +24,7 @@ import {
 } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import { CO_FEATURES, statusTone } from "@/lib/custom-orders"
+import { CustomServerInfo } from "@/components/custom-server-info"
 
 const STAGES: CustomOrderStatus[][] = [
   ["awaiting_brief", "new"],
@@ -140,19 +141,7 @@ export function CustomOrdersPage() {
         </div>
       )}
 
-      {rows && rows.length === 0 && !waiting && (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-12 text-center">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/[0.06] text-amber-200">
-            <Wand2 className="h-7 w-7" />
-          </span>
-          <h2 className="text-lg font-semibold text-white">{t("co.client.emptyTitle")}</h2>
-          <p className="max-w-md text-sm text-white/55">{t("co.client.emptyText")}</p>
-          <Link to="/custom-server" className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-500">
-            <Sparkles className="h-4 w-4" />
-            {t("co.client.learnMore")}
-          </Link>
-        </div>
-      )}
+      {rows && rows.length === 0 && !waiting && <CustomServerInfo />}
 
       {rows && rows.length > 0 && (
         <div className="grid gap-3">
@@ -177,6 +166,8 @@ export function CustomOrdersPage() {
           ))}
         </div>
       )}
+
+      {rows && rows.length > 0 && <CustomServerInfo compact />}
     </div>
   )
 }

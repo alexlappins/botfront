@@ -3697,6 +3697,214 @@
       "tickets": "Tickets de suporte",
       "emojis": "Emojis e figurinhas",
       "voice": "Canais de voz"
+    },
+    "land": {
+      "incEyebrow": "O que está incluso",
+      "incTitle": "Tudo o que um servidor pronto precisa",
+      "incLead": "Não são só canais. Configuramos a estrutura, os cargos, os posts, o bot e as artes para o servidor estar pronto para os membros desde o primeiro dia.",
+      "inc": [
+        {
+          "t": "Estrutura do servidor",
+          "d": "Categorias e canais planejados para o jeito como sua comunidade conversa.",
+          "items": [
+            "Canais de texto e de voz",
+            "Permissões para cada cargo",
+            "Área privada da equipe",
+            "Área de boas-vindas e regras"
+          ]
+        },
+        {
+          "t": "Cargos",
+          "d": "Um sistema de cargos fácil de entender.",
+          "items": [
+            "Cargos da equipe e dos membros",
+            "Ranks por nível",
+            "Cargos que os membros escolhem, por botões ou reações",
+            "Cores e ordem"
+          ]
+        },
+        {
+          "t": "Posts prontos",
+          "d": "Todos os posts informativos escritos e estilizados para você.",
+          "items": [
+            "Boas-vindas e regras",
+            "Informações e links",
+            "Posts para escolher cargos",
+            "Modelo de anúncio"
+          ]
+        },
+        {
+          "t": "O bot Level UP, configurado",
+          "d": "O bot fica configurado, não só adicionado.",
+          "items": [
+            "Tickets de boas-vindas para novos membros",
+            "Níveis e cards de rank",
+            "Logs do servidor",
+            "Alertas de live na Twitch",
+            "Metas do servidor",
+            "Proteção e Panic Mode",
+            "Contadores de membros"
+          ]
+        },
+        {
+          "t": "Artes num só estilo",
+          "d": "As nossas, as suas, ou as suas finalizadas por nós.",
+          "items": [
+            "Ícone do servidor",
+            "Emojis e figurinhas",
+            "Fundos para os cards do bot",
+            "Imagens para os posts"
+          ]
+        },
+        {
+          "t": "Seu idioma",
+          "d": "Escreva o briefing em qualquer idioma.",
+          "items": [
+            "Nomes de canais e cargos",
+            "Todos os posts e mensagens do bot",
+            "Atendemos em português, inglês, espanhol, ucraniano ou russo"
+          ]
+        }
+      ],
+      "audEyebrow": "Para quem",
+      "audTitle": "Para comunidades como a sua",
+      "aud": [
+        {
+          "t": "Streamers",
+          "d": "Uma casa para seus espectadores: alertas de live, ranks para os frequentes, um lugar para clipes."
+        },
+        {
+          "t": "VTubers",
+          "d": "Um servidor temático que combina com seu modelo e seu lore."
+        },
+        {
+          "t": "Grupos de jogos",
+          "d": "Canais para cada jogo, cargos de time e salas de voz."
+        },
+        {
+          "t": "Qualquer comunidade",
+          "d": "Clubes, criadores, grupos de estudo e servidores de fãs."
+        }
+      ],
+      "stepsEyebrow": "Como funciona",
+      "stepsTitle": "Do pagamento ao seu próprio servidor",
+      "steps": [
+        {
+          "t": "Pague",
+          "d": "Um preço fixo, pagamento seguro pelo Stripe."
+        },
+        {
+          "t": "Preencha o briefing",
+          "d": "Tema, público e o que o servidor precisa. Uns dez minutos."
+        },
+        {
+          "t": "Conversamos no Discord",
+          "d": "O bot envia nosso contato e chamamos você para ver os detalhes."
+        },
+        {
+          "t": "Montamos",
+          "d": "Criamos o servidor, configuramos o bot e preparamos as artes."
+        },
+        {
+          "t": "Você vê ao vivo",
+          "d": "Convidamos você para o servidor pronto. Uma rodada de ajustes está inclusa."
+        },
+        {
+          "t": "É seu",
+          "d": "Transferimos a propriedade do servidor para você e ativamos {{days}} dias de Premium."
+        }
+      ],
+      "needTitle": "O que precisamos de você",
+      "need": [
+        "Uma conta do Discord: você entra com ela",
+        "Uns dez minutos para o briefing",
+        "Seu logo ou suas artes, se quiser usar os seus",
+        "Entrar no servidor pronto e aceitar a propriedade",
+        "Para refazer seu servidor: um cargo de administrador para nossa conta"
+      ],
+      "notTitle": "O que não está incluso",
+      "not": [
+        "Trazer membros ou divulgar o servidor",
+        "Moderar ou administrar o servidor por você",
+        "Código de bot feito sob medida",
+        "Impulsos Nitro e recursos que dependem deles, como ícones de cargo",
+        "Mais de uma rodada de ajustes (depois você muda tudo sozinho no painel)"
+      ],
+      "premEyebrow": "Premium incluso",
+      "premTitle": "{{days}} dias de Premium por nossa conta",
+      "premLead": "O Premium é ativado no seu servidor assim que ele passa a ser seu.",
+      "prem": [
+        "Canais da Twitch ilimitados",
+        "Alertas de eventos da live: subs, bits, raids, Hype Train",
+        "Metas do servidor",
+        "XP por assistir à live",
+        "Cargos de recompensa por nível",
+        "Imagens de boas-vindas próprias",
+        "Anti-raid e anti-nuke com ações automáticas",
+        "Stream Shield e quarentena",
+        "Snapshots do servidor",
+        "Nome e avatar próprios para o bot"
+      ],
+      "premAfter": "Depois de {{days}} dias o servidor continua funcionando no plano grátis. Os recursos Premium são desativados se você não assinar.",
+      "cmpEyebrow": "Modelo ou sob encomenda",
+      "cmpTitle": "Qual você precisa?",
+      "cmpTpl": "Modelo pronto",
+      "cmpCustom": "Servidor sob encomenda",
+      "cmp": [
+        {
+          "k": "Quem monta",
+          "a": "Você instala com o bot",
+          "b": "Montamos para você"
+        },
+        {
+          "k": "Design",
+          "a": "Um tema pronto da loja",
+          "b": "Feito a partir do seu briefing"
+        },
+        {
+          "k": "Artes",
+          "a": "As do tema",
+          "b": "As nossas, as suas ou as duas"
+        },
+        {
+          "k": "Ajustes",
+          "a": "Você mesmo no painel",
+          "b": "Uma rodada de ajustes com a gente"
+        },
+        {
+          "k": "Início",
+          "a": "Em minutos",
+          "b": "Depois de uma conversa rápida no Discord"
+        },
+        {
+          "k": "Preço",
+          "a": "Preço da loja",
+          "b": "{{price}}, pagamento único"
+        }
+      ],
+      "cmpShop": "Ver modelos",
+      "faq": [
+        {
+          "q": "Vocês precisam da minha senha do Discord?",
+          "a": "Nunca. Trabalhamos com convites e com a transferência de propriedade do próprio Discord. Para refazer seu servidor, você dá um cargo para nossa conta, não o seu login."
+        },
+        {
+          "q": "Ainda não tenho servidor. Tudo bem?",
+          "a": "Sim, é o caso mais comum. Criamos o servidor, configuramos e transferimos para você."
+        },
+        {
+          "q": "Posso mudar as coisas depois sozinho?",
+          "a": "Sim. Tudo o que o bot faz é configurado no painel: textos, cards, cargos e canais de alertas."
+        },
+        {
+          "q": "O que acontece depois dos {{days}} dias de Premium?",
+          "a": "O servidor continua funcionando no plano grátis. Os recursos Premium são desativados se você não assinar."
+        }
+      ],
+      "panelTitle": "Um servidor de Discord feito para você",
+      "panelLead": "Conte sobre sua comunidade: montamos o servidor inteiro, configuramos o bot e entregamos o servidor para você. {{days}} dias de Premium inclusos.",
+      "panelOrder": "Encomendar por {{price}}",
+      "panelMore": "Todos os detalhes"
     }
   }
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
-import { useSearchParams } from "react-router-dom"
+import { Link, useSearchParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { Check, Loader2 } from "lucide-react"
+import { Check, Loader2, X } from "lucide-react"
 import { PublicShell } from "@/components/public-shell"
 import { Starfield } from "@/components/starfield"
 import { API_BASE, ApiError, getCustomOrderOffer, startCustomOrderCheckout, type CustomOrderOffer } from "@/lib/api"
@@ -61,9 +61,21 @@ export function CustomServerPage() {
 
   const price = formatCents(offer.amount, offer.currency).replace(/[.,]00(?=\D*$)/, "")
   const included = t("co.offer.included", { returnObjects: true, days: offer.premiumDays }) as string[]
-  const steps = t("co.offer.steps", { returnObjects: true }) as { t: string; d: string }[]
-  const faq = t("co.offer.faq", { returnObjects: true, days: offer.premiumDays }) as { q: string; a: string }[]
-  const stepIcons = ["star-new", "star-info", "star-reviews", "star-overlays"]
+  const days = offer.premiumDays
+  const steps = t("co.land.steps", { returnObjects: true, days }) as { t: string; d: string }[]
+  const faq = [
+    ...(t("co.offer.faq", { returnObjects: true, days }) as { q: string; a: string }[]),
+    ...(t("co.land.faq", { returnObjects: true, days }) as { q: string; a: string }[]),
+  ]
+  const inc = t("co.land.inc", { returnObjects: true }) as { t: string; d: string; items: string[] }[]
+  const aud = t("co.land.aud", { returnObjects: true }) as { t: string; d: string }[]
+  const need = t("co.land.need", { returnObjects: true }) as string[]
+  const not = t("co.land.not", { returnObjects: true }) as string[]
+  const prem = t("co.land.prem", { returnObjects: true }) as string[]
+  const cmp = t("co.land.cmp", { returnObjects: true, price }) as { k: string; a: string; b: string }[]
+  const stepIcons = ["star-new", "star-info", "star-chat", "star-stream-scenes", "star-reviews", "star-overlays"]
+  const incIcons = ["star-info", "star-goals-timers", "star-chat", "star-alerts", "star-stream-scenes", "star-chat-games"]
+  const audIcons = ["star-alerts", "star-reviews", "star-chat-games", "star-new"]
 
   const buyBtn = (
     <button type="button" className="pb-btn" onClick={() => void order()} disabled={busy}>
@@ -150,23 +162,33 @@ export function CustomServerPage() {
           </div>
         </section>
 
-        <section id="how" className="sky">
+        <section id="included" className="sky">
           <div className="wrap">
-            <div className="shead center">
+            <div className="shead">
               <div>
-                <span className="eyebrow">{t("co.offer.howEyebrow")}</span>
-                <h2>{t("co.offer.howTitle")}</h2>
+                <span className="eyebrow">{t("co.land.incEyebrow")}</span>
+                <h2>{t("co.land.incTitle")}</h2>
               </div>
+              <p className="lead">{t("co.land.incLead")}</p>
             </div>
-            <div className="steps co-steps">
-              {steps.map((s, i) => (
-                <div className="step" key={s.t}>
-                  <div className="node">
-                    <img src={ICON(stepIcons[i] ?? "star-new")} alt="" />
-                    <i>{i + 1}</i>
+            <div className="co-inc">
+              {inc.map((c, i) => (
+                <div className="co-inc-card" key={c.t}>
+                  <div className="co-inc-head">
+                    <img src={ICON(incIcons[i] ?? "star-new")} alt="" />
+                    <div>
+                      <b>{c.t}</b>
+                      <span>{c.d}</span>
+                    </div>
                   </div>
-                  <b>{s.t}</b>
-                  <span>{s.d}</span>
+                  <ul>
+                    {c.items.map((x) => (
+                      <li key={x}>
+                        <Check className="ic" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
@@ -174,6 +196,78 @@ export function CustomServerPage() {
         </section>
 
         <section className="co-band">
+          <div className="wrap">
+            <div className="shead center">
+              <div>
+                <span className="eyebrow">{t("co.land.audEyebrow")}</span>
+                <h2>{t("co.land.audTitle")}</h2>
+              </div>
+            </div>
+            <div className="co-aud">
+              {aud.map((a, i) => (
+                <div className="co-gfx-card" key={a.t}>
+                  <img src={ICON(audIcons[i] ?? "star-new")} alt="" />
+                  <b>{a.t}</b>
+                  <span>{a.d}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="how">
+          <div className="wrap">
+            <div className="shead center">
+              <div>
+                <span className="eyebrow">{t("co.land.stepsEyebrow")}</span>
+                <h2>{t("co.land.stepsTitle")}</h2>
+              </div>
+            </div>
+            <ol className="co-steps6">
+              {steps.map((s, i) => (
+                <li key={s.t}>
+                  <div className="node">
+                    <img src={ICON(stepIcons[i] ?? "star-new")} alt="" />
+                    <i>{i + 1}</i>
+                  </div>
+                  <div>
+                    <b>{s.t}</b>
+                    <span>{s.d}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="sky">
+          <div className="wrap co-two">
+            <div className="co-list good">
+              <h3>{t("co.land.needTitle")}</h3>
+              <ul>
+                {need.map((x) => (
+                  <li key={x}>
+                    <Check className="ic" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="co-list no">
+              <h3>{t("co.land.notTitle")}</h3>
+              <ul>
+                {not.map((x) => (
+                  <li key={x}>
+                    <X className="ic" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
           <div className="wrap">
             <div className="shead center">
               <div>
@@ -193,7 +287,68 @@ export function CustomServerPage() {
           </div>
         </section>
 
+        <section className="co-band">
+          <div className="wrap co-prem">
+            <div>
+              <span className="eyebrow">{t("co.land.premEyebrow")}</span>
+              <h2>{t("co.land.premTitle", { days })}</h2>
+              <p className="lead">{t("co.land.premLead")}</p>
+              <p className="co-note">{t("co.land.premAfter", { days })}</p>
+            </div>
+            <ul className="co-prem-list">
+              {prem.map((x) => (
+                <li key={x}>
+                  <img src="/brand/star-plain.svg" alt="" />
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section>
+          <div className="wrap">
+            <div className="shead center">
+              <div>
+                <span className="eyebrow">{t("co.land.cmpEyebrow")}</span>
+                <h2>{t("co.land.cmpTitle")}</h2>
+              </div>
+            </div>
+            <div className="co-cmp-wrap">
+              <table className="co-cmp">
+                <thead>
+                  <tr>
+                    <th />
+                    <th>{t("co.land.cmpTpl")}</th>
+                    <th className="hi">{t("co.land.cmpCustom")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {cmp.map((r) => (
+                    <tr key={r.k}>
+                      <th scope="row">{r.k}</th>
+                      <td>{r.a}</td>
+                      <td className="hi">{r.b}</td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th />
+                    <td>
+                      <Link to="/shop" className="pb-ghost sm">
+                        {t("co.land.cmpShop")}
+                      </Link>
+                    </td>
+                    <td className="hi">{buyBtn}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section className="sky">
           <div className="wrap">
             <div className="shead center">
               <div>
