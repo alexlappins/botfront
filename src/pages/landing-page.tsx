@@ -608,6 +608,14 @@ function Shop() {
             </div>
           </Link>
         </div>
+        <Link to="/custom-server" className="custom-cta rv">
+          <img src={ICON("star-stream-scenes")} alt="" />
+          <div>
+            <b>{t("lb.shop.customTitle")}</b>
+            <span>{t("lb.shop.customSub")}</span>
+          </div>
+          <span className="pb-btn sm">{t("lb.shop.customBtn")}</span>
+        </Link>
       </div>
     </section>
   )

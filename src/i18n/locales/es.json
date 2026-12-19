@@ -3224,7 +3224,8 @@
       "features": "Funciones",
       "streamers": "Streamers",
       "security": "Seguridad",
-      "pricing": "Precios"
+      "pricing": "Precios",
+      "custom": "A medida"
     },
     "hero": {
       "pillTag": "NUEVO",
@@ -3430,7 +3431,10 @@
       "title2": "Instala un servidor completo.",
       "sub": "Canales, roles, reglas, emojis y un bot configurado, instalados en un servidor nuevo en pocos minutos.",
       "all": "Ver todos los servidores",
-      "allSub": "Todos los temas en un catálogo"
+      "allSub": "Todos los temas en un catálogo",
+      "customTitle": "¿No encontraste el tuyo?",
+      "customSub": "Montamos un servidor solo para tu comunidad: estructura, roles, publicaciones, tarjetas y gráficos.",
+      "customBtn": "Servidor a medida"
     },
     "plans": {
       "title1": "Empieza gratis.",

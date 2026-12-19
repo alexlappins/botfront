@@ -1,10 +1,8 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { ExternalLink, Menu, MoreHorizontal, Search } from "lucide-react"
-import { useAuth } from "@/contexts/auth-context"
-import { LanguageSwitcher } from "@/components/language-switcher"
-import { PublicTheme, SiteFooter, SiteNavLinks } from "@/components/public-shell"
+import { ExternalLink, Menu, Search } from "lucide-react"
+import { PublicTheme, SiteFooter, SiteHeader } from "@/components/public-shell"
 import type { Block, DocsContent } from "./content/types"
 import { buildIndex, norm, search, starSrc, stem, STOP, type Hit } from "./docs-utils"
 import "./docs.css"
@@ -323,7 +321,6 @@ export function DocsShell({
   palette: { open: boolean; q: string; set: (o: { open: boolean; q: string }) => void }
 }) {
   const { t } = useTranslation()
-  const { user } = useAuth()
   const { set } = palette
 
   useEffect(() => {
@@ -339,41 +336,25 @@ export function DocsShell({
 
   return (
     <div className="kb">
-      <header className="top">
-        {onMenu && (
-          <button type="button" className="menu-btn" aria-label={t("docs.sections")} onClick={onMenu}>
-            <Menu className="ic" />
-          </button>
-        )}
-        <Link to="/" className="brand">
-          <img src="/brand/star-up.svg" alt="" />
-          <span>
-            <span className="nm">Level <b>UP</b></span>
-            <span className="sub">{t("docs.brandSub")}</span>
-          </span>
-        </Link>
-        <nav className="tnav">
-          <SiteNavLinks current="help" className="" />
-        </nav>
-        <button type="button" className="tsearch" aria-label={t("docs.search")} onClick={() => set({ open: true, q: "" })}>
-          <Search className="ic" />
-          <span>{t("docs.search")}</span>
-          <kbd>Ctrl K</kbd>
-        </button>
-        <span className="lang-wrap"><LanguageSwitcher /></span>
-        <Link to={user ? "/dashboard" : "/login"} className="btn sm open-panel">
-          <ExternalLink className="ic" />
-          <span>{t("docs.openPanel")}</span>
-        </Link>
-        <details className="sitemenu">
-          <summary aria-label={t("docs.siteMenu")}>
-            <MoreHorizontal className="ic" />
-          </summary>
-          <div className="sitemenu-pop">
-            <SiteNavLinks current="help" className="" />
-          </div>
-        </details>
-      </header>
+      <div className="pb kb-head">
+        <SiteHeader
+          current="help"
+          leading={
+            onMenu && (
+              <button type="button" className="menu-btn" aria-label={t("docs.sections")} onClick={onMenu}>
+                <Menu className="ic" />
+              </button>
+            )
+          }
+          extra={
+            <button type="button" className="tsearch" aria-label={t("docs.search")} onClick={() => set({ open: true, q: "" })}>
+              <Search className="ic" />
+              <span>{t("docs.search")}</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+          }
+        />
+      </div>
       {children}
       <div className="pb">
         <PublicTheme />

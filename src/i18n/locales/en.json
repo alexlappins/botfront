@@ -3222,7 +3222,8 @@
       "features": "Features",
       "streamers": "Streamers",
       "security": "Security",
-      "pricing": "Pricing"
+      "pricing": "Pricing",
+      "custom": "Custom server"
     },
     "hero": {
       "pillTag": "NEW",
@@ -3428,7 +3429,10 @@
       "title2": "Install a whole server.",
       "sub": "Channels, roles, rules, emoji and a configured bot, installed on a new server in a few minutes.",
       "all": "See all servers",
-      "allSub": "Every theme in one catalog"
+      "allSub": "Every theme in one catalog",
+      "customTitle": "Didn't find the right one?",
+      "customSub": "We build a server just for your community: structure, roles, posts, cards and graphics.",
+      "customBtn": "Custom server"
     },
     "plans": {
       "title1": "Free to start.",

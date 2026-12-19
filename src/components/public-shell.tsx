@@ -18,7 +18,7 @@ import "@/pages/landing-brand.css"
  *   - guests see "Sign in" + "Add to Discord"
  *   - logged-in users see "Open dashboard" pointing at their home
  */
-type NavKey = "features" | "streamers" | "security" | "pricing" | "shop" | "help"
+export type NavKey = "features" | "streamers" | "security" | "pricing" | "shop" | "custom" | "help"
 
 /**
  * The one site menu: the landing's sections, the shop and the help center.
@@ -42,6 +42,7 @@ export function SiteNavLinks({
     ["security", "/#security", t("lb.nav.security")],
     ["pricing", "/#plans", t("lb.nav.pricing")],
     ["shop", "/shop", t("nav.store")],
+    ["custom", "/custom-server", t("lb.nav.custom")],
     ["help", "/docs", t("nav.help")],
   ]
   return (
@@ -61,16 +62,20 @@ export function SiteNavLinks({
   )
 }
 
-export function PublicShell({
-  children,
-  activeNav,
-  overlay = false,
+/**
+ * The one site header (logo, menu, language, account button) used on every
+ * public page — landing, shop, product, legal, custom server and the help
+ * center. `leading`/`extra` let the help center add its sections button and
+ * search without a header of its own.
+ */
+export function SiteHeader({
+  current,
+  leading,
+  extra,
 }: {
-  children: ReactNode
-  /** Which menu item is the current page. */
-  activeNav?: "home" | "shop"
-  /** Landing only: the nav floats transparent over the hero until scrolled. */
-  overlay?: boolean
+  current?: NavKey
+  leading?: ReactNode
+  extra?: ReactNode
 }) {
   const { user } = useAuth()
   const { t } = useTranslation()
@@ -90,53 +95,70 @@ export function PublicShell({
   const dashboardHref = user?.role === "admin" ? "/server-templates" : "/dashboard"
 
   return (
+    <nav className={"public-nav " + (open ? "open " : "") + (scrolled ? "scrolled" : "")}>
+      <div className="public-wrap public-nav-in">
+        {leading}
+        <Link to="/" className="public-logo" onClick={() => setOpen(false)}>
+          <span className="public-crest">
+            <img className="public-crest-img" src="/brand/star-up.svg" alt="" />
+          </span>
+          <span>
+            Level <b>UP</b>
+          </span>
+        </Link>
+
+        <div className="public-nav-links">
+          <SiteNavLinks current={current} onNavigate={() => setOpen(false)} />
+        </div>
+
+        <div className="public-nav-cta">
+          {extra}
+          <LanguageSwitcher variant="publicNav" />
+          {user ? (
+            <Link to={dashboardHref} className="pb-btn sm">
+              {t("common.openDashboard")}
+            </Link>
+          ) : (
+            <>
+              <a href={loginHref} className="public-ghost">
+                {t("common.signIn")}
+              </a>
+              <a href={botInvite} target="_blank" rel="noopener noreferrer" className="pb-btn sm">
+                {t("common.addToDiscord")}
+              </a>
+            </>
+          )}
+        </div>
+
+        <button
+          type="button"
+          className="public-nav-toggle"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          <span />
+        </button>
+      </div>
+    </nav>
+  )
+}
+
+export function PublicShell({
+  children,
+  activeNav,
+  overlay = false,
+}: {
+  children: ReactNode
+  /** Which menu item is the current page ("home" highlights nothing). */
+  activeNav?: NavKey | "home"
+  /** Pages with a full-bleed hero: the nav floats transparent until scrolled. */
+  overlay?: boolean
+}) {
+  return (
     <div className={"public-shell pb" + (overlay ? " pb-overlay" : "")}>
       <PublicTheme />
-
-      <nav className={"public-nav " + (open ? "open " : "") + (scrolled ? "scrolled" : "")}>
-        <div className="public-wrap public-nav-in">
-          <Link to="/" className="public-logo" onClick={() => setOpen(false)}>
-            <span className="public-crest">
-              <img className="public-crest-img" src="/brand/star-up.svg" alt="" />
-            </span>
-            <span>
-              Level <b>UP</b>
-            </span>
-          </Link>
-
-          <div className="public-nav-links">
-            <SiteNavLinks current={activeNav === "shop" ? "shop" : undefined} onNavigate={() => setOpen(false)} />
-          </div>
-
-          <div className="public-nav-cta">
-            <LanguageSwitcher variant="publicNav" />
-            {user ? (
-              <Link to={dashboardHref} className="pb-btn sm">
-                {t("common.openDashboard")}
-              </Link>
-            ) : (
-              <>
-                <a href={loginHref} className="public-ghost">
-                  {t("common.signIn")}
-                </a>
-                <a href={botInvite} target="_blank" rel="noopener noreferrer" className="pb-btn sm">
-                  {t("common.addToDiscord")}
-                </a>
-              </>
-            )}
-          </div>
-
-          <button
-            type="button"
-            className="public-nav-toggle"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
-            aria-expanded={open}
-          >
-            <span />
-          </button>
-        </div>
-      </nav>
+      <SiteHeader current={activeNav === "home" ? undefined : activeNav} />
 
       <main>{children}</main>
 
@@ -170,7 +192,6 @@ export function SiteFooter() {
         <div className="public-footer-col">
           <h5>{t("footer.companion")}</h5>
           <SiteNavLinks className="" />
-          <Link to="/custom-server">{t("nav.customOrders")}</Link>
         </div>
         <div className="public-footer-col">
           <h5>{t("footer.account")}</h5>

@@ -287,6 +287,14 @@
 .lb .prod.all { background: linear-gradient(160deg, rgba(255,218,120,.14), rgba(180,166,255,.08)), var(--surf); border: 2px dashed rgba(255,218,120,.4); }
 .lb .prod.all img { width: 64px; height: 64px; margin: 0 auto 12px; }
 .lb .prod.all span { display: block; color: var(--soft); font-size: 14px; margin-top: 6px; }
+.lb .custom-cta { margin-top: 26px; display: flex; align-items: center; gap: 20px; padding: 22px 26px; border-radius: 24px; background: linear-gradient(120deg, rgba(255,218,120,.16), rgba(180,166,255,.10) 60%), var(--surf); border: 3px solid var(--ink); box-shadow: -5px 6px 0 var(--peach), 5px 4px 0 var(--lav); color: var(--cream); transition: transform .3s cubic-bezier(.3,1.3,.4,1); }
+.lb .custom-cta:hover { transform: translateY(-3px); }
+.lb .custom-cta img { width: 58px; height: 58px; flex-shrink: 0; }
+.lb .custom-cta > div { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.lb .custom-cta b { font-family: var(--disp); font-size: 22px; line-height: 1.2; }
+.lb .custom-cta > div span { color: var(--soft); font-size: 15px; }
+.lb .custom-cta .pb-btn { flex-shrink: 0; }
+@media (max-width: 700px) { .lb .custom-cta { flex-wrap: wrap; } .lb .custom-cta .pb-btn { width: 100%; justify-content: center; } }
 
 /* pricing */
 .lb .plans { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; max-width: 980px; margin: 0 auto; }
@@ -339,8 +347,20 @@
   .lb .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .lb .f1 { left: -20px; }
 }
-@media (max-width: 940px) and (min-width: 721px) {
-  .pb .public-nav-links { gap: 0; } .pb .public-nav-link { padding: 8px 9px; font-size: 14px; }
+/* The menu has 7 items: below 1180px it folds into the burger dropdown. */
+@media (max-width: 1180px) {
+  .pb .public-nav-toggle { display: inline-flex; flex-shrink: 0; width: 40px; height: 40px; background: rgba(255,255,255,.06); border-color: var(--line2); }
+  .pb .public-nav-cta { margin-left: auto; }
+  .pb .public-nav-links {
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 40;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: rgba(18,15,51,.97); border-bottom: 1px solid var(--line);
+    max-height: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: .25s;
+  }
+  .pb .public-nav.open .public-nav-links { max-height: 560px; opacity: 1; pointer-events: auto; }
+  .pb .public-nav-links .public-nav-link { border-radius: 0; padding: 15px 24px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .pb .public-nav-links .public-nav-link:last-child { border-bottom: 0; }
+  .pb .public-nav-in { position: relative; gap: 12px; }
 }
 @media (max-width: 700px) {
   .lb .hero { padding: 104px 0 72px; }

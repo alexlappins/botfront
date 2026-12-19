@@ -73,7 +73,7 @@ export function CustomServerPage() {
   )
 
   return (
-    <PublicShell activeNav="shop" overlay>
+    <PublicShell activeNav="custom" overlay>
       <div className="lb co">
         <section className="hero co-hero">
           <div className="hero-bg" />
