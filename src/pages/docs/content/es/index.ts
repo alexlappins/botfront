@@ -78,7 +78,8 @@ const content: DocsContent = {
    "desc": "Servidores listos y su instalación en unos clics",
    "slugs": [
     "buy-server",
-    "install-server"
+    "install-server",
+    "after-install"
    ]
   },
   {
@@ -2721,7 +2722,7 @@ const content: DocsContent = {
        "t": "call",
        "k": "tip",
        "b": "Después de instalar",
-       "x": "Sube el rol Level UP arriba en la lista de roles para que el bot pueda dar todos los roles del servidor. [Cómo hacerlo](/docs/bot-permissions)"
+       "x": "En el servidor aparecerá un canal privado #start-here con los siguientes pasos. Lo mismo está en [Después de instalar una plantilla](/docs/after-install)."
       }
      ]
     },
@@ -2752,6 +2753,140 @@ const content: DocsContent = {
          "q": "Quiero instalar en un servidor que ya tengo",
          "a": [
           "La instalación está pensada para un servidor nuevo desde la plantilla, así los roles y canales no se mezclan con los existentes. Crea un servidor nuevo en el primer paso."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "after-install": {
+   "slug": "after-install",
+   "title": "Después de instalar una plantilla",
+   "lead": "El servidor ya está montado, pero algunas cosas solo puedes hacerlas tú: tus enlaces, los roles del equipo, Twitch. Siete pasos, unos 10 minutos.",
+   "plan": "free",
+   "panel": {
+    "path": [
+     "Tienda",
+     "Compras"
+    ],
+    "to": "/purchases"
+   },
+   "keywords": [
+    "después de instalar",
+    "start-here",
+    "qué sigue",
+    "checklist",
+    "configurar plantilla",
+    "guía"
+   ],
+   "sections": [
+    {
+     "id": "start-here",
+     "title": "El canal #start-here",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Tras la instalación el bot crea arriba del todo un canal privado **📌・start-here**. Solo lo veis tú, los admins y el bot. Tiene la misma lista que abajo y botones al panel, a esta guía y al soporte."
+      },
+      {
+       "t": "p",
+       "x": "El idioma del mensaje sigue el idioma del servidor en los ajustes de Discord (Ajustes del servidor → Vista general → Idioma del servidor)."
+      }
+     ]
+    },
+    {
+     "id": "checklist",
+     "title": "Siete pasos",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Añade tus enlaces",
+         "x": "La plantilla tiene una publicación con enlaces a Twitch, YouTube y redes, con textos de ejemplo. Abre [[Mensajes]], busca la publicación y pon tus enlaces. [Cómo editar mensajes](/docs/messages)"
+        },
+        {
+         "b": "Da roles a tu equipo",
+         "x": "Da a moderadores y admins los roles de equipo a mano en Discord. El rol **Level UP** debe estar por encima de los roles que entrega, o no podrá darlos. [Cómo subir el rol del bot](/docs/bot-permissions)"
+        },
+        {
+         "b": "Conecta Twitch",
+         "x": "[[Twitch]]: añade tu canal y revisa a qué canal van las alertas de directo. [Alertas de directo](/docs/stream-alerts)"
+        },
+        {
+         "b": "Revisa bienvenida y niveles",
+         "x": "Los textos y la tarjeta de bienvenida están en [[Bienvenida]], los nombres de rango y recompensas en [[Niveles]]. La plantilla ya lo rellenó todo, solo ajústalo a ti. [Bienvenida](/docs/welcome) · [Niveles](/docs/leveling)"
+        },
+        {
+         "b": "Hazlo tuyo",
+         "x": "Cambia el icono del servidor en los ajustes de Discord y añade tus emojis."
+        },
+        {
+         "b": "Invita a tu comunidad",
+         "x": "Clic derecho en el servidor → «Invitar a gente». Pon el enlace en tu bio de Twitch y en los paneles bajo el directo."
+        },
+        {
+         "b": "Borra #start-here",
+         "x": "Cuando termines, clic derecho en el canal → «Eliminar canal». No afecta al bot."
+        }
+       ]
+      },
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "No renombres los canales que usa el bot",
+       "x": "Algunas funciones están ligadas a los canales de la plantilla: bienvenida, selector de roles, alertas. Si renombras o borras uno, elige el canal nuevo en esa sección del panel."
+      }
+     ]
+    },
+    {
+     "id": "ready",
+     "title": "Qué ya está configurado",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Categorías, canales y permisos",
+        "Roles con colores, selector de roles por reacciones",
+        "Bienvenida a nuevos miembros con tarjeta",
+        "Sistema de niveles con rangos",
+        "Textos de reglas, anuncios y canales de información",
+        "Emojis y stickers de la plantilla"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "faq",
+     "title": "Preguntas frecuentes",
+     "blocks": [
+      {
+       "t": "faq",
+       "items": [
+        {
+         "q": "No veo el canal #start-here",
+         "a": [
+          "Es privado: lo ven el dueño del servidor, los admins y el bot. Si eres el dueño y no está, puede que lo hayan borrado. Los siete pasos están en esta página."
+         ]
+        },
+        {
+         "q": "Borré #start-here sin querer",
+         "a": [
+          "No pasa nada, es solo una ayuda. Usa esta página o la lista «Qué sigue» en [[Compras]]."
+         ]
+        },
+        {
+         "q": "El mensaje está en otro idioma",
+         "a": [
+          "El idioma sigue el idioma del servidor en Discord. Cámbialo en los ajustes del servidor y los siguientes mensajes del bot lo usarán."
+         ]
+        },
+        {
+         "q": "El bot no da roles",
+         "a": [
+          "Sube el rol Level UP por encima de los roles que entrega. [Permisos del bot](/docs/bot-permissions)"
          ]
         }
        ]

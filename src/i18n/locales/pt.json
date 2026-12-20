@@ -3132,6 +3132,36 @@
         "emojis": "Enviando emojis e figurinhas",
         "features": "Ativando funções do bot",
         "finishing": "Toques finais"
+      },
+      "nextTitle": "Próximos passos",
+      "nextSub": "Algumas coisas que só você pode fazer. Clique num passo para abrir essa parte do painel.",
+      "nextDiscord": "A mesma lista está no Discord, no canal privado #start-here.",
+      "nextGuide": "Guia completo",
+      "next": {
+        "links": {
+          "b": "Coloque seus links",
+          "x": "O post de links tem textos de exemplo. Troque em Mensagens."
+        },
+        "roles": {
+          "b": "Dê cargos à sua equipe",
+          "x": "No Discord. O cargo Level UP deve ficar acima dos cargos que o bot dá."
+        },
+        "twitch": {
+          "b": "Conecte a Twitch",
+          "x": "Seu canal e para onde vão os alertas de live."
+        },
+        "welcome": {
+          "b": "Confira as boas-vindas",
+          "x": "Texto e card para novos membros."
+        },
+        "levels": {
+          "b": "Confira os níveis",
+          "x": "Nomes de rank e recompensas."
+        },
+        "invite": {
+          "b": "Convide sua comunidade",
+          "x": "Clique direito no servidor no Discord → Convidar pessoas."
+        }
       }
     }
   },

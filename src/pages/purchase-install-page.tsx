@@ -3,7 +3,9 @@ import { Link, useNavigate, useParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import {
   ArrowLeft,
+  BookOpen,
   Bot,
+  ChevronRight,
   Check,
   ExternalLink,
   Hash,
@@ -34,6 +36,15 @@ import { useActiveGuildOptional } from "@/contexts/active-guild-context"
 import { shortName } from "./store-utils"
 
 /** Deploy stages in the order the bot reports them (install-flow + template-install). */
+const NEXT_STEPS: { k: string; to?: string }[] = [
+  { k: "links", to: "/server-messages" },
+  { k: "roles" },
+  { k: "twitch", to: "/twitch" },
+  { k: "welcome", to: "/welcome" },
+  { k: "levels", to: "/leveling" },
+  { k: "invite" },
+]
+
 const STAGES = [
   { code: "preparing", icon: Settings2 },
   { code: "roles", icon: Shield },
@@ -166,14 +177,14 @@ export function PurchaseInstallPage() {
     }
   }
 
-  function manage(guildId: string) {
+  function manage(guildId: string, path = "/dashboard") {
     try {
       localStorage.setItem("activeGuildId", guildId)
     } catch {
       /* storage blocked — the dashboard falls back to the first server */
     }
     guildCtx?.setActiveGuildId(guildId)
-    navigate("/dashboard")
+    navigate(path)
   }
 
   const name = shortName(info?.productName ?? purchase?.product.name ?? "")
@@ -390,6 +401,48 @@ export function PurchaseInstallPage() {
                   </button>
                 )}
               </div>
+            </Card>
+          )}
+
+          {!starting && !error && status === "completed" && guildId && (
+            <Card>
+              <h3 className={cn("text-lg font-bold text-[#FFF6E6]", DISP)}>{t("install.v2.nextTitle")}</h3>
+              <p className="mt-1 text-sm text-white/65">{t("install.v2.nextSub")}</p>
+              <ol className="mt-4 space-y-2">
+                {NEXT_STEPS.map((n, i) => {
+                  const body = (
+                    <>
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#FFDA78] text-sm font-bold text-[#241F45]">{i + 1}</span>
+                      <span className="min-w-0 flex-1 text-left">
+                        <b className="block text-sm text-[#FFF6E6]">{t(`install.v2.next.${n.k}.b`)}</b>
+                        <span className="block text-xs text-white/60">{t(`install.v2.next.${n.k}.x`)}</span>
+                      </span>
+                      {n.to && <ChevronRight className="h-4 w-4 shrink-0 text-white/40" />}
+                    </>
+                  )
+                  return (
+                    <li key={n.k}>
+                      {n.to ? (
+                        <button
+                          type="button"
+                          onClick={() => manage(guildId, n.to)}
+                          className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[.04] px-3 py-2.5 transition hover:border-[#FFDA78]/50 hover:bg-white/[.07] focus-visible:outline-2 focus-visible:outline-[#FFDA78]"
+                        >
+                          {body}
+                        </button>
+                      ) : (
+                        <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[.02] px-3 py-2.5">{body}</div>
+                      )}
+                    </li>
+                  )
+                })}
+              </ol>
+              <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/55">
+                <span className="flex items-center gap-1.5"><Hash className="h-3.5 w-3.5" /> {t("install.v2.nextDiscord")}</span>
+                <Link to="/docs/after-install" className="flex items-center gap-1.5 font-semibold text-[#FFDA78] hover:underline">
+                  <BookOpen className="h-3.5 w-3.5" /> {t("install.v2.nextGuide")}
+                </Link>
+              </p>
             </Card>
           )}
 

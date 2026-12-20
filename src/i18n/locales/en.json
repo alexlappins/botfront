@@ -3130,6 +3130,36 @@
         "emojis": "Uploading emojis and stickers",
         "features": "Turning on bot features",
         "finishing": "Final touches"
+      },
+      "nextTitle": "What's next",
+      "nextSub": "A few things only you can do. Click a step to open that part of the dashboard.",
+      "nextDiscord": "The same list is in Discord, in the private #start-here channel.",
+      "nextGuide": "Full guide",
+      "next": {
+        "links": {
+          "b": "Add your links",
+          "x": "The links post has placeholders. Replace them in Messages."
+        },
+        "roles": {
+          "b": "Give your team their roles",
+          "x": "In Discord. The Level UP role must sit above the roles the bot gives."
+        },
+        "twitch": {
+          "b": "Connect Twitch",
+          "x": "Your channel and where live alerts go."
+        },
+        "welcome": {
+          "b": "Check the welcome",
+          "x": "Text and card for new members."
+        },
+        "levels": {
+          "b": "Check the levels",
+          "x": "Rank names and rewards."
+        },
+        "invite": {
+          "b": "Invite your community",
+          "x": "Right-click the server in Discord → Invite People."
+        }
       }
     }
   },

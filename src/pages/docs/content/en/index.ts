@@ -78,7 +78,8 @@ const content: DocsContent = {
    "desc": "Ready-made servers installed in a few clicks",
    "slugs": [
     "buy-server",
-    "install-server"
+    "install-server",
+    "after-install"
    ]
   },
   {
@@ -2721,7 +2722,7 @@ const content: DocsContent = {
        "t": "call",
        "k": "tip",
        "b": "After the install",
-       "x": "Move the Level UP role to the top of the role list so the bot can give every role on the server. [How to do it](/docs/bot-permissions)"
+       "x": "A private #start-here channel appears on the server with your next steps. The same list is in [After installing a template](/docs/after-install)."
       }
      ]
     },
@@ -2752,6 +2753,140 @@ const content: DocsContent = {
          "q": "I want to install on a server I already have",
          "a": [
           "The install is designed for a new server from the template, so roles and channels don't mix with existing ones. Create a new server on the first step."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "after-install": {
+   "slug": "after-install",
+   "title": "After installing a template",
+   "lead": "The server is built, but a few things only you can do: your own links, team roles, Twitch. Seven steps, about 10 minutes.",
+   "plan": "free",
+   "panel": {
+    "path": [
+     "Store",
+     "Purchases"
+    ],
+    "to": "/purchases"
+   },
+   "keywords": [
+    "after install",
+    "start-here",
+    "what next",
+    "checklist",
+    "template setup",
+    "guide"
+   ],
+   "sections": [
+    {
+     "id": "start-here",
+     "title": "The #start-here channel",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "After the install the bot creates a private **📌・start-here** channel at the very top of the server. Only you, admins and the bot can see it. It has the same list as below and buttons to the dashboard, this guide and support."
+      },
+      {
+       "t": "p",
+       "x": "The message language follows the server language in Discord settings (Server Settings → Overview → Server language)."
+      }
+     ]
+    },
+    {
+     "id": "checklist",
+     "title": "Seven steps",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Add your links",
+         "x": "The template has a post with links to Twitch, YouTube and socials, filled with placeholders. Open [[Messages]], find the post and replace the links with yours. [How to edit messages](/docs/messages)"
+        },
+        {
+         "b": "Give your team their roles",
+         "x": "Give moderators and admins the staff roles by hand in Discord. The **Level UP** role must sit above the roles the bot gives out, or it can't give them. [How to move the bot's role up](/docs/bot-permissions)"
+        },
+        {
+         "b": "Connect Twitch",
+         "x": "[[Twitch]]: add your channel and check which channel the live alerts go to. [Live alerts](/docs/stream-alerts)"
+        },
+        {
+         "b": "Check welcome and levels",
+         "x": "Welcome texts and the card are in [[Welcome flow]], rank names and rewards in [[Leveling]]. The template filled everything in, so just adjust it to you. [Welcome](/docs/welcome) · [Levels](/docs/leveling)"
+        },
+        {
+         "b": "Make it yours",
+         "x": "Change the server icon in Discord settings and add your own emoji."
+        },
+        {
+         "b": "Invite your community",
+         "x": "Right-click the server → «Invite People». Put the link in your Twitch bio and in the panels under your stream."
+        },
+        {
+         "b": "Delete #start-here",
+         "x": "When you're done, right-click the channel → «Delete Channel». It doesn't affect the bot."
+        }
+       ]
+      },
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "Don't rename channels the bot uses",
+       "x": "Some features are tied to the template's channels: welcome, role picker, alerts. If you rename or delete such a channel, pick the new channel in that section of the dashboard."
+      }
+     ]
+    },
+    {
+     "id": "ready",
+     "title": "What's already set up",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "Categories, channels and permissions",
+        "Colored roles, role picker via reactions",
+        "Welcome for new members with a card",
+        "Leveling system with ranks",
+        "Texts for rules, announcements and info channels",
+        "The template's emoji and stickers"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "faq",
+     "title": "FAQ",
+     "blocks": [
+      {
+       "t": "faq",
+       "items": [
+        {
+         "q": "I don't see the #start-here channel",
+         "a": [
+          "It's private: the server owner, admins and the bot can see it. If you're the owner and it's not there, it may have been deleted. The seven steps are on this page."
+         ]
+        },
+        {
+         "q": "I deleted #start-here by accident",
+         "a": [
+          "No problem, it's only a hint. Use this page or the «What's next» list in [[Purchases]]."
+         ]
+        },
+        {
+         "q": "The message is in the wrong language",
+         "a": [
+          "The language follows the server language in Discord. Change it in the server settings and the bot's next messages will use it."
+         ]
+        },
+        {
+         "q": "The bot doesn't give roles",
+         "a": [
+          "Move the Level UP role above the roles it gives. [Bot permissions](/docs/bot-permissions)"
          ]
         }
        ]

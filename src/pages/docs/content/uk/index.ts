@@ -17,7 +17,7 @@ const content: DocsContent = {
     { id: "stream", icon: "stream-scenes", title: "Стрім", desc: "Сповіщення про ефір і події Twitch", slugs: ["stream-alerts", "twitch-events", "live-role", "stream-schedule"] },
     { id: "guard", icon: "alerts", title: "Захист", desc: "Антирейд, карантин, логи і тривоги", slugs: ["security", "server-logs", "alerts"] },
     { id: "bot", icon: "reviews", title: "Бот", desc: "Своє ім'я та аватар бота на сервері", slugs: ["personalization"] },
-    { id: "shop", icon: "overlays", title: "Магазин серверів", desc: "Готові сервери і їх встановлення в кілька кліків", slugs: ["buy-server", "install-server"] },
+    { id: "shop", icon: "overlays", title: "Магазин серверів", desc: "Готові сервери і їх встановлення в кілька кліків", slugs: ["buy-server", "install-server", "after-install"] },
     { id: "help", icon: "faq", title: "Довідка", desc: "Команди, права бота, часті проблеми", slugs: ["commands", "bot-permissions", "troubleshooting"] },
   ],
   articles: Object.fromEntries(all.map((a) => [a.slug, a])),
