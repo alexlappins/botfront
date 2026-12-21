@@ -59,10 +59,10 @@ export function DevServersPage() {
   }, [load])
 
   return (
-    <div className="space-y-4">
+    <div className="lvl-fit space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <div>
-          <h1 className="dev-title text-lg font-semibold text-white">Servers</h1>
+          <h1 className="dev-title text-lg font-semibold text-white">Сервери</h1>
           <p className="text-xs text-white/45">
             {rows ? `${rows.length} shown` : "loading…"}
           </p>
@@ -72,7 +72,7 @@ export function DevServersPage() {
           className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-white/70 hover:bg-white/5"
         >
           <Download className="h-3 w-3" />
-          Export CSV
+          Експорт CSV
         </a>
       </div>
 
@@ -82,8 +82,8 @@ export function DevServersPage() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Name, guild ID or owner ID"
-            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#7c83f7]/60"
+            placeholder="Назва, ID сервера або власника"
+            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#FFDA78]/60"
           />
         </div>
         {(["", "premium", "free"] as const).map((v) => (
@@ -94,7 +94,7 @@ export function DevServersPage() {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs",
               premium === v
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -104,14 +104,14 @@ export function DevServersPage() {
         <input
           value={minMembers}
           onChange={(e) => setMinMembers(e.target.value.replace(/\D/g, ""))}
-          placeholder="min members"
-          className="dev-mono w-[110px] rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#7c83f7]/60"
+          placeholder="мін. учасників"
+          className="dev-mono w-[110px] rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#FFDA78]/60"
         />
         <input
           value={inactiveDays}
           onChange={(e) => setInactiveDays(e.target.value.replace(/\D/g, ""))}
           placeholder="inactive > days"
-          className="dev-mono w-[130px] rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#7c83f7]/60"
+          className="dev-mono w-[130px] rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs text-white outline-none focus:border-[#FFDA78]/60"
         />
         <button
           type="button"
@@ -123,7 +123,7 @@ export function DevServersPage() {
               : "border-white/10 text-white/55 hover:bg-white/5",
           )}
         >
-          has errors
+          з помилками
         </button>
       </div>
 
@@ -132,18 +132,18 @@ export function DevServersPage() {
       {!rows ? (
         <Loader2 className="h-5 w-5 animate-spin text-white/40" />
       ) : (
-        <div className="dev-card overflow-x-auto">
+        <div className="dev-card lvl-fill overflow-x-auto">
           <table className="w-full min-w-[860px] text-sm">
             <thead>
               <tr className="border-b border-white/5 text-left text-[10px] uppercase tracking-wider text-white/35">
-                <th className="px-3 py-2 font-medium">Server</th>
-                <th className="px-3 py-2 font-medium">Owner</th>
-                <th className="px-3 py-2 text-right font-medium">Members</th>
+                <th className="px-3 py-2 font-medium">Сервер</th>
+                <th className="px-3 py-2 font-medium">Власник</th>
+                <th className="px-3 py-2 text-right font-medium">Учасників</th>
                 <th className="px-3 py-2 font-medium">Premium</th>
-                <th className="px-3 py-2 font-medium">Installed</th>
+                <th className="px-3 py-2 font-medium">Встановлено</th>
                 <th className="px-3 py-2 text-right font-medium">7d msgs</th>
-                <th className="px-3 py-2 text-right font-medium">Errors</th>
-                <th className="px-3 py-2 font-medium">Status</th>
+                <th className="px-3 py-2 text-right font-medium">Помилки</th>
+                <th className="px-3 py-2 font-medium">Статус</th>
               </tr>
             </thead>
             <tbody>
@@ -306,7 +306,7 @@ function ServerCardPanel({
           <div className="space-y-4">
             {!card.present && (
               <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-                The bot is no longer on this server — data below is historical.
+                Бота вже немає на цьому сервері, нижче історичні дані.
               </p>
             )}
             {card.blocked && (
@@ -316,47 +316,47 @@ function ServerCardPanel({
               </p>
             )}
 
-            <Section title="Overview">
-              <Fact label="Owner" value={card.owner ? `${card.owner.tag} (${card.owner.id})` : "—"} />
-              <Fact label="Members" value={card.members?.toLocaleString() ?? "—"} />
-              <Fact label="Channels / roles" value={`${card.channels ?? "—"} / ${card.roles ?? "—"}`} />
+            <Section title="Огляд">
+              <Fact label="Власник" value={card.owner ? `${card.owner.tag} (${card.owner.id})` : "—"} />
+              <Fact label="Учасників" value={card.members?.toLocaleString() ?? "—"} />
+              <Fact label="Канали / ролі" value={`${card.channels ?? "—"} / ${card.roles ?? "—"}`} />
               <Fact
-                label="Server created"
+                label="Сервер створено"
                 value={card.createdAt ? new Date(card.createdAt).toLocaleDateString() : "—"}
               />
               <Fact
-                label="Bot installed"
+                label="Бот встановлено"
                 value={card.installedAt ? new Date(card.installedAt).toLocaleDateString() : "—"}
               />
-              <Fact label="Commands used" value={String(card.commands)} />
+              <Fact label="Використані команди" value={String(card.commands)} />
               <Fact
-                label="Last active"
+                label="Остання активність"
                 value={card.lastActiveAt ? new Date(card.lastActiveAt).toLocaleString() : "never"}
               />
             </Section>
 
-            <Section title="Subscription">
+            <Section title="Підписка">
               {card.subscription ? (
                 <>
                   <Fact
-                    label="State"
+                    label="Стан"
                     value={`${card.subscription.active ? "active" : "inactive"} · ${card.subscription.source}`}
                   />
                   <Fact
-                    label="Until"
+                    label="До"
                     value={
                       card.subscription.until
                         ? new Date(card.subscription.until).toLocaleString()
                         : "open-ended"
                     }
                   />
-                  <Fact label="Since" value={new Date(card.subscription.since).toLocaleDateString()} />
+                  <Fact label="З" value={new Date(card.subscription.since).toLocaleDateString()} />
                   {card.subscription.externalId && (
                     <Fact label="Stripe id" value={card.subscription.externalId} mono />
                   )}
                 </>
               ) : (
-                <p className="text-xs text-white/35">No subscription.</p>
+                <p className="text-xs text-white/35">Підписки немає.</p>
               )}
               {card.payments.length > 0 && (
                 <div className="mt-2 space-y-1">
@@ -373,7 +373,7 @@ function ServerCardPanel({
               )}
             </Section>
 
-            <Section title="Modules">
+            <Section title="Модулі">
               <div className="grid grid-cols-2 gap-1.5">
                 {card.modules.map((m) => (
                   <div
@@ -390,7 +390,7 @@ function ServerCardPanel({
                     {me.capabilities.dataDelete && m.configured && (
                       <button
                         type="button"
-                        title="Reset this module's configuration"
+                        title="Скинути налаштування цього модуля"
                         onClick={() =>
                           void act(
                             `modules/${m.key}/reset`,
@@ -408,14 +408,14 @@ function ServerCardPanel({
               </div>
             </Section>
 
-            <Section title="Recent events">
+            <Section title="Останні події">
               {card.events.length === 0 ? (
-                <p className="text-xs text-white/35">Nothing recorded.</p>
+                <p className="text-xs text-white/35">Записів немає.</p>
               ) : (
                 <div className="space-y-1">
                   {card.events.slice(0, 10).map((e) => (
                     <div key={e.id} className="flex items-center gap-2 text-[11px]">
-                      <span className="dev-mono text-[#7c83f7]">{e.kind}</span>
+                      <span className="dev-mono text-[#FFDA78]">{e.kind}</span>
                       <span className="dev-mono ml-auto text-white/30">
                         {new Date(e.createdAt).toLocaleString()}
                       </span>
@@ -425,7 +425,7 @@ function ServerCardPanel({
               )}
             </Section>
 
-            <Section title="Actions">
+            <Section title="Дії">
               <div className="flex flex-wrap gap-2">
                 {me.capabilities.premiumGrant && (
                   <>
@@ -436,9 +436,9 @@ function ServerCardPanel({
                         const days = prompt("Grant premium for how many days?", "30")
                         if (days) void act("premium/grant", { days: Number(days) })
                       }}
-                      className="rounded-lg bg-[#7c83f7] px-3 py-1.5 text-xs font-semibold text-[#0b0b14]"
+                      className="rounded-lg bg-[#FFDA78] px-3 py-1.5 text-xs font-semibold text-[#241F45]"
                     >
-                      Grant premium
+                      Видати Premium
                     </button>
                     {card.subscription?.active && (
                       <button
@@ -449,7 +449,7 @@ function ServerCardPanel({
                         }
                         className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white/70 hover:bg-white/5"
                       >
-                        Revoke premium
+                        Забрати Premium
                       </button>
                     )}
                   </>
@@ -466,7 +466,7 @@ function ServerCardPanel({
                       className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white/70 hover:bg-white/5"
                     >
                       <MessageSquare className="h-3 w-3" />
-                      Message owner
+                      Написати власнику
                     </button>
                     {card.present && (
                       <button
@@ -476,7 +476,7 @@ function ServerCardPanel({
                         className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white/70 hover:bg-white/5"
                       >
                         <LogOut className="h-3 w-3" />
-                        Leave server
+                        Вивести бота
                       </button>
                     )}
                     {card.blocked ? (
@@ -486,7 +486,7 @@ function ServerCardPanel({
                         onClick={() => void act("unblock")}
                         className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white/70 hover:bg-white/5"
                       >
-                        Unblock
+                        Розблокувати
                       </button>
                     ) : (
                       <button
@@ -503,7 +503,7 @@ function ServerCardPanel({
                         className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/40 px-3 py-1.5 text-xs text-red-300 hover:bg-red-500/10"
                       >
                         <Ban className="h-3 w-3" />
-                        Block server
+                        Заблокувати сервер
                       </button>
                     )}
                   </>
@@ -513,7 +513,7 @@ function ServerCardPanel({
               {!me.capabilities.write && (
                 <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-white/35">
                   <AlertTriangle className="h-3 w-3" />
-                  Your role is read-only here.
+                  Твоя роль тут лише для перегляду.
                 </p>
               )}
             </Section>

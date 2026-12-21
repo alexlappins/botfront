@@ -230,7 +230,7 @@ export function DevTemplateEditorPage() {
                     alert(`Published v${res.version}`)
                   })
                 }}
-                className="rounded-lg bg-[#7c83f7] px-3 py-1.5 text-xs font-semibold text-[#0b0b14] disabled:opacity-40"
+                className="rounded-lg bg-[#FFDA78] px-3 py-1.5 text-xs font-semibold text-[#241F45] disabled:opacity-40"
               >
                 Publish version
               </button>
@@ -355,7 +355,7 @@ function StructureTree({
               className={cn(
                 "flex w-full items-center gap-1.5 rounded-md px-2 py-1 text-left text-[11px] uppercase tracking-wider",
                 selection?.kind === "category" && selection.id === cat.id
-                  ? "bg-[#7c83f7]/15 text-white"
+                  ? "bg-[#FFDA78]/15 text-white"
                   : "text-white/45 hover:bg-white/5",
               )}
             >
@@ -419,7 +419,7 @@ function StructureTree({
             className={cn(
               "flex w-full items-center gap-1.5 rounded-md px-2 py-1 text-left text-xs",
               selection?.kind === "role" && selection.id === role.id
-                ? "bg-[#7c83f7]/15 text-white"
+                ? "bg-[#FFDA78]/15 text-white"
                 : "text-white/60 hover:bg-white/5",
             )}
           >
@@ -495,7 +495,7 @@ function ChannelNode({
       onClick={onSelect}
       className={cn(
         "flex w-full items-center gap-1.5 rounded-md px-2 py-1 text-left text-xs",
-        selected ? "bg-[#7c83f7]/15 text-white" : "text-white/60 hover:bg-white/5",
+        selected ? "bg-[#FFDA78]/15 text-white" : "text-white/60 hover:bg-white/5",
         canWrite && "cursor-grab",
       )}
     >
@@ -766,7 +766,7 @@ function TextInput({
       onChange={(e) => setDraft(e.target.value)}
       onBlur={() => draft !== initial.current && onCommit(draft)}
       onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
-      className="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[#7c83f7]/60 disabled:opacity-50"
+      className="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[#FFDA78]/60 disabled:opacity-50"
     />
   )
 }
@@ -789,7 +789,7 @@ function Toggle({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-4 w-4 accent-[#7c83f7]"
+        className="h-4 w-4 accent-[#FFDA78]"
       />
       {label}
     </label>
@@ -920,7 +920,7 @@ function RolePermissionGrid({
             className={cn(
               "rounded-md border px-2 py-1 text-[10px]",
               on
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/40 hover:bg-white/5",
             )}
           >
@@ -1073,7 +1073,7 @@ function VersionsPanel({
         <div className="space-y-1.5">
           {versions.map((v) => (
             <div key={v.id} className="flex items-center gap-3 rounded-lg border border-white/5 px-3 py-2">
-              <span className="dev-mono text-sm text-[#7c83f7]">v{v.version}</span>
+              <span className="dev-mono text-sm text-[#FFDA78]">v{v.version}</span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs text-white/75">{v.note ?? "no note"}</p>
                 <p className="dev-mono text-[10px] text-white/30">

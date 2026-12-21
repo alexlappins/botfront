@@ -41,11 +41,21 @@ import { DevShopPage } from "@/pages/dev/dev-shop-page"
 import { DevLogsPage } from "@/pages/dev/dev-logs-page"
 import { DevTemplateEditorPage } from "@/pages/dev/dev-template-editor"
 import { AdminLayout } from "@/components/admin-layout"
+import { AdminShell } from "@/components/admin-shell"
 import { ServerLogsPage } from "@/pages/server-logs-page"
 import { PersonalizationPage } from "@/pages/guild/personalization-page"
 import { SecurityPage } from "@/pages/guild/security-page"
 import { DashboardOverviewPage } from "@/pages/guild/dashboard-overview-page"
 import { PremiumSuccessPage, PricingPage } from "@/pages/pricing-page"
+
+/** Classic admin page: admin-only + the shared brand sidebar. */
+function AdminRoute({ children }: { children: ReactElement }) {
+  return (
+    <RequireRole role="admin">
+      <AdminShell>{children}</AdminShell>
+    </RequireRole>
+  )
+}
 
 /**
  * Role guard. On mismatch we send the user to `/` (the landing), where the
@@ -82,49 +92,49 @@ function App() {
           <Route
             path="/server-templates"
             element={
-              <RequireRole role="admin">
+              <AdminRoute>
                 <ServerTemplatesListPage />
-              </RequireRole>
+              </AdminRoute>
             }
           />
           <Route
             path="/server-templates/:id"
             element={
-              <RequireRole role="admin">
+              <AdminRoute>
                 <ServerTemplateEditorPage />
-              </RequireRole>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/store"
             element={
-              <RequireRole role="admin">
+              <AdminRoute>
                 <AdminStorePage />
-              </RequireRole>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/template-access"
             element={
-              <RequireRole role="admin">
+              <AdminRoute>
                 <AdminTemplateAccessPage />
-              </RequireRole>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/sales"
             element={
-              <RequireRole role="admin">
+              <AdminRoute>
                 <AdminSalesPage />
-              </RequireRole>
+              </AdminRoute>
             }
           />
           <Route
             path="/admin/subscriptions"
             element={
-              <RequireRole role="admin">
+              <AdminRoute>
                 <AdminSubscriptionsPage />
-              </RequireRole>
+              </AdminRoute>
             }
           />
 
@@ -144,9 +154,9 @@ function App() {
               path="flags"
               element={
                 <DevPlaceholder
-                  title="Feature flags"
+                  title="Перемикачі функцій"
                   stage="stage 7"
-                  summary="Rollout controls, kill switch, maintenance mode, announcements."
+                  summary="Поступове ввімкнення функцій, аварійне вимкнення модуля, режим обслуговування, оголошення."
                 />
               }
             />
@@ -154,10 +164,10 @@ function App() {
               path="analytics"
               element={
                 <DevPlaceholder
-                  title="Analytics & attribution"
+                  title="Аналітика й джерела"
                   stage="stage 8"
-                  summary="Install links, UTM, partners, funnel, retention cohorts."
-                  existingAt={{ to: "/admin/sales", label: "/admin/sales" }}
+                  summary="Посилання для установки, UTM, партнери, воронка, утримання."
+                  existingAt={{ to: "/admin/sales", label: "Продажі" }}
                 />
               }
             />

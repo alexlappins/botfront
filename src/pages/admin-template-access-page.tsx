@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
 import { AdminHeader } from "@/components/admin-header"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { SearchableSelect, type SelectOption } from "@/components/searchable-select"
 import { Loader2, Trash2 } from "lucide-react"
@@ -19,7 +19,10 @@ import {
 export function AdminTemplateAccessPage() {
   const navigate = useNavigate()
   const [userId, setUserId] = useState("")
-  const [templateId, setTemplateId] = useState("")
+  const [params] = useSearchParams()
+  // "Видати доступ" on a template card links here with ?template=<id>.
+  const [templateId, setTemplateId] = useState(params.get("template") ?? "")
+  const [query, setQuery] = useState("")
   const [users, setUsers] = useState<SelectOption[]>([])
   const [templates, setTemplates] = useState<SelectOption[]>([])
   const [grants, setGrants] = useState<AdminAccessGrant[] | null>(null)
@@ -68,110 +71,138 @@ export function AdminTemplateAccessPage() {
     try {
       if (action === "grant") await adminGrantTemplateAccess({ userId, templateId })
       else await adminRevokeTemplateAccess(userId, templateId)
-      setSuccess(action === "grant" ? "Access granted." : "Access revoked.")
+      setSuccess(action === "grant" ? "Доступ видано." : "Доступ забрано.")
       await loadGrants()
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) return navigate("/login", { replace: true })
-      if (e instanceof ApiError && e.status === 403) return setError("No access")
-      setError(e instanceof Error ? e.message : "Error")
+      if (e instanceof ApiError && e.status === 403) return setError("Немає доступу")
+      setError(e instanceof Error ? e.message : "Помилка")
     }
   }
 
+  const q = query.trim().toLowerCase()
+  const shown = (grants ?? []).filter(
+    (g) => !q || `${g.userTag ?? ""} ${g.userId} ${g.templateName}`.toLowerCase().includes(q),
+  )
+
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
-      <AdminHeader title="Template Access" />
-      <main className="container mx-auto max-w-3xl space-y-4 px-4 py-8">
-        <Card>
-          <CardHeader>
-            <CardTitle>Grant / Revoke</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-2">
-              <Label>User</Label>
-              <SearchableSelect
-                options={users}
-                value={userId}
-                onChange={setUserId}
-                onSearch={loadUsers}
-                loading={loadingUsers}
-                placeholder="Pick a user"
-                searchPlaceholder="Search by name or paste a Discord ID"
-                emptyText="No match. Paste a full Discord ID to look it up."
-              />
-              <p className="text-xs text-[hsl(var(--muted-foreground))]">
-                Buyers and existing grant holders come first, then owners of servers the bot is on.
-              </p>
-            </div>
+      <AdminHeader eyebrow="Каталог" title="Доступи до шаблонів" />
+      <main className="lvl-fit mx-auto max-w-6xl space-y-5 px-4 py-6">
+        <p className="max-w-3xl text-sm text-[#E6DEFF]">
+          Покупці отримують доступ автоматично. Тут ручна видача: подарунки, партнери, тести.
+        </p>
 
-            <div className="grid gap-2">
-              <Label>Template</Label>
-              <SearchableSelect
-                options={templates}
-                value={templateId}
-                onChange={setTemplateId}
-                placeholder="Pick a template"
-                searchPlaceholder="Search templates"
-              />
-            </div>
+        <section
+          aria-label="Видати доступ"
+          className="flex flex-wrap items-end gap-3 rounded-3xl border-2 border-[#FFDA78]/45 bg-gradient-to-br from-[#FFDA78]/[0.12] to-white/[0.03] p-5"
+        >
+          <div className="grid min-w-0 flex-[2_1_260px] gap-2">
+            <Label>Користувач Discord</Label>
+            <SearchableSelect
+              options={users}
+              value={userId}
+              onChange={setUserId}
+              onSearch={loadUsers}
+              loading={loadingUsers}
+              placeholder="Вибери користувача"
+              searchPlaceholder="Нік або повний Discord ID"
+              emptyText="Нікого не знайдено. Встав повний Discord ID."
+            />
+          </div>
+          <div className="grid min-w-0 flex-[2_1_220px] gap-2">
+            <Label>Шаблон</Label>
+            <SearchableSelect
+              options={templates}
+              value={templateId}
+              onChange={setTemplateId}
+              placeholder="Вибери шаблон"
+              searchPlaceholder="Пошук шаблону"
+            />
+          </div>
+          <Button onClick={() => void run("grant")} disabled={!userId || !templateId}>
+            Видати доступ
+          </Button>
+          <Button variant="outline" onClick={() => void run("revoke")} disabled={!userId || !templateId}>
+            Забрати
+          </Button>
+          <p className="basis-full text-xs text-[hsl(var(--muted-foreground))]">
+            У списку спершу покупці й ті, хто вже має доступ, далі власники серверів, де стоїть бот.
+          </p>
+          {error && <p className="basis-full text-sm text-[hsl(var(--destructive))]">{error}</p>}
+          {success && <p className="basis-full text-sm text-[#8DDAC5]">{success}</p>}
+        </section>
 
-            {error && <p className="text-sm text-[hsl(var(--destructive))]">{error}</p>}
-            {success && <p className="text-sm text-[hsl(var(--primary))]">{success}</p>}
-
-            <div className="flex gap-2">
-              <Button onClick={() => void run("grant")} disabled={!userId || !templateId}>
-                Grant
-              </Button>
-              <Button variant="outline" onClick={() => void run("revoke")} disabled={!userId || !templateId}>
-                Revoke
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Current access {grants ? `(${grants.length})` : ""}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {!grants ? (
+        <section className="lvl-panel lvl-fill">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-3 pb-1 pt-3">
+            <h2 className="text-xl font-bold">Видані доступи {grants ? `· ${grants.length}` : ""}</h2>
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Фільтр: користувач або шаблон"
+              aria-label="Фільтр доступів"
+              className="max-w-xs"
+            />
+          </div>
+          {!grants ? (
+            <div className="flex justify-center py-8">
               <Loader2 className="h-5 w-5 animate-spin text-[hsl(var(--muted-foreground))]" />
-            ) : grants.length === 0 ? (
-              <p className="text-sm text-[hsl(var(--muted-foreground))]">Nobody has manual access yet.</p>
-            ) : (
-              <div className="space-y-1.5">
-                {grants.map((g) => (
-                  <div
-                    key={`${g.userId}-${g.templateId}`}
-                    className="flex items-center gap-3 rounded-lg border border-[hsl(var(--border))] px-3 py-2 text-sm"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate">
-                        {g.userTag ?? g.userId}
-                        <span className="text-[hsl(var(--muted-foreground))]"> → {g.templateName}</span>
-                      </p>
-                      <p className="font-mono text-[10px] text-[hsl(var(--muted-foreground))]">
-                        {g.userId} · {new Date(g.grantedAt).toLocaleDateString()}
-                        {g.installedGuildId ? " · installed" : ""}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      title="Revoke"
-                      onClick={async () => {
-                        if (!confirm(`Revoke ${g.templateName} from ${g.userTag ?? g.userId}?`)) return
-                        await adminRevokeTemplateAccess(g.userId, g.templateId).catch(() => null)
-                        await loadGrants()
-                      }}
-                      className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--destructive))]"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+            </div>
+          ) : grants.length === 0 ? (
+            <p className="px-3 py-8 text-center text-sm text-[hsl(var(--muted-foreground))]">
+              Вручну доступ ще нікому не видано.
+            </p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="lvl-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Користувач</th>
+                    <th scope="col">Шаблон</th>
+                    <th scope="col">Видано</th>
+                    <th scope="col">Встановлено</th>
+                    <th scope="col">
+                      <span className="sr-only">Дії</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {shown.map((g) => (
+                    <tr key={`${g.userId}-${g.templateId}`}>
+                      <td>
+                        <span className="block font-semibold text-[#FFF6E6]">{g.userTag ?? g.userId}</span>
+                        <span className="font-mono text-[11px] text-[#B9AEE8]">{g.userId}</span>
+                      </td>
+                      <td>{g.templateName}</td>
+                      <td className="whitespace-nowrap">{new Date(g.grantedAt).toLocaleDateString("uk-UA")}</td>
+                      <td>
+                        {g.installedGuildId ? (
+                          <span className="text-[#8DDAC5]">так</span>
+                        ) : (
+                          <span className="text-[#FFB58A]">ще ні</span>
+                        )}
+                      </td>
+                      <td className="text-right">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={async () => {
+                            if (!confirm(`Забрати «${g.templateName}» у ${g.userTag ?? g.userId}?`)) return
+                            await adminRevokeTemplateAccess(g.userId, g.templateId).catch(() => null)
+                            await loadGrants()
+                          }}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Забрати
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       </main>
     </div>
   )

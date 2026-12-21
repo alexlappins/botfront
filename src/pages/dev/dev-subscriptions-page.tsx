@@ -74,7 +74,7 @@ export function DevSubscriptionsPage() {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs font-medium",
               tab === t
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -301,7 +301,7 @@ function DriftRow({
           type="button"
           disabled={busy === `${drift.guildId}:resync`}
           onClick={() => onResync(drift.guildId!, drift.subscriptionId)}
-          className="shrink-0 rounded-lg bg-[#7c83f7] px-3 py-1.5 text-xs font-semibold text-[#0b0b14] disabled:opacity-50"
+          className="shrink-0 rounded-lg bg-[#FFDA78] px-3 py-1.5 text-xs font-semibold text-[#241F45] disabled:opacity-50"
         >
           {busy === `${drift.guildId}:resync` ? "…" : "Resync from Stripe"}
         </button>

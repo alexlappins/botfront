@@ -48,21 +48,21 @@ export function DevLogsPage() {
   const [tab, setTab] = useState<Tab>("system")
 
   return (
-    <div className="space-y-4">
+    <div className="lvl-fit space-y-4">
       <div>
-        <h1 className="dev-title text-lg font-semibold text-white">Logs</h1>
+        <h1 className="dev-title text-lg font-semibold text-white">Логи й помилки</h1>
         <p className="text-xs text-white/45">
-          System output, grouped errors, integration deliveries and retention.
+          Вивід бота, згруповані помилки, доставки інтеграцій і зберігання.
         </p>
       </div>
 
       <div className="flex flex-wrap gap-1.5">
         {(
           [
-            ["system", "System"],
-            ["errors", "Errors"],
-            ["integrations", "Integrations"],
-            ["retention", "Retention"],
+            ["system", "Системні"],
+            ["errors", "Помилки"],
+            ["integrations", "Інтеграції"],
+            ["retention", "Зберігання"],
           ] as const
         ).map(([v, label]) => (
           <button
@@ -72,7 +72,7 @@ export function DevLogsPage() {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs font-medium",
               tab === v
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -81,10 +81,12 @@ export function DevLogsPage() {
         ))}
       </div>
 
-      {tab === "system" && <SystemTab />}
-      {tab === "errors" && <ErrorsTab me={me} />}
-      {tab === "integrations" && <IntegrationsTab me={me} />}
-      {tab === "retention" && <RetentionTab me={me} />}
+      <div className="lvl-fill pr-1">
+        {tab === "system" && <SystemTab />}
+        {tab === "errors" && <ErrorsTab me={me} />}
+        {tab === "integrations" && <IntegrationsTab me={me} />}
+        {tab === "retention" && <RetentionTab me={me} />}
+      </div>
     </div>
   )
 }
@@ -147,14 +149,14 @@ function SystemTab() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search message text"
-            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#7c83f7]/60"
+            placeholder="Пошук у тексті повідомлень"
+            className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-[#FFDA78]/60"
           />
         </div>
         <input
           value={module}
           onChange={(e) => setModule(e.target.value)}
-          placeholder="module"
+          placeholder="модуль"
           className="dev-mono w-[130px] rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs text-white outline-none"
         />
         {["", "debug", "info", "warn", "error", "fatal"].map((l) => (
@@ -165,7 +167,7 @@ function SystemTab() {
             className={cn(
               "rounded-lg border px-2.5 py-1.5 text-xs",
               level === l
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -218,7 +220,7 @@ function SystemTab() {
                 >
                   {r.level}
                 </span>
-                <span className="dev-mono shrink-0 text-[10px] text-[#7c83f7]">{r.module ?? "—"}</span>
+                <span className="dev-mono shrink-0 text-[10px] text-[#FFDA78]">{r.module ?? "—"}</span>
                 <span className="min-w-0 flex-1 truncate text-xs text-white/75">{r.message}</span>
               </button>
               {expanded === r.id && (
@@ -277,7 +279,7 @@ function ErrorsTab({ me }: { me: DevMe }) {
             className={cn(
               "rounded-lg border px-3 py-1.5 text-xs",
               status === s
-                ? "border-[#7c83f7] bg-[#7c83f7]/15 text-white"
+                ? "border-[#FFDA78] bg-[#FFDA78]/15 text-white"
                 : "border-white/10 text-white/55 hover:bg-white/5",
             )}
           >
@@ -289,7 +291,7 @@ function ErrorsTab({ me }: { me: DevMe }) {
       {!rows ? (
         <Loader2 className="h-5 w-5 animate-spin text-white/40" />
       ) : rows.length === 0 ? (
-        <p className="text-sm text-white/40">No errors recorded.</p>
+        <p className="text-sm text-white/40">Помилок не зафіксовано.</p>
       ) : (
         <div className="space-y-1.5">
           {rows.map((g) => (
@@ -404,11 +406,11 @@ function IntegrationsTab({ me }: { me: DevMe }) {
       {note && <p className="text-xs text-white/60">{note}</p>}
 
       <div>
-        <h2 className="dev-title mb-2 text-sm font-semibold text-white">Stripe webhooks</h2>
+        <h2 className="dev-title mb-2 text-sm font-semibold text-white">Вебхуки Stripe</h2>
         {!stripe ? (
           <Loader2 className="h-5 w-5 animate-spin text-white/40" />
         ) : stripe.length === 0 ? (
-          <p className="text-xs text-white/40">No deliveries recorded yet.</p>
+          <p className="text-xs text-white/40">Доставок ще не було.</p>
         ) : (
           <div className="dev-card divide-y divide-white/5">
             {stripe.map((row) => (
@@ -435,7 +437,7 @@ function IntegrationsTab({ me }: { me: DevMe }) {
                     type="button"
                     disabled={busy === row.id}
                     onClick={() => void replay(row)}
-                    title="Re-run the handler for this stored event"
+                    title="Повторно обробити цю подію"
                     className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-white/10 text-white/50 hover:bg-white/5 hover:text-white"
                   >
                     {busy === row.id ? (
@@ -454,12 +456,12 @@ function IntegrationsTab({ me }: { me: DevMe }) {
       <div>
         <h2 className="dev-title mb-2 flex items-center gap-2 text-sm font-semibold text-white">
           <Zap className="h-4 w-4 text-amber-300" />
-          Discord API (24h)
+          Discord API (24 год)
         </h2>
         {!discord ? (
           <Loader2 className="h-5 w-5 animate-spin text-white/40" />
         ) : discord.length === 0 ? (
-          <p className="text-xs text-white/40">No rate limits or errors in the last 24 hours.</p>
+          <p className="text-xs text-white/40">За останні 24 години лімітів і помилок не було.</p>
         ) : (
           <div className="dev-card divide-y divide-white/5">
             {discord.map((row, i) => (
@@ -518,18 +520,18 @@ function RetentionTab({ me }: { me: DevMe }) {
         <div className="dev-card p-4">
           <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-white/35">
             <Database className="h-3.5 w-3.5" />
-            Rows
+            Рядків
           </p>
           <p className="dev-mono mt-1 text-xl font-semibold text-white">
             {stats.total.toLocaleString()}
           </p>
         </div>
         <div className="dev-card p-4">
-          <p className="text-[10px] uppercase tracking-wider text-white/35">Table size</p>
+          <p className="text-[10px] uppercase tracking-wider text-white/35">Розмір таблиці</p>
           <p className="dev-mono mt-1 text-xl font-semibold text-white">{stats.size}</p>
         </div>
         <div className="dev-card p-4">
-          <p className="text-[10px] uppercase tracking-wider text-white/35">Partitioning</p>
+          <p className="text-[10px] uppercase tracking-wider text-white/35">Розбиття таблиці</p>
           <p
             className={cn(
               "mt-1 text-sm font-semibold",
@@ -549,7 +551,7 @@ function RetentionTab({ me }: { me: DevMe }) {
 
       <div className="dev-card p-4">
         <p className="mb-2 text-[10px] uppercase tracking-wider text-white/35">
-          Retention by level
+          Зберігання за рівнем
         </p>
         <div className="space-y-1.5">
           {Object.entries(stats.ttlDays).map(([level, days]) => (
@@ -565,7 +567,7 @@ function RetentionTab({ me }: { me: DevMe }) {
           ))}
         </div>
         <p className="mt-3 text-[11px] text-white/35">
-          Cleanup runs nightly at 04:20 UTC. The audit log is never touched.
+          Очищення щоночі о 04:20 UTC. Журнал дій не чіпається.
         </p>
         {me.capabilities.dataDelete && (
           <button
@@ -589,7 +591,7 @@ function RetentionTab({ me }: { me: DevMe }) {
             className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white/70 hover:bg-white/5"
           >
             {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Trash2 className="h-3 w-3" />}
-            Run cleanup now
+            Очистити зараз
           </button>
         )}
         {note && <p className="mt-2 text-[11px] text-white/55">{note}</p>}

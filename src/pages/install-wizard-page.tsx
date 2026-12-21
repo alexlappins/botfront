@@ -295,6 +295,7 @@ export function InstallWizardPage() {
         <StepProgress currentStep={currentStep} step1Done={step1Done} step2Done={step2Done} done={false} />
 
         {/* Step 1 */}
+        {template?.discordTemplateUrl ? (
         <StepCard
           number={1}
           title="Create server from Discord template"
@@ -305,17 +306,10 @@ export function InstallWizardPage() {
             Click the button to open the Discord template. Create a new server — Discord will ask you
             for a name and icon.
           </p>
-          <Button
-            onClick={handleStep1Click}
-            disabled={!template?.discordTemplateUrl}
-            className="w-full sm:w-auto"
-          >
+          <Button onClick={handleStep1Click} className="w-full sm:w-auto">
             <ExternalLink className="h-4 w-4 mr-2" />
             Install server template
           </Button>
-          {!template?.discordTemplateUrl && (
-            <p className="text-xs text-[hsl(var(--destructive))]">Template URL is not set</p>
-          )}
           <p className="text-xs text-[hsl(var(--muted-foreground))]">
             After creating the server in Discord, return to this page and click "Continue".
           </p>
@@ -330,6 +324,31 @@ export function InstallWizardPage() {
             </Button>
           )}
         </StepCard>
+        ) : (
+        /* Templates the bot builds entirely by itself need no Discord template:
+           any server the buyer owns will do, ideally a fresh empty one. */
+        <StepCard
+          number={1}
+          title="Pick the server to build on"
+          done={step1Done}
+          active={currentStep === 1}
+        >
+          <p className="text-sm text-[hsl(var(--muted-foreground))]">
+            Use a server you own. For a clean result, create a new empty one first: in Discord press
+            "+" → "Create My Own". Nothing on an existing server is deleted — we only add.
+          </p>
+          {!step1Done && (
+            <Button size="sm" onClick={confirmStep1} className="w-full sm:w-auto">
+              My server is ready — continue
+            </Button>
+          )}
+          {step1Done && currentStep === 1 && (
+            <Button size="sm" onClick={() => setCurrentStep(2)} className="w-full sm:w-auto">
+              Continue →
+            </Button>
+          )}
+        </StepCard>
+        )}
 
         {/* Step 2 */}
         <StepCard

@@ -147,10 +147,20 @@ function ChannelNameField({
   )
 }
 
+type EditorTab = "basic" | "structure" | "messages" | "modules"
+
+const EDITOR_TABS: { id: EditorTab; label: string }[] = [
+  { id: "basic", label: "Основне" },
+  { id: "structure", label: "Структура" },
+  { id: "messages", label: "Повідомлення й авторолі" },
+  { id: "modules", label: "Модулі" },
+]
+
 export function ServerTemplateEditorPage() {
   const { id } = useParams<{ id: string }>()
   const { user, loading: authLoading } = useAuth()
   const [template, setTemplate] = useState<ServerTemplateDetail | null>(null)
+  const [tab, setTab] = useState<EditorTab>("basic")
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [editMetaOpen, setEditMetaOpen] = useState(false)
@@ -258,7 +268,7 @@ export function ServerTemplateEditorPage() {
   if (authLoading || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-[hsl(var(--muted-foreground))]">Loading…</div>
+        <div className="animate-pulse text-[hsl(var(--muted-foreground))]">Завантаження…</div>
       </div>
     )
   }
@@ -274,7 +284,7 @@ export function ServerTemplateEditorPage() {
   if (!id) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-[hsl(var(--muted-foreground))]">No template selected</p>
+        <p className="text-[hsl(var(--muted-foreground))]">Шаблон не вибрано</p>
       </div>
     )
   }
@@ -282,7 +292,7 @@ export function ServerTemplateEditorPage() {
   if (loading && !template) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-[hsl(var(--muted-foreground))]">Loading template…</div>
+        <div className="animate-pulse text-[hsl(var(--muted-foreground))]">Завантажую шаблон…</div>
       </div>
     )
   }
@@ -386,9 +396,9 @@ export function ServerTemplateEditorPage() {
 
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
-      <AdminHeader title={template.name} />
+      <AdminHeader eyebrow="Шаблони серверів" title={template.name} />
 
-      <main className="container mx-auto px-4 py-6 max-w-4xl space-y-8">
+      <main className="lvl-fit container mx-auto px-4 py-6 max-w-4xl space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             {template.description ? (
@@ -397,13 +407,33 @@ export function ServerTemplateEditorPage() {
           </div>
           <Button variant="outline" size="sm" onClick={() => setEditMetaOpen(true)} className="shrink-0">
             <Pencil className="h-4 w-4 mr-1" />
-            Edit
+            Змінити
           </Button>
         </div>
+        {/* Sections are grouped into tabs. Hidden tabs stay mounted (the
+            `hidden` attribute), so half-filled forms survive a tab switch. */}
+        <div className="lvl-tabs" role="tablist" aria-label="Розділи шаблону">
+          {EDITOR_TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              className={"lvl-tab" + (tab === t.id ? " on" : "")}
+              onClick={() => setTab(t.id)}
+            >
+              {t.label}
+              {t.id === "structure" && <span>{template.roles.length}</span>}
+              {t.id === "messages" && <span>{template.messages.length}</span>}
+            </button>
+          ))}
+        </div>
+
+        <div hidden={tab !== "basic"} className="lvl-fill space-y-8">
         {/* Discord template block (primary deployment scenario) */}
         <Card>
           <CardHeader>
-            <CardTitle>Discord server template</CardTitle>
+            <CardTitle>Шаблон сервера Discord</CardTitle>
             <CardDescription>
               Provide a link to a native Discord template. It creates the role and channel structure,
               and the bot then layers messages, auto-roles and logs on top.
@@ -411,7 +441,7 @@ export function ServerTemplateEditorPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="grid gap-2">
-              <Label htmlFor="meta-discord-url">Discord template URL</Label>
+              <Label htmlFor="meta-discord-url">Посилання на шаблон Discord</Label>
               <Input
                 id="meta-discord-url"
                 value={metaDiscordUrl}
@@ -421,7 +451,7 @@ export function ServerTemplateEditorPage() {
             </div>
             <div className="flex flex-wrap gap-3">
               <Button size="sm" onClick={handleSaveMeta} disabled={savingMeta}>
-                {savingMeta ? "Saving…" : "Save"}
+                {savingMeta ? "Зберігаю…" : "Зберегти"}
               </Button>
               {template.discordTemplateUrl && (
                 <Button
@@ -430,7 +460,7 @@ export function ServerTemplateEditorPage() {
                   asChild
                 >
                   <a href={template.discordTemplateUrl} target="_blank" rel="noreferrer">
-                    Open in Discord
+                    Відкрити в Discord
                   </a>
                 </Button>
               )}
@@ -442,7 +472,7 @@ export function ServerTemplateEditorPage() {
         {/* Server icon — bot will set it during deployment */}
         <Card>
           <CardHeader>
-            <CardTitle>Server icon</CardTitle>
+            <CardTitle>Іконка сервера</CardTitle>
             <CardDescription>
               The bot will automatically set this icon when deploying the template to a Discord server.
               PNG/JPG/GIF, 512×512 px recommended, up to 256 KB.
@@ -454,13 +484,13 @@ export function ServerTemplateEditorPage() {
                 {metaIconUrl ? (
                   <img src={metaIconUrl} alt="Icon" className="w-full h-full object-cover" />
                 ) : (
-                  <span className="text-xs text-[hsl(var(--muted-foreground))]">none</span>
+                  <span className="text-xs text-[hsl(var(--muted-foreground))]">немає</span>
                 )}
               </div>
               <div className="space-y-2">
                 <label className="inline-flex items-center gap-2 cursor-pointer">
                   <Button size="sm" variant="outline" asChild disabled={uploadingIcon}>
-                    <span>{uploadingIcon ? "Uploading…" : metaIconUrl ? "Replace" : "Upload"}</span>
+                    <span>{uploadingIcon ? "Завантажую…" : metaIconUrl ? "Замінити" : "Завантажити"}</span>
                   </Button>
                   <input
                     type="file"
@@ -478,7 +508,7 @@ export function ServerTemplateEditorPage() {
                     className="text-[hsl(var(--destructive))] hover:text-[hsl(var(--destructive))]"
                   >
                     <Trash2 className="h-4 w-4 mr-1" />
-                    Delete
+                    Видалити
                   </Button>
                 )}
               </div>
@@ -489,7 +519,7 @@ export function ServerTemplateEditorPage() {
         {/* Server stats (ServerStats clone) */}
         <Card>
           <CardHeader>
-            <CardTitle>Server stats</CardTitle>
+            <CardTitle>Статистика сервера</CardTitle>
             <CardDescription>
               When the template is installed, the bot will create a category at the very top with 4 voice
               counter channels. Numbers refresh every 10 minutes (Discord rate limit on channel renames).
@@ -505,7 +535,7 @@ export function ServerTemplateEditorPage() {
               />
               <div className="space-y-0.5">
                 <span className="text-sm font-medium">
-                  Enable stats channels on template install
+                  Створювати канали статистики при установці
                 </span>
                 <p className="text-xs text-[hsl(var(--muted-foreground))]">
                   The user can disable them later with the <code>/serverstats-disable</code> command.
@@ -516,14 +546,14 @@ export function ServerTemplateEditorPage() {
             {metaEnableServerStats && (
               <div className="space-y-3 border-t pt-4">
                 <div>
-                  <p className="text-sm font-medium mb-1">Names</p>
+                  <p className="text-sm font-medium mb-1">Назви</p>
                   <p className="text-xs text-[hsl(var(--muted-foreground))] mb-3">
                     Use <code>{"{count}"}</code> as a placeholder for the number. Empty = default value.
                   </p>
                 </div>
                 <div className="grid gap-3 md:grid-cols-2">
                   <div className="grid gap-1 md:col-span-2">
-                    <Label className="text-xs">Category name</Label>
+                    <Label className="text-xs">Назва категорії</Label>
                     <Input
                       value={statsCategoryName}
                       onChange={(e) => setStatsCategoryName(e.target.value)}
@@ -570,7 +600,7 @@ export function ServerTemplateEditorPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <Button size="sm" onClick={handleSaveStatsNames} disabled={savingStats}>
-                    {savingStats ? "Saving…" : "Save names"}
+                    {savingStats ? "Зберігаю…" : "Зберегти назви"}
                   </Button>
                   {statsSavedMsg && (
                     <span className="text-xs text-[hsl(var(--muted-foreground))]">{statsSavedMsg}</span>
@@ -586,7 +616,7 @@ export function ServerTemplateEditorPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Live server suggestions</CardTitle>
+            <CardTitle>Підказки з живого сервера</CardTitle>
             <CardDescription>
               Once the server has already been created from the Discord template, pick it here — the forms
               below will show real channel and role names from the bot cache (
@@ -598,16 +628,16 @@ export function ServerTemplateEditorPage() {
           </CardHeader>
           <CardContent className="space-y-3 max-w-lg">
             <div className="grid gap-2">
-              <Label htmlFor="source-guild">Server for suggestions</Label>
+              <Label htmlFor="source-guild">Сервер для підказок</Label>
               <Select
                 value={sourceGuildId || "__none__"}
                 onValueChange={(v) => setSourceGuildId(v === "__none__" ? "" : v)}
               >
                 <SelectTrigger id="source-guild">
-                  <SelectValue placeholder="Not selected" />
+                  <SelectValue placeholder="Не вибрано" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="__none__">Not selected</SelectItem>
+                  <SelectItem value="__none__">Не вибрано</SelectItem>
                   {guilds.map((g) => (
                     <SelectItem key={g.id} value={g.id}>
                       {g.name}
@@ -617,7 +647,7 @@ export function ServerTemplateEditorPage() {
               </Select>
             </div>
             {loadingLive && (
-              <p className="text-xs text-[hsl(var(--muted-foreground))]">Loading channels and roles…</p>
+              <p className="text-xs text-[hsl(var(--muted-foreground))]">Завантажую канали й ролі…</p>
             )}
             {liveError && (
               <p className="text-sm text-[hsl(var(--destructive))]">{liveError}</p>
@@ -630,6 +660,9 @@ export function ServerTemplateEditorPage() {
           </CardContent>
         </Card>
 
+        </div>
+
+        <div hidden={tab !== "structure"} className="lvl-fill space-y-8">
         <SectionRoles
           templateId={id}
           roles={template.roles}
@@ -658,6 +691,9 @@ export function ServerTemplateEditorPage() {
           onUpdate={load}
         />
 
+        </div>
+
+        <div hidden={tab !== "messages"} className="lvl-fill space-y-8">
         <SectionMessages
           templateId={id}
           channels={template.channels}
@@ -681,6 +717,9 @@ export function ServerTemplateEditorPage() {
           liveRoles={liveRoles}
           onUpdate={load}
         />
+        </div>
+
+        <div hidden={tab !== "modules"} className="lvl-fill space-y-8">
         <SectionEmojisStickers
           templateId={id}
           emojis={template.emojis ?? []}
@@ -707,24 +746,25 @@ export function ServerTemplateEditorPage() {
           onUpdate={load}
         />
         <SectionLeveling templateId={id} liveRoles={liveRoles} liveChannels={liveChannels} />
+        </div>
       </main>
 
       <Dialog open={editMetaOpen} onOpenChange={setEditMetaOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Name and description</DialogTitle>
+            <DialogTitle>Назва й опис</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <Label>Name</Label>
+              <Label>Назва</Label>
               <Input value={metaName} onChange={(e) => setMetaName(e.target.value)} />
             </div>
             <div className="grid gap-2">
-              <Label>Description</Label>
+              <Label>Опис</Label>
               <Input value={metaDescription} onChange={(e) => setMetaDescription(e.target.value)} />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="meta-discord-url-modal">Discord template URL</Label>
+              <Label htmlFor="meta-discord-url-modal">Посилання на шаблон Discord</Label>
               <Input
                 id="meta-discord-url-modal"
                 value={metaDiscordUrl}
@@ -735,9 +775,9 @@ export function ServerTemplateEditorPage() {
             {formError && <p className="text-sm text-[hsl(var(--destructive))]">{formError}</p>}
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setEditMetaOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setEditMetaOpen(false)}>Скасувати</Button>
             <Button onClick={handleSaveMeta} disabled={savingMeta}>
-              {savingMeta ? "Saving…" : "Save"}
+              {savingMeta ? "Зберігаю…" : "Зберегти"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -931,7 +971,7 @@ function SectionMessages({
         <div>
           <CardTitle className="flex items-center gap-2">
             <MessageSquare className="h-5 w-5" />
-            Message templates
+            Шаблони повідомлень
           </CardTitle>
           <CardDescription>
             Messages the bot will send to channels after the template is installed. Each card is one
@@ -940,7 +980,7 @@ function SectionMessages({
         </div>
         <Button size="sm" onClick={openCreate} className="shrink-0">
           <Plus className="h-4 w-4 mr-1" />
-          Add message
+          Додати повідомлення
         </Button>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -968,7 +1008,7 @@ function SectionMessages({
       <Dialog open={addOpen} onOpenChange={handleDialogOpenChange}>
         <DialogContent className="max-w-4xl max-h-[92vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Add message</DialogTitle>
+            <DialogTitle>Додати повідомлення</DialogTitle>
             <DialogDescription>
               Text, embed and auto-role buttons together form one template message. Embed: <code className="text-xs">{"{ \"embeds\": [ … ] }"}</code>
               . Buttons: Discord <code className="text-xs">components</code> (Action Row + buttons with{" "}
@@ -978,17 +1018,17 @@ function SectionMessages({
           <div className="grid gap-4 py-2">
             <div className="grid gap-2 sm:grid-cols-2">
               <div className="grid gap-2 sm:col-span-2">
-                <Label>Channel *</Label>
+                <Label>Канал *</Label>
                 {liveChannels.length > 0 ? (
                   <Select
                     value={channelName || "__none__"}
                     onValueChange={(v) => setChannelName(v === "__none__" ? "" : v)}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Pick a channel" />
+                      <SelectValue placeholder="Вибери канал" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="__none__">Pick a channel</SelectItem>
+                      <SelectItem value="__none__">Вибери канал</SelectItem>
                       {liveChannels
                         .filter((c) => c.type === 0 || c.type === 5)
                         .map((c) => (
@@ -1007,13 +1047,13 @@ function SectionMessages({
                 )}
               </div>
               <div className="grid gap-2">
-                <Label htmlFor={`msg-order-${templateId}`}>Order (messageOrder)</Label>
+                <Label htmlFor={`msg-order-${templateId}`}>Порядок</Label>
                 <Input
                   id={`msg-order-${templateId}`}
                   type="number"
                   value={messageOrder}
                   onChange={(e) => setMessageOrder(e.target.value)}
-                  placeholder="e.g. 0, 1, 2…"
+                  placeholder="наприклад 0, 1, 2…"
                 />
               </div>
             </div>
@@ -1029,7 +1069,7 @@ function SectionMessages({
                     : "text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]"
                 )}
               >
-                Message
+                Повідомлення
               </button>
               <button
                 type="button"
@@ -1047,7 +1087,7 @@ function SectionMessages({
 
             {msgUiTab === "message" ? (
               <div className="grid gap-2">
-                <Label htmlFor={`msg-content-${templateId}`}>Message content</Label>
+                <Label htmlFor={`msg-content-${templateId}`}>Текст повідомлення</Label>
                 <textarea
                   id={`msg-content-${templateId}`}
                   className={msgTextareaClass}
@@ -1063,14 +1103,14 @@ function SectionMessages({
 
             <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted)/0.2)] p-4 space-y-3">
               <div>
-                <p className="text-sm font-medium">Preview in Discord</p>
+                <p className="text-sm font-medium">Превʼю в Discord</p>
                 <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1">
                   Sends the current draft to a channel (without saving the template). The bot needs send permission on the channel. The embed must have visible content (not just a color bar) — otherwise the API returns 400.
                 </p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="grid gap-2">
-                  <Label htmlFor={`preview-guild-${templateId}`}>Server</Label>
+                  <Label htmlFor={`preview-guild-${templateId}`}>Сервер</Label>
                   <Select
                     value={previewGuildId || "__none__"}
                     onValueChange={(v) => {
@@ -1080,10 +1120,10 @@ function SectionMessages({
                     }}
                   >
                     <SelectTrigger id={`preview-guild-${templateId}`}>
-                      <SelectValue placeholder="Pick a server" />
+                      <SelectValue placeholder="Вибери сервер" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="__none__">Not selected</SelectItem>
+                      <SelectItem value="__none__">Не вибрано</SelectItem>
                       {guilds.map((g) => (
                         <SelectItem key={g.id} value={g.id}>
                           {g.name}
@@ -1093,17 +1133,17 @@ function SectionMessages({
                   </Select>
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor={`preview-ch-${templateId}`}>Channel</Label>
+                  <Label htmlFor={`preview-ch-${templateId}`}>Канал</Label>
                   <Select
                     value={previewChannelId || "__none__"}
                     onValueChange={(v) => setPreviewChannelId(v === "__none__" ? "" : v)}
                     disabled={!previewGuildId.trim() || loadingPreviewChannels}
                   >
                     <SelectTrigger id={`preview-ch-${templateId}`}>
-                      <SelectValue placeholder={loadingPreviewChannels ? "Loading…" : "Channel"} />
+                      <SelectValue placeholder={loadingPreviewChannels ? "Завантаження…" : "Канал"} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="__none__">Not selected</SelectItem>
+                      <SelectItem value="__none__">Не вибрано</SelectItem>
                       {previewChannelsList.map((c) => (
                         <SelectItem key={c.id} value={c.id}>
                           #{c.name}
@@ -1114,7 +1154,7 @@ function SectionMessages({
                 </div>
               </div>
               {loadingPreviewChannels && previewGuildId ? (
-                <p className="text-xs text-[hsl(var(--muted-foreground))]">Loading channel list…</p>
+                <p className="text-xs text-[hsl(var(--muted-foreground))]">Завантажую список каналів…</p>
               ) : null}
               {previewPanelError ? (
                 <p className="text-sm text-[hsl(var(--destructive))]">{previewPanelError}</p>
@@ -1133,10 +1173,10 @@ function SectionMessages({
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => handleDialogOpenChange(false)}>
-              Cancel
+              Скасувати
             </Button>
             <Button onClick={() => void handleSubmitCreate()} disabled={submitting || !channelName.trim()}>
-              {submitting ? "Adding…" : "Add"}
+              {submitting ? "Додаю…" : "Додати"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -1206,7 +1246,7 @@ function SectionLogChannels({
         <div>
           <CardTitle className="flex items-center gap-2">
             <ScrollText className="h-5 w-5" />
-            Log channels
+            Канали логів
           </CardTitle>
           <CardDescription>
             Log type and channel name. The name can be taken from "Live server suggestions" or typed manually.
@@ -1214,12 +1254,12 @@ function SectionLogChannels({
         </div>
         <Button size="sm" onClick={() => setAddOpen(true)}>
           <Plus className="h-4 w-4 mr-1" />
-          Add
+          Додати
         </Button>
       </CardHeader>
       <CardContent>
         {logChannels.length === 0 ? (
-          <p className="text-sm text-[hsl(var(--muted-foreground))]">No log channels</p>
+          <p className="text-sm text-[hsl(var(--muted-foreground))]">Каналів логів немає</p>
         ) : (
           <ul className="space-y-2">
             {logChannels.map((lc) => (
@@ -1236,11 +1276,11 @@ function SectionLogChannels({
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Add log channel</DialogTitle>
+            <DialogTitle>Додати канал логів</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <Label>Log type *</Label>
+              <Label>Тип логів *</Label>
               <Select value={logType} onValueChange={(v) => setLogType(v as TemplateLogType)}>
                 <SelectTrigger>
                   <SelectValue />
@@ -1253,7 +1293,7 @@ function SectionLogChannels({
               </Select>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor={`log-ch-${templateId}`}>Channel (name) *</Label>
+              <Label htmlFor={`log-ch-${templateId}`}>Канал (назва) *</Label>
               <ChannelNameField
                 id={`log-ch-${templateId}`}
                 value={channelName}
@@ -1265,8 +1305,8 @@ function SectionLogChannels({
             {formError && <p className="text-sm text-[hsl(var(--destructive))]">{formError}</p>}
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setAddOpen(false)}>Cancel</Button>
-            <Button onClick={handleAdd} disabled={submitting || !channelName.trim()}>{submitting ? "Adding…" : "Add"}</Button>
+            <Button variant="outline" onClick={() => setAddOpen(false)}>Скасувати</Button>
+            <Button onClick={handleAdd} disabled={submitting || !channelName.trim()}>{submitting ? "Додаю…" : "Додати"}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -1431,7 +1471,7 @@ function SectionAutoRoles({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <ScrollText className="h-5 w-5" />
-          Auto-roles
+          Авторолі
         </CardTitle>
         <CardDescription>
           Manage reactions and buttons that grant roles after the template is installed.
@@ -1441,10 +1481,10 @@ function SectionAutoRoles({
         {/* Переключатель вкладок */}
         <div className="flex flex-wrap rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted)/0.2)] p-1 gap-1">
           <button type="button" onClick={() => setActiveTab("reactions")} className={tabClass(activeTab === "reactions")}>
-            Reactions
+            Реакції
           </button>
           <button type="button" onClick={() => setActiveTab("buttons")} className={tabClass(activeTab === "buttons")}>
-            Buttons
+            Кнопки
           </button>
         </div>
 
@@ -1452,7 +1492,7 @@ function SectionAutoRoles({
           <>
             {/* Список реакций */}
             {reactionRoles.length === 0 ? (
-              <p className="text-sm text-[hsl(var(--muted-foreground))]">No reaction bindings.</p>
+              <p className="text-sm text-[hsl(var(--muted-foreground))]">Привʼязок реакцій немає.</p>
             ) : (
               <ul className="space-y-2">
                 {reactionRoles.map((rr) => {
@@ -1482,17 +1522,17 @@ function SectionAutoRoles({
 
             {/* Форма добавления реакции */}
             <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted)/0.2)] p-4 space-y-4">
-              <h4 className="text-sm font-medium flex items-center gap-2"><Plus className="h-4 w-4" />Add reaction</h4>
+              <h4 className="text-sm font-medium flex items-center gap-2"><Plus className="h-4 w-4" />Додати реакцію</h4>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-2 sm:col-span-2">
-                  <Label>Message</Label>
+                  <Label>Повідомлення</Label>
                   {messages.length === 0 ? (
-                    <p className="text-sm text-[hsl(var(--muted-foreground))]">Add messages above first.</p>
+                    <p className="text-sm text-[hsl(var(--muted-foreground))]">Спершу додай повідомлення вище.</p>
                   ) : (
                     <Select value={msgKey || "__none__"} onValueChange={(v) => setMsgKey(v === "__none__" ? "" : v)}>
-                      <SelectTrigger><SelectValue placeholder="Pick a message" /></SelectTrigger>
+                      <SelectTrigger><SelectValue placeholder="Вибери повідомлення" /></SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="__none__">Not selected</SelectItem>
+                        <SelectItem value="__none__">Не вибрано</SelectItem>
                         {msgOptions.map((o) => <SelectItem key={o.key} value={o.key}>{o.label}</SelectItem>)}
                       </SelectContent>
                     </Select>
@@ -1503,11 +1543,11 @@ function SectionAutoRoles({
                   <Input value={emojiKey} onChange={(e) => setEmojiKey(e.target.value)} placeholder="✅ or name:id" />
                 </div>
                 <div className="grid gap-2">
-                  <Label>Role</Label>
+                  <Label>Роль</Label>
                   <Select value={roleName || "__none__"} onValueChange={(v) => setRoleName(v === "__none__" ? "" : v)} disabled={roleOptions.length === 0}>
-                    <SelectTrigger><SelectValue placeholder={roleOptions.length === 0 ? "No roles" : "Pick a role"} /></SelectTrigger>
+                    <SelectTrigger><SelectValue placeholder={roleOptions.length === 0 ? "Ролей немає" : "Вибери роль"} /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="__none__">Not selected</SelectItem>
+                      <SelectItem value="__none__">Не вибрано</SelectItem>
                       {roleOptions.map((r) => <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>)}
                     </SelectContent>
                   </Select>
@@ -1515,7 +1555,7 @@ function SectionAutoRoles({
               </div>
               {rrError && <p className="text-sm text-[hsl(var(--destructive))]">{rrError}</p>}
               <Button onClick={() => void handleAddReaction()} disabled={adding || !msgKey || !emojiKey.trim() || !roleName.trim() || messages.length === 0}>
-                {adding ? "Adding…" : "Add reaction"}
+                {adding ? "Додаю…" : "Додати реакцію"}
               </Button>
             </div>
           </>
@@ -1523,7 +1563,7 @@ function SectionAutoRoles({
           <>
             {messages.length === 0 ? (
               <p className="text-sm text-[hsl(var(--muted-foreground))]">
-                Add messages above first.
+                Спершу додай повідомлення вище.
               </p>
             ) : (
               <div className="space-y-3">
@@ -1573,7 +1613,7 @@ function SectionAutoRoles({
                             onClick={() => void handleSaveButtonsFor(m.id)}
                             disabled={isSaving}
                           >
-                            {isSaving ? "Saving…" : "Save buttons for this message"}
+                            {isSaving ? "Зберігаю…" : "Save buttons for this message"}
                           </Button>
                         </div>
                       )}
@@ -1689,7 +1729,7 @@ function SectionEmojisStickers({
       <CardHeader>
         <div className="flex items-center gap-2">
           <Smile className="h-5 w-5" />
-          <CardTitle>Emojis and stickers</CardTitle>
+          <CardTitle>Емодзі та стікери</CardTitle>
         </div>
         <CardDescription>
           Upload images — when the template is installed, the bot will automatically add them to the server.
@@ -1750,7 +1790,7 @@ function SectionEmojisStickers({
                 <Button size="sm" variant="outline" asChild disabled={uploading}>
                   <span>
                     <Upload className="h-4 w-4 mr-1" />
-                    {uploading ? "Uploading…" : "Upload emoji"}
+                    {uploading ? "Завантажую…" : "Upload emoji"}
                   </span>
                 </Button>
                 <input
@@ -1798,16 +1838,16 @@ function SectionEmojisStickers({
 
             <div className="grid gap-2 max-w-sm">
               <div className="grid gap-1">
-                <Label className="text-xs">Sticker name</Label>
+                <Label className="text-xs">Назва стікера</Label>
                 <Input
                   value={stickerName}
                   onChange={(e) => setStickerName(e.target.value)}
-                  placeholder="Sticker name (2-30 characters)"
+                  placeholder="Назва стікера (2–30 символів)"
                   maxLength={30}
                 />
               </div>
               <div className="grid gap-1">
-                <Label className="text-xs">Emoji tag</Label>
+                <Label className="text-xs">Тег емодзі</Label>
                 <Input
                   value={stickerTags}
                   onChange={(e) => setStickerTags(e.target.value)}
@@ -1816,11 +1856,11 @@ function SectionEmojisStickers({
                 />
               </div>
               <div className="grid gap-1">
-                <Label className="text-xs">Description (optional)</Label>
+                <Label className="text-xs">Опис (необовʼязково)</Label>
                 <Input
                   value={stickerDesc}
                   onChange={(e) => setStickerDesc(e.target.value)}
-                  placeholder="Sticker description"
+                  placeholder="Опис стікера"
                   maxLength={100}
                 />
               </div>
@@ -1831,7 +1871,7 @@ function SectionEmojisStickers({
                 <Button size="sm" variant="outline" asChild disabled={uploading || !stickerName.trim()}>
                   <span>
                     <Upload className="h-4 w-4 mr-1" />
-                    {uploading ? "Uploading…" : "Upload sticker"}
+                    {uploading ? "Завантажую…" : "Upload sticker"}
                   </span>
                 </Button>
                 <input
@@ -1936,7 +1976,7 @@ function SectionRoles({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Template roles</CardTitle>
+        <CardTitle>Ролі шаблону</CardTitle>
         <CardDescription>
           Roles the bot will create when installing the template on a server. All these roles will end
           up <b>below the bot role</b>, so auto-role buttons can assign them. These same roles will
@@ -1977,19 +2017,19 @@ function SectionRoles({
         )}
 
         <div className="rounded-lg border border-dashed p-3 space-y-3">
-          <p className="text-sm font-medium">Add role</p>
+          <p className="text-sm font-medium">Додати роль</p>
           <div className="grid gap-3 md:grid-cols-2">
             <div className="grid gap-1">
-              <Label className="text-xs">Role name</Label>
+              <Label className="text-xs">Назва ролі</Label>
               <Input
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                placeholder="e.g. Adventurer"
+                placeholder="наприклад Adventurer"
                 maxLength={100}
               />
             </div>
             <div className="grid gap-1">
-              <Label className="text-xs">Color</Label>
+              <Label className="text-xs">Колір</Label>
               <div className="flex items-center gap-2 flex-wrap">
                 {ROLE_COLOR_PRESETS.map((c) => (
                   <button
@@ -2011,7 +2051,7 @@ function SectionRoles({
                   value={newColor}
                   onChange={(e) => setNewColor(e.target.value)}
                   className="w-7 h-7 rounded cursor-pointer border"
-                  title="Custom color"
+                  title="Свій колір"
                 />
               </div>
             </div>
@@ -2024,7 +2064,7 @@ function SectionRoles({
                 onChange={(e) => setNewHoist(e.target.checked)}
                 className="h-4 w-4 accent-[hsl(var(--primary))]"
               />
-              Display separately in role list
+              Показувати окремо у списку ролей
             </label>
             <label className="flex items-center gap-2 cursor-pointer text-sm">
               <input
@@ -2033,12 +2073,12 @@ function SectionRoles({
                 onChange={(e) => setNewMentionable(e.target.checked)}
                 className="h-4 w-4 accent-[hsl(var(--primary))]"
               />
-              Mentionable (@role)
+              Можна згадувати (@роль)
             </label>
           </div>
           {error && <p className="text-sm text-[hsl(var(--destructive))]">{error}</p>}
           <Button size="sm" onClick={() => void handleAdd()} disabled={adding || !newName.trim()}>
-            {adding ? "Adding…" : "Add role"}
+            {adding ? "Додаю…" : "Додати роль"}
           </Button>
         </div>
 
@@ -2111,7 +2151,7 @@ function SectionCategoryGrants({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Permissions setup</CardTitle>
+        <CardTitle>Права доступу</CardTitle>
         <CardDescription>
           Pick template categories that should be opened for the <b>verification role</b>
           (the first role from the "Template roles" section). On install the bot will:
@@ -2153,25 +2193,25 @@ function SectionCategoryGrants({
         )}
 
         <div className="rounded-lg border border-dashed p-3 space-y-3">
-          <p className="text-sm font-medium">Add category</p>
+          <p className="text-sm font-medium">Додати категорію</p>
           {categories.length === 0 ? (
             <p className="text-xs text-[hsl(var(--muted-foreground))]">
               First add categories to the template (via the channels/categories section).
             </p>
           ) : available.length === 0 ? (
             <p className="text-xs text-[hsl(var(--muted-foreground))]">
-              All template categories are already added.
+              Усі категорії шаблону вже додані.
             </p>
           ) : (
             <div className="flex items-end gap-2">
               <div className="flex-1 grid gap-1">
-                <Label className="text-xs">Category</Label>
+                <Label className="text-xs">Категорія</Label>
                 <Select value={selected || "__none__"} onValueChange={(v) => setSelected(v === "__none__" ? "" : v)}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Pick a category" />
+                    <SelectValue placeholder="Вибери категорію" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="__none__">Not selected</SelectItem>
+                    <SelectItem value="__none__">Не вибрано</SelectItem>
                     {available.map((c) => (
                       <SelectItem key={c.id} value={c.name}>
                         {c.name}
@@ -2181,7 +2221,7 @@ function SectionCategoryGrants({
                 </Select>
               </div>
               <Button size="sm" onClick={() => void handleAdd()} disabled={adding || !selected}>
-                {adding ? "Adding…" : "Add"}
+                {adding ? "Додаю…" : "Додати"}
               </Button>
             </div>
           )}
@@ -2244,7 +2284,7 @@ function SectionCategories({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Template categories</CardTitle>
+        <CardTitle>Категорії шаблону</CardTitle>
         <CardDescription>
           Categories the bot will create when installing the template. Names must match category names
           from the Discord template (if you use one) — otherwise the permissions setup below will have
@@ -2275,19 +2315,19 @@ function SectionCategories({
         )}
 
         <div className="rounded-lg border border-dashed p-3 space-y-3">
-          <p className="text-sm font-medium">Add category</p>
+          <p className="text-sm font-medium">Додати категорію</p>
           <div className="flex items-end gap-2">
             <div className="flex-1 grid gap-1">
-              <Label className="text-xs">Category name</Label>
+              <Label className="text-xs">Назва категорії</Label>
               <Input
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                placeholder="e.g. Verification"
+                placeholder="наприклад Verification"
                 maxLength={100}
               />
             </div>
             <Button size="sm" onClick={() => void handleAdd()} disabled={adding || !newName.trim()}>
-              {adding ? "Adding…" : "Add"}
+              {adding ? "Додаю…" : "Додати"}
             </Button>
           </div>
           {error && <p className="text-sm text-[hsl(var(--destructive))]">{error}</p>}
@@ -2373,7 +2413,7 @@ function SectionVerifyHide({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Verification Category</CardTitle>
+        <CardTitle>Категорія верифікації</CardTitle>
         <CardDescription>
           Pick one category and one role — when the template is installed, the bot will
           <b> hide that category and all its channels from the chosen role</b> (deny ViewChannel).
@@ -2384,12 +2424,12 @@ function SectionVerifyHide({
       <CardContent className="space-y-4">
         <div className="grid gap-3 md:grid-cols-2">
           <div className="grid gap-1">
-            <Label className="text-xs">Category to hide</Label>
+            <Label className="text-xs">Категорія, яку сховати</Label>
             {categories.length === 0 ? (
               <Input
                 value={categoryName}
                 onChange={(e) => setCategoryName(e.target.value)}
-                placeholder="e.g. Verification"
+                placeholder="наприклад Verification"
               />
             ) : (
               <Select
@@ -2397,10 +2437,10 @@ function SectionVerifyHide({
                 onValueChange={(v) => setCategoryName(v === "__none__" ? "" : v)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Pick a category" />
+                  <SelectValue placeholder="Вибери категорію" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="__none__">Not selected</SelectItem>
+                  <SelectItem value="__none__">Не вибрано</SelectItem>
                   {categories.map((c) => (
                     <SelectItem key={c.id} value={c.name}>
                       {c.name}
@@ -2412,12 +2452,12 @@ function SectionVerifyHide({
           </div>
 
           <div className="grid gap-1">
-            <Label className="text-xs">Role that won't see the category</Label>
+            <Label className="text-xs">Роль, яка не бачитиме категорію</Label>
             {roles.length === 0 ? (
               <Input
                 value={roleName}
                 onChange={(e) => setRoleName(e.target.value)}
-                placeholder="e.g. Verified"
+                placeholder="наприклад Verified"
               />
             ) : (
               <Select
@@ -2425,10 +2465,10 @@ function SectionVerifyHide({
                 onValueChange={(v) => setRoleName(v === "__none__" ? "" : v)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Pick a role" />
+                  <SelectValue placeholder="Вибери роль" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="__none__">Not selected</SelectItem>
+                  <SelectItem value="__none__">Не вибрано</SelectItem>
                   {roles.map((r) => (
                     <SelectItem key={r.id} value={r.name}>
                       {r.name}
@@ -2448,7 +2488,7 @@ function SectionVerifyHide({
             onClick={() => void handleSave()}
             disabled={saving || (!categoryName.trim() && !roleName.trim())}
           >
-            {saving ? "Saving…" : "Save"}
+            {saving ? "Зберігаю…" : "Зберегти"}
           </Button>
           {(currentCategoryName || currentRoleName) && (
             <Button
@@ -2458,7 +2498,7 @@ function SectionVerifyHide({
               disabled={saving}
               className="text-[hsl(var(--destructive))] hover:text-[hsl(var(--destructive))]"
             >
-              Clear
+              Очистити
             </Button>
           )}
           {savedMsg && (

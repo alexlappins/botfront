@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { AdminHeader } from "@/components/admin-header"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -23,7 +22,7 @@ import {
 } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import { centsToInput, formatCents, parsePriceToCents } from "@/lib/price"
-import { Loader2, Plus, RotateCcw, Star, Trash2, Upload } from "lucide-react"
+import { ExternalLink, Loader2, Pencil, Plus, RotateCcw, Star, Trash2, Upload, X } from "lucide-react"
 
 const CATEGORIES: { value: StoreCategory; label: string }[] = [
   { value: "streamer", label: "Streamer" },
@@ -37,9 +36,9 @@ const CATEGORIES: { value: StoreCategory; label: string }[] = [
 ]
 
 const STATUSES: { value: ProductStatus; label: string }[] = [
-  { value: "draft", label: "Draft" },
-  { value: "published", label: "Published" },
-  { value: "archived", label: "Archived" },
+  { value: "draft", label: "Чернетка" },
+  { value: "published", label: "Опубліковано" },
+  { value: "archived", label: "В архіві" },
 ]
 
 const CURRENCIES = ["USD", "EUR", "UAH"]
@@ -74,6 +73,40 @@ export function AdminStorePage() {
   const [saving, setSaving] = useState(false)
   const [uploadingShot, setUploadingShot] = useState(false)
   const [uploadingCover, setUploadingCover] = useState(false)
+  /** The editor lives in a side panel; closed until a product is picked. */
+  const [panelOpen, setPanelOpen] = useState(false)
+  const [query, setQuery] = useState("")
+  const [orders, setOrders] = useState<AdminStoreOrder[] | null>(null)
+  const [ordersError, setOrdersError] = useState<string | null>(null)
+  const [busyOrderId, setBusyOrderId] = useState<string | null>(null)
+
+  async function loadOrders() {
+    try {
+      setOrders(await adminListStoreOrders())
+      setOrdersError(null)
+    } catch (e) {
+      setOrdersError(e instanceof Error ? e.message : "Не вдалося завантажити замовлення")
+    }
+  }
+
+  async function refund(o: AdminStoreOrder) {
+    if (
+      !confirm(
+        `Повернути гроші за «${o.productName}» покупцю ${o.buyerTag ?? o.buyerId}? Уже встановлений сервер лишається без змін.`,
+      )
+    )
+      return
+    setBusyOrderId(o.id)
+    setOrdersError(null)
+    try {
+      await adminRefundStoreOrder(o.id)
+      await loadOrders()
+    } catch (e) {
+      setOrdersError(e instanceof Error ? e.message : "Не вдалося повернути гроші")
+    } finally {
+      setBusyOrderId(null)
+    }
+  }
 
   async function reload() {
     setLoading(true)
@@ -83,7 +116,7 @@ export function AdminStorePage() {
       setStoreRows(rows)
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) return navigate("/login", { replace: true })
-      if (e instanceof ApiError && e.status === 403) return setError("No access")
+      if (e instanceof ApiError && e.status === 403) return setError("Немає доступу")
     } finally {
       setLoading(false)
     }
@@ -91,6 +124,7 @@ export function AdminStorePage() {
 
   useEffect(() => {
     void reload()
+    void loadOrders()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -100,6 +134,7 @@ export function AdminStorePage() {
    */
   function selectTemplate(id: string) {
     setTemplateId(id)
+    setPanelOpen(true)
     setError(null)
     setSuccess(null)
     const tpl = templates.find((t) => t.id === id)
@@ -139,7 +174,7 @@ export function AdminStorePage() {
 
   async function uploadScreenshot(file: File) {
     if (screenshots.length >= 20) {
-      setError("Максимум 20 скриншотов на товар.")
+      setError("Максимум 20 скриншотів на товар.")
       return
     }
     setUploadingShot(true)
@@ -148,7 +183,7 @@ export function AdminStorePage() {
       const { url } = await uploadFile(file)
       setScreenshots((s) => [...s, url])
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Upload failed")
+      setError(e instanceof Error ? e.message : "Не вдалося завантажити файл")
     } finally {
       setUploadingShot(false)
     }
@@ -161,7 +196,7 @@ export function AdminStorePage() {
       const { url } = await uploadFile(file)
       setCoverImageUrl(url)
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Upload failed")
+      setError(e instanceof Error ? e.message : "Не вдалося завантажити файл")
     } finally {
       setUploadingCover(false)
     }
@@ -173,12 +208,12 @@ export function AdminStorePage() {
     // Dollars → cents; both "." and "," accepted (TZ §3).
     const priceCents = parsePriceToCents(price)
     if (priceCents == null || priceCents <= 0) {
-      setError("Некорректная цена. Примеры: 99, 99.99, 99,99")
+      setError("Некоректна ціна. Приклади: 99, 99.99, 99,99")
       return
     }
     const oldPriceCents = oldPrice.trim() ? parsePriceToCents(oldPrice) : null
     if (oldPrice.trim() && oldPriceCents == null) {
-      setError("Некорректная старая цена.")
+      setError("Некоректна стара ціна.")
       return
     }
     setSaving(true)
@@ -204,501 +239,544 @@ export function AdminStorePage() {
       await updateServerTemplate(templateId, {
         discordTemplateUrl: discordTemplateUrl.trim() || null,
       })
-      setSuccess("Saved.")
+      setSuccess("Збережено.")
       void reload()
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) return navigate("/login", { replace: true })
-      setError(e instanceof Error ? e.message : "Error")
+      setError(e instanceof Error ? e.message : "Помилка")
     } finally {
       setSaving(false)
     }
   }
 
+  const isExisting = storeRows.some((r) => r.templateId === templateId)
+  const tplName = (id: string) => templates.find((t) => t.id === id)?.name ?? "—"
+  const statusOf = (r: StoreTemplateProduct): ProductStatus =>
+    r.status ?? (r.isActive ? "published" : "draft")
+  const q = query.trim().toLowerCase()
+  const shownRows = q
+    ? storeRows.filter((r) => `${r.name ?? ""} ${tplName(r.templateId)}`.toLowerCase().includes(q))
+    : storeRows
+  const totalSales = storeRows.reduce((n, r) => n + (r.salesCount ?? 0), 0)
+  const published = storeRows.filter((r) => statusOf(r) === "published").length
+  const paidOrders = (orders ?? []).filter((o) => o.status === "paid")
+  const notDeployed = paidOrders.filter((o) => !o.deployedGuildId).length
+
   return (
     <div className="min-h-screen bg-[hsl(var(--background))]">
-      <AdminHeader title="Shop Management" />
-      <main className="container mx-auto max-w-5xl px-4 py-8 space-y-6">
-        <div className="flex gap-2">
-          {(
-            [
-              { v: "products" as const, label: "Products" },
-              { v: "orders" as const, label: "Orders" },
-            ]
-          ).map((o) => (
-            <button
-              key={o.v}
-              type="button"
-              onClick={() => setTab(o.v)}
-              className={cn(
-                "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-                tab === o.v
-                  ? "bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]"
-                  : "text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--muted))]",
-              )}
-            >
-              {o.label}
-            </button>
-          ))}
+      <AdminHeader eyebrow="Каталог" title="Магазин" />
+      <main className="lvl-fit mx-auto max-w-6xl space-y-5 px-4 py-6">
+        <div className="lvl-stats">
+          <Stat label="Товарів" value={storeRows.length} hint={`${published} опубліковано`} />
+          <Stat label="Продажів усього" value={totalSales} />
+          <Stat label="Замовлень" value={orders ? orders.length : "…"} hint={orders ? `${paidOrders.length} оплачено` : undefined} />
+          <Stat
+            label="Оплачено, але не встановлено"
+            value={orders ? notDeployed : "…"}
+            tone={notDeployed > 0 ? "warn" : "ok"}
+          />
         </div>
 
-        {tab === "orders" && <OrdersTab />}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="lvl-tabs" role="tablist" aria-label="Розділи магазину">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "products"}
+              className={cn("lvl-tab", tab === "products" && "on")}
+              onClick={() => setTab("products")}
+            >
+              Товари<span>{storeRows.length}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "orders"}
+              className={cn("lvl-tab", tab === "orders" && "on")}
+              onClick={() => setTab("orders")}
+            >
+              Замовлення<span>{orders ? orders.length : ""}</span>
+            </button>
+          </div>
+          {tab === "products" && (
+            <div className="flex flex-1 flex-wrap items-center justify-end gap-3">
+              <Input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Пошук товару"
+                aria-label="Пошук товару"
+                className="max-w-xs"
+              />
+              <Button onClick={() => selectTemplate("")}>
+                <Plus className="h-4 w-4" />
+                Додати товар
+              </Button>
+            </div>
+          )}
+        </div>
 
-        {tab === "products" && (
-        <>
-        {/* Existing products list */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Товары в магазине ({storeRows.length})</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {loading ? (
-              <div className="flex items-center justify-center py-6">
+        {tab === "orders" && (
+          <div className="lvl-panel lvl-fill overflow-x-auto">
+            {ordersError && <p className="px-4 pt-3 text-sm text-[hsl(var(--destructive))]">{ordersError}</p>}
+            {!orders ? (
+              <div className="flex justify-center py-8">
                 <Loader2 className="h-5 w-5 animate-spin text-[hsl(var(--muted-foreground))]" />
               </div>
-            ) : storeRows.length === 0 ? (
-              <p className="text-sm text-[hsl(var(--muted-foreground))]">
-                Пока ничего. Выберите шаблон ниже чтобы добавить в магазин.
-              </p>
+            ) : orders.length === 0 ? (
+              <p className="px-4 py-8 text-center text-sm text-[hsl(var(--muted-foreground))]">Замовлень ще немає.</p>
             ) : (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                {storeRows.map((r) => (
-                  <button
-                    key={r.id}
-                    type="button"
-                    onClick={() => selectTemplate(r.templateId)}
-                    className={cn(
-                      "text-left rounded-md border p-2.5 transition-colors",
-                      templateId === r.templateId
-                        ? "border-[hsl(var(--primary))] bg-[hsl(var(--primary)/0.1)]"
-                        : "border-[hsl(var(--border))] hover:bg-[hsl(var(--muted)/0.5)]",
-                    )}
-                  >
-                    <div className="flex items-center gap-2 mb-1">
-                      {r.featured && <Star className="h-3 w-3 fill-amber-400 text-amber-400" />}
-                      <span className="text-sm font-semibold truncate flex-1">{r.name}</span>
-                      <span
-                        className={cn(
-                          "text-[10px] px-1.5 py-0.5 rounded",
-                          r.status === "published"
-                            ? "bg-emerald-500/15 text-emerald-400"
-                            : r.status === "archived"
-                              ? "bg-red-500/10 text-red-400"
-                              : "bg-white/5 text-white/40",
+              <table className="lvl-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Товар</th>
+                    <th scope="col">Покупець</th>
+                    <th scope="col">Сума</th>
+                    <th scope="col">Дата</th>
+                    <th scope="col">Видача</th>
+                    <th scope="col">
+                      <span className="sr-only">Дії</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {orders.map((o) => (
+                    <tr key={o.id}>
+                      <td className="font-semibold text-[#FFF6E6]">
+                        {o.productName}
+                        {o.status === "refunded" && <span className="lvl-badge lvl-badge-bad ml-2">повернено</span>}
+                      </td>
+                      <td>{o.buyerTag ?? o.buyerId}</td>
+                      <td className="whitespace-nowrap">{formatCents(o.amount, o.currency)}</td>
+                      <td className="whitespace-nowrap">{new Date(o.createdAt).toLocaleDateString("uk-UA")}</td>
+                      <td>
+                        {o.deployedGuildId ? (
+                          <span className="text-[#8DDAC5]">встановлено: {o.deployedGuildName ?? o.deployedGuildId}</span>
+                        ) : (
+                          <span className="text-[#FFB58A]">не встановлено</span>
                         )}
-                      >
-                        {r.status ?? (r.isActive ? "published" : "draft")}
-                      </span>
-                    </div>
-                    <div className="text-[11px] text-[hsl(var(--muted-foreground))] flex items-center gap-2">
-                      <span>{formatCents(r.price, r.currency)}</span>
-                      {r.category && <span>· {r.category}</span>}
-                      <span>· {r.salesCount ?? 0} sales</span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Editor */}
-        <Card>
-          <CardHeader>
-            <CardTitle>{storeRows.some((r) => r.templateId === templateId) ? "Редактировать" : "Добавить в магазин"}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-2">
-              <Label>Шаблон сервера</Label>
-              <Select
-                value={templateId || "__none__"}
-                onValueChange={(v) => selectTemplate(v === "__none__" ? "" : v)}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Выберите шаблон" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="__none__">Не выбран</SelectItem>
-                  {templates.map((t) => (
-                    <SelectItem key={t.id} value={t.id}>
-                      {t.name}
-                    </SelectItem>
+                      </td>
+                      <td className="text-right">
+                        {o.status === "paid" && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={busyOrderId === o.id}
+                            onClick={() => void refund(o)}
+                          >
+                            {busyOrderId === o.id ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <RotateCcw className="h-3.5 w-3.5" />
+                            )}
+                            Повернути гроші
+                          </Button>
+                        )}
+                      </td>
+                    </tr>
                   ))}
-                </SelectContent>
-              </Select>
+                </tbody>
+              </table>
+            )}
+          </div>
+        )}
+
+        {tab === "products" && (
+          <div className="lvl-fill-row flex flex-wrap items-start gap-5">
+            <div className="lvl-panel min-w-0 flex-[3_1_520px] overflow-x-auto">
+              {loading ? (
+                <div className="flex justify-center py-8">
+                  <Loader2 className="h-5 w-5 animate-spin text-[hsl(var(--muted-foreground))]" />
+                </div>
+              ) : storeRows.length === 0 ? (
+                <p className="px-4 py-8 text-center text-sm text-[hsl(var(--muted-foreground))]">
+                  Товарів ще немає. Натисни «Додати товар» і вибери шаблон сервера.
+                </p>
+              ) : (
+                <table className="lvl-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Товар</th>
+                      <th scope="col">Ціна</th>
+                      <th scope="col">Статус</th>
+                      <th scope="col" className="text-right">
+                        Продажі
+                      </th>
+                      <th scope="col">
+                        <span className="sr-only">Дії</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {shownRows.map((r) => {
+                      const st = statusOf(r)
+                      return (
+                        <tr key={r.id} className={cn(panelOpen && templateId === r.templateId && "on")}>
+                          <td>
+                            <span className="flex items-center gap-1.5 font-semibold text-[#FFF6E6]">
+                              {r.featured && <Star className="h-3.5 w-3.5 shrink-0 fill-[#FFDA78] text-[#FFDA78]" />}
+                              {r.name}
+                            </span>
+                            <span className="text-xs text-[#B9AEE8]">
+                              шаблон {tplName(r.templateId)}
+                              {r.category ? ` · ${r.category}` : ""}
+                            </span>
+                          </td>
+                          <td className="whitespace-nowrap">
+                            {formatCents(r.price, r.currency)}
+                            {r.oldPrice != null && (
+                              <span className="ml-1.5 text-xs text-[#B9AEE8] line-through">
+                                {formatCents(r.oldPrice, r.currency)}
+                              </span>
+                            )}
+                          </td>
+                          <td>
+                            <span
+                              className={cn(
+                                "lvl-badge",
+                                st === "published" ? "lvl-badge-ok" : st === "archived" ? "lvl-badge-bad" : "lvl-badge-soft",
+                              )}
+                            >
+                              {STATUSES.find((x) => x.value === st)?.label ?? st}
+                            </span>
+                          </td>
+                          <td className="text-right">{r.salesCount ?? 0}</td>
+                          <td className="text-right">
+                            <Button size="sm" variant="outline" onClick={() => selectTemplate(r.templateId)}>
+                              <Pencil className="h-3.5 w-3.5" />
+                              Змінити
+                            </Button>
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              )}
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-3">
-              <div className="grid gap-2">
-                <Label>Название товара</Label>
-                <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Product name" />
-              </div>
-              <div className="grid gap-2">
-                <Label>Slug (URL /shop/…)</Label>
-                <Input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="auto from name" />
-              </div>
-            </div>
-
-            <div className="grid gap-2">
-              <Label>Discord template URL (discord.new/… — для установки, ТЗ-2)</Label>
-              <Input
-                value={discordTemplateUrl}
-                onChange={(e) => setDiscordTemplateUrl(e.target.value)}
-                placeholder="https://discord.new/xxxx"
-              />
-            </div>
-
-            <div className="grid sm:grid-cols-4 gap-3">
-              <div className="grid gap-2">
-                <Label>Цена (99.99)</Label>
-                <Input
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                  inputMode="decimal"
-                  placeholder="99.99"
-                />
-              </div>
-              <div className="grid gap-2">
-                <Label>Старая цена (скидка)</Label>
-                <Input
-                  value={oldPrice}
-                  onChange={(e) => setOldPrice(e.target.value)}
-                  inputMode="decimal"
-                  placeholder="—"
-                />
-              </div>
-              <div className="grid gap-2">
-                <Label>Статус</Label>
-                <Select value={status} onValueChange={(v) => setStatus(v as ProductStatus)}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {STATUSES.map((s) => (
-                      <SelectItem key={s.value} value={s.value}>
-                        {s.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="grid gap-2">
-                <Label>Валюта</Label>
-                <Select value={currency} onValueChange={setCurrency}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {CURRENCIES.map((c) => (
-                      <SelectItem key={c} value={c}>
-                        {c}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="grid gap-2">
-                <Label>Категория</Label>
-                <Select value={category || "__none__"} onValueChange={(v) => setCategory(v === "__none__" ? "" : (v as StoreCategory))}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="—" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="__none__">— нет —</SelectItem>
-                    {CATEGORIES.map((c) => (
-                      <SelectItem key={c.value} value={c.value}>
-                        {c.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div className="grid gap-2">
-              <Label>Длинное описание (markdown)</Label>
-              <textarea
-                value={longDescription}
-                onChange={(e) => setLongDescription(e.target.value)}
-                rows={6}
-                placeholder="Можно использовать **bold**, *italic*, `code`."
-                className="w-full rounded-md border border-[hsl(var(--input))] bg-transparent px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]"
-              />
-            </div>
-
-            <div className="grid gap-2">
-              <Label>Теги</Label>
-              <div className="flex flex-wrap gap-1.5 mb-1">
-                {tags.map((t) => (
-                  <span
-                    key={t}
-                    className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-500/30"
+            {panelOpen && (
+              <aside className="lvl-sidepanel flex-[1_1_360px]" aria-label="Товар">
+                <div className="flex items-center justify-between gap-3">
+                  <h2 className="text-xl font-bold">{isExisting ? "Змінити товар" : "Новий товар"}</h2>
+                  <button
+                    type="button"
+                    onClick={() => setPanelOpen(false)}
+                    aria-label="Закрити"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-white/25 text-[#FFF6E6] hover:border-[#FFDA78] hover:text-[#FFDA78]"
                   >
-                    {t}
-                    <button
-                      type="button"
-                      onClick={() => setTags(tags.filter((x) => x !== t))}
-                      className="text-violet-300/60 hover:text-red-400"
-                    >
-                      ×
-                    </button>
-                  </span>
-                ))}
-              </div>
-              <div className="flex gap-2">
-                <Input
-                  value={tagDraft}
-                  placeholder="новый тег + Enter"
-                  onChange={(e) => setTagDraft(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault()
-                      const t = tagDraft.trim()
-                      if (t && !tags.includes(t) && tags.length < 24) setTags([...tags, t])
-                      setTagDraft("")
-                    }
-                  }}
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => {
-                    const t = tagDraft.trim()
-                    if (t && !tags.includes(t) && tags.length < 24) setTags([...tags, t])
-                    setTagDraft("")
-                  }}
-                >
-                  <Plus className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
 
-            <div className="grid gap-2">
-              <Label>Обложка (16:9, для карточки каталога)</Label>
-              <div className="flex items-center gap-3">
-                <label
-                  className={cn(
-                    "inline-flex items-center gap-2 rounded-md border border-[hsl(var(--border))] px-3 py-2 text-sm cursor-pointer hover:bg-[hsl(var(--muted)/0.4)]",
-                    uploadingCover && "opacity-50 cursor-not-allowed",
-                  )}
-                >
-                  {uploadingCover ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-                  {coverImageUrl ? "Заменить обложку" : "Загрузить обложку"}
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp,image/gif"
-                    className="hidden"
-                    disabled={uploadingCover}
-                    onChange={(e) => {
-                      const f = e.target.files?.[0]
-                      if (f) void uploadCover(f)
-                      e.target.value = ""
-                    }}
-                  />
-                </label>
-                {coverImageUrl && (
-                  <div className="relative h-14 w-24 overflow-hidden rounded-md border border-[hsl(var(--border))]">
-                    <img src={coverImageUrl} alt="cover" className="h-full w-full object-cover" />
-                    <button
-                      type="button"
-                      onClick={() => setCoverImageUrl(null)}
-                      className="absolute top-0.5 right-0.5 grid h-5 w-5 place-items-center rounded-full bg-black/60 hover:bg-red-500/80 text-white"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </button>
+                <div className="grid gap-2">
+                  <Label>Шаблон сервера</Label>
+                  <Select
+                    value={templateId || "__none__"}
+                    onValueChange={(v) => selectTemplate(v === "__none__" ? "" : v)}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Вибери шаблон" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="__none__">Не вибрано</SelectItem>
+                      {templates.map((t) => (
+                        <SelectItem key={t.id} value={t.id}>
+                          {t.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="grid gap-2">
+                  <Label>Назва товару</Label>
+                  <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Назва, яку бачить покупець" />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="grid gap-2">
+                    <Label>Ціна</Label>
+                    <Input value={price} onChange={(e) => setPrice(e.target.value)} inputMode="decimal" placeholder="99.99" />
                   </div>
-                )}
-                {!coverImageUrl && (
-                  <span className="text-xs text-[hsl(var(--muted-foreground))]">
-                    без обложки берётся первый скриншот
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <div className="grid gap-2">
-              <Label>Галерея / скриншоты ({screenshots.length} / 20)</Label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {screenshots.map((src, i) => (
-                  <div key={src + i} className="relative aspect-video rounded-md overflow-hidden border border-[hsl(var(--border))]">
-                    <img src={src} alt={`screenshot ${i + 1}`} className="w-full h-full object-cover" />
-                    <button
-                      type="button"
-                      onClick={() => setScreenshots(screenshots.filter((_, idx) => idx !== i))}
-                      className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/60 hover:bg-red-500/80 text-white grid place-items-center"
-                      title="Удалить"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </button>
-                    {i === 0 && (
-                      <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-violet-600/80 text-[9px] font-semibold text-white">
-                        COVER
-                      </span>
-                    )}
+                  <div className="grid gap-2">
+                    <Label>Стара ціна (знижка)</Label>
+                    <Input
+                      value={oldPrice}
+                      onChange={(e) => setOldPrice(e.target.value)}
+                      inputMode="decimal"
+                      placeholder="—"
+                    />
                   </div>
-                ))}
-                <label
-                  className={cn(
-                    "aspect-video rounded-md border-2 border-dashed border-[hsl(var(--border))] grid place-items-center cursor-pointer hover:bg-[hsl(var(--muted)/0.3)]",
-                    (uploadingShot || screenshots.length >= 20) && "opacity-50 cursor-not-allowed",
-                  )}
-                >
-                  {uploadingShot ? (
-                    <Loader2 className="h-5 w-5 animate-spin text-[hsl(var(--muted-foreground))]" />
-                  ) : (
-                    <div className="text-center text-[hsl(var(--muted-foreground))]">
-                      <Upload className="h-5 w-5 mx-auto mb-1" />
-                      <span className="text-[11px]">Загрузить</span>
-                    </div>
-                  )}
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp,image/gif"
-                    className="hidden"
-                    disabled={uploadingShot || screenshots.length >= 20}
-                    onChange={(e) => {
-                      const f = e.target.files?.[0]
-                      if (f) void uploadScreenshot(f)
-                      e.target.value = ""
-                    }}
-                  />
-                </label>
-              </div>
-            </div>
+                  <div className="grid gap-2">
+                    <Label>Статус</Label>
+                    <Select value={status} onValueChange={(v) => setStatus(v as ProductStatus)}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {STATUSES.map((x) => (
+                          <SelectItem key={x.value} value={x.value}>
+                            {x.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>Валюта</Label>
+                    <Select value={currency} onValueChange={setCurrency}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {CURRENCIES.map((c) => (
+                          <SelectItem key={c} value={c}>
+                            {c}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
 
-            <div className="grid sm:grid-cols-3 gap-3">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={featured}
-                  onChange={(e) => setFeatured(e.target.checked)}
-                  className="h-4 w-4 accent-[hsl(var(--primary))]"
-                />
-                <Star className={cn("h-4 w-4", featured ? "fill-amber-400 text-amber-400" : "text-[hsl(var(--muted-foreground))]")} />
-                <span className="text-sm">Featured (hero)</span>
-              </label>
-              {featured && (
-                <div className="grid gap-1">
-                  <Label className="text-xs">Featured order</Label>
-                  <Input
-                    value={featuredOrder}
-                    onChange={(e) => setFeaturedOrder(e.target.value)}
-                    type="number"
-                    placeholder="0"
+                <div className="grid gap-2">
+                  <Label>Категорія</Label>
+                  <Select
+                    value={category || "__none__"}
+                    onValueChange={(v) => setCategory(v === "__none__" ? "" : (v as StoreCategory))}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="—" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="__none__">Без категорії</SelectItem>
+                      {CATEGORIES.map((c) => (
+                        <SelectItem key={c.value} value={c.value}>
+                          {c.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="grid gap-2">
+                  <Label>Опис (markdown)</Label>
+                  <textarea
+                    value={longDescription}
+                    onChange={(e) => setLongDescription(e.target.value)}
+                    rows={5}
+                    placeholder="Можна **жирний**, *курсив*, `код`."
+                    className="w-full rounded-md border border-[hsl(var(--input))] bg-transparent px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]"
                   />
                 </div>
-              )}
-            </div>
 
-            {error && <p className="text-sm text-[hsl(var(--destructive))]">{error}</p>}
-            {success && <p className="text-sm text-emerald-500">{success}</p>}
-            <div className="flex items-center gap-2">
-              <Button onClick={submit} disabled={!templateId.trim() || saving}>
-                {saving ? "Saving…" : "Сохранить"}
-              </Button>
-              {templateId && (
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    const row = storeRows.find((r) => r.templateId === templateId)
-                    window.open(`/shop/${row?.slug ?? row?.id ?? ""}`, "_blank")
-                  }}
-                  disabled={!storeRows.some((r) => r.templateId === templateId)}
-                >
-                  Preview (как увидит покупатель)
-                </Button>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-        </>
+                <div className="grid gap-2">
+                  <Label>Обкладинка (16:9)</Label>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label
+                      className={cn(
+                        "inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/30 px-3 py-2 text-sm hover:border-[#FFDA78] hover:text-[#FFDA78]",
+                        uploadingCover && "cursor-not-allowed opacity-50",
+                      )}
+                    >
+                      {uploadingCover ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+                      {coverImageUrl ? "Замінити" : "Завантажити"}
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        className="hidden"
+                        disabled={uploadingCover}
+                        onChange={(e) => {
+                          const f = e.target.files?.[0]
+                          if (f) void uploadCover(f)
+                          e.target.value = ""
+                        }}
+                      />
+                    </label>
+                    {coverImageUrl ? (
+                      <div className="relative h-14 w-24 overflow-hidden rounded-md border border-[hsl(var(--border))]">
+                        <img src={coverImageUrl} alt="Обкладинка" className="h-full w-full object-cover" />
+                        <button
+                          type="button"
+                          onClick={() => setCoverImageUrl(null)}
+                          aria-label="Прибрати обкладинку"
+                          className="absolute right-0.5 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-black/60 text-white hover:bg-red-500/80"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ) : (
+                      <span className="text-xs text-[hsl(var(--muted-foreground))]">без неї береться перший скриншот</span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid gap-2">
+                  <Label>Скриншоти ({screenshots.length} / 20)</Label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {screenshots.map((src, i) => (
+                      <div
+                        key={src + i}
+                        className="relative aspect-video overflow-hidden rounded-md border border-[hsl(var(--border))]"
+                      >
+                        <img src={src} alt={`Скриншот ${i + 1}`} className="h-full w-full object-cover" />
+                        <button
+                          type="button"
+                          onClick={() => setScreenshots(screenshots.filter((_, idx) => idx !== i))}
+                          aria-label="Видалити скриншот"
+                          className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-black/60 text-white hover:bg-red-500/80"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
+                    <label
+                      className={cn(
+                        "grid aspect-video cursor-pointer place-items-center rounded-md border-2 border-dashed border-white/25 hover:border-[#FFDA78]",
+                        (uploadingShot || screenshots.length >= 20) && "cursor-not-allowed opacity-50",
+                      )}
+                    >
+                      {uploadingShot ? (
+                        <Loader2 className="h-5 w-5 animate-spin text-[hsl(var(--muted-foreground))]" />
+                      ) : (
+                        <Upload className="h-5 w-5 text-[hsl(var(--muted-foreground))]" aria-label="Додати скриншот" />
+                      )}
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        className="hidden"
+                        disabled={uploadingShot || screenshots.length >= 20}
+                        onChange={(e) => {
+                          const f = e.target.files?.[0]
+                          if (f) void uploadScreenshot(f)
+                          e.target.value = ""
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <div className="grid gap-2">
+                  <Label>Теги</Label>
+                  {tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {tags.map((t) => (
+                        <span key={t} className="lvl-badge lvl-badge-soft">
+                          {t}
+                          <button
+                            type="button"
+                            onClick={() => setTags(tags.filter((x) => x !== t))}
+                            aria-label={`Прибрати тег ${t}`}
+                            className="ml-1 opacity-70 hover:opacity-100"
+                          >
+                            ×
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <Input
+                    value={tagDraft}
+                    placeholder="Новий тег і Enter"
+                    onChange={(e) => setTagDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault()
+                        const t = tagDraft.trim()
+                        if (t && !tags.includes(t) && tags.length < 24) setTags([...tags, t])
+                        setTagDraft("")
+                      }
+                    }}
+                  />
+                </div>
+
+                <details className="rounded-xl border border-white/10 px-3 py-2 text-sm">
+                  <summary className="cursor-pointer select-none text-[#E6DEFF]">Додатково</summary>
+                  <div className="mt-3 space-y-3">
+                    <div className="grid gap-2">
+                      <Label>Адреса сторінки (/shop/…)</Label>
+                      <Input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="автоматично з назви" />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label>Посилання на шаблон Discord</Label>
+                      <Input
+                        value={discordTemplateUrl}
+                        onChange={(e) => setDiscordTemplateUrl(e.target.value)}
+                        placeholder="https://discord.new/xxxx"
+                      />
+                    </div>
+                    <label className="flex cursor-pointer items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={featured}
+                        onChange={(e) => setFeatured(e.target.checked)}
+                        className="h-4 w-4"
+                      />
+                      <Star className={cn("h-4 w-4", featured ? "fill-[#FFDA78] text-[#FFDA78]" : "text-[#B9AEE8]")} />
+                      Показувати на головній магазину
+                    </label>
+                    {featured && (
+                      <div className="grid gap-1">
+                        <Label className="text-xs">Порядок на головній</Label>
+                        <Input
+                          value={featuredOrder}
+                          onChange={(e) => setFeaturedOrder(e.target.value)}
+                          type="number"
+                          placeholder="0"
+                        />
+                      </div>
+                    )}
+                  </div>
+                </details>
+
+                {error && <p className="text-sm text-[hsl(var(--destructive))]">{error}</p>}
+                {success && <p className="text-sm text-[#8DDAC5]">{success}</p>}
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button onClick={submit} disabled={!templateId.trim() || saving}>
+                    {saving ? "Зберігаю…" : "Зберегти"}
+                  </Button>
+                  {isExisting && (
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        const row = storeRows.find((r) => r.templateId === templateId)
+                        window.open(`/shop/${row?.slug ?? row?.id ?? ""}`, "_blank")
+                      }}
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      Як бачить покупець
+                    </Button>
+                  )}
+                </div>
+              </aside>
+            )}
+          </div>
         )}
       </main>
     </div>
   )
 }
 
-/** Orders tab (TZ-1 §6.3): every purchase + Stripe refund. */
-function OrdersTab() {
-  const [orders, setOrders] = useState<AdminStoreOrder[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [busyId, setBusyId] = useState<string | null>(null)
-
-  async function load() {
-    try {
-      setOrders(await adminListStoreOrders())
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed to load orders")
-    }
-  }
-
-  useEffect(() => {
-    void load()
-  }, [])
-
-  async function refund(o: AdminStoreOrder) {
-    if (!confirm(`Refund "${o.productName}" for ${o.buyerTag ?? o.buyerId}? The deployed server is left untouched.`)) return
-    setBusyId(o.id)
-    setError(null)
-    try {
-      await adminRefundStoreOrder(o.id)
-      await load()
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Refund failed")
-    } finally {
-      setBusyId(null)
-    }
-  }
-
+function Stat({
+  label,
+  value,
+  hint,
+  tone,
+}: {
+  label: string
+  value: number | string
+  hint?: string
+  tone?: "ok" | "warn"
+}) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Orders {orders ? `(${orders.length})` : ""}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        {error && <p className="text-sm text-[hsl(var(--destructive))] mb-3">{error}</p>}
-        {!orders ? (
-          <Loader2 className="h-5 w-5 animate-spin text-[hsl(var(--muted-foreground))]" />
-        ) : orders.length === 0 ? (
-          <p className="text-sm text-[hsl(var(--muted-foreground))]">No orders yet.</p>
-        ) : (
-          <div className="space-y-2">
-            {orders.map((o) => (
-              <div
-                key={o.id}
-                className="flex items-center gap-3 rounded-lg border border-[hsl(var(--border))] px-3 py-2 text-sm"
-              >
-                <div className="min-w-0 flex-1">
-                  <p className="font-medium truncate">
-                    {o.productName}
-                    {o.status === "refunded" && <span className="ml-2 text-xs text-red-400">refunded</span>}
-                  </p>
-                  <p className="text-xs text-[hsl(var(--muted-foreground))]">
-                    {o.buyerTag ?? o.buyerId} · {formatCents(o.amount, o.currency)} ·{" "}
-                    {new Date(o.createdAt).toLocaleString()} ·{" "}
-                    {o.deployedGuildId ? `deployed on ${o.deployedGuildName ?? o.deployedGuildId}` : "not deployed"}
-                  </p>
-                </div>
-                {o.status === "paid" && (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={busyId === o.id}
-                    onClick={() => void refund(o)}
-                    className="text-[hsl(var(--destructive))]"
-                  >
-                    {busyId === o.id ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    ) : (
-                      <RotateCcw className="h-3.5 w-3.5 mr-1" />
-                    )}
-                    Refund
-                  </Button>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-      </CardContent>
-    </Card>
+    <div className="lvl-stat">
+      <span className="lvl-stat-label">{label}</span>
+      <span
+        className={cn("lvl-stat-value", tone === "ok" && "text-[#8DDAC5]", tone === "warn" && "text-[#FFB58A]")}
+      >
+        {value}
+      </span>
+      {hint && <span className="lvl-stat-hint">{hint}</span>}
+    </div>
   )
 }
