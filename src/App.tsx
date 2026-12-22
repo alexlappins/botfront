@@ -53,6 +53,7 @@ import { ModerationPage } from "@/pages/guild/moderation-page"
 import { StreamShieldPage } from "@/pages/guild/stream-shield-page"
 import { TicketsPage } from "@/pages/guild/tickets-page"
 import { GiveawaysPage } from "@/pages/guild/giveaways-page"
+import { CustomCommandsPage } from "@/pages/guild/custom-commands-page"
 import { TranscriptPage } from "@/pages/transcript-page"
 import { DashboardOverviewPage } from "@/pages/guild/dashboard-overview-page"
 import { PremiumSuccessPage, PricingPage } from "@/pages/pricing-page"
@@ -227,6 +228,7 @@ function App() {
             <Route path="/stream-shield" element={<StreamShieldPage />} />
             <Route path="/tickets" element={<TicketsPage />} />
             <Route path="/giveaways" element={<GiveawaysPage />} />
+            <Route path="/custom-commands" element={<CustomCommandsPage />} />
             <Route path="/security" element={<SecurityPage />} />
             <Route path="/personalization" element={<PersonalizationPage />} />
             <Route path="/pricing" element={<PricingPage />} />

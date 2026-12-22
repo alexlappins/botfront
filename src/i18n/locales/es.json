@@ -59,7 +59,8 @@
     "moderation": "Moderación",
     "streamShield": "Stream Shield",
     "tickets": "Tickets",
-    "giveaways": "Sorteos"
+    "giveaways": "Sorteos",
+    "customCommands": "Comandos propios"
   },
   "guildSelector": {
     "loading": "Cargando servidores…",
@@ -4751,5 +4752,235 @@
       "ifOk": "Si cumple los requisitos",
       "ifNot": "Si falta algo"
     }
+  },
+  "cc": {
+    "title": "Comandos propios",
+    "sub": "Comandos y respuestas automáticas de tu servidor: enlaces, tiempo en directo, roles por comando, abrazos con contador — sin código.",
+    "off": "Desactivado",
+    "on": "Activado",
+    "onHint": "Los comandos funcionan en Discord; los de barra aparecen en el menú «/».",
+    "offHint": "Mientras esté desactivado, el bot no responde a los comandos propios ni los añade al menú de Discord.",
+    "offBanner": "Los comandos propios están desactivados. Puedes crearlos y editarlos, pero funcionarán en Discord cuando actives el módulo arriba y guardes.",
+    "loadError": "No se pudieron cargar los comandos.",
+    "saved": "Guardado.",
+    "dirty": "Cambios de ajustes sin guardar",
+    "undo": "Deshacer cambios",
+    "save": "Guardar",
+    "ours": "nuestro",
+    "syncProblem": "Pero Discord no aceptó algunos cambios: {{error}}",
+    "tab": {
+      "commands": "Comandos",
+      "auto": "Respuestas automáticas",
+      "packs": "Paquetes listos",
+      "settings": "Ajustes"
+    },
+    "kpi": {
+      "commands": "comandos",
+      "kinds": "{{slash}} de barra · {{prefix}} con prefijo",
+      "uses": "usos en 30 días",
+      "days30": "en 30 días",
+      "vsPrev": "{{d}} frente a los 30 días anteriores",
+      "top": "el más usado",
+      "times_one": "{{count}} vez",
+      "times_other": "{{count}} veces",
+      "times_many": "{{count}} veces",
+      "noUses": "nadie los ha usado aún",
+      "auto": "respuestas automáticas",
+      "autoSub": "el bot responde a palabras del chat"
+    },
+    "list": "Comandos",
+    "listSub": "haz clic para editarlo abajo y ver la respuesta a la derecha",
+    "noCommands": "Aún no hay comandos. Crea uno o añade un paquete listo.",
+    "newCommand": "Nuevo comando",
+    "col": {
+      "command": "Comando",
+      "what": "Qué hace",
+      "uses": "30 días",
+      "last": "Último uso"
+    },
+    "or": "o {{list}}",
+    "roleTag": {
+      "give": "da un rol",
+      "remove": "quita un rol",
+      "toggle": "alterna un rol"
+    },
+    "liveTag": "solo en directo",
+    "levelTag": "nivel {{n}}+",
+    "editing": "Comando {{trig}}",
+    "f": {
+      "name": "Nombre",
+      "aliases": "Otros nombres",
+      "description": "Descripción — se ve en el menú de comandos de Discord",
+      "slash": "Comando de barra /{{name}}",
+      "slashHint": "Aparece en el menú de Discord con su descripción.",
+      "prefix": "Comando con prefijo {{cmd}}",
+      "prefixHint": "Se escribe en el chat — práctico en directo.",
+      "enabled": "Activado",
+      "text": "Texto",
+      "card": "Tarjeta",
+      "title": "Título",
+      "color": "Color",
+      "imagePh": "Enlace de imagen (https://…), opcional",
+      "addVariant": "Otra variante (el bot elige una al azar)",
+      "insert": "Insertar:",
+      "buttons": "Botones de enlace",
+      "addButton": "Botón",
+      "where": "Dónde responder",
+      "role": "Rol",
+      "noRole": "— sin rol —",
+      "roleMode": "Qué hacer con el rol",
+      "deleteTrigger": "Borrar el mensaje con el comando",
+      "deleteTriggerHint": "Para comandos con prefijo, para mantener limpio el chat.",
+      "react": "Reacción",
+      "onlyRoles": "Solo para roles",
+      "blockRoles": "Excepto roles",
+      "channels": "Solo en canales",
+      "level": "Nivel desde",
+      "levelHint": "0 — todos. Un comando como premio a la actividad.",
+      "live": "Cuándo funciona",
+      "otherText": "Qué responder en otro momento",
+      "counter": "Contador {count}",
+      "reset": "Reiniciar",
+      "cdUser": "Pausa por persona",
+      "cdServer": "para todo el servidor",
+      "sec": "s",
+      "trigger": "Palabra o frase",
+      "mode": "Cómo buscar",
+      "reply": "Respuesta (puede estar vacía si solo es una reacción)",
+      "pause": "Pausa",
+      "ignoreStaff": "No responder a moderadores ni admins"
+    },
+    "randomSub": "el bot elige una variante al azar",
+    "varsHint": "{target} — a quién se mencionó en el comando, {args} — el texto tras el comando. En comandos de barra el bot añade estos campos solo.",
+    "where": {
+      "channel": "En el canal",
+      "reply": "Como respuesta",
+      "dm": "Por MD",
+      "only": "Solo lo ve quien lo usa",
+      "onlyHint": "En comandos de barra solo quien lo usa ve la respuesta. En comandos con prefijo el bot la envía por MD."
+    },
+    "roleMode": {
+      "give": "dar",
+      "remove": "quitar",
+      "toggle": "alternar (si lo tiene, quitar; si no, dar)"
+    },
+    "roleTooHigh": "El bot no puede gestionar este rol: está por encima del rol del bot o pertenece a una integración. Sube el rol del bot en los ajustes del servidor.",
+    "live": {
+      "any": "Siempre",
+      "live": "Solo durante el directo",
+      "off": "Solo fuera del directo"
+    },
+    "sec": {
+      "answer": "Respuesta",
+      "actions": "Acciones",
+      "who": "Quién y dónde",
+      "ours": "Condiciones de nuestros módulos",
+      "cooldown": "Pausa entre usos"
+    },
+    "whoHint": "Vacío — sin límites. El dueño y los admins siempre pueden.",
+    "cdHint": "Evita que se abuse del comando. El bot dice cuánto esperar.",
+    "saveCommand": "Guardar comando",
+    "createCommand": "Crear comando",
+    "discard": "Descartar",
+    "delete": "Eliminar",
+    "deleteYes": "Sí, eliminar",
+    "cmdDirty": "Los cambios del comando no están guardados",
+    "cmdSaved": "Comando «{{name}}» guardado.",
+    "cmdDeleted": "Comando «{{name}}» eliminado.",
+    "err": {
+      "name": "Ponle un nombre al comando.",
+      "reserved": "«{{name}}» ya es un comando de Level UP. Elige otro nombre.",
+      "kind": "Activa el comando de barra, el de prefijo o ambos.",
+      "prefix": "Indica un prefijo.",
+      "trigger": "Escribe la palabra o frase.",
+      "arEmpty": "Añade una respuesta o una reacción."
+    },
+    "autoTitle": "Respuestas automáticas",
+    "autoSub": "el bot responde cuando un mensaje contiene una palabra o frase",
+    "noAuto": "Aún no hay respuestas automáticas.",
+    "newAuto": "Nueva respuesta automática",
+    "autoEditing": "Respuesta automática «{{trigger}}»",
+    "mode": {
+      "contains": "contiene",
+      "word": "palabra completa",
+      "exact": "el mensaje exacto",
+      "starts": "empieza por"
+    },
+    "pause": "pausa {{n}} s",
+    "reaction": "reacción",
+    "modHint": "Los enlaces e invitaciones se gestionan mejor en moderación (automod), que además borra el mensaje. Aquí el bot solo responde.",
+    "saveAuto": "Guardar respuesta automática",
+    "arSaved": "Respuesta automática guardada.",
+    "arDeleted": "Respuesta automática eliminada.",
+    "packsTitle": "Paquetes listos",
+    "packsSub": "un clic y los comandos ya están en el servidor; luego edítalos a tu gusto",
+    "packsHint": "Los comandos con el mismo nombre nunca se sobrescriben: el bot los omite y te dice cuáles.",
+    "pack": {
+      "streamer": {
+        "name": "Streamer",
+        "text": "Enlaces, tiempo en directo desde Twitch, modo lurk, horario, equipo, clips."
+      },
+      "vtuber": {
+        "name": "VTuber",
+        "text": "Historia del personaje, autores del modelo, debut, abrazos y caricias con contador."
+      },
+      "gaming": {
+        "name": "Comunidad gamer",
+        "text": "Aviso de búsqueda de grupo, reglas, dirección del servidor, roles, cara o cruz."
+      },
+      "shop": {
+        "name": "Tienda / artista",
+        "text": "Tienda, encargos, condiciones, cola."
+      }
+    },
+    "addPack": "Añadir paquete",
+    "packHave": "Ya añadido",
+    "packAdded": "Añadidos: {{list}}.",
+    "packSkipped": "Omitidos (ya existían): {{list}}.",
+    "packNothing": "Todos los comandos de este paquete ya existen.",
+    "countersTitle": "Contadores",
+    "countersText": "Cada comando cuenta cuántas veces se usó: «abrazo #2390». Para streamers: !death o !rage, el chat cuenta las muertes en directo. Puedes reiniciar el contador o fijar un número en los ajustes del comando.",
+    "set": {
+      "prefix": "Prefijo",
+      "prefixLabel": "Los comandos con prefijo empiezan por",
+      "prefixHint": "Los comandos de barra siempre funcionan. El prefijo es práctico en el chat del directo: !lurk es más rápido que /lurk.",
+      "list": "Lista de comandos",
+      "listOn": "/commands muestra todos los comandos del servidor",
+      "listHint": "Cada persona solo ve los que puede usar.",
+      "errors": "Cuando un comando no está disponible",
+      "explain": "Explicar",
+      "silent": "No decir nada",
+      "errorsHint": "En comandos con prefijo la explicación (nivel, pausa, canal) se borra sola a los 8 segundos. Los de barra siempre explican: solo lo ve quien los usa.",
+      "log": "Registro",
+      "channel": "Canal",
+      "noLog": "— no registrar —",
+      "logHint": "Quién creó, cambió o eliminó un comando.",
+      "limits": "Límites",
+      "limitsText": "Hasta {{slash}} comandos de barra por servidor (límite de Discord), hasta {{commands}} comandos en total y {{auto}} respuestas automáticas. Un comando de barra aparece en el menú unos segundos después de guardar."
+    },
+    "pv": {
+      "title": "Cómo se ve en Discord",
+      "reply": "Respuesta",
+      "menu": "Menú /",
+      "limit": "Límites",
+      "auto": "Respuesta automática",
+      "dms": "Mensajes directos",
+      "deleted": "se borró el mensaje con el comando",
+      "variants": "Variantes: {{n}} — el bot elige al azar.",
+      "role": {
+        "give": "Da el rol @{{role}}.",
+        "remove": "Quita el rol @{{role}}.",
+        "toggle": "Alterna el rol @{{role}}."
+      },
+      "sample": "Las variables se muestran con valores de ejemplo.",
+      "menuHead": "COMANDOS DEL SERVIDOR",
+      "noSlash": "Aún no hay comandos de barra.",
+      "menuHint": "Los comandos de barra aparecen en el menú de Discord con su descripción. Los de prefijo están en la lista /commands.",
+      "limitExplain": "Solo quien usa el comando ve la explicación. El chat queda limpio.",
+      "limitSilent": "Modo silencioso: el bot no responde a comandos con prefijo que no puede ejecutar.",
+      "autoHint": "El bot responde una vez por pausa en cada canal para no saturar.",
+      "empty": "Elige un comando o crea uno nuevo."
+    },
+    "add": "añadir"
   }
 }

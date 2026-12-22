@@ -59,7 +59,8 @@
     "moderation": "Moderation",
     "streamShield": "Stream Shield",
     "tickets": "Tickets",
-    "giveaways": "Giveaways"
+    "giveaways": "Giveaways",
+    "customCommands": "Custom commands"
   },
   "guildSelector": {
     "loading": "Loading servers…",
@@ -4737,5 +4738,234 @@
       "ifOk": "If the requirements are met",
       "ifNot": "If something is missing"
     }
+  },
+  "cc": {
+    "title": "Custom commands",
+    "sub": "Your server's own commands and autoresponses: links, stream uptime, roles by command, hugs with a counter — no code.",
+    "off": "Off",
+    "on": "On",
+    "onHint": "Commands work in Discord; slash commands show up in the \"/\" menu.",
+    "offHint": "While off, the bot doesn't answer custom commands or add them to the Discord menu.",
+    "offBanner": "Custom commands are off. You can create and edit them, but they work in Discord once you turn the module on above and save.",
+    "loadError": "Could not load commands.",
+    "saved": "Saved.",
+    "dirty": "Unsaved settings changes",
+    "undo": "Undo changes",
+    "save": "Save",
+    "ours": "ours",
+    "syncProblem": "But Discord didn't accept some changes: {{error}}",
+    "tab": {
+      "commands": "Commands",
+      "auto": "Autoresponses",
+      "packs": "Ready-made packs",
+      "settings": "Settings"
+    },
+    "kpi": {
+      "commands": "commands",
+      "kinds": "{{slash}} slash · {{prefix}} prefix",
+      "uses": "uses in 30 days",
+      "days30": "in 30 days",
+      "vsPrev": "{{d}} vs. previous 30 days",
+      "top": "most popular",
+      "times_one": "{{count}} time",
+      "times_other": "{{count}} times",
+      "noUses": "nobody used them yet",
+      "auto": "autoresponses",
+      "autoSub": "the bot answers words in chat"
+    },
+    "list": "Commands",
+    "listSub": "click one to edit below and see the answer on the right",
+    "noCommands": "No commands yet. Create one or add a ready-made pack.",
+    "newCommand": "New command",
+    "col": {
+      "command": "Command",
+      "what": "What it does",
+      "uses": "30 days",
+      "last": "Last used"
+    },
+    "or": "or {{list}}",
+    "roleTag": {
+      "give": "gives a role",
+      "remove": "removes a role",
+      "toggle": "toggles a role"
+    },
+    "liveTag": "stream only",
+    "levelTag": "level {{n}}+",
+    "editing": "Command {{trig}}",
+    "f": {
+      "name": "Name",
+      "aliases": "Other names",
+      "description": "Description — shown in the Discord command menu",
+      "slash": "Slash command /{{name}}",
+      "slashHint": "Shows up in the Discord menu with its description.",
+      "prefix": "Prefix command {{cmd}}",
+      "prefixHint": "People just type it in chat — handy on stream.",
+      "enabled": "On",
+      "text": "Text",
+      "card": "Card",
+      "title": "Title",
+      "color": "Color",
+      "imagePh": "Image link (https://…), optional",
+      "addVariant": "Another variant (the bot picks one at random)",
+      "insert": "Insert:",
+      "buttons": "Link buttons",
+      "addButton": "Button",
+      "where": "Where to answer",
+      "role": "Role",
+      "noRole": "— no role —",
+      "roleMode": "What to do with the role",
+      "deleteTrigger": "Delete the message with the command",
+      "deleteTriggerHint": "For prefix commands, to keep the chat clean.",
+      "react": "Reaction",
+      "onlyRoles": "Only for roles",
+      "blockRoles": "Except roles",
+      "channels": "Only in channels",
+      "level": "Level from",
+      "levelHint": "0 — everyone. A command as a reward for activity.",
+      "live": "When it works",
+      "otherText": "What to answer at other times",
+      "counter": "Counter {count}",
+      "reset": "Reset",
+      "cdUser": "Pause per person",
+      "cdServer": "for the whole server",
+      "sec": "s",
+      "trigger": "Word or phrase",
+      "mode": "How to match",
+      "reply": "Reply (can be empty if it's only a reaction)",
+      "pause": "Pause",
+      "ignoreStaff": "Don't answer moderators and admins"
+    },
+    "randomSub": "the bot picks a random variant",
+    "varsHint": "{target} — who was mentioned in the command, {args} — the text after the command. For slash commands the bot adds these fields itself.",
+    "where": {
+      "channel": "In the channel",
+      "reply": "As a reply",
+      "dm": "In DMs",
+      "only": "Only they see it",
+      "onlyHint": "For slash commands only the person who used it sees the answer. For prefix commands the bot sends it by DM."
+    },
+    "roleMode": {
+      "give": "give",
+      "remove": "remove",
+      "toggle": "toggle (has it — remove, doesn't — give)"
+    },
+    "roleTooHigh": "The bot can't manage this role: it is above the bot's role or belongs to an integration. Drag the bot's role higher in the server settings.",
+    "live": {
+      "any": "Always",
+      "live": "Only during the stream",
+      "off": "Only when offline"
+    },
+    "sec": {
+      "answer": "Answer",
+      "actions": "Actions",
+      "who": "Who and where",
+      "ours": "Conditions from our modules",
+      "cooldown": "Pause between uses"
+    },
+    "whoHint": "Empty — no limits. The owner and admins always can.",
+    "cdHint": "Keeps the command from being spammed. The bot says how long to wait.",
+    "saveCommand": "Save command",
+    "createCommand": "Create command",
+    "discard": "Discard",
+    "delete": "Delete",
+    "deleteYes": "Yes, delete",
+    "cmdDirty": "Command changes are not saved",
+    "cmdSaved": "Command \"{{name}}\" saved.",
+    "cmdDeleted": "Command \"{{name}}\" deleted.",
+    "err": {
+      "name": "Give the command a name.",
+      "reserved": "\"{{name}}\" is already a Level UP command. Pick another name.",
+      "kind": "Turn on the slash command, the prefix command, or both.",
+      "prefix": "Enter a prefix.",
+      "trigger": "Write the word or phrase.",
+      "arEmpty": "Add a reply or a reaction."
+    },
+    "autoTitle": "Autoresponses",
+    "autoSub": "the bot answers when a message has a word or phrase",
+    "noAuto": "No autoresponses yet.",
+    "newAuto": "New autoresponse",
+    "autoEditing": "Autoresponse \"{{trigger}}\"",
+    "mode": {
+      "contains": "contains",
+      "word": "whole word",
+      "exact": "the whole message exactly",
+      "starts": "starts with"
+    },
+    "pause": "pause {{n}} s",
+    "reaction": "reaction",
+    "modHint": "Links and invites are better caught by moderation (automod) — it also deletes the message. Here the bot only answers.",
+    "saveAuto": "Save autoresponse",
+    "arSaved": "Autoresponse saved.",
+    "arDeleted": "Autoresponse deleted.",
+    "packsTitle": "Ready-made packs",
+    "packsSub": "one click and the commands are on the server, then edit them your way",
+    "packsHint": "Commands with the same names are never overwritten — the bot skips them and tells you which.",
+    "pack": {
+      "streamer": {
+        "name": "Streamer",
+        "text": "Links, uptime from Twitch, lurk mode, schedule, setup, clips."
+      },
+      "vtuber": {
+        "name": "VTuber",
+        "text": "Character lore, model credits, debut, hugs and headpats with a counter."
+      },
+      "gaming": {
+        "name": "Gaming community",
+        "text": "LFG ping, rules, server address, roles, coin flip."
+      },
+      "shop": {
+        "name": "Shop / artist",
+        "text": "Shop, commission info, terms, queue."
+      }
+    },
+    "addPack": "Add pack",
+    "packHave": "Already added",
+    "packAdded": "Added: {{list}}.",
+    "packSkipped": "Skipped (already there): {{list}}.",
+    "packNothing": "Every command from this pack is already there.",
+    "countersTitle": "Counters",
+    "countersText": "Every command counts how many times it was used: \"hug #2390\". For streamers — !death or !rage: viewers count deaths on stream. You can reset the counter or set a number in the command settings.",
+    "set": {
+      "prefix": "Prefix",
+      "prefixLabel": "Prefix commands start with",
+      "prefixHint": "Slash commands always work. A prefix is handy in stream chat: !lurk is faster than /lurk.",
+      "list": "Command list",
+      "listOn": "/commands shows all the server's commands",
+      "listHint": "People only see the ones they can use.",
+      "errors": "When a command is not available",
+      "explain": "Explain",
+      "silent": "Stay silent",
+      "errorsHint": "For prefix commands the explanation (level, pause, channel) removes itself after 8 seconds. Slash commands always explain — only the person who used it sees that.",
+      "log": "Log",
+      "channel": "Channel",
+      "noLog": "— don't log —",
+      "logHint": "Who created, changed or deleted a command.",
+      "limits": "Limits",
+      "limitsText": "Up to {{slash}} slash commands per server (a Discord limit), up to {{commands}} commands in total and {{auto}} autoresponses. A slash command shows up in the menu a few seconds after saving."
+    },
+    "pv": {
+      "title": "How it looks in Discord",
+      "reply": "Answer",
+      "menu": "/ menu",
+      "limit": "Limits",
+      "auto": "Autoresponse",
+      "dms": "Direct messages",
+      "deleted": "the message with the command was deleted",
+      "variants": "Variants: {{n}} — the bot picks at random.",
+      "role": {
+        "give": "Gives the @{{role}} role.",
+        "remove": "Removes the @{{role}} role.",
+        "toggle": "Toggles the @{{role}} role."
+      },
+      "sample": "Variables are shown with sample values.",
+      "menuHead": "SERVER COMMANDS",
+      "noSlash": "No slash commands yet.",
+      "menuHint": "Slash commands show up in the Discord menu with a description. Prefix commands are in the /commands list.",
+      "limitExplain": "Only the person who used the command sees the explanation. The chat stays clean.",
+      "limitSilent": "Silent mode: the bot says nothing to prefix commands it can't run.",
+      "autoHint": "The bot answers once per pause in each channel, so it doesn't flood.",
+      "empty": "Pick a command or create a new one."
+    },
+    "add": "add"
   }
 }

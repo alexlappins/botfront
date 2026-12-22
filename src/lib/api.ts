@@ -4771,3 +4771,71 @@ export const getGiveawayTemplates = (g: string) => gwCall<GiveawayTemplateWire[]
 export const saveGiveawayTemplate = (g: string, id: string | null, t: Omit<GiveawayTemplateWire, "id" | "lastRunAt">) => gwCall<GiveawayTemplateWire>(g, `/templates/${id ?? "new"}`, "PUT", t)
 export const deleteGiveawayTemplate = (g: string, id: string) => gwCall<{ ok: true }>(g, `/templates/${id}`, "DELETE")
 export const runGiveawayTemplate = (g: string, id: string) => gwCall<GiveawayRow>(g, `/templates/${id}/run`, "POST")
+
+// ─── Custom commands ─────────────────────────────────────
+
+export type CcResponseWire = { type: "text" | "embed"; text: string; title: string; color: string; imageUrl: string | null }
+export type CcCommandWire = {
+  id?: string
+  name: string
+  aliases: string[]
+  description: string
+  enabled: boolean
+  slash: boolean
+  prefix: boolean
+  responses: CcResponseWire[]
+  buttons: { label: string; url: string }[]
+  where: "channel" | "reply" | "dm" | "only"
+  action: { roleId: string | null; roleMode: "give" | "remove" | "toggle"; deleteTrigger: boolean; react: string }
+  cond: { roleIds: string[]; blockRoleIds: string[]; channelIds: string[]; level: number; live: "any" | "live" | "off"; otherText: string }
+  cooldownUser: number
+  cooldownServer: number
+  counter?: number
+  uses?: number
+  uses30?: number
+  lastUsedAt?: string | null
+  discordCommandId?: string | null
+}
+export type CcAutoresponseWire = {
+  id?: string
+  trigger: string
+  mode: "contains" | "word" | "exact" | "starts"
+  response: string
+  react: string
+  channelIds: string[]
+  cooldown: number
+  ignoreStaff: boolean
+  enabled: boolean
+  uses?: number
+}
+export type CcSettingsWire = { guildId: string; enabled: boolean; prefix: string; helpList: boolean; errors: "explain" | "silent"; logChannelId: string | null }
+export type CcSync = { ok: boolean; error?: string }
+export type CcAll = {
+  settings: CcSettingsWire
+  commands: CcCommandWire[]
+  autoresponses: CcAutoresponseWire[]
+  stats: { uses30: number; prev30: number }
+  presets: Record<string, string[]>
+  reserved: string[]
+  lockedRoleIds: string[]
+  limits: { commands: number; slash: number; autoresponses: number }
+}
+
+async function ccCall<T>(guildId: string, path: string, method = "GET", body?: unknown): Promise<T> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/custom-commands${path}`, {
+    ...fetchOptions,
+    method,
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  })
+  if (!res.ok) await throwApiError(res, "Custom commands request failed")
+  return res.json()
+}
+
+export const getCustomCommands = (g: string) => ccCall<CcAll>(g, "")
+export const saveCcSettings = (g: string, patch: Partial<CcSettingsWire>) => ccCall<{ settings: CcSettingsWire; sync: CcSync }>(g, "/settings", "PUT", patch)
+export const saveCustomCommand = (g: string, id: string | null, c: CcCommandWire) => ccCall<{ command: CcCommandWire; sync: CcSync }>(g, `/commands/${id ?? "new"}`, "PUT", c)
+export const deleteCustomCommand = (g: string, id: string) => ccCall<{ ok: true }>(g, `/commands/${id}`, "DELETE")
+export const addCcPreset = (g: string, key: string) => ccCall<{ added: string[]; skipped: string[]; sync: CcSync }>(g, `/presets/${key}`, "POST")
+export const saveAutoresponse = (g: string, id: string | null, a: CcAutoresponseWire) => ccCall<CcAutoresponseWire>(g, `/autoresponses/${id ?? "new"}`, "PUT", a)
+export const deleteAutoresponse = (g: string, id: string) => ccCall<{ ok: true }>(g, `/autoresponses/${id}`, "DELETE")
+export const syncCustomCommands = (g: string) => ccCall<CcSync>(g, "/sync", "POST")

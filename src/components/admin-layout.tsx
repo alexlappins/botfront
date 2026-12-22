@@ -18,6 +18,7 @@ import {
   Gavel,
   Ticket,
   Gift,
+  SquareSlash,
   Radio,
   LayoutDashboard,
   Server,
@@ -61,6 +62,7 @@ const NAV_GROUPS: { labelKey: string | null; items: NavItem[] }[] = [
       { to: "/server-messages", labelKey: "nav.serverMessages", icon: MessageSquareText },
       { to: "/tickets", labelKey: "nav.tickets", icon: Ticket },
       { to: "/giveaways", labelKey: "nav.giveaways", icon: Gift },
+      { to: "/custom-commands", labelKey: "nav.customCommands", icon: SquareSlash },
     ],
   },
   {
