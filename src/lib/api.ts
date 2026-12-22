@@ -4525,3 +4525,144 @@ export const deleteModCase = (g: string, n: number) => modCall<{ ok: true }>(g, 
 export const getModDossier = (g: string, userId: string) => modCall<ModDossier>(g, `/dossier/${userId}`)
 export const getModReports = (g: string) => modCall<ModReportRow[]>(g, "/reports")
 export const getModAppeals = (g: string) => modCall<ModAppealRow[]>(g, "/appeals")
+
+// ─── Tickets ─────────────────────────────────────────────
+
+export type TicketSettingsWire = {
+  guildId: string
+  enabled: boolean
+  logChannelId: string | null
+  panelChannelId: string | null
+  panelMessageId: string | null
+  panelTitle: string
+  panelText: string
+  panelColor: string
+  panelStyle: "buttons" | "menu"
+  maxOpen: number
+  cooldownMin: number
+  blockedRoleId: string | null
+  autoClose: boolean
+  warnHours: number
+  closeHours: number
+  nudge: boolean
+  nudgeMin: number
+  nudgeRoleId: string | null
+  hoursOn: boolean
+  hoursFrom: string
+  hoursTo: string
+  hoursTz: string
+  priorityRoleIds: string[]
+  snippets: { name: string; text: string }[]
+  dmTranscript: boolean
+  rating: boolean
+  claimLock: boolean
+  memberCard: boolean
+  deleteAfterHours: number
+}
+
+export type TicketCategoryWire = {
+  id?: string
+  emoji: string
+  name: string
+  description: string
+  staffRoleIds: string[]
+  mode: "channel" | "thread"
+  parentId: string | null
+  threadChannelId: string | null
+  naming: string
+  welcome: string
+  questions: string[]
+  isApplication: boolean
+  approveRoleId: string | null
+}
+
+export type TicketRow = {
+  id: string
+  number: number
+  categoryId: string | null
+  categoryName: string
+  categoryEmoji: string
+  userId: string
+  userTag: string
+  channelId: string | null
+  mode: "channel" | "thread"
+  status: "open" | "claimed" | "review" | "closed"
+  priority: boolean
+  claimedTag: string | null
+  answers: { q: string; a: string }[]
+  firstResponseAt: string | null
+  closedAt: string | null
+  closedBy: string | null
+  closeReason: string | null
+  rating: number | null
+  transcriptToken: string | null
+  createdAt: string
+}
+
+export type TicketOverview = {
+  open: TicketRow[]
+  waitingLong: number
+  firstResponseSec: number | null
+  closed7: number
+  closedPrev: number
+  rating: number | null
+  ratings: number
+  team: { tag: string; n: number; frtSec: number | null; rating: number | null }[]
+}
+
+export type TranscriptMessage = {
+  authorName: string
+  authorAvatar: string | null
+  isBot: boolean
+  isStaff: boolean
+  content: string
+  embeds: { title?: string; description?: string; fields?: { name: string; value: string }[] }[]
+  attachments: { name: string; url: string; contentType?: string | null }[]
+  createdAt: string
+}
+
+export type PublicTranscript = {
+  server: { name: string; icon: string | null }
+  ticket: {
+    number: number
+    category: string
+    userTag: string
+    claimedTag: string | null
+    createdAt: string
+    closedAt: string | null
+    closedBy: string | null
+    closeReason: string | null
+    rating: number | null
+    answers: { q: string; a: string }[]
+  }
+  messages: TranscriptMessage[]
+}
+
+async function tkCall<T>(guildId: string, path: string, method = "GET", body?: unknown): Promise<T> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/tickets${path}`, {
+    ...fetchOptions,
+    method,
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  })
+  if (!res.ok) await throwApiError(res, "Tickets request failed")
+  return res.json()
+}
+
+export const getTicketSettings = (g: string) => tkCall<{ settings: TicketSettingsWire; categories: TicketCategoryWire[]; presets: string[] }>(g, "/settings")
+export const saveTicketSettings = (g: string, patch: Partial<TicketSettingsWire>) => tkCall<TicketSettingsWire>(g, "/settings", "PUT", patch)
+export const saveTicketCategories = (g: string, categories: TicketCategoryWire[]) => tkCall<TicketCategoryWire[]>(g, "/categories", "PUT", { categories })
+export const applyTicketPreset = (g: string, key: string) => tkCall<TicketCategoryWire[]>(g, `/presets/${key}`, "POST")
+export const publishTicketPanel = (g: string, channelId: string) => tkCall<TicketSettingsWire>(g, "/panel", "POST", { channelId })
+export const getTicketOverview = (g: string) => tkCall<TicketOverview>(g, "/overview")
+export function getTicketList(g: string, q: { status?: string; category?: string; q?: string; page?: number }) {
+  const p = new URLSearchParams()
+  for (const [k, v] of Object.entries(q)) if (v !== undefined && v !== "") p.set(k, String(v))
+  return tkCall<{ rows: TicketRow[]; total: number; page: number; pages: number }>(g, `/list?${p}`)
+}
+export const getTicketTranscript = (g: string, id: string) => tkCall<{ ticket: TicketRow; messages: TranscriptMessage[] }>(g, `/list/${id}/transcript`)
+
+export async function getPublicTranscript(token: string): Promise<PublicTranscript> {
+  const res = await fetch(`${API_BASE}/tickets/transcript/${encodeURIComponent(token)}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Transcript not available")
+  return res.json()
+}

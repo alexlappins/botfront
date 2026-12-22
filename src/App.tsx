@@ -51,6 +51,8 @@ import { PersonalizationPage } from "@/pages/guild/personalization-page"
 import { SecurityPage } from "@/pages/guild/security-page"
 import { ModerationPage } from "@/pages/guild/moderation-page"
 import { StreamShieldPage } from "@/pages/guild/stream-shield-page"
+import { TicketsPage } from "@/pages/guild/tickets-page"
+import { TranscriptPage } from "@/pages/transcript-page"
 import { DashboardOverviewPage } from "@/pages/guild/dashboard-overview-page"
 import { PremiumSuccessPage, PricingPage } from "@/pages/pricing-page"
 import { CustomServerPage } from "@/pages/custom-server-page"
@@ -95,6 +97,7 @@ function App() {
           {/* Legal documents (TZ §11). */}
           <Route path="/docs" element={<Suspense fallback={docsFallback}><DocsHomePage /></Suspense>} />
           <Route path="/docs/:slug" element={<Suspense fallback={docsFallback}><DocsArticlePage /></Suspense>} />
+          <Route path="/t/:token" element={<TranscriptPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/refund" element={<RefundPage />} />
@@ -221,6 +224,7 @@ function App() {
             <Route path="/server-logs" element={<ServerLogsPage />} />
             <Route path="/moderation" element={<ModerationPage />} />
             <Route path="/stream-shield" element={<StreamShieldPage />} />
+            <Route path="/tickets" element={<TicketsPage />} />
             <Route path="/security" element={<SecurityPage />} />
             <Route path="/personalization" element={<PersonalizationPage />} />
             <Route path="/pricing" element={<PricingPage />} />
