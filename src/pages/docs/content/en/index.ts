@@ -21,11 +21,14 @@ const content: DocsContent = {
    "id": "community",
    "icon": "chat",
    "title": "Community",
-   "desc": "Welcome messages, role picker, announcements from the bot",
+   "desc": "Welcome, role picker, tickets, giveaways, custom commands",
    "slugs": [
     "welcome",
     "role-picker",
     "messages",
+    "tickets",
+    "giveaways",
+    "custom-commands",
     "server-stats"
    ]
   },
@@ -43,20 +46,22 @@ const content: DocsContent = {
    "id": "stream",
    "icon": "stream-scenes",
    "title": "Stream",
-   "desc": "Live alerts and Twitch events",
+   "desc": "Live alerts, Twitch events and Stream Shield",
    "slugs": [
     "stream-alerts",
     "twitch-events",
     "live-role",
-    "stream-schedule"
+    "stream-schedule",
+    "stream-shield"
    ]
   },
   {
    "id": "guard",
    "icon": "alerts",
    "title": "Protection",
-   "desc": "Anti-raid, quarantine, logs and alerts",
+   "desc": "Moderation, automod, anti-raid, logs",
    "slugs": [
+    "moderation",
     "security",
     "server-logs",
     "alerts"
@@ -2147,7 +2152,7 @@ const content: DocsContent = {
       },
       {
        "t": "p",
-       "x": "Raids are most likely while you're live on Twitch. The bot becomes 40% more sensitive and, for the stream's duration, can turn on slow mode in chosen channels and only let in accounts older than a set age."
+       "x": "While you're live on Twitch, raids are most likely. There's a separate [[Stream Shield]] page for that: the bot becomes 40% more sensitive, turns on slow mode and only lets in accounts older than the age you set. [How Stream Shield works](/docs/stream-shield)"
       }
      ]
     },
@@ -2853,6 +2858,7 @@ const content: DocsContent = {
         "Welcome for new members with a card",
         "Leveling system with ranks",
         "Texts for rules, announcements and info channels",
+        "Some templates also turn on [moderation and automod](/docs/moderation), a [tickets](/docs/tickets) panel, [giveaways](/docs/giveaways), [custom commands](/docs/custom-commands) and a first [server goal](/docs/goals). What's on is listed in #start-here, in the \"Already working\" line. If you had any of these set up already, the template leaves it as it is",
         "The template's emoji and stickers"
        ]
       }
@@ -2996,6 +3002,14 @@ const content: DocsContent = {
          "who": "Administrators"
         }
        ]
+      },
+      {
+       "t": "h",
+       "x": "Moderation, tickets, giveaways, custom commands"
+      },
+      {
+       "t": "p",
+       "x": "These modules' commands are described in their articles: [moderation](/docs/moderation#commands) (`/warn`, `/timeout`, `/ban` and others), [tickets](/docs/tickets#inside) (`/ticket`), [giveaways](/docs/giveaways#commands) (`/giveaway`), [custom commands](/docs/custom-commands#list) (`/commands`)."
       },
       {
        "t": "p",
@@ -3205,6 +3219,865 @@ const content: DocsContent = {
       {
        "t": "p",
        "x": "Message us on our support server: [discord.gg/c55pxXKAtp](https://discord.gg/c55pxXKAtp). Say which server, what exactly doesn't work and what you've already checked: you'll get an answer faster."
+      }
+     ]
+    }
+   ]
+  },
+  "moderation": {
+   "slug": "moderation",
+   "title": "Moderation and automod",
+   "lead": "Warnings, timeouts, bans with case numbers, points for violations with automatic punishments, automod with 10 rules, member reports and ban appeals.",
+   "plan": "free",
+   "panel": {
+    "path": [
+     "Protection",
+     "Moderation"
+    ],
+    "to": "/moderation"
+   },
+   "keywords": [
+    "moderation",
+    "moderation",
+    "warn",
+    "warning",
+    "ban",
+    "ban",
+    "kick",
+    "kick",
+    "timeout",
+    "timeout",
+    "mute",
+    "mute",
+    "automod",
+    "automod",
+    "report",
+    "report",
+    "appeal",
+    "appeal",
+    "case",
+    "case"
+   ],
+   "sections": [
+    {
+     "id": "start",
+     "title": "How to turn it on",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Moderation is off until you turn it on yourself. Until then the bot doesn't delete messages or punish members."
+      },
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Turn the module on",
+         "x": "[[Moderation]] → the switch at the top → **On**."
+        },
+        {
+         "b": "Pick the log",
+         "x": "\"Settings\" tab → log channel. The bot posts every case there as a card with buttons."
+        },
+        {
+         "b": "Assign moderators",
+         "x": "Same place — moderator and admin roles. Only admins decide ban appeals."
+        },
+        {
+         "b": "Turn on the rules you need",
+         "x": "\"Automod\" tab. Ready settings are already there — just switch them on."
+        }
+       ]
+      },
+      {
+       "t": "call",
+       "k": "tip",
+       "b": "Automod leaves staff alone",
+       "x": "Moderators, admins and roles on the exception list can write anything — automod skips them."
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Moderator commands",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/warn",
+         "x": "A warning with a reason and a weight (light, medium, heavy). The member gets a DM.",
+         "who": "Moderators"
+        },
+        {
+         "c": "/timeout · /untimeout",
+         "x": "A timeout for a while (10m, 1h, 1d…) or remove it.",
+         "who": "Moderators"
+        },
+        {
+         "c": "/kick",
+         "x": "Kick from the server (they can come back with an invite).",
+         "who": "Those who can kick"
+        },
+        {
+         "c": "/ban · /unban",
+         "x": "A permanent or temporary ban, deleting the last days of messages. A temporary ban lifts itself.",
+         "who": "Those who can ban"
+        },
+        {
+         "c": "/softban",
+         "x": "Ban and unban at once: deletes the person's messages, but they can come back.",
+         "who": "Those who can ban"
+        },
+        {
+         "c": "/note",
+         "x": "A note about a member — only the team sees it, the member gets nothing.",
+         "who": "Moderators"
+        },
+        {
+         "c": "/modinfo · /case · /cases",
+         "x": "A member's dossier, one case by number, recent cases.",
+         "who": "Moderators"
+        },
+        {
+         "c": "/clear",
+         "x": "Delete the latest messages in the channel.",
+         "who": "Those who can manage messages"
+        },
+        {
+         "c": "/slowmode · /lock · /unlock",
+         "x": "Slow mode, close or open the channel for everyone.",
+         "who": "Those who can manage channels"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "You don't have to type a reason every time: the command shows a list of quick reasons, which you can change in the \"Settings\" tab. The bot won't let you punish someone whose role is higher than yours."
+      }
+     ]
+    },
+    {
+     "id": "points",
+     "title": "Points and punishments",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Every violation adds points: light — 1, medium — 2, heavy — 4. Points expire after 30 days. When the total reaches a step, the bot punishes on its own:"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Points",
+        "What the bot does"
+       ],
+       "rows": [
+        [
+         "3",
+         "1-hour timeout"
+        ],
+        [
+         "6",
+         "1-day timeout"
+        ],
+        [
+         "10",
+         "ban"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Steps, weights and expiry are changed in the \"Points & punishments\" tab."
+      }
+     ]
+    },
+    {
+     "id": "cases",
+     "title": "Cases and the log",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Every punishment is a numbered case: who, whom, why, how many points. In the log it appears as a card with **Undo** (cancel), **+1 day** (extend the timeout) and **Dossier** (all of the member's cases) buttons."
+      },
+      {
+       "t": "p",
+       "x": "In the \"Cases\" tab you can search by member, change the reason or cancel a case."
+      }
+     ]
+    },
+    {
+     "id": "automod",
+     "title": "Automod",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Rule",
+        "What it catches"
+       ],
+       "rows": [
+        [
+         "Banned words",
+         "words from a list (ready lists in English, Ukrainian, Russian)"
+        ],
+        [
+         "Links",
+         "all links except allowed sites"
+        ],
+        [
+         "Invites",
+         "discord.gg links to other servers"
+        ],
+        [
+         "Flood",
+         "too many messages in a few seconds"
+        ],
+        [
+         "Repeats",
+         "the same message several times in a row"
+        ],
+        [
+         "Mass mentions",
+         "many mentions in one message"
+        ],
+        [
+         "CAPS",
+         "a message written in capital letters"
+        ],
+        [
+         "Emoji spam",
+         "too many emoji"
+        ],
+        [
+         "Zalgo text",
+         "\"weird\" characters that break the chat"
+        ],
+        [
+         "New accounts",
+         "fresh accounts can't post links"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "For each rule you pick an action: just delete, delete and warn, a 10-minute or 1-hour timeout, kick. Automod skips channels and roles on the exception list."
+      }
+     ]
+    },
+    {
+     "id": "reports",
+     "title": "Reports and appeals",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A member right-clicks a message → **Apps → Report message**. The report arrives in the reports channel with **Delete + warn**, **Timeout 1h** and **Dismiss** buttons."
+      },
+      {
+       "t": "p",
+       "x": "Appeals: a banned person gets an **Appeal** button in DMs. After the set time they can write why they should be unbanned, and the team picks **Accept & unban** or **Deny**."
+      },
+      {
+       "t": "p",
+       "x": "Both are turned on in the \"Reports & appeals\" tab."
+      }
+     ]
+    }
+   ]
+  },
+  "stream-shield": {
+   "slug": "stream-shield",
+   "title": "Stream Shield",
+   "lead": "Stronger protection only while you're live: the bot turns it on when you go live and puts everything back afterwards.",
+   "plan": "premium",
+   "panel": {
+    "path": [
+     "Stream",
+     "Stream Shield"
+    ],
+    "to": "/stream-shield"
+   },
+   "keywords": [
+    "stream shield",
+    "stream protection",
+    "raid",
+    "raid",
+    "stream",
+    "on air",
+    "slowmode",
+    "slow mode"
+   ],
+   "sections": [
+    {
+     "id": "how",
+     "title": "How it works",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "During a stream the most new people — and raids — come to the server. Stream Shield turns on when a stream connected on the [[Twitch]] page goes live, and turns off when the last active stream ends."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "anti-raid becomes 40% more sensitive;",
+        "slow mode turns on in the channels you choose;",
+        "only accounts older than the age you set can join;",
+        "the bot can post in a channel that protection is on, and again when it's off."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "moderation",
+     "title": "Moderation during the stream",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "If [moderation](/docs/moderation) is on, Stream Shield can, while you're live:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "double the points for violations — punishment steps kick in sooner;",
+        "stop newcomers from posting links for their first N hours on the server."
+       ]
+      },
+      {
+       "t": "call",
+       "k": "tip",
+       "b": "Where to set it up",
+       "x": "Everything is on the [[Stream Shield]] page. The rest of the server protection (anti-raid, quarantine, snapshots) is in [Security](/docs/security)."
+      }
+     ]
+    }
+   ]
+  },
+  "tickets": {
+   "slug": "tickets",
+   "title": "Support tickets",
+   "lead": "A member presses a button and a private conversation with your team opens. With a form, an assignee, a transcript and a rating.",
+   "plan": "free",
+   "panel": {
+    "path": [
+     "Community",
+     "Tickets"
+    ],
+    "to": "/tickets"
+   },
+   "keywords": [
+    "tickets",
+    "tickets",
+    "support",
+    "support",
+    "application",
+    "application",
+    "transcript",
+    "transcript",
+    "help desk"
+   ],
+   "sections": [
+    {
+     "id": "setup",
+     "title": "How to start",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Turn tickets on",
+         "x": "[[Tickets]] → the switch at the top."
+        },
+        {
+         "b": "Take a ready-made set",
+         "x": "\"Panel\" tab → Streamer, Shop, Artist or Community. A set adds ready topics with forms."
+        },
+        {
+         "b": "Assign staff",
+         "x": "\"Categories\" tab: in each topic, the roles that see and handle tickets."
+        },
+        {
+         "b": "Post the panel",
+         "x": "\"Panel\" tab → channel → **Publish panel**. The bot posts a message with topic buttons."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "categories",
+     "title": "Topics and forms",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Each topic is a button on the panel. Up to 25 topics. In a topic you set:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "where the ticket opens: a **private channel** or a **private thread** in a channel;",
+        "staff roles — only they see the ticket;",
+        "a welcome text and up to 5 form questions — the answers appear in the ticket's first message;",
+        "an **application**: the **Approve** button gives a role and DMs the person, **Deny** explains the refusal."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "inside",
+     "title": "Inside a ticket",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Buttons in the first message: **Claim** (I'll take it), **Who is this** (member card: level, moderation cases, earlier tickets — only the person who pressed sees it) and **Close** (with a reason)."
+      },
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/ticket close · claim · transfer",
+         "x": "Close, claim, hand over to someone else on the team.",
+         "who": "Staff"
+        },
+        {
+         "c": "/ticket add · remove",
+         "x": "Add someone to the ticket or remove them.",
+         "who": "Staff"
+        },
+        {
+         "c": "/ticket rename · priority",
+         "x": "Rename, mark as priority ⭐.",
+         "who": "Staff"
+        },
+        {
+         "c": "/ticket reply",
+         "x": "A quick reply from saved snippets (set them in \"Settings\").",
+         "who": "Staff"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "These commands only work inside a ticket."
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "title": "Closing, transcript, rating",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "When a ticket is closed, the bot saves a transcript — every message, images included. A link to it appears in the log, and the member gets it by DM with a request to rate the support from 1 to 5 ★."
+      },
+      {
+       "t": "p",
+       "x": "The transcript opens on the website. Only the ticket's author, the topic's staff and server admins can see it. All closed tickets are in the \"Archive\" tab."
+      }
+     ]
+    },
+    {
+     "id": "automation",
+     "title": "Automation",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "a **reminder to the team** if nobody replied for N minutes;",
+        "**auto-close** if the member goes quiet (a ticket waiting for the team is never closed);",
+        "**working hours** with a time zone — outside them the bot says right away when to expect a reply;",
+        "**limits**: how many tickets one person can have open, a pause between tickets, a role that can't open them;",
+        "**priority** by role — such tickets come first in the queue."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "giveaways": {
+   "slug": "giveaways",
+   "title": "Giveaways",
+   "lead": "Giveaways with requirements, bonus entries and automatic prize delivery. They start by hand, on a schedule, on every stream or when the server reaches a goal.",
+   "plan": "free",
+   "panel": {
+    "path": [
+     "Community",
+     "Giveaways"
+    ],
+    "to": "/giveaways"
+   },
+   "keywords": [
+    "giveaway",
+    "giveaway",
+    "prize",
+    "prize",
+    "winner",
+    "winner",
+    "reroll",
+    "reroll",
+    "code",
+    "code",
+    "contest"
+   ],
+   "sections": [
+    {
+     "id": "start",
+     "title": "Your first giveaway",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Turn giveaways on",
+         "x": "[[Giveaways]] → the switch at the top → **Save**."
+        },
+        {
+         "b": "Describe the prize",
+         "x": "\"New giveaway\" tab: what you're giving away, how many winners, how long it lasts, which channel."
+        },
+        {
+         "b": "Add requirements",
+         "x": "Level, messages, stream watch time, account age — or nothing, then anyone can enter."
+        },
+        {
+         "b": "Start",
+         "x": "**Start giveaway** or **Schedule giveaway** for a set time."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Members press **🎉 Enter** under the post. If something is missing, the bot says exactly what and how much: \"18 more minutes of watching\", \"you need level 5, you're level 2\"."
+      }
+     ]
+    },
+    {
+     "id": "requirements",
+     "title": "Requirements and bonus entries",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Requirement",
+        "Where the bot gets it"
+       ],
+       "rows": [
+        [
+         "a required role",
+         "the member's roles"
+        ],
+        [
+         "level from N",
+         "[leveling](/docs/leveling)"
+        ],
+        [
+         "messages in 7 days",
+         "chat activity"
+        ],
+        [
+         "minutes of streams watched in 30 days",
+         "XP for watching (needs a linked Twitch)"
+        ],
+        [
+         "account age",
+         "when the Discord account was created"
+        ],
+        [
+         "was on the server before the start",
+         "filters out people who joined only for the giveaway"
+        ],
+        [
+         "no punishments in 30 days",
+         "[moderation](/docs/moderation)"
+        ],
+        [
+         "linked Twitch",
+         "linking through the bot"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Bonus entries: roles can give +1…+10 entries, and you can add +1 entry per 10 levels. More entries — better odds. At most 100 entries per person."
+      }
+     ]
+    },
+    {
+     "id": "winners",
+     "title": "Winners and the prize",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "When time is up, the bot picks winners at random weighted by entries, skips people who left the server and announces them with a winner card. The **🔍 Verify** button shows anyone how many entrants and entries there were."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "a **DM** to the winner with your own text;",
+        "**\"Claim prize\"** — the winner has to press the button within N hours, otherwise the bot rerolls that place itself;",
+        "**codes** — paste a list (keys, promo codes), and every winner gets their own code by DM. The dashboard never shows the codes."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "In the \"Active\" tab a giveaway can be edited, ended early, cancelled, or rerolled for all or one winner."
+      }
+     ]
+    },
+    {
+     "id": "templates",
+     "title": "Templates and auto-start",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Save a giveaway as a template and pick when it starts on its own:"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Start",
+        "How it works"
+       ],
+       "rows": [
+        [
+         "Manual",
+         "the \"Run now\" button"
+        ],
+        [
+         "Weekly",
+         "day, time and time zone"
+        ],
+        [
+         "Every stream",
+         "starts when you go live; with \"End together with the stream\" it ends with it"
+        ],
+        [
+         "When a goal is reached",
+         "as soon as the [server goal](/docs/goals) is done"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Commands",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/giveaway start",
+         "x": "A quick giveaway: prize, duration (30m, 2h, 3d), number of winners, channel.",
+         "who": "Who can start giveaways"
+        },
+        {
+         "c": "/giveaway end · cancel",
+         "x": "End now or cancel.",
+         "who": "Who can start giveaways"
+        },
+        {
+         "c": "/giveaway reroll",
+         "x": "Reroll all or one winner.",
+         "who": "Who can start giveaways"
+        },
+        {
+         "c": "/giveaway list · entries",
+         "x": "Running giveaways and entrants.",
+         "who": "Who can start giveaways"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The roles that can start giveaways are set in \"Settings\". The owner and admins always can."
+      }
+     ]
+    }
+   ]
+  },
+  "custom-commands": {
+   "slug": "custom-commands",
+   "title": "Custom commands and autoresponses",
+   "lead": "Your server's own commands without code: /socials with your links, !lurk, hugs with a counter, a command that gives a role. Plus autoresponses to words in chat.",
+   "plan": "free",
+   "panel": {
+    "path": [
+     "Community",
+     "Custom commands"
+    ],
+    "to": "/custom-commands"
+   },
+   "keywords": [
+    "custom commands",
+    "custom commands",
+    "command",
+    "command",
+    "autoresponse",
+    "autoresponder",
+    "auto response",
+    "tag",
+    "tag",
+    "lurk",
+    "socials",
+    "prefix",
+    "prefix"
+   ],
+   "sections": [
+    {
+     "id": "start",
+     "title": "Your first command",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Turn the module on",
+         "x": "[[Custom commands]] → the switch at the top → **Save**."
+        },
+        {
+         "b": "Take a pack or make your own",
+         "x": "\"Ready-made packs\" tab (Streamer, VTuber, Gaming community, Shop) or \"Commands\" → **New command**."
+        },
+        {
+         "b": "Write the answer",
+         "x": "Text or a card. Several variants — the bot picks one at random."
+        },
+        {
+         "b": "Save",
+         "x": "The slash command appears in the Discord menu within a few seconds."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kinds",
+     "title": "Slash and prefix",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Every command can be a **slash command** (`/socials` with a description in the Discord menu) and/or a **prefix command** (`!socials` — typed straight into chat, handy on stream). You change the prefix in \"Settings\"."
+      },
+      {
+       "t": "p",
+       "x": "Level UP command names (`/rank`, `/ticket` and others) can't be taken. If another bot on the server already uses the name, the bot will tell you."
+      },
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "Discord limits",
+       "x": "Up to 100 of your own slash commands per server. Prefix commands and autoresponses can be more (up to 250 commands and 100 autoresponses)."
+      }
+     ]
+    },
+    {
+     "id": "vars",
+     "title": "Variables",
+     "blocks": [
+      {
+       "t": "vars",
+       "items": [
+        {
+         "k": "{user}",
+         "x": "mention of the person who used it"
+        },
+        {
+         "k": "{target}",
+         "x": "who was mentioned in the command (for a slash command the bot adds the field itself)"
+        },
+        {
+         "k": "{args}",
+         "x": "the text after the command"
+        },
+        {
+         "k": "{server}",
+         "x": "server name"
+        },
+        {
+         "k": "{level}",
+         "x": "level of the person who used it"
+        },
+        {
+         "k": "{rank}",
+         "x": "their place in the ranking"
+        },
+        {
+         "k": "{uptime}",
+         "x": "how long the stream has been live"
+        },
+        {
+         "k": "{stream.game}",
+         "x": "the game on stream"
+        },
+        {
+         "k": "{twitch}",
+         "x": "link to your Twitch"
+        },
+        {
+         "k": "{goal}",
+         "x": "server goal progress"
+        },
+        {
+         "k": "{count}",
+         "x": "how many times the command was used"
+        },
+        {
+         "k": "{random:a|b|c}",
+         "x": "a random option from the list"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "actions",
+     "title": "Actions and conditions",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**role**: give, remove or toggle (has it — remove, doesn't — give) — e.g. `/lfg` for a looking-for-group ping;",
+        "**delete the message** with the command — so `!lurk` doesn't clutter the chat;",
+        "a **reaction** to the message;",
+        "**where to answer**: in the channel, as a reply, by DM or so that only the person who used it sees it;",
+        "**who and where**: roles, channels, level from N, \"only during the stream\" with your own text for other times;",
+        "a **pause** between uses per person and for the whole server."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "When a command isn't available, the bot explains why — only the person who used it sees that. For prefix commands you can choose \"Stay silent\"."
+      }
+     ]
+    },
+    {
+     "id": "auto",
+     "title": "Autoresponses",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The bot answers when a message has a word or phrase: \"contains\", \"whole word\", \"the whole message exactly\" or \"starts with\". The answer is text and/or a reaction. The pause counts per channel, and moderators can be left alone."
+      },
+      {
+       "t": "call",
+       "k": "tip",
+       "b": "Links and invites",
+       "x": "Deleting them is better done by [automod](/docs/moderation#automod) — autoresponses only answer."
+      }
+     ]
+    },
+    {
+     "id": "list",
+     "title": "List for members",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/commands",
+         "x": "All the server's commands the person can use. Appears when the module is on.",
+         "who": "All members"
+        }
+       ]
       }
      ]
     }

@@ -21,11 +21,14 @@ const content: DocsContent = {
    "id": "community",
    "icon": "chat",
    "title": "Comunidade",
-   "desc": "Boas-vindas, escolha de cargos, anúncios em nome do bot",
+   "desc": "Boas-vindas, seletor de cargos, tickets, sorteios, comandos próprios",
    "slugs": [
     "welcome",
     "role-picker",
     "messages",
+    "tickets",
+    "giveaways",
+    "custom-commands",
     "server-stats"
    ]
   },
@@ -43,20 +46,22 @@ const content: DocsContent = {
    "id": "stream",
    "icon": "stream-scenes",
    "title": "Stream",
-   "desc": "Avisos de live e eventos da Twitch",
+   "desc": "Avisos de live, eventos da Twitch e Stream Shield",
    "slugs": [
     "stream-alerts",
     "twitch-events",
     "live-role",
-    "stream-schedule"
+    "stream-schedule",
+    "stream-shield"
    ]
   },
   {
    "id": "guard",
    "icon": "alerts",
    "title": "Proteção",
-   "desc": "Anti-raid, quarentena, registros e alertas",
+   "desc": "Moderação, automod, anti-raid, registros",
    "slugs": [
+    "moderation",
     "security",
     "server-logs",
     "alerts"
@@ -2147,7 +2152,7 @@ const content: DocsContent = {
       },
       {
        "t": "p",
-       "x": "Enquanto você está ao vivo na Twitch é quando mais acontecem raids. O bot fica 40% mais sensível e, durante a live, pode ligar o modo lento nos canais escolhidos e deixar entrar só contas mais velhas que a idade definida."
+       "x": "Enquanto você está ao vivo na Twitch, raids são mais prováveis. Para isso existe uma página separada, [[Stream Shield]]: o bot fica 40% mais sensível, liga o modo lento e só deixa entrar contas mais antigas que a idade definida. [Como funciona o Stream Shield](/docs/stream-shield)"
       }
      ]
     },
@@ -2853,6 +2858,7 @@ const content: DocsContent = {
         "Boas-vindas para novos membros com card",
         "Sistema de níveis com ranks",
         "Textos de regras, anúncios e canais de informação",
+        "Alguns modelos também ligam [moderação com automod](/docs/moderation), um painel de [tickets](/docs/tickets), [sorteios](/docs/giveaways), [comandos próprios](/docs/custom-commands) e uma primeira [meta do servidor](/docs/goals). O que está ligado aparece no #start-here, na linha «Já funciona». Se você já tinha algo disso configurado, o modelo não muda",
         "Emojis e figurinhas do template"
        ]
       }
@@ -2996,6 +3002,14 @@ const content: DocsContent = {
          "who": "Administradores"
         }
        ]
+      },
+      {
+       "t": "h",
+       "x": "Moderação, tickets, sorteios, comandos próprios"
+      },
+      {
+       "t": "p",
+       "x": "Os comandos desses módulos estão descritos nos artigos de cada um: [moderação](/docs/moderation#commands) (`/warn`, `/timeout`, `/ban` e outros), [tickets](/docs/tickets#inside) (`/ticket`), [sorteios](/docs/giveaways#commands) (`/giveaway`), [comandos próprios](/docs/custom-commands#list) (`/commands`)."
       },
       {
        "t": "p",
@@ -3205,6 +3219,865 @@ const content: DocsContent = {
       {
        "t": "p",
        "x": "Fale com a gente no nosso servidor de suporte: [discord.gg/c55pxXKAtp](https://discord.gg/c55pxXKAtp). Diga qual servidor, o que exatamente não funciona e o que você já verificou: assim a resposta sai mais rápido."
+      }
+     ]
+    }
+   ]
+  },
+  "moderation": {
+   "slug": "moderation",
+   "title": "Moderação e automod",
+   "lead": "Advertências, castigos, banimentos com número de caso, pontos por infrações com punições automáticas, automod com 10 regras, denúncias de membros e recursos contra banimento.",
+   "plan": "free",
+   "panel": {
+    "path": [
+     "Proteção",
+     "Moderação"
+    ],
+    "to": "/moderation"
+   },
+   "keywords": [
+    "moderação",
+    "moderation",
+    "warn",
+    "aviso",
+    "banimento",
+    "ban",
+    "kick",
+    "expulsar",
+    "timeout",
+    "castigo",
+    "silenciar",
+    "mute",
+    "automod",
+    "automod",
+    "denúncia",
+    "report",
+    "appeal",
+    "recurso",
+    "caso",
+    "case"
+   ],
+   "sections": [
+    {
+     "id": "start",
+     "title": "Como ligar",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A moderação fica desligada até você ligá-la. Até lá o bot não apaga mensagens nem pune ninguém."
+      },
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Ligue o módulo",
+         "x": "[[Moderação]] → o botão no topo → **Ligada**."
+        },
+        {
+         "b": "Escolha o registro",
+         "x": "Aba «Configurações» → canal de registro. O bot publica ali cada caso como um cartão com botões."
+        },
+        {
+         "b": "Defina os moderadores",
+         "x": "No mesmo lugar: cargos de moderador e de administrador. Só administradores decidem recursos contra banimento."
+        },
+        {
+         "b": "Ligue as regras necessárias",
+         "x": "Aba «Automod». As configurações prontas já estão lá, é só ligar."
+        }
+       ]
+      },
+      {
+       "t": "call",
+       "k": "tip",
+       "b": "O automod não mexe com a equipe",
+       "x": "Moderadores, administradores e cargos de exceção podem escrever o que quiserem: o automod os ignora."
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Comandos de moderação",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/warn",
+         "x": "Advertência com motivo e peso (leve, média, grave). O membro recebe uma mensagem privada.",
+         "who": "Moderadores"
+        },
+        {
+         "c": "/timeout · /untimeout",
+         "x": "Castigo por um tempo (10m, 1h, 1d…) ou remover o castigo.",
+         "who": "Moderadores"
+        },
+        {
+         "c": "/kick",
+         "x": "Expulsar do servidor (pode voltar com um convite).",
+         "who": "Quem pode expulsar"
+        },
+        {
+         "c": "/ban · /unban",
+         "x": "Banimento permanente ou temporário, apagando as mensagens dos últimos dias. O banimento temporário termina sozinho.",
+         "who": "Quem pode banir"
+        },
+        {
+         "c": "/softban",
+         "x": "Banir e desbanir na hora: apaga as mensagens da pessoa, mas ela pode voltar.",
+         "who": "Quem pode banir"
+        },
+        {
+         "c": "/note",
+         "x": "Uma nota sobre o membro: só a equipe vê, o membro não recebe nada.",
+         "who": "Moderadores"
+        },
+        {
+         "c": "/modinfo · /case · /cases",
+         "x": "Ficha do membro, um caso pelo número, casos recentes.",
+         "who": "Moderadores"
+        },
+        {
+         "c": "/clear",
+         "x": "Apagar as últimas mensagens do canal.",
+         "who": "Quem pode gerenciar mensagens"
+        },
+        {
+         "c": "/slowmode · /lock · /unlock",
+         "x": "Modo lento, fechar ou abrir o canal para todos.",
+         "who": "Quem pode gerenciar canais"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Não precisa escrever o motivo toda vez: o comando mostra uma lista de motivos rápidos, que você muda na aba «Configurações». O bot não deixa punir alguém com cargo mais alto que o seu."
+      }
+     ]
+    },
+    {
+     "id": "points",
+     "title": "Pontos e punições",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Cada infração soma pontos: leve 1, média 2, grave 4. Os pontos expiram em 30 dias. Quando o total chega a um degrau, o bot pune sozinho:"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Pontos",
+        "O que o bot faz"
+       ],
+       "rows": [
+        [
+         "3",
+         "castigo de 1 hora"
+        ],
+        [
+         "6",
+         "castigo de 1 dia"
+        ],
+        [
+         "10",
+         "banimento"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Degraus, pesos e prazo de expiração são alterados na aba «Pontos e punições»."
+      }
+     ]
+    },
+    {
+     "id": "cases",
+     "title": "Casos e registro",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Cada punição é um caso numerado: quem, quem foi punido, por quê, quantos pontos. No registro ele aparece como um cartão com os botões **Undo** (anular), **+1 day** (estender o castigo) e **Dossier** (todos os casos do membro)."
+      },
+      {
+       "t": "p",
+       "x": "Na aba «Casos» você pode buscar por membro, mudar o motivo ou anular um caso."
+      }
+     ]
+    },
+    {
+     "id": "automod",
+     "title": "Automod",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Regra",
+        "O que detecta"
+       ],
+       "rows": [
+        [
+         "Palavras proibidas",
+         "palavras de uma lista (há listas prontas em inglês, ucraniano e russo)"
+        ],
+        [
+         "Links",
+         "todos os links, menos os sites permitidos"
+        ],
+        [
+         "Convites",
+         "links discord.gg para outros servidores"
+        ],
+        [
+         "Flood",
+         "mensagens demais em poucos segundos"
+        ],
+        [
+         "Repetições",
+         "a mesma mensagem várias vezes seguidas"
+        ],
+        [
+         "Menções em massa",
+         "muitas menções em uma mensagem"
+        ],
+        [
+         "CAPS",
+         "uma mensagem escrita em maiúsculas"
+        ],
+        [
+         "Spam de emojis",
+         "emojis demais"
+        ],
+        [
+         "Texto Zalgo",
+         "caracteres «estranhos» que quebram o chat"
+        ],
+        [
+         "Contas novas",
+         "contas novas não podem enviar links"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Para cada regra você escolhe uma ação: só apagar, apagar e advertir, castigo de 10 minutos ou de uma hora, expulsar. O automod ignora canais e cargos de exceção."
+      }
+     ]
+    },
+    {
+     "id": "reports",
+     "title": "Denúncias e recursos",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Um membro clica com o botão direito numa mensagem → **Apps → Report message**. A denúncia chega ao canal de denúncias com os botões **Delete + warn**, **Timeout 1h** e **Dismiss**."
+      },
+      {
+       "t": "p",
+       "x": "Recursos: quem é banido recebe um botão **Appeal** por mensagem privada. Depois do tempo definido, pode escrever por que deveria ser desbanido, e a equipe escolhe **Accept & unban** ou **Deny**."
+      },
+      {
+       "t": "p",
+       "x": "As duas funções são ligadas na aba «Denúncias e recursos»."
+      }
+     ]
+    }
+   ]
+  },
+  "stream-shield": {
+   "slug": "stream-shield",
+   "title": "Stream Shield",
+   "lead": "Proteção reforçada só durante a live: o bot liga quando você entra ao vivo e deixa tudo como estava depois.",
+   "plan": "premium",
+   "panel": {
+    "path": [
+     "Stream",
+     "Stream Shield"
+    ],
+    "to": "/stream-shield"
+   },
+   "keywords": [
+    "stream shield",
+    "proteção da live",
+    "raid",
+    "raid",
+    "stream",
+    "ao vivo",
+    "slowmode",
+    "modo lento"
+   ],
+   "sections": [
+    {
+     "id": "how",
+     "title": "Como funciona",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Durante a live chega ao servidor a maior parte das pessoas novas, e dos raids. O Stream Shield liga quando a live conectada na página [[Twitch]] começa, e desliga quando a última live ativa termina."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "o anti-raid fica 40% mais sensível;",
+        "o modo lento é ligado nos canais escolhidos;",
+        "só podem entrar contas mais antigas que a idade definida;",
+        "o bot pode avisar num canal que a proteção ligou, e de novo quando desligou."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "moderation",
+     "title": "Moderação durante a live",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Se a [moderação](/docs/moderation) estiver ligada, o Stream Shield pode, durante a live:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "dobrar os pontos por infração: os degraus de punição chegam mais rápido;",
+        "impedir que novatos enviem links nas primeiras N horas no servidor."
+       ]
+      },
+      {
+       "t": "call",
+       "k": "tip",
+       "b": "Onde configurar",
+       "x": "Tudo fica na página [[Stream Shield]]. O resto da proteção do servidor (anti-raid, quarentena, cópias) é alterado em [Segurança](/docs/security)."
+      }
+     ]
+    }
+   ]
+  },
+  "tickets": {
+   "slug": "tickets",
+   "title": "Tickets de suporte",
+   "lead": "Um membro clica num botão e abre uma conversa privada com a sua equipe. Com formulário, responsável, transcrição e avaliação.",
+   "plan": "free",
+   "panel": {
+    "path": [
+     "Comunidade",
+     "Tickets"
+    ],
+    "to": "/tickets"
+   },
+   "keywords": [
+    "tickets",
+    "tickets",
+    "suporte",
+    "support",
+    "candidatura",
+    "application",
+    "transcrição",
+    "transcript",
+    "help desk"
+   ],
+   "sections": [
+    {
+     "id": "setup",
+     "title": "Como começar",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Ligue os tickets",
+         "x": "[[Tickets]] → o botão no topo."
+        },
+        {
+         "b": "Pegue um conjunto pronto",
+         "x": "Aba «Painel» → Streamer, Loja, Artista ou Comunidade. O conjunto adiciona temas prontos com formulários."
+        },
+        {
+         "b": "Defina a equipe",
+         "x": "Aba «Categorias»: em cada tema, os cargos que veem e atendem os tickets."
+        },
+        {
+         "b": "Publique o painel",
+         "x": "Aba «Painel» → canal → **Publicar painel**. O bot envia uma mensagem com os botões dos temas."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "categories",
+     "title": "Temas e formulários",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Cada tema é um botão no painel. Até 25 temas. Em cada tema você define:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "onde o ticket abre: um **canal privado** ou um **tópico privado** num canal;",
+        "os cargos da equipe: só eles veem o ticket;",
+        "um texto de boas-vindas e até 5 perguntas: as respostas aparecem na primeira mensagem do ticket;",
+        "uma **candidatura**: o botão **Approve** dá um cargo e avisa a pessoa no privado, **Deny** explica a recusa."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "inside",
+     "title": "Dentro do ticket",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Botões na primeira mensagem: **Claim** (assumo este ticket), **Who is this** (ficha do membro: nível, casos de moderação, tickets anteriores; só quem clicou vê) e **Close** (com motivo)."
+      },
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/ticket close · claim · transfer",
+         "x": "Fechar, assumir, passar para outra pessoa da equipe.",
+         "who": "Equipe"
+        },
+        {
+         "c": "/ticket add · remove",
+         "x": "Adicionar alguém ao ticket ou remover.",
+         "who": "Equipe"
+        },
+        {
+         "c": "/ticket rename · priority",
+         "x": "Renomear, marcar como prioritário ⭐.",
+         "who": "Equipe"
+        },
+        {
+         "c": "/ticket reply",
+         "x": "Resposta rápida a partir de modelos (definidos em «Configurações»).",
+         "who": "Equipe"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Esses comandos só funcionam dentro de um ticket."
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "title": "Fechamento, transcrição, avaliação",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Quando um ticket é fechado, o bot salva uma transcrição com todas as mensagens, imagens incluídas. O link aparece no registro, e o membro recebe no privado junto com um pedido para avaliar o atendimento de 1 a 5 ★."
+      },
+      {
+       "t": "p",
+       "x": "A transcrição abre no site. Só o autor do ticket, a equipe do tema e os administradores do servidor podem ver. Todos os tickets fechados ficam na aba «Arquivo»."
+      }
+     ]
+    },
+    {
+     "id": "automation",
+     "title": "Automação",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**lembrete para a equipe** se ninguém respondeu em N minutos;",
+        "**fechamento automático** se o membro parar de responder (um ticket esperando a equipe nunca fecha);",
+        "**horário de atendimento** com fuso horário: fora dele, o bot avisa na hora quando haverá resposta;",
+        "**limites**: quantos tickets uma pessoa pode ter abertos, pausa entre tickets, um cargo que não pode abri-los;",
+        "**prioridade** por cargo: esses tickets vêm primeiro na fila."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "giveaways": {
+   "slug": "giveaways",
+   "title": "Sorteios",
+   "lead": "Sorteios com requisitos, entradas extras e entrega automática de prêmios. Começam na mão, por agenda, em cada live ou quando o servidor bate uma meta.",
+   "plan": "free",
+   "panel": {
+    "path": [
+     "Comunidade",
+     "Sorteios"
+    ],
+    "to": "/giveaways"
+   },
+   "keywords": [
+    "sorteio",
+    "giveaway",
+    "prêmio",
+    "prize",
+    "vencedor",
+    "winner",
+    "reroll",
+    "sortear de novo",
+    "código",
+    "code",
+    "concurso"
+   ],
+   "sections": [
+    {
+     "id": "start",
+     "title": "Seu primeiro sorteio",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Ligue os sorteios",
+         "x": "[[Sorteios]] → o botão no topo → **Salvar**."
+        },
+        {
+         "b": "Descreva o prêmio",
+         "x": "Aba «Novo sorteio»: o que será sorteado, quantos vencedores, quanto tempo dura, em qual canal."
+        },
+        {
+         "b": "Adicione requisitos",
+         "x": "Nível, mensagens, tempo assistindo lives, idade da conta, ou nada, e aí qualquer um pode participar."
+        },
+        {
+         "b": "Comece",
+         "x": "**Começar sorteio** ou **Agendar sorteio** para um horário definido."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Os membros clicam em **🎉 Enter** embaixo do post. Se faltar algo, o bot diz exatamente o quê e quanto: «mais 18 minutos assistindo», «precisa do nível 5, você tem 2»."
+      }
+     ]
+    },
+    {
+     "id": "requirements",
+     "title": "Requisitos e entradas extras",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "Requisito",
+        "De onde o bot sabe"
+       ],
+       "rows": [
+        [
+         "um cargo exigido",
+         "os cargos do membro"
+        ],
+        [
+         "nível a partir de N",
+         "[sistema de níveis](/docs/leveling)"
+        ],
+        [
+         "mensagens em 7 dias",
+         "atividade no chat"
+        ],
+        [
+         "minutos assistindo lives em 30 dias",
+         "XP por assistir (exige Twitch vinculada)"
+        ],
+        [
+         "idade da conta",
+         "data de criação da conta do Discord"
+        ],
+        [
+         "estava no servidor antes do início",
+         "corta quem entrou só pelo sorteio"
+        ],
+        [
+         "sem punições em 30 dias",
+         "[moderação](/docs/moderation)"
+        ],
+        [
+         "Twitch vinculada",
+         "vinculação pelo bot"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Entradas extras: cargos podem dar de +1 a +10 entradas, e também dá para dar +1 entrada a cada 10 níveis. Mais entradas, mais chance. No máximo 100 entradas por pessoa."
+      }
+     ]
+    },
+    {
+     "id": "winners",
+     "title": "Vencedores e prêmio",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Quando o tempo acaba, o bot escolhe vencedores ao acaso pesando as entradas, pula quem saiu do servidor e anuncia com um cartão de vencedores. O botão **🔍 Verify** mostra a qualquer pessoa quantos participantes e entradas houve."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "uma **mensagem privada** ao vencedor com o seu texto;",
+        "**«Resgatar prêmio»**: o vencedor precisa clicar no botão em N horas, senão o bot sorteia essa vaga de novo;",
+        "**códigos**: cole uma lista (chaves, códigos promocionais) e cada vencedor recebe o seu no privado. O painel nunca mostra os códigos."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Na aba «Ativos» um sorteio pode ser editado, encerrado antes, cancelado ou sorteado de novo para todos ou para um vencedor."
+      }
+     ]
+    },
+    {
+     "id": "templates",
+     "title": "Modelos e início automático",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Salve um sorteio como modelo e escolha quando ele começa sozinho:"
+      },
+      {
+       "t": "table",
+       "head": [
+        "Início",
+        "Como funciona"
+       ],
+       "rows": [
+        [
+         "Manual",
+         "o botão «Rodar agora»"
+        ],
+        [
+         "Toda semana",
+         "dia, horário e fuso"
+        ],
+        [
+         "Em cada live",
+         "começa com a live; com «Encerrar junto com a live» termina com ela"
+        ],
+        [
+         "Quando a meta é batida",
+         "assim que a [meta do servidor](/docs/goals) é cumprida"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Comandos",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/giveaway start",
+         "x": "Sorteio rápido: prêmio, duração (30m, 2h, 3d), número de vencedores, canal.",
+         "who": "Quem pode iniciar sorteios"
+        },
+        {
+         "c": "/giveaway end · cancel",
+         "x": "Encerrar agora ou cancelar.",
+         "who": "Quem pode iniciar sorteios"
+        },
+        {
+         "c": "/giveaway reroll",
+         "x": "Sortear de novo todos ou um vencedor.",
+         "who": "Quem pode iniciar sorteios"
+        },
+        {
+         "c": "/giveaway list · entries",
+         "x": "Sorteios ativos e participantes.",
+         "who": "Quem pode iniciar sorteios"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Os cargos que podem iniciar sorteios são escolhidos em «Configurações». O dono e os administradores sempre podem."
+      }
+     ]
+    }
+   ]
+  },
+  "custom-commands": {
+   "slug": "custom-commands",
+   "title": "Comandos próprios e respostas automáticas",
+   "lead": "Comandos do seu próprio servidor sem código: /socials com seus links, !lurk, abraços com contador, um comando que dá um cargo. E respostas automáticas a palavras no chat.",
+   "plan": "free",
+   "panel": {
+    "path": [
+     "Comunidade",
+     "Comandos próprios"
+    ],
+    "to": "/custom-commands"
+   },
+   "keywords": [
+    "comandos próprios",
+    "custom commands",
+    "comando",
+    "command",
+    "resposta automática",
+    "autoresponder",
+    "auto response",
+    "tag",
+    "tag",
+    "lurk",
+    "socials",
+    "prefixo",
+    "prefix"
+   ],
+   "sections": [
+    {
+     "id": "start",
+     "title": "Seu primeiro comando",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Ligue o módulo",
+         "x": "[[Comandos próprios]] → o botão no topo → **Salvar**."
+        },
+        {
+         "b": "Pegue um pacote ou crie o seu",
+         "x": "Aba «Pacotes prontos» (Streamer, VTuber, Comunidade gamer, Loja) ou «Comandos» → **Novo comando**."
+        },
+        {
+         "b": "Escreva a resposta",
+         "x": "Texto ou um cartão. Várias variantes: o bot escolhe uma ao acaso."
+        },
+        {
+         "b": "Salve",
+         "x": "O comando de barra aparece no menu do Discord em poucos segundos."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kinds",
+     "title": "Barra e prefixo",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Cada comando pode ser um **comando de barra** (`/socials` com descrição no menu do Discord) e/ou um **comando com prefixo** (`!socials`, digitado direto no chat, prático na live). O prefixo é alterado em «Configurações»."
+      },
+      {
+       "t": "p",
+       "x": "Os nomes dos comandos do Level UP (`/rank`, `/ticket` e outros) não podem ser usados. Se outro bot do servidor já usa o nome, o bot avisa."
+      },
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "Limites do Discord",
+       "x": "Até 100 comandos de barra próprios por servidor. Comandos com prefixo e respostas automáticas podem ser mais (até 250 comandos e 100 respostas automáticas)."
+      }
+     ]
+    },
+    {
+     "id": "vars",
+     "title": "Variáveis",
+     "blocks": [
+      {
+       "t": "vars",
+       "items": [
+        {
+         "k": "{user}",
+         "x": "menção de quem usou"
+        },
+        {
+         "k": "{target}",
+         "x": "quem foi mencionado no comando (num comando de barra o bot adiciona o campo sozinho)"
+        },
+        {
+         "k": "{args}",
+         "x": "o texto depois do comando"
+        },
+        {
+         "k": "{server}",
+         "x": "nome do servidor"
+        },
+        {
+         "k": "{level}",
+         "x": "nível de quem usou"
+        },
+        {
+         "k": "{rank}",
+         "x": "a posição no ranking"
+        },
+        {
+         "k": "{uptime}",
+         "x": "há quanto tempo a live está no ar"
+        },
+        {
+         "k": "{stream.game}",
+         "x": "o jogo da live"
+        },
+        {
+         "k": "{twitch}",
+         "x": "link da sua Twitch"
+        },
+        {
+         "k": "{goal}",
+         "x": "progresso da meta do servidor"
+        },
+        {
+         "k": "{count}",
+         "x": "quantas vezes o comando foi usado"
+        },
+        {
+         "k": "{random:a|b|c}",
+         "x": "uma opção aleatória da lista"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "actions",
+     "title": "Ações e condições",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**cargo**: dar, tirar ou alternar (tem: tira; não tem: dá), por exemplo `/lfg` para chamar quem procura grupo;",
+        "**apagar a mensagem** com o comando, para o `!lurk` não poluir o chat;",
+        "uma **reação** à mensagem;",
+        "**onde responder**: no canal, como resposta, no privado ou de modo que só quem usou veja;",
+        "**quem e onde**: cargos, canais, nível a partir de N, «só durante a live» com seu próprio texto para o resto do tempo;",
+        "uma **pausa** entre usos por pessoa e para o servidor inteiro."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Quando um comando não está disponível, o bot explica por quê, e só quem usou vê. Para comandos com prefixo dá para escolher «Ficar em silêncio»."
+      }
+     ]
+    },
+    {
+     "id": "auto",
+     "title": "Respostas automáticas",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "O bot responde quando uma mensagem tem uma palavra ou frase: «contém», «palavra inteira», «a mensagem exata» ou «começa com». A resposta é texto e/ou uma reação. A pausa conta por canal, e os moderadores podem ficar de fora."
+      },
+      {
+       "t": "call",
+       "k": "tip",
+       "b": "Links e convites",
+       "x": "Para apagá-los, use o [automod](/docs/moderation#automod): as respostas automáticas só respondem."
+      }
+     ]
+    },
+    {
+     "id": "list",
+     "title": "Lista para os membros",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/commands",
+         "x": "Todos os comandos do servidor que a pessoa pode usar. Aparece quando o módulo está ligado.",
+         "who": "Todos os membros"
+        }
+       ]
       }
      ]
     }

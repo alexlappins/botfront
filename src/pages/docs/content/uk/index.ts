@@ -5,17 +5,18 @@ import { activity } from "./activity"
 import { stream } from "./stream"
 import { guard } from "./guard"
 import { more } from "./more"
+import { modules } from "./modules"
 
-const all = [...start, ...community, ...activity, ...stream, ...guard, ...more]
+const all = [...start, ...community, ...activity, ...stream, ...guard, ...more, ...modules]
 
 const content: DocsContent = {
   lang: "uk",
   categories: [
     { id: "start", icon: "new", title: "Початок роботи", desc: "Додай бота і зроби перші налаштування за 10 хвилин", slugs: ["overview", "add-bot", "dashboard", "first-setup", "free-premium"] },
-    { id: "community", icon: "chat", title: "Спільнота", desc: "Привітання, вибір ролей, оголошення від імені бота", slugs: ["welcome", "role-picker", "messages", "server-stats"] },
+    { id: "community", icon: "chat", title: "Спільнота", desc: "Привітання, вибір ролей, тікети, розіграші, свої команди", slugs: ["welcome", "role-picker", "messages", "tickets", "giveaways", "custom-commands", "server-stats"] },
     { id: "activity", icon: "goals-timers", title: "Активність", desc: "Рівні, XP, звання і спільні цілі сервера", slugs: ["leveling", "goals"] },
-    { id: "stream", icon: "stream-scenes", title: "Стрім", desc: "Сповіщення про ефір і події Twitch", slugs: ["stream-alerts", "twitch-events", "live-role", "stream-schedule"] },
-    { id: "guard", icon: "alerts", title: "Захист", desc: "Антирейд, карантин, логи і тривоги", slugs: ["security", "server-logs", "alerts"] },
+    { id: "stream", icon: "stream-scenes", title: "Стрім", desc: "Сповіщення про ефір, події Twitch і Stream Shield", slugs: ["stream-alerts", "twitch-events", "live-role", "stream-schedule", "stream-shield"] },
+    { id: "guard", icon: "alerts", title: "Захист", desc: "Модерація, автомод, антирейд, логи", slugs: ["moderation", "security", "server-logs", "alerts"] },
     { id: "bot", icon: "reviews", title: "Бот", desc: "Своє ім'я та аватар бота на сервері", slugs: ["personalization"] },
     { id: "shop", icon: "overlays", title: "Магазин серверів", desc: "Готові сервери і їх встановлення в кілька кліків", slugs: ["buy-server", "install-server", "after-install"] },
     { id: "help", icon: "faq", title: "Довідка", desc: "Команди, права бота, часті проблеми", slugs: ["commands", "bot-permissions", "troubleshooting"] },
