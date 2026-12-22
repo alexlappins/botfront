@@ -1856,6 +1856,10 @@ export type SecuritySettingsWire = {
   shieldSlowmodeChannels: string[]
   shieldAgeFilterEnabled: boolean
   shieldAgeFilterDays: number
+  /** Moderation while live: automod violations weigh double. Optional — older backends don't send it. */
+  shieldModDoubleWeight?: boolean
+  /** Moderation while live: members who joined less than N hours ago can't post links (0 = off). */
+  shieldNewcomerLinksHours?: number
   shieldEmbedOn: Record<string, unknown> | null
   shieldEmbedOff: Record<string, unknown> | null
 }
@@ -4393,3 +4397,131 @@ export async function adminCustomOrderReady(id: string): Promise<AdminCustomOrde
     "Failed to mark the order ready",
   )
 }
+
+// ─── Moderation ──────────────────────────────────────────
+
+export type ModAction = "warn" | "timeout" | "untimeout" | "kick" | "ban" | "softban" | "unban" | "note"
+export type ModSeverity = "light" | "medium" | "heavy"
+export type AutomodRuleKey = "words" | "links" | "invites" | "spam" | "dupes" | "mentions" | "caps" | "emoji" | "zalgo" | "newacc"
+export type AutomodAction = "delete" | "delete_warn" | "timeout_10m" | "timeout_1h" | "kick"
+export type AutomodRule = { on: boolean; action: AutomodAction; severity: ModSeverity; opts: Record<string, unknown> }
+export type LadderStep = { points: number; action: "timeout" | "kick" | "ban"; minutes: number }
+
+export type ModSettingsWire = {
+  guildId: string
+  enabled: boolean
+  logChannelId: string | null
+  modRoleIds: string[]
+  adminRoleIds: string[]
+  dmEnabled: boolean
+  dmTemplate: string | null
+  reasons: string[]
+  weightLight: number
+  weightMedium: number
+  weightHeavy: number
+  decayDays: number
+  ladder: LadderStep[]
+  automod: Partial<Record<AutomodRuleKey, AutomodRule>>
+  exemptRoleIds: string[]
+  exemptChannelIds: string[]
+  reportsEnabled: boolean
+  reportsChannelId: string | null
+  reportsPingRoleId: string | null
+  appealsEnabled: boolean
+  appealsChannelId: string | null
+  appealDelayHours: number
+}
+
+export type ModCaseRow = {
+  id: string
+  number: number
+  userId: string
+  userTag: string
+  modId: string | null
+  modTag: string
+  action: ModAction
+  reason: string
+  minutes: number | null
+  points: number
+  evidence: string | null
+  source: string
+  expiresAt: string | null
+  resolved: boolean
+  createdAt: string
+}
+
+export type ModOverview = {
+  week: number
+  prevWeek: number
+  automod: number
+  topRule: AutomodRuleKey | null
+  team: { mod: string; auto: boolean; n: number }[]
+  recent: ModCaseRow[]
+  openReports: number
+  openAppeals: number
+}
+
+export type ModDossier = {
+  userId: string
+  tag: string | null
+  avatar: string | null
+  createdAt: string | null
+  joinedAt: string | null
+  onServer: boolean
+  points: number
+  risk: "low" | "medium" | "high"
+  next: LadderStep | null
+  ladder: LadderStep[]
+  cases: ModCaseRow[]
+}
+
+export type ModReportRow = {
+  id: string
+  reporterTag: string
+  targetId: string
+  targetTag: string
+  channelId: string
+  content: string
+  status: "open" | "actioned" | "dismissed"
+  handledBy: string | null
+  createdAt: string
+}
+
+export type ModAppealRow = {
+  id: string
+  userId: string
+  userTag: string
+  caseNumber: number | null
+  text: string
+  status: "open" | "accepted" | "denied"
+  handledBy: string | null
+  createdAt: string
+}
+
+async function modCall<T>(guildId: string, path: string, method = "GET", body?: unknown): Promise<T> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/moderation${path}`, {
+    ...fetchOptions,
+    method,
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  })
+  if (!res.ok) await throwApiError(res, "Moderation request failed")
+  return res.json()
+}
+
+export const getModSettings = (g: string) => modCall<{ settings: ModSettingsWire; presets: Record<"en" | "uk" | "ru", string[]> }>(g, "/settings")
+export const saveModSettings = (g: string, patch: Partial<ModSettingsWire>) => modCall<ModSettingsWire>(g, "/settings", "PUT", patch)
+export const getModOverview = (g: string) => modCall<ModOverview>(g, "/overview")
+export function getModCases(g: string, q: { q?: string; action?: string; source?: string; page?: number }) {
+  const p = new URLSearchParams()
+  if (q.q) p.set("q", q.q)
+  if (q.action) p.set("action", q.action)
+  if (q.source) p.set("source", q.source)
+  if (q.page) p.set("page", String(q.page))
+  return modCall<{ rows: ModCaseRow[]; total: number; page: number; pages: number }>(g, `/cases?${p}`)
+}
+export const editModCase = (g: string, n: number, reason: string) => modCall<ModCaseRow>(g, `/cases/${n}`, "PATCH", { reason })
+export const undoModCase = (g: string, n: number) => modCall<ModCaseRow>(g, `/cases/${n}/undo`, "POST")
+export const deleteModCase = (g: string, n: number) => modCall<{ ok: true }>(g, `/cases/${n}`, "DELETE")
+export const getModDossier = (g: string, userId: string) => modCall<ModDossier>(g, `/dossier/${userId}`)
+export const getModReports = (g: string) => modCall<ModReportRow[]>(g, "/reports")
+export const getModAppeals = (g: string) => modCall<ModAppealRow[]>(g, "/appeals")

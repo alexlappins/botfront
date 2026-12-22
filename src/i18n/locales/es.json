@@ -55,7 +55,8 @@
     "adminPanel": "Administración",
     "backToAdmin": "Volver a la administración",
     "help": "Ayuda",
-    "customOrders": "A medida"
+    "customOrders": "A medida",
+    "moderation": "Moderación"
   },
   "guildSelector": {
     "loading": "Cargando servidores…",
@@ -2273,7 +2274,8 @@
         "panicSlow": "Modo lento en pánico: de 1 a 21600 segundos.",
         "shieldSlow": "Modo lento durante el directo: de 1 a 21600 segundos.",
         "shieldChannels": "Elige al menos un canal para el modo lento durante el directo.",
-        "shieldAge": "Edad de cuenta durante el directo: de 1 a 90 días."
+        "shieldAge": "Edad de cuenta durante el directo: de 1 a 90 días.",
+        "shieldNewLinks": "Tiempo de novatos: de 1 a 168 horas."
       },
       "act": {
         "alert": "avisar",
@@ -2373,7 +2375,12 @@
         "postNone": "— elige un canal —",
         "slow": "Modo lento",
         "slowIn": "seg. en los canales:",
-        "age": "Solo dejar entrar cuentas con más de"
+        "age": "Solo dejar entrar cuentas con más de",
+        "modTitle": "Moderación en directo",
+        "modX2": "Puntos dobles por infracciones",
+        "newLinks": "Bloquear enlaces de miembros que entraron hace menos de",
+        "hoursShort": "h",
+        "modHint": "Funciona con la automoderación (página Moderación), solo durante el directo."
       },
       "trustedNote": "Ninguna regla toca a las personas y roles de confianza. La lista está en la pestaña Cuarentena y confianza.",
       "q": {
@@ -3935,6 +3942,267 @@
       "panelLead": "Cuéntanos sobre tu comunidad: montamos todo el servidor, configuramos el bot y te lo entregamos. Incluye {{days}} días de Premium.",
       "panelOrder": "Pedir por {{price}}",
       "panelMore": "Todos los detalles"
+    }
+  },
+  "moderation": {
+    "title": "Moderación",
+    "sub": "Sanciones, automoderación, puntos por infracciones, reportes y apelaciones en un solo lugar.",
+    "off": "Desactivada",
+    "on": "Activada",
+    "onHint": "La automoderación, los reportes y las apelaciones están activos.",
+    "offHint": "Los comandos de moderación funcionan siempre. La automoderación y los reportes solo cuando está activada.",
+    "offBanner": "La moderación está desactivada. Las reglas de abajo no hacen nada hasta que la actives arriba y guardes.",
+    "loadError": "No se pudo cargar la moderación.",
+    "saved": "Guardado",
+    "dirty": "Tienes cambios sin guardar",
+    "undo": "Deshacer",
+    "save": "Guardar",
+    "tab": {
+      "overview": "Resumen",
+      "cases": "Casos",
+      "automod": "Automod",
+      "ladder": "Puntos y sanciones",
+      "reports": "Reportes y apelaciones",
+      "settings": "Ajustes"
+    },
+    "kpi": {
+      "week": "acciones en 7 días",
+      "vsPrev": "{{d}} frente a la semana pasada",
+      "automod": "activaciones del automod",
+      "top": "lo más frecuente: {{rule}}",
+      "reports": "reportes pendientes",
+      "appeals": "apelaciones pendientes",
+      "waiting": "por revisar",
+      "clear": "todo revisado"
+    },
+    "recent": "Casos recientes",
+    "team": "Equipo de moderación",
+    "days30": "últimos 30 días",
+    "actions_one": "{{count}} acción",
+    "actions_other": "{{count}} acciones",
+    "noCases": "Aún no hay casos.",
+    "total": "{{n}} en total",
+    "col": {
+      "member": "Miembro",
+      "action": "Acción",
+      "reason": "Motivo",
+      "by": "Quién",
+      "when": "Cuándo"
+    },
+    "act": {
+      "warn": "Advertencia",
+      "timeout": "Aislamiento",
+      "untimeout": "Fin del aislamiento",
+      "kick": "Expulsión",
+      "ban": "Baneo",
+      "softban": "Softban",
+      "unban": "Desbaneo",
+      "note": "Nota"
+    },
+    "dur": {
+      "m": "{{n}} min",
+      "h": "{{n}} h",
+      "d": "{{n}} d",
+      "w": "{{n}} sem"
+    },
+    "forever": "para siempre",
+    "search": "Buscar: nombre, ID o número de caso",
+    "filter": {
+      "all": "Todos",
+      "warn": "Advertencias",
+      "timeout": "Aislamientos",
+      "ban": "Baneos",
+      "auto": "Automod"
+    },
+    "caseN": "Caso #{{n}}",
+    "saveReason": "Cambiar motivo",
+    "reasonSaved": "Motivo cambiado",
+    "undoAct": {
+      "warn": "Quitar advertencia",
+      "timeout": "Quitar aislamiento",
+      "ban": "Desbanear"
+    },
+    "undone": "Caso #{{n}} revertido",
+    "deleteCase": "Eliminar caso",
+    "deleteConfirm": "El caso desaparecerá para siempre y sus puntos dejarán de contar.",
+    "deleteYes": "Sí, eliminar",
+    "cancel": "Cancelar",
+    "caseDeleted": "Caso #{{n}} eliminado",
+    "caseHint": "Los cambios aquí también actualizan la tarjeta en el registro de moderación.",
+    "rule": {
+      "words": {
+        "name": "Palabras prohibidas",
+        "sum": "{{n}} palabras en la lista"
+      },
+      "links": {
+        "name": "Enlaces",
+        "sum": "permitidos: {{list}}"
+      },
+      "invites": {
+        "name": "Invitaciones a otros servidores",
+        "sum": "enlaces discord.gg a otros servidores"
+      },
+      "spam": {
+        "name": "Flood",
+        "sum": "{{n}} mensajes en {{s}} s"
+      },
+      "dupes": {
+        "name": "Repeticiones",
+        "sum": "{{n}} iguales en {{s}} s"
+      },
+      "mentions": {
+        "name": "Menciones masivas",
+        "sum": "{{n}}+ menciones en un mensaje"
+      },
+      "caps": {
+        "name": "MAYÚSCULAS",
+        "sum": "{{p}}% mayúsculas, desde {{n}} caracteres"
+      },
+      "emoji": {
+        "name": "Spam de emojis",
+        "sum": "más de {{n}} emojis"
+      },
+      "zalgo": {
+        "name": "Texto zalgo",
+        "sum": "caracteres raros que rompen el chat"
+      },
+      "newacc": {
+        "name": "Cuentas nuevas",
+        "sum": "las cuentas con menos de {{n}} días no pueden enviar enlaces"
+      }
+    },
+    "doWhat": "Acción",
+    "weight": "Peso",
+    "showOpts": "Ajustar regla",
+    "hideOpts": "Ocultar ajustes",
+    "amAct": {
+      "delete": "Eliminar",
+      "delete_warn": "Eliminar + advertir",
+      "timeout_10m": "Aislar 10 min",
+      "timeout_1h": "Aislar 1 h",
+      "kick": "Expulsar"
+    },
+    "sev": {
+      "light": "Leve",
+      "medium": "Media",
+      "heavy": "Grave"
+    },
+    "sevEx": {
+      "light": "enlaces, repeticiones, mayúsculas",
+      "medium": "insultos, invitaciones, flood",
+      "heavy": "menciones masivas, NSFW, raids"
+    },
+    "emptyList": "La lista está vacía",
+    "wordsPh": "palabra o frase, varias separadas por comas",
+    "linksPh": "dominio, p. ej. youtube.com",
+    "presets": "Listas listas:",
+    "wildcard": "Detectar la palabra también dentro de otras",
+    "allowOwn": "Permitir invitaciones a este servidor",
+    "msgsIn": "mensajes en",
+    "sameIn": "iguales en",
+    "sec": "s",
+    "fromMentions": "Desde",
+    "moreEmoji": "Más de",
+    "capsFrom": "% mayúsculas, si el mensaje tiene al menos",
+    "chars": "caracteres",
+    "accYounger": "Cuentas con menos de",
+    "daysWord": "días",
+    "onlyLinks": "Limitar solo enlaces y archivos",
+    "exempt": "Excepciones",
+    "exemptSub": "a quién y dónde no se aplica el automod",
+    "roles": "Roles",
+    "channels": "Canales",
+    "add": "añadir",
+    "staffExempt": "El automod nunca afecta a moderadores ni administradores.",
+    "shieldNote": "Las reglas más estrictas durante el directo (puntos dobles, sin enlaces para novatos) se ajustan en Stream Shield, en la página Seguridad.",
+    "points": "Puntos por infracciones",
+    "pointsSub": "cada sanción suma puntos",
+    "pts": "pts",
+    "decay1": "Los puntos caducan tras",
+    "decay2": "días sin nuevas infracciones",
+    "decayHint": "0: los puntos no caducan nunca.",
+    "ladder": "Sanciones automáticas",
+    "ladderSub": "qué pasa cuando un miembro alcanza los puntos",
+    "from": "Desde",
+    "ptsArrow": "puntos →",
+    "remove": "Quitar",
+    "addStep": "Nivel",
+    "ladderExample": "Ejemplo: dos infracciones medias = {{n}} puntos → {{act}}.",
+    "nothing": "nada",
+    "reportsTitle": "Reportes de miembros",
+    "reportsSub": "clic derecho en un mensaje → Apps → Report message",
+    "reportsOn": "Permitir que los miembros reporten mensajes",
+    "whereReports": "Canal de reportes",
+    "ping": "Mencionar",
+    "noPing": "a nadie",
+    "pickChannel": "elige un canal",
+    "queue": "Cola de reportes",
+    "queueSub": "las decisiones se toman con botones en Discord",
+    "noReports": "Aún no hay reportes.",
+    "reported": "reportó a @{{who}}",
+    "status": {
+      "open": "Nuevo",
+      "actioned": "Sancionado",
+      "dismissed": "Descartado",
+      "accepted": "Desbaneado",
+      "denied": "Rechazado"
+    },
+    "appealsTitle": "Apelaciones de baneo",
+    "appealsSub": "el miembro baneado recibe un botón Appeal por MD",
+    "appealsOn": "Permitir apelaciones",
+    "whereAppeals": "Canal de apelaciones",
+    "appealAfter": "Puede apelar tras",
+    "rightAway": "al momento",
+    "appealsHint": "Un admin ve el motivo del baneo y la apelación, pulsa Accept & unban o Deny, y el bot avisa al miembro.",
+    "logTitle": "Registro de moderación",
+    "logHint": "Cada acción es una tarjeta con los botones Undo, +1 day y Dossier.",
+    "whoTitle": "Quién modera",
+    "modsHint": "Moderadores: advertir, aislar, expulsar, limpiar el chat",
+    "adminsHint": "Administradores: además banear, desbanear y decidir apelaciones",
+    "hierarchy": "Los miembros con Moderar miembros o Banear miembros y el dueño del servidor ya tienen acceso. El bot no deja sancionar a quien tenga un rol igual o superior al tuyo.",
+    "dmTitle": "Mensaje al miembro",
+    "dmSub": "por MD",
+    "dmOn": "Decirle al miembro por qué y por cuánto tiempo fue sancionado",
+    "insert": "Insertar:",
+    "reasons": "Motivos rápidos",
+    "reasonsSub": "sugerencias para moderadores",
+    "reasonPh": "nuevo motivo",
+    "commands": "Comandos",
+    "commandsHint": "Solo los ve quien tiene permisos de moderación. Las respuestas solo las ve quien usó el comando.",
+    "err": {
+      "log": "Elige un canal para el registro de moderación.",
+      "reports": "Elige un canal para los reportes.",
+      "appeals": "Elige un canal para las apelaciones.",
+      "ladderDup": "Dos niveles tienen los mismos puntos."
+    },
+    "risk": {
+      "low": "🟢 bajo",
+      "medium": "🟠 medio",
+      "high": "🔴 alto"
+    },
+    "pv": {
+      "title": "Cómo se ve en Discord",
+      "log": "Registro",
+      "dossier": "Expediente",
+      "dm": "MD",
+      "report": "Reporte",
+      "dms": "Mensajes directos",
+      "member": "Miembro:",
+      "reason": "Motivo:",
+      "reverted": "Revertido",
+      "risk": "Riesgo",
+      "points": "Puntos",
+      "next": "Siguiente",
+      "inPts": "en {{n}}",
+      "dmOff": "Los MD a miembros están desactivados.",
+      "reportsOff": "Los reportes están desactivados.",
+      "sample": "Es un ejemplo. Los casos reales aparecerán aquí tras la primera acción.",
+      "hint": {
+        "log": "Tras cada acción llega una tarjeta al registro. Pulsa un caso a la izquierda para verla.",
+        "dossier": "/modinfo y el botón Dossier. Solo lo ve el equipo.",
+        "dm": "Lo que ve el miembro sobre su sanción. Un baneo incluye el botón de apelación.",
+        "report": "Así llega un reporte al canal del equipo."
+      }
     }
   }
 }

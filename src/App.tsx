@@ -49,6 +49,7 @@ import { AdminShell } from "@/components/admin-shell"
 import { ServerLogsPage } from "@/pages/server-logs-page"
 import { PersonalizationPage } from "@/pages/guild/personalization-page"
 import { SecurityPage } from "@/pages/guild/security-page"
+import { ModerationPage } from "@/pages/guild/moderation-page"
 import { DashboardOverviewPage } from "@/pages/guild/dashboard-overview-page"
 import { PremiumSuccessPage, PricingPage } from "@/pages/pricing-page"
 import { CustomServerPage } from "@/pages/custom-server-page"
@@ -217,6 +218,7 @@ function App() {
             <Route path="/twitch" element={<TwitchPage />} />
             <Route path="/reaction-roles" element={<GuildAutoRolesPage />} />
             <Route path="/server-logs" element={<ServerLogsPage />} />
+            <Route path="/moderation" element={<ModerationPage />} />
             <Route path="/security" element={<SecurityPage />} />
             <Route path="/personalization" element={<PersonalizationPage />} />
             <Route path="/pricing" element={<PricingPage />} />

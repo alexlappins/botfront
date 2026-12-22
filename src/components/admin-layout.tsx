@@ -15,6 +15,7 @@ import {
   ScrollText,
   Shield,
   ShieldCheck,
+  Gavel,
   LayoutDashboard,
   Server,
   Smile,
@@ -68,6 +69,7 @@ const NAV_GROUPS: { labelKey: string | null; items: NavItem[] }[] = [
   {
     labelKey: "nav.groupGuard",
     items: [
+      { to: "/moderation", labelKey: "nav.moderation", icon: Gavel },
       { to: "/security", labelKey: "nav.security", icon: ShieldCheck },
       { to: "/server-logs", labelKey: "nav.serverLogs", icon: ScrollText },
     ],

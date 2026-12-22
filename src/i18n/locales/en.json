@@ -55,7 +55,8 @@
     "adminPanel": "Admin panel",
     "backToAdmin": "Back to bot admin",
     "help": "Help",
-    "customOrders": "Made to order"
+    "customOrders": "Made to order",
+    "moderation": "Moderation"
   },
   "guildSelector": {
     "loading": "Loading servers…",
@@ -2272,7 +2273,8 @@
         "panicSlow": "Panic slowmode: 1 to 21600 seconds.",
         "shieldSlow": "Stream slowmode: 1 to 21600 seconds.",
         "shieldChannels": "Pick at least one channel for stream slowmode.",
-        "shieldAge": "Stream account age: 1 to 90 days."
+        "shieldAge": "Stream account age: 1 to 90 days.",
+        "shieldNewLinks": "Newcomer time: 1 to 168 hours."
       },
       "act": {
         "alert": "alert",
@@ -2372,7 +2374,12 @@
         "postNone": "— pick a channel —",
         "slow": "Slowmode",
         "slowIn": "sec in channels:",
-        "age": "Only let in accounts older than"
+        "age": "Only let in accounts older than",
+        "modTitle": "Moderation while live",
+        "modX2": "Double points for violations",
+        "newLinks": "Block links from members who joined less than",
+        "hoursShort": "h ago",
+        "modHint": "Works with automod (Moderation page), only while the stream is live."
       },
       "trustedNote": "No rule ever touches trusted people and roles. The list is on the Quarantine & trusted tab.",
       "q": {
@@ -3933,6 +3940,267 @@
       "panelLead": "Tell us about your community: we build the whole server, set up the bot and hand the server over to you. Premium for {{days}} days is included.",
       "panelOrder": "Order for {{price}}",
       "panelMore": "All details"
+    }
+  },
+  "moderation": {
+    "title": "Moderation",
+    "sub": "Punishments, automod, violation points, reports and appeals in one place.",
+    "off": "Off",
+    "on": "On",
+    "onHint": "Automod, reports and appeals are active.",
+    "offHint": "Moderator commands always work. Automod and reports only run when this is on.",
+    "offBanner": "Moderation is off. The rules below do nothing until you turn it on at the top of the page and save.",
+    "loadError": "Couldn't load moderation.",
+    "saved": "Saved",
+    "dirty": "You have unsaved changes",
+    "undo": "Undo",
+    "save": "Save",
+    "tab": {
+      "overview": "Overview",
+      "cases": "Cases",
+      "automod": "Automod",
+      "ladder": "Points & punishments",
+      "reports": "Reports & appeals",
+      "settings": "Settings"
+    },
+    "kpi": {
+      "week": "actions in 7 days",
+      "vsPrev": "{{d}} vs last week",
+      "automod": "automod triggers",
+      "top": "most often: {{rule}}",
+      "reports": "reports waiting",
+      "appeals": "appeals waiting",
+      "waiting": "need a look",
+      "clear": "all handled"
+    },
+    "recent": "Recent cases",
+    "team": "Moderation team",
+    "days30": "last 30 days",
+    "actions_one": "{{count}} action",
+    "actions_other": "{{count}} actions",
+    "noCases": "No cases yet.",
+    "total": "{{n}} total",
+    "col": {
+      "member": "Member",
+      "action": "Action",
+      "reason": "Reason",
+      "by": "By",
+      "when": "When"
+    },
+    "act": {
+      "warn": "Warning",
+      "timeout": "Timeout",
+      "untimeout": "Timeout removed",
+      "kick": "Kick",
+      "ban": "Ban",
+      "softban": "Softban",
+      "unban": "Unban",
+      "note": "Note"
+    },
+    "dur": {
+      "m": "{{n}} min",
+      "h": "{{n}} h",
+      "d": "{{n}} d",
+      "w": "{{n}} wk"
+    },
+    "forever": "forever",
+    "search": "Search: name, ID or case number",
+    "filter": {
+      "all": "All",
+      "warn": "Warnings",
+      "timeout": "Timeouts",
+      "ban": "Bans",
+      "auto": "Automod"
+    },
+    "caseN": "Case #{{n}}",
+    "saveReason": "Change reason",
+    "reasonSaved": "Reason changed",
+    "undoAct": {
+      "warn": "Remove warning",
+      "timeout": "Remove timeout",
+      "ban": "Unban"
+    },
+    "undone": "Case #{{n}} reverted",
+    "deleteCase": "Delete case",
+    "deleteConfirm": "The case is gone for good and its points stop counting.",
+    "deleteYes": "Yes, delete",
+    "cancel": "Cancel",
+    "caseDeleted": "Case #{{n}} deleted",
+    "caseHint": "Changes here also update the card in the mod log.",
+    "rule": {
+      "words": {
+        "name": "Blocked words",
+        "sum": "{{n}} words in the list"
+      },
+      "links": {
+        "name": "Links",
+        "sum": "allowed: {{list}}"
+      },
+      "invites": {
+        "name": "Invites to other servers",
+        "sum": "discord.gg links to other servers"
+      },
+      "spam": {
+        "name": "Flood",
+        "sum": "{{n}} messages in {{s}} s"
+      },
+      "dupes": {
+        "name": "Repeats",
+        "sum": "{{n}} identical in {{s}} s"
+      },
+      "mentions": {
+        "name": "Mass mentions",
+        "sum": "{{n}}+ mentions in one message"
+      },
+      "caps": {
+        "name": "CAPS",
+        "sum": "{{p}}% capitals, from {{n}} characters"
+      },
+      "emoji": {
+        "name": "Emoji spam",
+        "sum": "more than {{n}} emoji"
+      },
+      "zalgo": {
+        "name": "Zalgo text",
+        "sum": "glitchy characters that break the chat"
+      },
+      "newacc": {
+        "name": "New accounts",
+        "sum": "accounts younger than {{n}} days can't post links"
+      }
+    },
+    "doWhat": "Action",
+    "weight": "Weight",
+    "showOpts": "Rule settings",
+    "hideOpts": "Hide settings",
+    "amAct": {
+      "delete": "Delete",
+      "delete_warn": "Delete + warn",
+      "timeout_10m": "Timeout 10 min",
+      "timeout_1h": "Timeout 1 h",
+      "kick": "Kick"
+    },
+    "sev": {
+      "light": "Light",
+      "medium": "Medium",
+      "heavy": "Heavy"
+    },
+    "sevEx": {
+      "light": "links, repeats, caps",
+      "medium": "insults, invites, flood",
+      "heavy": "mass mentions, NSFW, raids"
+    },
+    "emptyList": "The list is empty",
+    "wordsPh": "word or phrase, several separated by commas",
+    "linksPh": "domain, e.g. youtube.com",
+    "presets": "Ready lists:",
+    "wildcard": "Also catch the word inside other words",
+    "allowOwn": "Allow invites to this server",
+    "msgsIn": "messages in",
+    "sameIn": "identical in",
+    "sec": "s",
+    "fromMentions": "From",
+    "moreEmoji": "More than",
+    "capsFrom": "% capitals, if the message has at least",
+    "chars": "characters",
+    "accYounger": "Accounts younger than",
+    "daysWord": "days",
+    "onlyLinks": "Only restrict links and files",
+    "exempt": "Exceptions",
+    "exemptSub": "who and where automod skips",
+    "roles": "Roles",
+    "channels": "Channels",
+    "add": "add",
+    "staffExempt": "Automod never touches moderators and admins.",
+    "shieldNote": "Stricter rules while you're live (double points, no links for newcomers) are set in Stream Shield on the Security page.",
+    "points": "Violation points",
+    "pointsSub": "every punishment adds points",
+    "pts": "pts",
+    "decay1": "Points expire after",
+    "decay2": "days without new violations",
+    "decayHint": "0 means points never expire.",
+    "ladder": "Automatic punishments",
+    "ladderSub": "what happens when a member reaches the points",
+    "from": "From",
+    "ptsArrow": "points →",
+    "remove": "Remove",
+    "addStep": "Step",
+    "ladderExample": "Example: two medium violations = {{n}} points → {{act}}.",
+    "nothing": "nothing",
+    "reportsTitle": "Member reports",
+    "reportsSub": "right-click a message → Apps → Report message",
+    "reportsOn": "Let members report messages",
+    "whereReports": "Reports channel",
+    "ping": "Ping",
+    "noPing": "nobody",
+    "pickChannel": "pick a channel",
+    "queue": "Report queue",
+    "queueSub": "decisions are made with buttons in Discord",
+    "noReports": "No reports yet.",
+    "reported": "reported @{{who}}",
+    "status": {
+      "open": "New",
+      "actioned": "Actioned",
+      "dismissed": "Dismissed",
+      "accepted": "Unbanned",
+      "denied": "Denied"
+    },
+    "appealsTitle": "Ban appeals",
+    "appealsSub": "a banned member gets an Appeal button in DMs",
+    "appealsOn": "Allow appeals",
+    "whereAppeals": "Appeals channel",
+    "appealAfter": "Can appeal after",
+    "rightAway": "right away",
+    "appealsHint": "An admin sees the ban reason and the appeal, clicks Accept & unban or Deny, and the bot tells the member.",
+    "logTitle": "Mod log",
+    "logHint": "Every action is a separate card with Undo, +1 day and Dossier buttons.",
+    "whoTitle": "Who moderates",
+    "modsHint": "Moderators: warn, timeout, kick, clear chat",
+    "adminsHint": "Admins: also ban, unban and decide appeals",
+    "hierarchy": "Members with Moderate Members or Ban Members and the server owner already have access. The bot won't let anyone punish a member whose role is equal to or higher than theirs.",
+    "dmTitle": "Message to the member",
+    "dmSub": "in DMs",
+    "dmOn": "Tell the member why and for how long they were punished",
+    "insert": "Insert:",
+    "reasons": "Quick reasons",
+    "reasonsSub": "suggestions for moderators",
+    "reasonPh": "new reason",
+    "commands": "Commands",
+    "commandsHint": "Only people with moderation permissions see them. Replies are visible only to whoever used the command.",
+    "err": {
+      "log": "Pick a channel for the mod log.",
+      "reports": "Pick a channel for reports.",
+      "appeals": "Pick a channel for appeals.",
+      "ladderDup": "Two steps have the same number of points."
+    },
+    "risk": {
+      "low": "🟢 low",
+      "medium": "🟠 medium",
+      "high": "🔴 high"
+    },
+    "pv": {
+      "title": "How it looks in Discord",
+      "log": "Log",
+      "dossier": "Dossier",
+      "dm": "DM",
+      "report": "Report",
+      "dms": "Direct messages",
+      "member": "Member:",
+      "reason": "Reason:",
+      "reverted": "Reverted",
+      "risk": "Risk",
+      "points": "Points",
+      "next": "Next",
+      "inPts": "in {{n}}",
+      "dmOff": "DMs to members are off.",
+      "reportsOff": "Reports are off.",
+      "sample": "This is an example. Real cases appear here after the first action.",
+      "hint": {
+        "log": "A card lands in the log after every action. Click a case on the left to see it.",
+        "dossier": "/modinfo and the Dossier button. Only staff see it.",
+        "dm": "What the member sees about their punishment. A ban comes with an appeal button.",
+        "report": "How a report arrives in the staff channel."
+      }
     }
   }
 }
