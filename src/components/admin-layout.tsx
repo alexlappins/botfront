@@ -16,6 +16,7 @@ import {
   Shield,
   ShieldCheck,
   Gavel,
+  Radio,
   LayoutDashboard,
   Server,
   Smile,
@@ -65,7 +66,13 @@ const NAV_GROUPS: { labelKey: string | null; items: NavItem[] }[] = [
       { to: "/goals", labelKey: "nav.goals", icon: Target, premium: true },
     ],
   },
-  { labelKey: "nav.groupStream", items: [{ to: "/twitch", labelKey: "nav.twitch", icon: Twitch }] },
+  {
+    labelKey: "nav.groupStream",
+    items: [
+      { to: "/twitch", labelKey: "nav.twitch", icon: Twitch },
+      { to: "/stream-shield", labelKey: "nav.streamShield", icon: Radio, premium: true },
+    ],
+  },
   {
     labelKey: "nav.groupGuard",
     items: [

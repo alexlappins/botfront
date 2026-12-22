@@ -56,7 +56,8 @@
     "backToAdmin": "Back to bot admin",
     "help": "Help",
     "customOrders": "Made to order",
-    "moderation": "Moderation"
+    "moderation": "Moderation",
+    "streamShield": "Stream Shield"
   },
   "guildSelector": {
     "loading": "Loading servers…",
@@ -2379,7 +2380,9 @@
         "modX2": "Double points for violations",
         "newLinks": "Block links from members who joined less than",
         "hoursShort": "h ago",
-        "modHint": "Works with automod (Moderation page), only while the stream is live."
+        "modHint": "Works with automod (Moderation page), only while the stream is live.",
+        "movedNote": "Now a separate page in the Stream menu.",
+        "open": "Open"
       },
       "trustedNote": "No rule ever touches trusted people and roles. The list is on the Quarantine & trusted tab.",
       "q": {
@@ -4112,7 +4115,7 @@
     "channels": "Channels",
     "add": "add",
     "staffExempt": "Automod never touches moderators and admins.",
-    "shieldNote": "Stricter rules while you're live (double points, no links for newcomers) are set in Stream Shield on the Security page.",
+    "shieldNote": "Stricter rules while you’re live (double points, no links for newcomers) are set in Stream Shield (Stream menu).",
     "points": "Violation points",
     "pointsSub": "every punishment adds points",
     "pts": "pts",
@@ -4202,5 +4205,24 @@
         "report": "How a report arrives in the staff channel."
       }
     }
+  },
+  "streamShield": {
+    "sub": "Stronger protection only while you’re live: the bot turns it on when your stream starts and puts everything back afterwards.",
+    "on": "Stream Shield is on",
+    "off": "Stream Shield is off",
+    "live": "Live now — shield active",
+    "idle": "Not live right now",
+    "when": "When it turns on",
+    "whenText": "When a stream connected on the Twitch page goes live. It turns off when the last live stream ends.",
+    "twitchLink": "Connected streams → Twitch",
+    "announce": "Announcements",
+    "announceHint": "The bot posts that the shield is on, and again when it turns off.",
+    "noChannel": "Pick a channel, or the announcements won’t appear.",
+    "rules": "Rules while live",
+    "modLink": "Open moderation",
+    "saved": "Saved",
+    "dirty": "You have unsaved changes",
+    "undo": "Undo",
+    "save": "Save"
   }
 }

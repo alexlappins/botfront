@@ -56,7 +56,8 @@
     "backToAdmin": "Volver a la administración",
     "help": "Ayuda",
     "customOrders": "A medida",
-    "moderation": "Moderación"
+    "moderation": "Moderación",
+    "streamShield": "Stream Shield"
   },
   "guildSelector": {
     "loading": "Cargando servidores…",
@@ -2380,7 +2381,9 @@
         "modX2": "Puntos dobles por infracciones",
         "newLinks": "Bloquear enlaces de miembros que entraron hace menos de",
         "hoursShort": "h",
-        "modHint": "Funciona con la automoderación (página Moderación), solo durante el directo."
+        "modHint": "Funciona con la automoderación (página Moderación), solo durante el directo.",
+        "movedNote": "Ahora es una página aparte en el menú Directo.",
+        "open": "Abrir"
       },
       "trustedNote": "Ninguna regla toca a las personas y roles de confianza. La lista está en la pestaña Cuarentena y confianza.",
       "q": {
@@ -4114,7 +4117,7 @@
     "channels": "Canales",
     "add": "añadir",
     "staffExempt": "El automod nunca afecta a moderadores ni administradores.",
-    "shieldNote": "Las reglas más estrictas durante el directo (puntos dobles, sin enlaces para novatos) se ajustan en Stream Shield, en la página Seguridad.",
+    "shieldNote": "Las reglas más estrictas durante el directo (puntos dobles, sin enlaces para novatos) se ajustan en Stream Shield (menú Directo).",
     "points": "Puntos por infracciones",
     "pointsSub": "cada sanción suma puntos",
     "pts": "pts",
@@ -4204,5 +4207,24 @@
         "report": "Así llega un reporte al canal del equipo."
       }
     }
+  },
+  "streamShield": {
+    "sub": "Protección reforzada solo durante el directo: el bot la activa cuando empiezas a emitir y lo deja todo como estaba después.",
+    "on": "Stream Shield activado",
+    "off": "Stream Shield desactivado",
+    "live": "En directo ahora — protección activa",
+    "idle": "Ahora no estás en directo",
+    "when": "Cuándo se activa",
+    "whenText": "Cuando un directo conectado en la página de Twitch empieza. Se desactiva cuando termina el último directo activo.",
+    "twitchLink": "Directos conectados → Twitch",
+    "announce": "Anuncios",
+    "announceHint": "El bot avisa de que la protección está activa y otra vez cuando se desactiva.",
+    "noChannel": "Elige un canal o los anuncios no aparecerán.",
+    "rules": "Reglas durante el directo",
+    "modLink": "Abrir moderación",
+    "saved": "Guardado",
+    "dirty": "Tienes cambios sin guardar",
+    "undo": "Deshacer",
+    "save": "Guardar"
   }
 }

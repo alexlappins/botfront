@@ -56,7 +56,8 @@
     "backToAdmin": "Voltar à administração",
     "help": "Ajuda",
     "customOrders": "Sob encomenda",
-    "moderation": "Moderação"
+    "moderation": "Moderação",
+    "streamShield": "Stream Shield"
   },
   "guildSelector": {
     "loading": "Carregando servidores…",
@@ -2380,7 +2381,9 @@
         "modX2": "Pontos em dobro por infrações",
         "newLinks": "Bloquear links de membros que entraram há menos de",
         "hoursShort": "h",
-        "modHint": "Funciona com a automoderação (página Moderação), só durante a live."
+        "modHint": "Funciona com a automoderação (página Moderação), só durante a live.",
+        "movedNote": "Agora é uma página separada no menu Live.",
+        "open": "Abrir"
       },
       "trustedNote": "Nenhuma regra mexe com pessoas e cargos confiáveis. A lista está na aba Quarentena e confiáveis.",
       "q": {
@@ -4114,7 +4117,7 @@
     "channels": "Canais",
     "add": "adicionar",
     "staffExempt": "O automod nunca afeta moderadores e administradores.",
-    "shieldNote": "Regras mais rígidas durante a live (pontos em dobro, sem links para novatos) ficam no Stream Shield, na página Segurança.",
+    "shieldNote": "Regras mais rígidas durante a live (pontos em dobro, sem links para novatos) ficam no Stream Shield (menu Live).",
     "points": "Pontos por infrações",
     "pointsSub": "cada punição soma pontos",
     "pts": "pts",
@@ -4204,5 +4207,24 @@
         "report": "Assim uma denúncia chega ao canal da equipe."
       }
     }
+  },
+  "streamShield": {
+    "sub": "Proteção reforçada só durante a live: o bot ativa quando você entra ao vivo e deixa tudo como estava depois.",
+    "on": "Stream Shield ligado",
+    "off": "Stream Shield desligado",
+    "live": "Ao vivo agora — proteção ativa",
+    "idle": "Fora do ar agora",
+    "when": "Quando liga",
+    "whenText": "Quando uma live conectada na página da Twitch começa. Desliga quando a última live ativa termina.",
+    "twitchLink": "Lives conectadas → Twitch",
+    "announce": "Anúncios",
+    "announceHint": "O bot avisa que a proteção está ligada e de novo quando desligar.",
+    "noChannel": "Escolha um canal, senão os anúncios não aparecem.",
+    "rules": "Regras durante a live",
+    "modLink": "Abrir moderação",
+    "saved": "Salvo",
+    "dirty": "Há alterações não salvas",
+    "undo": "Desfazer",
+    "save": "Salvar"
   }
 }
