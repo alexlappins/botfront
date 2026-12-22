@@ -306,7 +306,41 @@ export type ServerTemplate = {
   verifiedHideCategoryName?: string | null
   /** Verification: role name that won't see the category */
   verifiedHideRoleName?: string | null
+  /** Bot modules set up at install (names of channels/roles, like log channels). null = none. */
+  modules?: TemplateModules | null
   createdAt: string
+}
+
+export type TemplateModules = {
+  moderation?: { enabled: boolean; logChannelName: string | null; reportsChannelName: string | null; modRoleNames: string[]; adminRoleNames: string[]; automod: string[] }
+  tickets?: {
+    enabled: boolean
+    panelChannelName: string | null
+    logChannelName: string | null
+    panelTitle: string
+    panelText: string
+    panelColor: string
+    panelStyle: "buttons" | "menu"
+    mode: "thread" | "channel"
+    staffRoleNames: string[]
+    categories: { emoji: string; name: string; description: string; welcome: string; questions: string[] }[]
+    autoClose: boolean
+  }
+  giveaways?: { enabled: boolean; logChannelName: string | null; managerRoleNames: string[]; channelName: string | null; pingRoleName: string | null; streamTemplate: boolean; streamPrize: string }
+  customCommands?: {
+    enabled: boolean
+    prefix: string
+    packs: string[]
+    commands: { name: string; description: string; text: string; title: string; color: string; cooldownUser: number }[]
+    autoresponses: { trigger: string; mode: "contains" | "word" | "exact" | "starts"; response: string; react: string }[]
+  }
+  goal?: { enabled: boolean; type: "members" | "boosts" | "messages" | "voice" | "xp"; name: string; target: number; channelName: string | null; rewardMultiplier: number; rewardDays: number }
+}
+
+export async function saveTemplateModules(id: string, modules: TemplateModules | null): Promise<ServerTemplate> {
+  const res = await fetch(st(id), { ...fetchOptions, method: "PATCH", body: JSON.stringify({ modules }) })
+  if (!res.ok) await throwApiError(res, "Failed to save modules")
+  return res.json()
 }
 
 export type TemplateRole = {

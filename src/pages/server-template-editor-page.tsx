@@ -78,6 +78,7 @@ import {
 import { TemplateMessageSelfRoleCard } from "@/components/template-message-self-role-card"
 import { SectionWelcomeGoodbye } from "@/components/server-templates/section-welcome-goodbye"
 import { SectionLeveling } from "@/components/server-templates/section-leveling"
+import { SectionModules } from "@/components/server-templates/section-modules"
 import { MessageSquare, ScrollText, Plus, Pencil, Trash2, Smile, Sticker, Upload } from "lucide-react"
 
 const LOG_TYPE_LABELS: Record<TemplateLogType, string> = {
@@ -720,6 +721,13 @@ export function ServerTemplateEditorPage() {
         </div>
 
         <div hidden={tab !== "modules"} className="lvl-fill space-y-8">
+        <SectionModules
+          templateId={id}
+          modules={template.modules}
+          channelNames={[...new Set([...(template.channels ?? []).map((c) => c.name), ...liveChannels.map((c) => c.name)])]}
+          roleNames={[...new Set([...(template.roles ?? []).map((r) => r.name), ...liveRoles.map((r) => r.name)])]}
+          onSaved={load}
+        />
         <SectionEmojisStickers
           templateId={id}
           emojis={template.emojis ?? []}
