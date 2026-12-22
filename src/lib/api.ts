@@ -4666,3 +4666,108 @@ export async function getPublicTranscript(token: string): Promise<PublicTranscri
   if (!res.ok) await throwApiError(res, "Transcript not available")
   return res.json()
 }
+
+// ─── Giveaways ───────────────────────────────────────────
+
+export type GiveawayReqWire = { roleId: string | null; level: number; msgs7: number; watchMin: number; accountDays: number; joinedBefore: boolean; clean: boolean; linked: boolean }
+
+export type GiveawayDraftWire = {
+  prize: string
+  description: string
+  imageUrl: string | null
+  color: string
+  winnerCount: number
+  durationMin: number
+  channelId: string | null
+  pingRoleId: string | null
+  req: GiveawayReqWire
+  bonus: { roleId: string; entries: number }[]
+  levelBonus: boolean
+  claim: boolean
+  claimHours: number
+  /** Write-only: the server never sends saved codes back (only how many there are). */
+  codes: string[]
+  endWithStream: boolean
+}
+
+export type GiveawaySettingsWire = {
+  guildId: string
+  enabled: boolean
+  logChannelId: string | null
+  managerRoleIds: string[]
+  blacklistRoleId: string | null
+  dmEnabled: boolean
+  dmTemplate: string | null
+  winnerCard: boolean
+  defaultColor: string
+}
+
+export type GiveawayWinnerWire = { userId: string; tag: string; avatar: string | null; claimed: boolean; deadline: string | null; hasCode: boolean; replaced: boolean }
+
+export type GiveawayRow = Omit<GiveawayDraftWire, "codes"> & {
+  id: string
+  number: number
+  status: "scheduled" | "live" | "ended" | "cancelled"
+  startMode: "now" | "schedule" | "stream" | "goal"
+  startsAt: string | null
+  endsAt: string | null
+  endedAt: string | null
+  hostTag: string
+  messageId: string | null
+  streamSubId: string | null
+  templateId: string | null
+  winners: GiveawayWinnerWire[]
+  drawProof: { entrants: number; tickets: number; listHash: string; at: string } | null
+  codesTotal: number
+  codesLeft: number
+  entrants?: number
+}
+
+export type GiveawayOverview = {
+  running: GiveawayRow[]
+  recent: GiveawayRow[]
+  stats: { live: number; scheduled: number; entrantsNow: number; last30: number; fromStreams: number; winners: number; claimedPct: number | null }
+}
+
+export type GiveawayTemplateWire = {
+  id: string
+  name: string
+  draft: GiveawayDraftWire & { codesTotal?: number }
+  trigger: "manual" | "weekly" | "stream" | "goal"
+  weekday: number
+  time: string
+  tz: string
+  goalName: string | null
+  active: boolean
+  lastRunAt: string | null
+}
+
+async function gwCall<T>(guildId: string, path: string, method = "GET", body?: unknown): Promise<T> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/giveaways${path}`, {
+    ...fetchOptions,
+    method,
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  })
+  if (!res.ok) await throwApiError(res, "Giveaways request failed")
+  return res.json()
+}
+
+export const getGiveawaySettings = (g: string) => gwCall<{ settings: GiveawaySettingsWire; goals: string[] }>(g, "/settings")
+export const saveGiveawaySettings = (g: string, patch: Partial<GiveawaySettingsWire>) => gwCall<GiveawaySettingsWire>(g, "/settings", "PUT", patch)
+export const getGiveawayOverview = (g: string) => gwCall<GiveawayOverview>(g, "/overview")
+export function getGiveawayList(g: string, q: { q?: string; page?: number }) {
+  const p = new URLSearchParams()
+  if (q.q) p.set("q", q.q)
+  if (q.page) p.set("page", String(q.page))
+  return gwCall<{ rows: GiveawayRow[]; total: number; page: number; pages: number }>(g, `/list?${p}`)
+}
+export const createGiveaway = (g: string, draft: GiveawayDraftWire, mode: "now" | "schedule", startsAt?: string) => gwCall<GiveawayRow>(g, "", "POST", { draft, mode, startsAt })
+export const editGiveaway = (g: string, id: string, patch: { prize?: string; description?: string; winnerCount?: number; endsAt?: string; startsAt?: string }) => gwCall<GiveawayRow>(g, `/${id}`, "PATCH", patch)
+export const endGiveaway = (g: string, id: string) => gwCall<GiveawayRow>(g, `/${id}/end`, "POST")
+export const rerollGiveaway = (g: string, id: string, userId?: string) => gwCall<GiveawayRow>(g, `/${id}/reroll`, "POST", { userId })
+export const cancelGiveaway = (g: string, id: string) => gwCall<GiveawayRow>(g, `/${id}/cancel`, "POST")
+export const getGiveawayEntries = (g: string, id: string) => gwCall<{ total: number; rows: { userId: string; userTag: string; tickets: number; at: string }[] }>(g, `/${id}/entries`)
+export const getGiveawayTemplates = (g: string) => gwCall<GiveawayTemplateWire[]>(g, "/templates/all")
+export const saveGiveawayTemplate = (g: string, id: string | null, t: Omit<GiveawayTemplateWire, "id" | "lastRunAt">) => gwCall<GiveawayTemplateWire>(g, `/templates/${id ?? "new"}`, "PUT", t)
+export const deleteGiveawayTemplate = (g: string, id: string) => gwCall<{ ok: true }>(g, `/templates/${id}`, "DELETE")
+export const runGiveawayTemplate = (g: string, id: string) => gwCall<GiveawayRow>(g, `/templates/${id}/run`, "POST")

@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   Gavel,
   Ticket,
+  Gift,
   Radio,
   LayoutDashboard,
   Server,
@@ -59,6 +60,7 @@ const NAV_GROUPS: { labelKey: string | null; items: NavItem[] }[] = [
       { to: "/reaction-roles", labelKey: "nav.reactionRoles", icon: Smile },
       { to: "/server-messages", labelKey: "nav.serverMessages", icon: MessageSquareText },
       { to: "/tickets", labelKey: "nav.tickets", icon: Ticket },
+      { to: "/giveaways", labelKey: "nav.giveaways", icon: Gift },
     ],
   },
   {
