@@ -607,6 +607,7 @@ const content: DocsContent = {
         "Premium se activa unos segundos después del pago. Si la insignia no cambia, recarga la página.",
         "Para gestionar o cancelar: [[Premium]] → «Gestionar suscripción».",
         "Si ya pagas $4.99 al mes, mantienes ese precio mientras la suscripción esté activa.",
+        "También puedes comprar Premium en Discord: abre el perfil del bot Level UP en tu servidor → «Suscribirse». Allí solo es mensual, $5.99. El plan anual está aquí, en la web.",
         "Una plantilla de la tienda da **30 días de Premium de regalo** al servidor donde se instala. No hace falta tarjeta y no se cobra nada. Las plantillas solo configuran funciones gratis, así que nada se apaga después del regalo."
        ]
       }

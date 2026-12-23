@@ -607,6 +607,7 @@ const content: DocsContent = {
         "Premium turns on a few seconds after payment. If the badge hasn't changed, refresh the page.",
         "To manage or cancel: [[Premium]] → “Manage subscription”.",
         "If you already pay $4.99 a month, you keep that price while the subscription is active.",
+        "You can also buy Premium right in Discord: open the Level UP bot's profile on your server → “Subscribe”. It's monthly only there, $5.99. The yearly plan is here on the website.",
         "A store template gives the server it's installed on **30 days of Premium as a gift**. No card needed and nothing is charged. Templates only set up free features, so nothing turns off after the gift."
        ]
       }
