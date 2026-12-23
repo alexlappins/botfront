@@ -28,6 +28,7 @@ import {
   TrendingUp,
   Twitch,
   Youtube,
+  MonitorPlay,
   X, BookOpen,
   Wand2,
 } from "lucide-react"
@@ -80,6 +81,7 @@ const NAV_GROUPS: { labelKey: string | null; items: NavItem[] }[] = [
       { to: "/twitch", labelKey: "nav.twitch", icon: Twitch },
       { to: "/tiktok", labelKey: "nav.tiktok", icon: TikTokIcon },
       { to: "/youtube", labelKey: "nav.youtube", icon: Youtube },
+      { to: "/kick", labelKey: "nav.kick", icon: MonitorPlay },
       { to: "/stream-shield", labelKey: "nav.streamShield", icon: Radio, premium: true },
     ],
   },
@@ -431,7 +433,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
       <button type="button" onClick={onMenu} aria-label="Open menu" className="lc-burger">
         <Menu className="h-5 w-5" />
       </button>
-      <Link to="/dashboard" className="lc-logo">
+      <Link to="/dashboard" className="lc-logo" aria-label="Level UP">
         <img src="/brand/star-up.svg" alt="" />
         <span>
           Level <b>UP</b>

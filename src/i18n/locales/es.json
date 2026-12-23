@@ -62,7 +62,8 @@
     "giveaways": "Sorteos",
     "customCommands": "Comandos propios",
     "tiktok": "TikTok",
-    "youtube": "YouTube"
+    "youtube": "YouTube",
+    "kick": "Kick"
   },
   "guildSelector": {
     "loading": "Cargando servidores…",
@@ -5241,6 +5242,69 @@
       "upcoming": "Quien pulse la campana recibe una mención en el momento del inicio.",
       "live": "El anuncio desaparece y llega un mensaje nuevo con la mención.",
       "ended": "El mismo mensaje cambia después del directo.",
+      "counter": "Así se ve el contador encima de los canales."
+    }
+  },
+  "kick": {
+    "sub": "Directos de Kick. Un solo mensaje acompaña al directo y después se convierte en su historia.",
+    "lastError": "La última publicación no salió: {{text}}. Revisa el canal y los permisos del bot; lo intenta cada minuto mientras dura el directo.",
+    "ch": {
+      "title": "Streamers de Kick",
+      "soon": "Muy pronto podrás añadir streamers. Lo demás ya se puede configurar.",
+      "input": "Enlace del canal de Kick o nombre",
+      "add": "Añadir",
+      "added": "Streamer añadido. Si ya está en directo, se anunciará a partir del próximo.",
+      "removed": "Streamer quitado",
+      "hint": "Puedes añadir cualquier canal, sin iniciar sesión en Kick. Cada streamer puede tener su propio canal de Discord.",
+      "watching": "{{n}} viendo",
+      "games": "Juegos separados por comas",
+      "gamesPh": "Minecraft, GTA, Rust",
+      "gamesOk": "Listo",
+      "gamesOnly": "Se anuncia solo con: {{list}}",
+      "gamesAny": "Se anuncia con cualquier juego",
+      "paused": "Guardado, pero no se anuncia: el plan gratuito usa los 15 primeros streamers."
+    },
+    "tab": {
+      "streams": "Directos",
+      "counter": "Contador"
+    },
+    "s": {
+      "title": "Anuncio del directo",
+      "why": "El canal queda limpio: un directo, un mensaje.",
+      "step": {
+        "live": {
+          "name": "Empieza",
+          "text": "Mención y tarjeta LIVE"
+        },
+        "game": {
+          "name": "Cambia de juego",
+          "text": "La tarjeta se actualiza, sin otra mención"
+        },
+        "ended": {
+          "name": "Termina",
+          "text": "Cuánto duró, a qué jugó, máximo de espectadores"
+        }
+      },
+      "bell": "Botón «Ping me next time»",
+      "bellHint": "Cada uno elige de qué directos quiere que le avisen. No hacen falta roles.",
+      "pulse": "Números en vivo en la tarjeta",
+      "pulseHint": "Un juego o título nuevo aparece en un minuto; los espectadores se actualizan cada 5 minutos.",
+      "story": "Historia del directo al terminar",
+      "storyHint": "Si lo desactivas, el bot simplemente quita el mensaje cuando termina el directo.",
+      "hint": "¿El directo se cortó y volvió en menos de 5 minutos? Para el bot es el mismo, sin segunda mención."
+    },
+    "c": {
+      "title": "Contador de suscripciones de Kick",
+      "need": "Añade primero un streamer de Kick.",
+      "hint": "Se actualiza cada 10 minutos. Es el número de suscripciones de pago y regaladas que muestra Kick; Kick no da a los bots el número de seguidores. Se usa el primer streamer de la lista."
+    },
+    "pv": {
+      "live": "LIVE",
+      "ended": "Historia del directo"
+    },
+    "hint": {
+      "live": "La tarjeta usa los colores y el fondo de la tarjeta de rango de tu servidor.",
+      "ended": "El mismo mensaje se convierte en esta tarjeta cuando termina el directo.",
       "counter": "Así se ve el contador encima de los canales."
     }
   }

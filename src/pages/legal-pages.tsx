@@ -41,6 +41,8 @@ We collect the following data through the Discord API when you use Level Up:
 - Stream status events from Twitch
 - TikTok profile information (account ID, username, display name, avatar), account statistics (follower, like and video counts) and the list of public videos with their covers and view, like, comment and share counts (only when a creator connects their own TikTok account)
 - Public YouTube data of the channels a server admin chooses to follow: channel name, handle, avatar and subscriber count; titles, thumbnails, dates and public view, like and comment counts of their videos and streams
+- Public Kick data of the channels a server admin chooses to follow: channel name, picture and subscriber count; title, category, preview image, start time and viewer count of the current stream
+- Kick streamers a member asked to be pinged about (Discord user ID)
 - Access tokens for connected Twitch and TikTok accounts, stored encrypted
 
 ### Subscription and Payment Data
@@ -60,7 +62,7 @@ Payment card information is processed directly by Stripe, Inc. We do not store o
 
 We use collected data to:
 
-- Provide the Bot's features (welcome messages, moderation, leveling, message templates, reaction roles, Twitch, TikTok and YouTube notifications, server logs)
+- Provide the Bot's features (welcome messages, moderation, leveling, message templates, reaction roles, Twitch, TikTok, YouTube and Kick notifications, server logs)
 - Process and manage subscriptions
 - Prevent abuse, spam, and security threats
 - Respond to support requests
@@ -88,6 +90,10 @@ We share limited data with the following third parties strictly to provide the B
 - Twitch Interactive, Inc. — https://www.twitch.tv/p/legal/privacy-notice/
 - TikTok — https://www.tiktok.com/legal/privacy-policy
 - YouTube (Google LLC) — https://policies.google.com/privacy
+
+### Kick
+
+Level Up uses the official Kick API to announce streams of the channels a server admin adds. We read only public data and never ask you to sign in to Kick. Stream data is deleted within 24 hours after the stream ends. We do not collect names of followers, subscribers or gifters, and we do not sell or share Kick data. When no server follows a channel any more, its data is deleted. To have data about your channel removed, write to us at the email in Section 10. Kick's own policy: https://kick.com/privacy-policy.
 
 ### YouTube
 
@@ -147,7 +153,7 @@ Email: lvlup.studio.off@gmail.com
 
 Discord support server: https://discord.gg/c55pxXKAtp
 
-_Level Up is an independent service and is not affiliated with, endorsed by, or sponsored by Discord Inc., Twitch Interactive, TikTok, YouTube, Google LLC, or Stripe, Inc._
+_Level Up is an independent service and is not affiliated with, endorsed by, or sponsored by Discord Inc., Twitch Interactive, TikTok, YouTube, Google LLC, Kick, or Stripe, Inc._
 `
 
 const TERMS_BODY = `
@@ -175,6 +181,7 @@ Level Up provides Discord server management features including but not limited t
 - Twitch integration and stream notifications
 - TikTok integration: new video posts, statistics and live announcements
 - YouTube integration: new video, premiere and stream posts, reminders and a subscriber counter
+- Kick integration: stream announcements, stream summaries, personal pings and a subscriber counter
 - Moderation tools
 
 Feature availability depends on your subscription tier (Free or Premium). Feature set may change over time.
@@ -231,7 +238,7 @@ Content you create within the Bot (message templates, welcome messages, custom c
 
 ## 7. Third-Party Services
 
-Level Up integrates with Discord, Stripe, Twitch, TikTok, and YouTube. Level Up uses YouTube API Services: by using the YouTube features you agree to be bound by the YouTube Terms of Service, https://www.youtube.com/t/terms. Your use of these integrations is also subject to their respective terms of service.
+Level Up integrates with Discord, Stripe, Twitch, TikTok, YouTube, and Kick. Level Up uses YouTube API Services: by using the YouTube features you agree to be bound by the YouTube Terms of Service, https://www.youtube.com/t/terms. Your use of these integrations is also subject to their respective terms of service.
 
 We are not responsible for the availability, functionality, or policies of these third-party services. Service interruptions caused by these platforms are outside our control.
 
@@ -269,7 +276,7 @@ We may update these Terms from time to time. Material changes will be announced 
 
 ## 14. Not Affiliated with Discord
 
-Level Up is an independent service and is not affiliated with, endorsed by, or sponsored by Discord Inc., Twitch Interactive, TikTok, YouTube, Google LLC, or Stripe, Inc.
+Level Up is an independent service and is not affiliated with, endorsed by, or sponsored by Discord Inc., Twitch Interactive, TikTok, YouTube, Google LLC, Kick, or Stripe, Inc.
 
 ## 15. Contact
 

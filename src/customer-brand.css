@@ -97,6 +97,8 @@ body.lvl-cust [class*="bg-[#15151f]"] {
   .lc-user span.lc-name { display: none; }
 }
 @media (max-width: 480px) { .lc-hdr .lc-btn span { display: none; } .lc-hdr .lc-btn { padding: 0 10px; } }
+/* Phones: the star alone is the brand, otherwise the name slides under the Premium chip. */
+@media (max-width: 480px) { .lc-hdr .lc-logo span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .lc-shell * { transition: none !important; animation: none !important; } }
 
 /* Module on/off switch made of two words (WordSwitch). */

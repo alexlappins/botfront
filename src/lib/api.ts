@@ -5055,3 +5055,58 @@ export async function youtubePreview(g: string, kind: YouTubePreviewKind): Promi
   if (!res.ok) await throwApiError(res, "Preview failed")
   return { blob: await res.blob(), sample: res.headers.get("X-Sample") === "1" }
 }
+
+// ─── Kick ─────────────────────────────────
+
+export type KickSettingsWire = {
+  enabled: boolean
+  channelId: string | null
+  ping: "none" | "here" | "everyone" | "role"
+  pingRoleId: string | null
+  template: string
+  look: "card" | "text"
+  pulse: boolean
+  story: boolean
+  bell: boolean
+  counterEnabled: boolean
+  counterFormat: string
+}
+export type KickChannelRow = {
+  id: string
+  slug: string
+  name: string
+  avatarUrl: string | null
+  subscribers: number | null
+  /** Own Discord channel for this streamer; null = the common one. */
+  discordChannelId: string | null
+  /** Premium: announce only while one of these games is on. */
+  games: string[]
+  paused: boolean
+  live: { title: string; category: string; viewers: number; startedAt: string } | null
+}
+export type KickState = {
+  configured: boolean
+  premium: boolean
+  limit: number
+  lastError: string | null
+  settings: KickSettingsWire
+  channels: KickChannelRow[]
+}
+export type KickPreviewKind = "live" | "ended"
+
+async function kickCall<R>(guildId: string, path = "", method = "GET", body?: unknown): Promise<R> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/kick${path}`, { ...fetchOptions, method, body: body === undefined ? undefined : JSON.stringify(body) })
+  if (!res.ok) await throwApiError(res, "Kick request failed")
+  return res.json()
+}
+export const getKick = (g: string) => kickCall<KickState>(g)
+export const saveKick = (g: string, patch: Partial<KickSettingsWire>) => kickCall<KickState>(g, "", "PUT", patch)
+export const addKickChannel = (g: string, channel: string) => kickCall<KickState>(g, "/channels", "POST", { channel })
+export const editKickChannel = (g: string, id: string, patch: { discordChannelId?: string | null; games?: string[] }) => kickCall<KickState>(g, `/channels/${id}`, "PUT", patch)
+export const removeKickChannel = (g: string, id: string) => kickCall<KickState>(g, `/channels/${id}`, "DELETE")
+export const testKick = (g: string) => kickCall<{ ok: boolean }>(g, "/test", "POST")
+export async function kickPreview(g: string, kind: KickPreviewKind): Promise<{ blob: Blob; sample: boolean }> {
+  const res = await fetch(`${API_BASE}/guilds/${g}/kick/preview/${kind}`, { credentials: "include" })
+  if (!res.ok) await throwApiError(res, "Preview failed")
+  return { blob: await res.blob(), sample: res.headers.get("X-Sample") === "1" }
+}

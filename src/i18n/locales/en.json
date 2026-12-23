@@ -62,7 +62,8 @@
     "giveaways": "Giveaways",
     "customCommands": "Custom commands",
     "tiktok": "TikTok",
-    "youtube": "YouTube"
+    "youtube": "YouTube",
+    "kick": "Kick"
   },
   "guildSelector": {
     "loading": "Loading servers…",
@@ -5226,6 +5227,69 @@
       "upcoming": "Whoever presses the bell is mentioned the moment it starts.",
       "live": "The announcement goes away and a new message with the mention comes.",
       "ended": "The same message changes after the stream.",
+      "counter": "How the counter looks above your channels."
+    }
+  },
+  "kick": {
+    "sub": "Kick streams. One message lives with the stream and turns into its story afterwards.",
+    "lastError": "The last post did not go out: {{text}}. Check the channel and the bot's permissions; it tries again every minute while the stream is on.",
+    "ch": {
+      "title": "Kick streamers",
+      "soon": "Adding streamers opens very soon. You can set up everything else now.",
+      "input": "Kick channel link or name",
+      "add": "Add",
+      "added": "Streamer added. If they are live right now, announcements start with the next stream.",
+      "removed": "Streamer removed",
+      "hint": "Add any channel, no Kick sign-in needed. Each streamer can have their own Discord channel.",
+      "watching": "{{n}} watching",
+      "games": "Games, separated by commas",
+      "gamesPh": "Minecraft, GTA, Rust",
+      "gamesOk": "Done",
+      "gamesOnly": "Announced only for: {{list}}",
+      "gamesAny": "Announced for any game",
+      "paused": "Kept, but not announcing: the free plan runs the first 15 streamers."
+    },
+    "tab": {
+      "streams": "Streams",
+      "counter": "Counter"
+    },
+    "s": {
+      "title": "Stream announcement",
+      "why": "Your channel stays clean: one stream, one message.",
+      "step": {
+        "live": {
+          "name": "Goes live",
+          "text": "A mention and the LIVE card"
+        },
+        "game": {
+          "name": "Changes the game",
+          "text": "The card updates, no new mention"
+        },
+        "ended": {
+          "name": "Ends",
+          "text": "How long, which games, most viewers"
+        }
+      },
+      "bell": "\"Ping me next time\" button",
+      "bellHint": "Everyone picks whose streams to be mentioned for. No roles needed.",
+      "pulse": "Live numbers on the card",
+      "pulseHint": "A new game or title shows up within a minute, viewers update every 5 minutes.",
+      "story": "Stream story afterwards",
+      "storyHint": "If you switch this off, the bot simply removes the message when the stream ends.",
+      "hint": "Did the stream drop and come back within 5 minutes? The bot treats it as the same stream, without a second mention."
+    },
+    "c": {
+      "title": "Kick subscription counter",
+      "need": "Add a Kick streamer first.",
+      "hint": "Updates every 10 minutes. This is the number of paid and gifted subscriptions Kick itself shows; Kick does not give follower counts to bots. The first streamer on the list is used."
+    },
+    "pv": {
+      "live": "LIVE",
+      "ended": "Stream story"
+    },
+    "hint": {
+      "live": "The card uses the colors and background of your server's rank card.",
+      "ended": "The same message turns into this card when the stream ends.",
       "counter": "How the counter looks above your channels."
     }
   }
