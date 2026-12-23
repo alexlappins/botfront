@@ -192,6 +192,8 @@ export function PurchaseInstallPage() {
 
   const name = shortName(info?.productName ?? purchase?.product.name ?? "")
   const cover = purchase?.product.coverImageUrl || purchase?.product.screenshots?.[0] || null
+  // The server preview's banner strip is very wide: a product can give its own banner for it.
+  const banner = purchase?.product.bannerImageUrl || cover
   const status = alreadyDone ? "completed" : (info?.status ?? null)
   const guildId = info?.guildId ?? purchase?.deployedGuildId ?? null
   const guildName = info?.guildName ?? purchase?.deployedGuildName ?? null
@@ -498,7 +500,7 @@ export function PurchaseInstallPage() {
         <aside className="min-w-0 lg:sticky lg:top-6">
           <ServerMock
             name={guildName ?? (status && status !== "waiting_server" ? name : null)}
-            cover={cover}
+            cover={banner}
             structure={structure}
             reveal={status === "completed" ? 99 : status === "deploying" || status === "failed" ? stageIdx : -1}
             done={status === "completed"}

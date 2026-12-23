@@ -792,6 +792,8 @@ export type StoreTemplateProduct = {
   isActive?: boolean
   shortDescription?: string | null
   coverImageUrl?: string | null
+  /** Wide banner for the install page's server preview; empty = the cover is used. */
+  bannerImageUrl?: string | null
   longDescription?: string | null
   category?: StoreCategory | null
   tags?: string[]
@@ -934,6 +936,7 @@ function normaliseProduct(item: any): StoreTemplateProduct {
     isActive: typeof item?.isActive === "boolean" ? item.isActive : undefined,
     shortDescription: typeof item?.shortDescription === "string" ? item.shortDescription : null,
     coverImageUrl: typeof item?.coverImageUrl === "string" ? item.coverImageUrl : null,
+    bannerImageUrl: typeof item?.bannerImageUrl === "string" ? item.bannerImageUrl : null,
     salesCount: typeof item?.salesCount === "number" ? item.salesCount : undefined,
     longDescription: typeof item?.longDescription === "string" ? item.longDescription : null,
     category: item?.category ?? null,
