@@ -30,6 +30,10 @@ export function AdminTemplateAccessPage() {
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
 
+  /** Text for the buyer (Etsy chat), shown after a successful grant. */
+  const [buyerText, setBuyerText] = useState<string | null>(null)
+  const [copied, setCopied] = useState(false)
+
   const loadUsers = useCallback(async (q: string) => {
     setLoadingUsers(true)
     try {
@@ -68,10 +72,18 @@ export function AdminTemplateAccessPage() {
   async function run(action: "grant" | "revoke") {
     setError(null)
     setSuccess(null)
+    setBuyerText(null)
+    setCopied(false)
     try {
       if (action === "grant") await adminGrantTemplateAccess({ userId, templateId })
       else await adminRevokeTemplateAccess(userId, templateId)
       setSuccess(action === "grant" ? "Доступ видано." : "Доступ забрано.")
+      if (action === "grant") {
+        const name = templates.find((t) => t.value === templateId)?.label ?? "Discord"
+        setBuyerText(
+          `Hi! Your ${name} server is ready.\n\n1. Open ${window.location.origin}/purchases and log in with the Discord account you sent us.\n2. Press Install next to your server and follow the three steps on the page.\n3. The bot fills everything in for you.\n\nIf anything looks off, just reply here and we will help.`,
+        )
+      }
       await loadGrants()
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) return navigate("/login", { replace: true })
@@ -90,7 +102,7 @@ export function AdminTemplateAccessPage() {
       <AdminHeader eyebrow="Каталог" title="Доступи до шаблонів" />
       <main className="lvl-fit mx-auto max-w-6xl space-y-5 px-4 py-6">
         <p className="max-w-3xl text-sm text-[#E6DEFF]">
-          Покупці отримують доступ автоматично. Тут ручна видача: подарунки, партнери, тести.
+          Покупці отримують доступ автоматично. Тут ручна видача: замовлення з Etsy, подарунки, партнери. Сервер з’явиться у людини в «Мої покупки», Premium на 30 днів увімкнеться після встановлення.
         </p>
 
         <section
@@ -131,6 +143,31 @@ export function AdminTemplateAccessPage() {
           </p>
           {error && <p className="basis-full text-sm text-[hsl(var(--destructive))]">{error}</p>}
           {success && <p className="basis-full text-sm text-[#8DDAC5]">{success}</p>}
+          {buyerText && (
+            <div className="basis-full space-y-2">
+              <Label htmlFor="buyer-text">Повідомлення для покупця</Label>
+              <textarea
+                id="buyer-text"
+                readOnly
+                rows={8}
+                value={buyerText}
+                onFocus={(e) => e.currentTarget.select()}
+                className="w-full rounded-2xl border border-white/15 bg-black/20 p-3 text-sm text-[#FFF6E6]"
+              />
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  void navigator.clipboard
+                    .writeText(buyerText)
+                    .then(() => setCopied(true))
+                    .catch(() => document.getElementById("buyer-text")?.focus())
+                }
+              >
+                {copied ? "Скопійовано" : "Скопіювати"}
+              </Button>
+            </div>
+          )}
         </section>
 
         <section className="lvl-panel lvl-fill">
