@@ -32,8 +32,8 @@ import { BOT_AVATAR } from "@/lib/bot-avatar"
  * the deadline again would restart it from today).
  */
 
-const TYPES: GoalType[] = ["members", "boosts", "messages", "voice", "xp", "manual"]
-const EMOJI: Record<GoalType, string> = { members: "👥", boosts: "💎", messages: "💬", voice: "🎙️", xp: "✨", manual: "✍️" }
+const TYPES: GoalType[] = ["members", "boosts", "messages", "voice", "xp", "manual", "tiktok"]
+const EMOJI: Record<GoalType, string> = { members: "👥", boosts: "💎", messages: "💬", voice: "🎙️", xp: "✨", manual: "✍️", tiktok: "🎵" }
 const DEFAULTS: Record<GoalType, { name: string; target: number }> = {
   members: { name: "Road to 100", target: 100 },
   boosts: { name: "Boost party", target: 7 },
@@ -41,6 +41,7 @@ const DEFAULTS: Record<GoalType, { name: string; target: number }> = {
   voice: { name: "100 voice hours", target: 100 },
   xp: { name: "1M server XP", target: 1000000 },
   manual: { name: "Our goal", target: 100 },
+  tiktok: { name: "TikTok followers", target: 1000 },
 }
 const QUICK: Record<GoalType, number[]> = {
   members: [],
@@ -49,6 +50,7 @@ const QUICK: Record<GoalType, number[]> = {
   voice: [100, 250, 500],
   xp: [100000, 500000, 1000000],
   manual: [100, 1000, 5000],
+  tiktok: [1000, 10000, 50000],
 }
 const RELATIVE = (t: GoalType) => t === "messages" || t === "voice" || t === "xp"
 const HAS_CLOSER = (t: GoalType) => t === "members" || t === "boosts" || t === "manual"
@@ -594,12 +596,12 @@ function Editor({
   const { t } = useTranslation()
   const type = f.type
   const unit = type === "manual" ? "" : t(`goals.unit.${type}`)
-  const now = type === "manual" ? f.manualValue : row ? row.value : RELATIVE(type) && f.countFrom === "now" ? 0 : data.current[type]
+  const now = type === "manual" ? f.manualValue : row ? row.value : RELATIVE(type) && f.countFrom === "now" ? 0 : (data.current[type] ?? 0)
   const left = Math.max(0, f.target - now)
   const quick = type === "members" ? [roundTarget(data.current.members), roundTarget(data.current.members) + 50, roundTarget(data.current.members) + 250] : QUICK[type]
   const boostOn = f.rewardMultiplier > 1 && f.rewardDays > 0
   const noCh = !f.channelId
-  const step = isNew && (type === "members" || type === "boosts") ? Math.max(1, f.target - data.current[type]) : null
+  const step = isNew && (type === "members" || type === "boosts" || type === "tiktok") ? Math.max(1, f.target - (data.current[type] ?? 0)) : null
 
   function pickType(ty: GoalType) {
     const b = blank(ty, data.current.members)
@@ -900,7 +902,7 @@ function Editor({
         <p className="text-xs text-white/45">
           {f.afterReach === "finish"
             ? t("goals.v2.finishHint")
-            : type === "members" || type === "boosts"
+            : type === "members" || type === "boosts" || type === "tiktok"
               ? step
                 ? t("goals.v2.repeatAbsStep", { step: step.toLocaleString(lang) })
                 : t("goals.v2.repeatAbs")

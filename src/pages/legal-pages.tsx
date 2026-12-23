@@ -9,7 +9,7 @@ import { PublicShell } from "@/components/public-shell"
  */
 
 const PRIVACY_BODY = `
-Last updated: July 3, 2026
+Last updated: December 23, 2026
 
 This Privacy Policy explains how Level Up ("we", "us", "the Bot") collects, uses, and protects information when you use our Discord bot service.
 
@@ -39,6 +39,8 @@ We collect the following data through the Discord API when you use Level Up:
 
 - Twitch account ID and username (only when a user or server admin connects Twitch integration)
 - Stream status events from Twitch
+- TikTok profile information (account ID, username, display name, avatar), account statistics (follower, like and video counts) and the list of public videos with their covers and view, like, comment and share counts (only when a creator connects their own TikTok account)
+- Access tokens for connected Twitch and TikTok accounts, stored encrypted
 
 ### Subscription and Payment Data
 
@@ -57,7 +59,7 @@ Payment card information is processed directly by Stripe, Inc. We do not store o
 
 We use collected data to:
 
-- Provide the Bot's features (welcome messages, moderation, leveling, message templates, reaction roles, Twitch notifications, server logs)
+- Provide the Bot's features (welcome messages, moderation, leveling, message templates, reaction roles, Twitch and TikTok notifications, server logs)
 - Process and manage subscriptions
 - Prevent abuse, spam, and security threats
 - Respond to support requests
@@ -83,6 +85,13 @@ We share limited data with the following third parties strictly to provide the B
 - Discord Inc. — https://discord.com/privacy
 - Stripe, Inc. — https://stripe.com/privacy
 - Twitch Interactive, Inc. — https://www.twitch.tv/p/legal/privacy-notice/
+- TikTok — https://www.tiktok.com/legal/privacy-policy
+
+### TikTok
+
+We read TikTok data only after a creator signs in on tiktok.com and approves access. We use it to post their new videos and statistics in the Discord server they chose. We never post to TikTok, never see the TikTok password and do not sell or share TikTok data.
+
+A creator can end access at any time: with "Disconnect" in the dashboard or in the TikTok app's settings, in the list of apps with access. When an account is disconnected from its last server, we revoke our access and delete its TikTok data from our database. Messages already posted in Discord stay there until a server member deletes them.
 
 ## 5. Data Retention
 
@@ -130,11 +139,11 @@ Email: lvlup.studio.off@gmail.com
 
 Discord support server: https://discord.gg/c55pxXKAtp
 
-_Level Up is an independent service and is not affiliated with, endorsed by, or sponsored by Discord Inc., Twitch Interactive, or Stripe, Inc._
+_Level Up is an independent service and is not affiliated with, endorsed by, or sponsored by Discord Inc., Twitch Interactive, TikTok, or Stripe, Inc._
 `
 
 const TERMS_BODY = `
-Last updated: July 3, 2026
+Last updated: December 23, 2026
 
 These Terms of Service ("Terms") govern your use of Level Up ("Bot", "Service", "we", "us"). By adding the Bot to a Discord server or using its features, you agree to these Terms.
 
@@ -156,6 +165,7 @@ Level Up provides Discord server management features including but not limited t
 - Reaction roles
 - Server logs
 - Twitch integration and stream notifications
+- TikTok integration: new video posts, statistics and live announcements
 - Moderation tools
 
 Feature availability depends on your subscription tier (Free or Premium). Feature set may change over time.
@@ -212,7 +222,7 @@ Content you create within the Bot (message templates, welcome messages, custom c
 
 ## 7. Third-Party Services
 
-Level Up integrates with Discord, Stripe, and Twitch. Your use of these integrations is also subject to their respective terms of service.
+Level Up integrates with Discord, Stripe, Twitch, and TikTok. Your use of these integrations is also subject to their respective terms of service.
 
 We are not responsible for the availability, functionality, or policies of these third-party services. Service interruptions caused by these platforms are outside our control.
 

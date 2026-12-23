@@ -4235,7 +4235,7 @@ export async function fetchTicketPreview(
 
 // ─── Server goals (Premium) ──────────────────────────────
 
-export type GoalType = "members" | "boosts" | "messages" | "voice" | "xp" | "manual"
+export type GoalType = "members" | "boosts" | "messages" | "voice" | "xp" | "manual" | "tiktok"
 
 export type GoalRow = {
   id: string
@@ -4296,7 +4296,7 @@ export type GoalsResponse = {
   id?: string
   premium: boolean
   limit: number
-  current: { members: number; boosts: number; messages: number; voice: number; xp: number }
+  current: { members: number; boosts: number; messages: number; voice: number; xp: number; tiktok?: number }
   goals: GoalRow[]
   history: GoalRow[]
   xpBoost: { multiplier: number; until: string } | null
@@ -4923,3 +4923,73 @@ export const addCcPreset = (g: string, key: string) => ccCall<{ added: string[];
 export const saveAutoresponse = (g: string, id: string | null, a: CcAutoresponseWire) => ccCall<CcAutoresponseWire>(g, `/autoresponses/${id ?? "new"}`, "PUT", a)
 export const deleteAutoresponse = (g: string, id: string) => ccCall<{ ok: true }>(g, `/autoresponses/${id}`, "DELETE")
 export const syncCustomCommands = (g: string) => ccCall<CcSync>(g, "/sync", "POST")
+
+// ─── TikTok ──────────────────────────────
+
+export type TikTokSettingsWire = {
+  enabled: boolean
+  channelId: string | null
+  ping: "none" | "here" | "everyone" | "role"
+  pingRoleId: string | null
+  template: string
+  look: "card" | "text"
+  pulse: boolean
+  milestones: boolean
+  recap: boolean
+  counterEnabled: boolean
+  counterFormat: string
+  liveUsername: string
+  liveChannelId: string | null
+  liveTemplate: string
+  liveHours: number
+}
+export type TikTokAccountRow = {
+  id: string
+  username: string
+  displayName: string
+  avatarUrl: string | null
+  followers: number
+  likes: number
+  videoCount: number
+  status: "active" | "revoked"
+  /** Above the free plan's limit: kept, but does not post until Premium. */
+  paused: boolean
+  byInvite: boolean
+  checkedAt: string | null
+}
+export type TikTokState = {
+  configured: boolean
+  premium: boolean
+  limit: number
+  lastError: string | null
+  settings: TikTokSettingsWire
+  accounts: TikTokAccountRow[]
+  lives: { id: string; username: string; startedAt: string; endsAt: string }[]
+  posts: { id: string; title: string; url: string; views: number; publishedAt: string; history: [number, number][] }[]
+}
+export type TikTokPreviewKind = "video" | "views" | "followers" | "recap" | "live"
+
+async function ttCall<R>(guildId: string, path = "", method = "GET", body?: unknown): Promise<R> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/tiktok${path}`, { ...fetchOptions, method, body: body === undefined ? undefined : JSON.stringify(body) })
+  if (!res.ok) await throwApiError(res, "TikTok request failed")
+  return res.json()
+}
+export const getTikTok = (g: string) => ttCall<TikTokState>(g)
+export const saveTikTok = (g: string, patch: Partial<TikTokSettingsWire>) => ttCall<TikTokState>(g, "", "PUT", patch)
+export const disconnectTikTok = (g: string, id: string) => ttCall<TikTokState>(g, `/accounts/${id}`, "DELETE")
+export const inviteTikTok = (g: string) => ttCall<{ url: string; expiresAt: string }>(g, "/invite", "POST")
+export const testTikTok = (g: string) => ttCall<{ ok: boolean }>(g, "/test", "POST")
+export const startTikTokLive = (g: string, title: string) => ttCall<TikTokState>(g, "/live", "POST", { title })
+export const endTikTokLive = (g: string, id: string) => ttCall<TikTokState>(g, `/live/${id}`, "DELETE")
+export const tiktokConnectUrl = (g: string) => `${API_BASE}/guilds/${g}/tiktok/connect`
+export async function tiktokPreview(g: string, kind: TikTokPreviewKind): Promise<{ blob: Blob; sample: boolean }> {
+  const res = await fetch(`${API_BASE}/guilds/${g}/tiktok/preview/${kind}`, { credentials: "include" })
+  if (!res.ok) await throwApiError(res, "Preview failed")
+  return { blob: await res.blob(), sample: res.headers.get("X-Sample") === "1" }
+}
+export async function getTikTokInvite(token: string): Promise<{ server: string; icon: string | null }> {
+  const res = await fetch(`${API_BASE}/tiktok/invites/${encodeURIComponent(token)}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Invite not found")
+  return res.json()
+}
+export const tiktokInviteStartUrl = (token: string) => `${API_BASE}/tiktok/invites/${encodeURIComponent(token)}/start`

@@ -23,6 +23,8 @@ import { WelcomePage } from "@/pages/guild/welcome-page"
 import { GoalsPage } from "@/pages/guild/goals-page"
 import { LevelingPage } from "@/pages/guild/leveling-page"
 import { TwitchPage } from "@/pages/guild/twitch-page"
+import { TikTokPage } from "@/pages/guild/tiktok-page"
+import { TikTokConnectPage } from "@/pages/tiktok-connect-page"
 import { ServerTemplatesListPage } from "@/pages/server-templates-list-page"
 import { ServerTemplateEditorPage } from "@/pages/server-template-editor-page"
 import { StorePage } from "@/pages/store-page"
@@ -100,6 +102,7 @@ function App() {
           <Route path="/docs" element={<Suspense fallback={docsFallback}><DocsHomePage /></Suspense>} />
           <Route path="/docs/:slug" element={<Suspense fallback={docsFallback}><DocsArticlePage /></Suspense>} />
           <Route path="/t/:token" element={<TranscriptPage />} />
+          <Route path="/connect/tiktok/:token" element={<TikTokConnectPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/refund" element={<RefundPage />} />
@@ -222,6 +225,7 @@ function App() {
             <Route path="/goals" element={<GoalsPage />} />
             <Route path="/leveling" element={<LevelingPage />} />
             <Route path="/twitch" element={<TwitchPage />} />
+            <Route path="/tiktok" element={<TikTokPage />} />
             <Route path="/reaction-roles" element={<GuildAutoRolesPage />} />
             <Route path="/server-logs" element={<ServerLogsPage />} />
             <Route path="/moderation" element={<ModerationPage />} />

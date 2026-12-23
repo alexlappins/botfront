@@ -60,7 +60,8 @@
     "streamShield": "Stream Shield",
     "tickets": "Tickets",
     "giveaways": "Giveaways",
-    "customCommands": "Custom commands"
+    "customCommands": "Custom commands",
+    "tiktok": "TikTok"
   },
   "guildSelector": {
     "loading": "Loading servers…",
@@ -2769,7 +2770,8 @@
       "messages": "Messages",
       "voice": "Voice",
       "xp": "XP",
-      "manual": "Manual"
+      "manual": "Manual",
+      "tiktok": "TikTok"
     },
     "typeFull": {
       "members": "Server members",
@@ -2777,7 +2779,8 @@
       "messages": "Messages",
       "voice": "Hours in voice channels",
       "xp": "XP of the whole server",
-      "manual": "Manual counter (I enter it myself)"
+      "manual": "Manual counter (I enter it myself)",
+      "tiktok": "TikTok followers"
     },
     "typeHelp": {
       "members": "Counts everyone on the server. The member who joins last closes the goal and gets the golden ticket.",
@@ -2785,14 +2788,16 @@
       "messages": "Counts messages in channels where XP is earned.",
       "voice": "Counts the hours all members spend in voice channels.",
       "xp": "Counts the XP all members earn together.",
-      "manual": "You change the number yourself — here or with /goaladd. Good for fundraisers and anything outside Discord."
+      "manual": "You change the number yourself — here or with /goaladd. Good for fundraisers and anything outside Discord.",
+      "tiktok": "Counts the followers of the connected TikTok. Premium."
     },
     "unit": {
       "members": "members",
       "boosts": "boosts",
       "messages": "messages",
       "voice": "voice hours",
-      "xp": "XP"
+      "xp": "XP",
+      "tiktok": "TikTok followers"
     },
     "s1": "What we count",
     "s2": "The goal",
@@ -4996,5 +5001,148 @@
     "fix": "Update bot permissions",
     "installStopped": "The install stopped before changing anything: the bot doesn't have enough permissions on this server. Update its permissions, then try again.",
     "thenRetry": "After you confirm in Discord, come back here and press “Try again”."
+  },
+  "tiktok": {
+    "sub": "New TikTok videos show up on your server by themselves, and the numbers on the card grow with the views.",
+    "lastError": "The last post did not go out: {{text}}. Check the channel and the bot's permissions; it tries again in 10 minutes.",
+    "channel": "Channel",
+    "pickChannel": "pick a channel",
+    "ping": "Mention",
+    "nobody": "Nobody",
+    "role": "Role",
+    "pickRole": "pick a role",
+    "text": "Message text",
+    "look": "Look",
+    "lookCard": "Bot card",
+    "lookText": "Text and link",
+    "test": "Send a test",
+    "testOk": "Test sent to #{{ch}}. Nobody was mentioned.",
+    "saveFirst": "Save your changes first",
+    "saved": "Saved",
+    "posts": "Latest videos on the server",
+    "noTitle": "No caption",
+    "open": "Open on TikTok",
+    "tab": {
+      "videos": "New videos",
+      "live": "I'm live",
+      "counter": "Counter and goal"
+    },
+    "var": {
+      "ping": "the mention picked above",
+      "creator": "name on TikTok",
+      "title": "video caption or stream title",
+      "link": "link"
+    },
+    "err": {
+      "role": "Pick the role to mention.",
+      "count": "The counter name needs {count}: the bot puts the number there."
+    },
+    "back": {
+      "ok": "TikTok connected. Old videos are not posted, only new ones from this moment.",
+      "cancelled": "Connecting was cancelled. Nothing changed.",
+      "scopes": "TikTok did not allow access to the video list. Connect again and leave that permission on.",
+      "limit": "This server has reached its limit of TikTok accounts.",
+      "expired": "The time to connect ran out. Press \"Connect\" again.",
+      "off": "Connecting TikTok is not available yet.",
+      "error": "TikTok did not answer properly. Try again in a few minutes."
+    },
+    "acc": {
+      "title": "TikTok accounts",
+      "sub": "{{n}} of {{max}}",
+      "why": "The bot only sees a TikTok whose owner gave access. You sign in on TikTok's own site; the bot never sees the password and never posts anything.",
+      "soon": "Connecting accounts opens as soon as TikTok approves our app. The \"I'm live\" tab works right now.",
+      "connect": "Connect TikTok",
+      "more": "Add another account",
+      "invite": "Invite a creator",
+      "inviteHint": "Send this link to someone on your team: they connect their own TikTok without access to the dashboard. Valid for 7 days, works once.",
+      "copy": "Copy",
+      "copied": "Link copied",
+      "copyFail": "Could not copy: select the link by hand",
+      "followers": "followers",
+      "likes": "likes",
+      "videos": "videos",
+      "remove": "Disconnect",
+      "removeYes": "Yes, disconnect",
+      "removeHint": "The bot gives up its TikTok access and deletes this account's data. Messages already posted stay.",
+      "removed": "Account disconnected",
+      "revoked": "TikTok access expired or was withdrawn. New videos are not being posted.",
+      "again": "Connect again",
+      "paused": "Kept, but not posting: the free plan runs 1 account."
+    },
+    "v": {
+      "title": "When a new video comes out",
+      "hint": "The bot checks TikTok every 10 minutes. Videos older than a day are not posted."
+    },
+    "wow": {
+      "title": "The video keeps living",
+      "pulse": "Live numbers on the card",
+      "pulseHint": "Views, likes and the growth line update right inside the message for 72 hours.",
+      "miles": "Milestones",
+      "milesHint": "A card of its own when a video passes 1K, 5K, 10K… views or the account reaches a round number of followers.",
+      "recap": "Weekly recap",
+      "recapHint": "Every Sunday: videos, views, new followers and the best video of the week."
+    },
+    "live": {
+      "title": "Tell the server you are live",
+      "why": "TikTok does not tell bots when a stream starts. So it takes one tap: the bot posts a LIVE card with a button to your stream and closes the post when you finish.",
+      "streamTitle": "What the stream is about (optional)",
+      "go": "I'm live",
+      "cmd": "Even faster from your phone: the /tiktok live command in Discord. To finish: /tiktok end.",
+      "until": "live, the post closes by itself at {{time}}",
+      "end": "End stream",
+      "ended": "Post updated: the stream is over",
+      "started": "The LIVE card is on your server",
+      "setup": "Stream settings",
+      "user": "TikTok username",
+      "sameChannel": "same as for videos",
+      "auto": "Close the post by itself after",
+      "hours": "{{n}} h",
+      "pingHint": "The mention is the same as for new videos. The username works without a connected account too."
+    },
+    "c": {
+      "title": "Follower counter",
+      "on": "Show in the channel list",
+      "onHint": "The bot creates a voice channel nobody can join and keeps its name up to date. Switch it off and the channel goes away.",
+      "needAcc": "Connect TikTok first.",
+      "name": "Channel name",
+      "hint": "Updates every 10 minutes. Big numbers are shortened: 12.8K."
+    },
+    "g": {
+      "title": "Follower goal",
+      "text": "A new \"TikTok followers\" goal: progress in /goal, on the welcome ticket and on the live board.",
+      "open": "Open goals"
+    },
+    "pv": {
+      "title": "How it looks in Discord",
+      "video": "New video",
+      "views": "Video milestone",
+      "followers": "Follower milestone",
+      "recap": "Weekly recap",
+      "live": "Live",
+      "fail": "Could not draw the preview. Try reloading the page.",
+      "sample": "An example with made-up numbers.",
+      "hint": {
+        "video": "The card uses the colors and background of your server's rank card.",
+        "views": "Posted once for each milestone.",
+        "followers": "Posted once for each milestone.",
+        "recap": "Goes out on Sunday at 17:00 UTC. See it any time with /tiktok week.",
+        "live": "When you finish, the card goes away and the text says how long the stream lasted.",
+        "counter": "How the counter looks above your channels."
+      }
+    },
+    "join": {
+      "title": "Connect your TikTok to \"{{server}}\"?",
+      "text": "Your new videos will show up on this Discord server.",
+      "sees": "The bot reads your name, avatar, statistics and list of public videos.",
+      "never": "The bot never posts to TikTok and never sees your password.",
+      "stop": "You can take access back any time in TikTok's settings.",
+      "go": "Continue on TikTok",
+      "ok": "Done! Your TikTok is connected. You can close this page.",
+      "cancelled": "Connecting was cancelled. Nothing changed.",
+      "scopes": "TikTok did not allow access to the video list. Open the link again and leave that permission on.",
+      "limit": "This server has no room for another TikTok account. Tell the server owner.",
+      "expired": "This link was already used or has expired. Ask for a new one.",
+      "error": "TikTok did not answer properly. Open the link again in a few minutes."
+    }
   }
 }

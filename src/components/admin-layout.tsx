@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react"
+import { useEffect, useState, type ComponentType, type ReactNode } from "react"
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import {
@@ -37,6 +37,7 @@ import { ModuleStatusProvider, useModuleStatus, type ModuleKey } from "@/context
 import { PremiumBadge, PremiumModalProvider } from "@/components/premium"
 import { useAuth } from "@/contexts/auth-context"
 import { LanguageSwitcher } from "@/components/language-switcher"
+import { TikTokIcon } from "@/components/tiktok-icon"
 import { useAdminBrand } from "@/lib/use-admin-brand"
 import { cn } from "@/lib/utils"
 
@@ -45,7 +46,7 @@ type NavItem = {
   /** i18n leaf under `nav.*` — resolved at render time so language switching
    *  doesn't need a re-import. Icons stay static. */
   labelKey: string
-  icon: typeof ShoppingBag
+  icon: ComponentType<{ className?: string }>
   end?: boolean
   /** Premium-only module: shows a crown while the active server is on Free. */
   premium?: boolean
@@ -76,6 +77,7 @@ const NAV_GROUPS: { labelKey: string | null; items: NavItem[] }[] = [
     labelKey: "nav.groupStream",
     items: [
       { to: "/twitch", labelKey: "nav.twitch", icon: Twitch },
+      { to: "/tiktok", labelKey: "nav.tiktok", icon: TikTokIcon },
       { to: "/stream-shield", labelKey: "nav.streamShield", icon: Radio, premium: true },
     ],
   },

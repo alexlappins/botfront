@@ -60,7 +60,8 @@
     "streamShield": "Stream Shield",
     "tickets": "Tickets",
     "giveaways": "Sorteios",
-    "customCommands": "Comandos próprios"
+    "customCommands": "Comandos próprios",
+    "tiktok": "TikTok"
   },
   "guildSelector": {
     "loading": "Carregando servidores…",
@@ -2770,7 +2771,8 @@
       "messages": "Mensagens",
       "voice": "Voz",
       "xp": "XP",
-      "manual": "Manual"
+      "manual": "Manual",
+      "tiktok": "TikTok"
     },
     "typeFull": {
       "members": "Membros do servidor",
@@ -2778,7 +2780,8 @@
       "messages": "Mensagens",
       "voice": "Horas em canais de voz",
       "xp": "XP de todo o servidor",
-      "manual": "Contador manual (eu mesmo informo)"
+      "manual": "Contador manual (eu mesmo informo)",
+      "tiktok": "Seguidores do TikTok"
     },
     "typeHelp": {
       "members": "Conta todos no servidor. O membro que entrar por último fecha a meta e recebe o ticket dourado.",
@@ -2786,14 +2789,16 @@
       "messages": "Conta as mensagens nos canais onde se ganha XP.",
       "voice": "Conta as horas que todos os membros passam em canais de voz.",
       "xp": "Conta o XP que todos os membros ganham juntos.",
-      "manual": "Você altera o número: aqui ou com /goaladd. Bom para arrecadações e tudo o que acontece fora do Discord."
+      "manual": "Você altera o número: aqui ou com /goaladd. Bom para arrecadações e tudo o que acontece fora do Discord.",
+      "tiktok": "Conta os seguidores do TikTok conectado. Premium."
     },
     "unit": {
       "members": "membros",
       "boosts": "impulsos",
       "messages": "mensagens",
       "voice": "horas de voz",
-      "xp": "XP"
+      "xp": "XP",
+      "tiktok": "seguidores do TikTok"
     },
     "s1": "O que contamos",
     "s2": "A meta",
@@ -5011,5 +5016,148 @@
     "fix": "Atualizar permissões do bot",
     "installStopped": "A instalação parou sem alterar nada: o bot não tem permissões suficientes neste servidor. Atualize as permissões dele e tente de novo.",
     "thenRetry": "Depois de confirmar no Discord, volte aqui e clique em “Tentar novamente”."
+  },
+  "tiktok": {
+    "sub": "Os vídeos novos do TikTok aparecem sozinhos no servidor, e os números do cartão crescem com as visualizações.",
+    "lastError": "A última publicação não saiu: {{text}}. Confira o canal e as permissões do bot; ele tenta de novo em 10 minutos.",
+    "channel": "Canal",
+    "pickChannel": "escolha um canal",
+    "ping": "Mencionar",
+    "nobody": "Ninguém",
+    "role": "Cargo",
+    "pickRole": "escolha um cargo",
+    "text": "Texto da mensagem",
+    "look": "Visual",
+    "lookCard": "Cartão do bot",
+    "lookText": "Texto e link",
+    "test": "Enviar teste",
+    "testOk": "Teste enviado em #{{ch}}. Ninguém foi mencionado.",
+    "saveFirst": "Salve as alterações primeiro",
+    "saved": "Salvo",
+    "posts": "Últimos vídeos no servidor",
+    "noTitle": "Sem descrição",
+    "open": "Abrir no TikTok",
+    "tab": {
+      "videos": "Vídeos novos",
+      "live": "Estou ao vivo",
+      "counter": "Contador e meta"
+    },
+    "var": {
+      "ping": "a menção escolhida acima",
+      "creator": "nome no TikTok",
+      "title": "descrição do vídeo ou título da live",
+      "link": "link"
+    },
+    "err": {
+      "role": "Escolha o cargo a mencionar.",
+      "count": "O nome do contador precisa de {count}: o bot coloca o número ali."
+    },
+    "back": {
+      "ok": "TikTok conectado. Vídeos antigos não são publicados, só os novos a partir de agora.",
+      "cancelled": "Conexão cancelada. Nada mudou.",
+      "scopes": "O TikTok não deu acesso à lista de vídeos. Conecte de novo e deixe essa permissão ativada.",
+      "limit": "Este servidor chegou ao limite de contas do TikTok.",
+      "expired": "O tempo para conectar acabou. Clique em «Conectar» de novo.",
+      "off": "Conectar o TikTok ainda não está disponível.",
+      "error": "O TikTok não respondeu direito. Tente de novo em alguns minutos."
+    },
+    "acc": {
+      "title": "Contas do TikTok",
+      "sub": "{{n}} de {{max}}",
+      "why": "O bot só vê um TikTok cujo dono deu acesso. O login acontece no site do TikTok; o bot não vê a senha e não publica nada.",
+      "soon": "A conexão de contas abre assim que o TikTok aprovar nosso aplicativo. A aba «Estou ao vivo» já funciona.",
+      "connect": "Conectar TikTok",
+      "more": "Adicionar outra conta",
+      "invite": "Convidar um criador",
+      "inviteHint": "Envie este link a alguém da equipe: a pessoa conecta o próprio TikTok sem acesso ao painel. Vale 7 dias e funciona uma vez.",
+      "copy": "Copiar",
+      "copied": "Link copiado",
+      "copyFail": "Não deu para copiar: selecione o link à mão",
+      "followers": "seguidores",
+      "likes": "curtidas",
+      "videos": "vídeos",
+      "remove": "Desconectar",
+      "removeYes": "Sim, desconectar",
+      "removeHint": "O bot devolve o acesso ao TikTok e apaga os dados desta conta. As mensagens já publicadas ficam.",
+      "removed": "Conta desconectada",
+      "revoked": "O acesso ao TikTok expirou ou foi retirado. Vídeos novos não estão sendo publicados.",
+      "again": "Conectar de novo",
+      "paused": "Guardada, mas não publica: o plano grátis usa 1 conta."
+    },
+    "v": {
+      "title": "Quando sai um vídeo novo",
+      "hint": "O bot verifica o TikTok a cada 10 minutos. Vídeos com mais de um dia não são publicados."
+    },
+    "wow": {
+      "title": "O vídeo continua vivo",
+      "pulse": "Números ao vivo no cartão",
+      "pulseHint": "Visualizações, curtidas e a linha de crescimento se atualizam na própria mensagem por 72 horas.",
+      "miles": "Recordes",
+      "milesHint": "Um cartão próprio quando um vídeo passa de 1K, 5K, 10K… visualizações ou a conta chega a um número redondo de seguidores.",
+      "recap": "Resumo da semana",
+      "recapHint": "Todo domingo: vídeos, visualizações, seguidores novos e o melhor vídeo da semana."
+    },
+    "live": {
+      "title": "Avise o servidor que você está ao vivo",
+      "why": "O TikTok não avisa os bots quando uma live começa. Por isso basta um toque: o bot publica um cartão LIVE com botão para a sua live e fecha a publicação quando você termina.",
+      "streamTitle": "Sobre o que é a live (opcional)",
+      "go": "Estou ao vivo",
+      "cmd": "Pelo celular é ainda mais rápido: o comando /tiktok live no Discord. Para terminar: /tiktok end.",
+      "until": "ao vivo, a publicação fecha sozinha às {{time}}",
+      "end": "Encerrar live",
+      "ended": "Publicação atualizada: a live terminou",
+      "started": "O cartão LIVE já está no servidor",
+      "setup": "Ajustes da live",
+      "user": "Usuário do TikTok",
+      "sameChannel": "o mesmo dos vídeos",
+      "auto": "Fechar a publicação sozinha após",
+      "hours": "{{n}} h",
+      "pingHint": "A menção é a mesma dos vídeos novos. O usuário funciona mesmo sem conta conectada."
+    },
+    "c": {
+      "title": "Contador de seguidores",
+      "on": "Mostrar na lista de canais",
+      "onHint": "O bot cria um canal de voz em que ninguém entra e mantém o nome atualizado. Desligou, o canal some.",
+      "needAcc": "Conecte o TikTok primeiro.",
+      "name": "Nome do canal",
+      "hint": "Atualiza a cada 10 minutos. Números grandes são encurtados: 12.8K."
+    },
+    "g": {
+      "title": "Meta de seguidores",
+      "text": "Nova meta «Seguidores do TikTok»: progresso no /goal, no ticket de boas-vindas e no placar ao vivo.",
+      "open": "Abrir metas"
+    },
+    "pv": {
+      "title": "Como aparece no Discord",
+      "video": "Vídeo novo",
+      "views": "Recorde de vídeo",
+      "followers": "Recorde de seguidores",
+      "recap": "Resumo da semana",
+      "live": "Ao vivo",
+      "fail": "Não deu para desenhar a prévia. Recarregue a página.",
+      "sample": "Um exemplo com números inventados.",
+      "hint": {
+        "video": "O cartão usa as cores e o fundo do cartão de nível do seu servidor.",
+        "views": "Sai uma vez por marca.",
+        "followers": "Sai uma vez por marca.",
+        "recap": "Sai no domingo às 17:00 UTC. Veja quando quiser com /tiktok week.",
+        "live": "Quando você termina, o cartão some e o texto diz quanto durou a live.",
+        "counter": "É assim que o contador fica acima dos canais."
+      }
+    },
+    "join": {
+      "title": "Conectar seu TikTok a «{{server}}»?",
+      "text": "Seus vídeos novos vão aparecer neste servidor do Discord.",
+      "sees": "O bot lê seu nome, avatar, estatísticas e lista de vídeos públicos.",
+      "never": "O bot nunca publica no TikTok nem vê sua senha.",
+      "stop": "Você pode retirar o acesso quando quiser nas configurações do TikTok.",
+      "go": "Continuar no TikTok",
+      "ok": "Pronto! Seu TikTok está conectado. Pode fechar esta página.",
+      "cancelled": "Conexão cancelada. Nada mudou.",
+      "scopes": "O TikTok não deu acesso à lista de vídeos. Abra o link de novo e deixe essa permissão ativada.",
+      "limit": "Não há espaço para outra conta do TikTok neste servidor. Avise o dono do servidor.",
+      "expired": "Este link já foi usado ou expirou. Peça um novo.",
+      "error": "O TikTok não respondeu direito. Abra o link de novo em alguns minutos."
+    }
   }
 }
