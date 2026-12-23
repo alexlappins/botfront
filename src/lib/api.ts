@@ -1084,6 +1084,12 @@ export type PendingInstallInfo = {
   discordTemplateUrl: string | null
   botInviteUrl: string | null
   createdAt: string
+  /** "Remind me in DMs" about the Premium gift. */
+  remindDm?: boolean
+  /** Days of the Premium gift left on the installed server (null: no gift running). */
+  giftDays?: number | null
+  /** This purchase comes with the 30-day gift. */
+  giftEligible?: boolean
 }
 
 export async function startPurchaseInstall(purchaseId: string): Promise<PendingInstallInfo> {
@@ -1099,6 +1105,12 @@ export async function startPurchaseInstall(purchaseId: string): Promise<PendingI
 export async function getPurchaseInstall(id: string): Promise<PendingInstallInfo> {
   const res = await fetch(`${API_BASE}/store/installs/${id}`, { ...fetchOptions, method: "GET" })
   if (!res.ok) await throwApiError(res, "Failed to load installation")
+  return res.json()
+}
+
+export async function setInstallRemind(id: string, on: boolean): Promise<PendingInstallInfo> {
+  const res = await fetch(`${API_BASE}/store/installs/${id}/remind`, { ...fetchOptions, method: "PUT", body: JSON.stringify({ on }) })
+  if (!res.ok) await throwApiError(res, "Failed to save")
   return res.json()
 }
 
@@ -3000,6 +3012,11 @@ export interface PremiumStatus {
   plan: string
   /** ISO end of current period, or null for open-ended/none. */
   until: string | null
+  /** On the 30-day gift that comes with a store template. */
+  trial?: boolean
+  trialDaysLeft?: number | null
+  /** The yearly plan can be bought. */
+  yearly?: boolean
 }
 
 export async function getPremiumStatus(guildId: string): Promise<PremiumStatus> {
@@ -3139,10 +3156,11 @@ export async function previewBotPersonalization(
 // ── Stripe checkout (Premium billing) ────────────────────
 
 /** Returns the Stripe-hosted checkout URL; caller redirects the browser there. */
-export async function createPremiumCheckout(guildId: string): Promise<{ url: string }> {
+export async function createPremiumCheckout(guildId: string, plan: "month" | "year" = "month"): Promise<{ url: string }> {
   const res = await fetch(`${API_BASE}/guilds/${guildId}/premium/checkout`, {
     ...fetchOptions,
     method: "POST",
+    body: JSON.stringify({ plan }),
   })
   if (!res.ok) await throwApiError(res, "Failed to start checkout")
   return res.json()

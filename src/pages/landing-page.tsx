@@ -662,11 +662,10 @@ function Plans({ addHref }: { addHref: string }) {
           <div className="plan pro rv">
             <h3>
               <img src="/brand/star-up.svg" alt="" />
-              Premium <span className="tag">{t("landing.plans.launchPrice")}</span>
+              Premium
             </h3>
             <div className="price">
-              <b>$4.99</b>
-              <s>$9.99</s>
+              <b>$5.99</b>
               <small>{t("landing.plans.perMonth")}</small>
             </div>
             <ul>

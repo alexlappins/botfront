@@ -185,7 +185,7 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "O básico é grátis: boas-vindas, níveis por chat e voz, escolha de cargos, registros, um aviso de live, proteção básica. O **Premium** é comprado para um servidor e libera os recursos ampliados. A lista completa está em [Free e Premium](/docs/free-premium)."
+       "x": "O básico é grátis: boas-vindas, níveis por chat e voz, seletor de cargos, registros, moderação, tickets, sorteios, comandos próprios, até 3 canais da Twitch e proteção básica. O **Premium** é comprado para um servidor e adiciona automação de lives, limites maiores e o visual próprio do bot. A lista completa está em [Free e Premium](/docs/free-premium)."
       }
      ]
     }
@@ -476,7 +476,7 @@ const content: DocsContent = {
        "t": "ul",
        "items": [
         "Deixe os membros escolherem cargos com botões: [Escolha de cargos](/docs/role-picker).",
-        "Crie uma meta em conjunto, como «1000 membros»: [Metas do servidor](/docs/goals) (Premium).",
+        "Crie uma meta em comum, por exemplo “1000 membros” — [Metas do servidor](/docs/goals).",
         "Publique regras e anúncios em nome do bot: [Mensagens](/docs/messages)."
        ]
       }
@@ -487,7 +487,7 @@ const content: DocsContent = {
   "free-premium": {
    "slug": "free-premium",
    "title": "Free e Premium",
-   "lead": "O bot é grátis para começar. O Premium é comprado para um servidor, funciona enquanto a assinatura estiver ativa e pode ser cancelado a qualquer momento.",
+   "lead": "O bot é grátis para começar. O Premium é comprado para um servidor: $5.99 por mês ou $49 por ano. Vale enquanto a assinatura estiver ativa e pode ser cancelado a qualquer momento.",
    "plan": "mixed",
    "panel": {
     "path": [
@@ -523,13 +523,33 @@ const content: DocsContent = {
         ],
         [
          "Níveis",
-         "XP por chat e voz, patentes, cartão de rank",
-         "XP por assistir às lives, cargos de recompensa por nível"
+         "XP por chat e voz, patentes, card de rank, até 3 cargos de prêmio",
+         "XP por assistir lives, cargos de prêmio sem limite"
         ],
         [
          "Metas do servidor",
-         "Uma meta no bilhete de boas-vindas",
-         "Até 5 metas, placar, recompensas"
+         "1 meta sem prêmios, meta no ticket de boas-vindas",
+         "Até 5 metas, prêmios, avisos de 50% e 90%, painel"
+        ],
+        [
+         "Moderação",
+         "Todos os comandos, casos, pontos, AutoMod, denúncias, recursos",
+         "Regras mais rígidas durante a live (Stream Shield)"
+        ],
+        [
+         "Tickets",
+         "Painel, até 3 temas, formulário de até 3 perguntas, atribuição, transcrição, avaliação",
+         "Até 25 temas e 5 perguntas, candidaturas com cargo, fechamento automático, lembretes, horário de atendimento, prioridade, respostas salvas, imagens na transcrição"
+        ],
+        [
+         "Sorteios",
+         "À mão, 2 ao mesmo tempo, condições: cargo, nível, idade da conta, “estava antes do início”",
+         "Em cada live, toda semana, quando uma meta é atingida; tempo assistido, entradas bônus, códigos por DM, “resgatar o prêmio”"
+        ],
+        [
+         "Comandos próprios",
+         "Até 10 comandos e 10 respostas automáticas, variáveis, a condição “durante a live”",
+         "Até 250 comandos (100 slash), 100 respostas automáticas, ações com cargos"
         ],
         [
          "Mensagens",
@@ -538,8 +558,8 @@ const content: DocsContent = {
         ],
         [
          "Avisos de live",
-         "1 canal da Twitch, cartão do bot",
-         "Mais canais, visual próprio (moldura, texto, imagem), mensagem «live encerrada»"
+         "Até 3 canais da Twitch, card do bot",
+         "Até 25 canais, visual próprio (moldura, texto, imagem), mensagem “live encerrada”"
         ],
         [
          "Eventos da Twitch",
@@ -585,7 +605,9 @@ const content: DocsContent = {
         "O Premium fica ligado a **um servidor**. Outro servidor precisa da própria assinatura.",
         "Para comprar: escolha o servidor no painel e clique em [[Premium]] no topo. O pagamento é pela Stripe.",
         "O Premium liga alguns segundos depois do pagamento. Se o selo não mudou, recarregue a página.",
-        "Para gerenciar ou cancelar: [[Premium]] → «Gerenciar assinatura»."
+        "Para gerenciar ou cancelar: [[Premium]] → «Gerenciar assinatura».",
+        "Quem já paga $4.99 por mês mantém esse preço enquanto a assinatura estiver ativa.",
+        "Um template da loja dá **30 dias de Premium de presente** ao servidor onde é instalado. Não precisa de cartão e nada é cobrado. Os templates só configuram funções grátis, então nada desliga depois do presente."
        ]
       }
      ]
@@ -596,7 +618,7 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "O bot **não apaga nada**. As configurações Premium ficam guardadas, mas param de funcionar: cargos de recompensa não são dados, as metas pausam, os canais extras da Twitch param de avisar (o primeiro adicionado continua). Ao renovar, tudo volta sozinho."
+       "x": "O bot **não apaga nada**. As configurações Premium ficam salvas, mas param de funcionar: continuam os 3 cargos de prêmio dos níveis mais baixos, a primeira meta sem prêmios e os 3 canais da Twitch adicionados primeiro; sorteios automáticos e a automação de tickets pausam. Ao renovar, tudo volta a funcionar sozinho."
       }
      ]
     }
@@ -1301,7 +1323,7 @@ const content: DocsContent = {
        "t": "call",
        "k": "prem",
        "b": "Premium",
-       "x": "Os cargos de recompensa funcionam no Premium. No plano grátis, patentes e mensagens de nível funcionam, e os cargos de recompensa ficam só para visualizar."
+       "x": "Até 3 cargos de prêmio são grátis. O Premium tira o limite. Se o Premium acabar, os 3 prêmios dos níveis mais baixos continuam e os outros ficam salvos."
       }
      ]
     },
@@ -1380,7 +1402,7 @@ const content: DocsContent = {
         {
          "q": "O bot não dá o cargo do nível",
          "a": [
-          "O servidor tem Premium: cargos de recompensa só funcionam lá.",
+          "No plano grátis só funcionam os 3 cargos de prêmio dos níveis mais baixos.",
           "O cargo do bot está acima do cargo de recompensa (Configurações do servidor → Cargos)."
          ]
         },
@@ -1410,7 +1432,7 @@ const content: DocsContent = {
    "slug": "goals",
    "title": "Metas do servidor",
    "lead": "Uma meta para o servidor inteiro: 1000 membros, 50.000 mensagens, 14 impulsos. O bot mostra o progresso, anuncia as etapas e distribui recompensas quando a meta é alcançada.",
-   "plan": "premium",
+   "plan": "mixed",
    "panel": {
     "path": [
      "Atividade",
@@ -1466,7 +1488,7 @@ const content: DocsContent = {
       },
       {
        "t": "p",
-       "x": "Até 5 metas podem estar ativas ao mesmo tempo. Uma meta tem nome, número-alvo e, se quiser, prazo."
+       "x": "1 meta ativa é grátis; com o Premium, até 5. Uma meta tem nome, número-alvo e, se quiser, prazo."
       }
      ]
     },
@@ -1583,8 +1605,8 @@ const content: DocsContent = {
       {
        "t": "call",
        "k": "prem",
-       "b": "Metas são Premium",
-       "x": "Sem Premium há uma meta no bilhete de boas-vindas (ajustada em [[Boas-vindas]] → «Configurar»). Quando o Premium acaba, as metas pausam e nada é apagado."
+       "b": "Grátis e Premium",
+       "x": "1 meta sem prêmios é grátis: conta o progresso, aparece no ticket de boas-vindas e avisa quando é atingida. O Premium adiciona até 5 metas, prêmios, avisos de 50% e 90% e um painel fixado. Quando o Premium acaba, a primeira meta continua, as outras pausam e nada é apagado."
       }
      ]
     }
@@ -1726,13 +1748,13 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "Grátis é **um** canal da Twitch. Com Premium você pode seguir vários (por exemplo, todo o seu time de streamers), cada um com seu canal do Discord e seu visual."
+       "x": "Até **3** canais da Twitch são grátis. Com o Premium, até 25 (por exemplo, uma equipe inteira de streamers), cada um com seu canal do Discord e seu visual."
       },
       {
        "t": "call",
        "k": "prem",
        "b": "Se o Premium acabou",
-       "x": "Só o canal adicionado primeiro continua avisando. Os outros ficam guardados e voltam a funcionar ao renovar."
+       "x": "Os 3 canais adicionados primeiro continuam avisando. Os outros ficam salvos e voltam a funcionar ao renovar."
       }
      ]
     },
@@ -3555,7 +3577,7 @@ const content: DocsContent = {
    "slug": "tickets",
    "title": "Tickets de suporte",
    "lead": "Um membro clica num botão e abre uma conversa privada com a sua equipe. Com formulário, responsável, transcrição e avaliação.",
-   "plan": "free",
+   "plan": "mixed",
    "panel": {
     "path": [
      "Comunidade",
@@ -3689,6 +3711,18 @@ const content: DocsContent = {
        ]
       }
      ]
+    },
+    {
+     "id": "plan",
+     "title": "Grátis e Premium",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "prem",
+       "b": "Premium",
+       "x": "Grátis: até 3 temas, formulário de até 3 perguntas, atribuição, transcrição e avaliação. O Premium adiciona até 25 temas e 5 perguntas, candidaturas que dão um cargo, fechamento automático, lembretes, horário de atendimento, prioridade, respostas salvas e imagens na transcrição. Quando o Premium acaba, as configurações ficam salvas e essa automação pausa."
+      }
+     ]
     }
    ]
   },
@@ -3696,7 +3730,7 @@ const content: DocsContent = {
    "slug": "giveaways",
    "title": "Sorteios",
    "lead": "Sorteios com requisitos, entradas extras e entrega automática de prêmios. Começam na mão, por agenda, em cada live ou quando o servidor bate uma meta.",
-   "plan": "free",
+   "plan": "mixed",
    "panel": {
     "path": [
      "Comunidade",
@@ -3891,6 +3925,18 @@ const content: DocsContent = {
        "x": "Os cargos que podem iniciar sorteios são escolhidos em «Configurações». O dono e os administradores sempre podem."
       }
      ]
+    },
+    {
+     "id": "plan",
+     "title": "Grátis e Premium",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "prem",
+       "b": "Premium",
+       "x": "Grátis: sorteios iniciados à mão, 2 ao mesmo tempo, com condições por cargo, nível, idade da conta e “estava antes do início”. O Premium adiciona sorteios automáticos (a cada live, toda semana, quando uma meta é atingida), a condição de tempo assistido, entradas bônus, códigos por DM e o botão de resgatar. Os templates de sorteio ficam salvos sem o Premium."
+      }
+     ]
     }
    ]
   },
@@ -3898,7 +3944,7 @@ const content: DocsContent = {
    "slug": "custom-commands",
    "title": "Comandos próprios e respostas automáticas",
    "lead": "Comandos do seu próprio servidor sem código: /socials com seus links, !lurk, abraços com contador, um comando que dá um cargo. E respostas automáticas a palavras no chat.",
-   "plan": "free",
+   "plan": "mixed",
    "panel": {
     "path": [
      "Comunidade",
@@ -4078,6 +4124,18 @@ const content: DocsContent = {
          "who": "Todos os membros"
         }
        ]
+      }
+     ]
+    },
+    {
+     "id": "plan",
+     "title": "Grátis e Premium",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "prem",
+       "b": "Premium",
+       "x": "Grátis: até 10 comandos e 10 respostas automáticas, variáveis, pacotes prontos e a condição “durante a live”. O Premium adiciona até 250 comandos (100 slash), 100 respostas automáticas e ações com cargos (dar, tirar, alternar). Se o Premium acabar, todos os comandos salvos continuam funcionando, só que sem ações com cargos."
       }
      ]
     }

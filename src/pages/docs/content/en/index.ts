@@ -185,7 +185,7 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "The basics are free: welcome messages, chat and voice levels, role picker, logs, one stream alert, basic protection. **Premium** is bought for one server and unlocks the extended features. The full list is in [Free and Premium](/docs/free-premium)."
+       "x": "The basics are free: welcome messages, chat and voice levels, role picker, logs, moderation, tickets, giveaways, custom commands, up to 3 Twitch channels and basic protection. **Premium** is bought for one server and adds stream automation, higher limits and your own bot look. The full list is in [Free and Premium](/docs/free-premium)."
       }
      ]
     }
@@ -476,7 +476,7 @@ const content: DocsContent = {
        "t": "ul",
        "items": [
         "Let members pick roles with buttons: [Role picker](/docs/role-picker).",
-        "Create a shared goal like “1000 members”: [Server goals](/docs/goals) (Premium).",
+        "Create a shared goal, for example “1000 members” — [Server goals](/docs/goals).",
         "Post rules and announcements from the bot: [Messages](/docs/messages)."
        ]
       }
@@ -487,7 +487,7 @@ const content: DocsContent = {
   "free-premium": {
    "slug": "free-premium",
    "title": "Free and Premium",
-   "lead": "The bot is free to start. Premium is bought for one server, works while the subscription is active and can be cancelled any time.",
+   "lead": "The bot is free to start. Premium is bought for one server: $5.99 a month or $49 a year. It works while the subscription is active and can be cancelled any time.",
    "plan": "mixed",
    "panel": {
     "path": [
@@ -523,13 +523,33 @@ const content: DocsContent = {
         ],
         [
          "Levels",
-         "XP for chat and voice, ranks, rank card",
-         "XP for watching streams, reward roles for levels"
+         "XP for chat and voice, ranks, rank card, up to 3 role rewards",
+         "XP for watching streams, unlimited role rewards"
         ],
         [
          "Server goals",
-         "A goal on the welcome ticket",
-         "Up to 5 goals, live board, rewards"
+         "1 goal without rewards, goal on the welcome ticket",
+         "Up to 5 goals, rewards, 50% and 90% announcements, pinned board"
+        ],
+        [
+         "Moderation",
+         "All commands, cases, points, AutoMod, reports, appeals",
+         "Stricter rules while you're live (Stream Shield)"
+        ],
+        [
+         "Tickets",
+         "Panel, up to 3 topics, form with up to 3 questions, claim, transcript, rating",
+         "Up to 25 topics and 5 questions, applications with a role, auto-close, reminders, working hours, priority, saved replies, images in transcripts"
+        ],
+        [
+         "Giveaways",
+         "By hand, 2 at a time, conditions: role, level, account age, “joined before the start”",
+         "On every stream, weekly, when a goal is reached; watch time, bonus entries, codes in DMs, “claim the prize”"
+        ],
+        [
+         "Custom commands",
+         "Up to 10 commands and 10 autoresponses, variables, the “while live” condition",
+         "Up to 250 commands (100 slash), 100 autoresponses, role actions"
         ],
         [
          "Messages",
@@ -538,8 +558,8 @@ const content: DocsContent = {
         ],
         [
          "Stream notifications",
-         "1 Twitch channel, card from the bot",
-         "More channels, your own look (frame, text, picture), “stream ended” message"
+         "Up to 3 Twitch channels, card from the bot",
+         "Up to 25 channels, your own look (frame, text, picture), “stream ended” message"
         ],
         [
          "Twitch events",
@@ -585,7 +605,9 @@ const content: DocsContent = {
         "Premium is tied to **one server**. Another server needs its own subscription.",
         "To buy: pick the server in the dashboard and click [[Premium]] at the top. Payment goes through Stripe.",
         "Premium turns on a few seconds after payment. If the badge hasn't changed, refresh the page.",
-        "To manage or cancel: [[Premium]] → “Manage subscription”."
+        "To manage or cancel: [[Premium]] → “Manage subscription”.",
+        "If you already pay $4.99 a month, you keep that price while the subscription is active.",
+        "A store template gives the server it's installed on **30 days of Premium as a gift**. No card needed and nothing is charged. Templates only set up free features, so nothing turns off after the gift."
        ]
       }
      ]
@@ -596,7 +618,7 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "The bot **deletes nothing**. Premium settings are kept but stop working: reward roles aren't given, goals pause, extra Twitch channels stop alerting (the one added first keeps working). After renewal everything turns back on by itself."
+       "x": "The bot **deletes nothing**. Premium settings are kept but stop working: the 3 lowest-level role rewards, the first goal without rewards and the 3 Twitch channels added first keep working; automatic giveaways and ticket automation pause. After renewal everything turns back on by itself."
       }
      ]
     }
@@ -1301,7 +1323,7 @@ const content: DocsContent = {
        "t": "call",
        "k": "prem",
        "b": "Premium",
-       "x": "Reward roles work on Premium. On the free plan ranks and level-up messages work, and reward roles are view-only."
+       "x": "Up to 3 role rewards are free. Premium removes the limit. If Premium ends, the 3 lowest-level rewards keep working and the rest are kept."
       }
      ]
     },
@@ -1380,7 +1402,7 @@ const content: DocsContent = {
         {
          "q": "The bot doesn't give a role for a level",
          "a": [
-          "The server is on Premium: reward roles only work there.",
+          "On the free plan only the 3 lowest-level role rewards work.",
           "The bot's role is above the reward role (Server Settings → Roles)."
          ]
         },
@@ -1410,7 +1432,7 @@ const content: DocsContent = {
    "slug": "goals",
    "title": "Server goals",
    "lead": "A shared target for the whole server: 1000 members, 50,000 messages, 14 boosts. The bot shows progress, announces milestones and hands out rewards when the goal is reached.",
-   "plan": "premium",
+   "plan": "mixed",
    "panel": {
     "path": [
      "Activity",
@@ -1466,7 +1488,7 @@ const content: DocsContent = {
       },
       {
        "t": "p",
-       "x": "Up to 5 goals can be active at once. A goal has a name, a target number and, optionally, a deadline."
+       "x": "1 active goal is free, up to 5 with Premium. A goal has a name, a target number and, if you like, a deadline."
       }
      ]
     },
@@ -1583,8 +1605,8 @@ const content: DocsContent = {
       {
        "t": "call",
        "k": "prem",
-       "b": "Goals are Premium",
-       "x": "Without Premium there's one goal on the welcome ticket (set in [[Welcome flow]] → “Customize”). When Premium ends, goals pause and nothing is deleted."
+       "b": "Free and Premium",
+       "x": "1 goal without rewards is free: it counts progress, shows on the welcome ticket and announces when it's reached. Premium adds up to 5 goals, rewards, 50% and 90% announcements and a pinned board. When Premium ends, the first goal keeps working, the rest pause and nothing is deleted."
       }
      ]
     }
@@ -1726,13 +1748,13 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "Free covers **one** Twitch channel. With Premium you can follow several (for example, your whole streamer team), each with its own Discord channel and look."
+       "x": "Up to **3** Twitch channels are free. With Premium, up to 25 (for example, a whole team of streamers), each with its own Discord channel and look."
       },
       {
        "t": "call",
        "k": "prem",
        "b": "If Premium has ended",
-       "x": "Only the channel added first keeps alerting. The others are kept and work again after renewal."
+       "x": "The 3 channels added first keep alerting. The others are kept and work again after renewal."
       }
      ]
     },
@@ -3555,7 +3577,7 @@ const content: DocsContent = {
    "slug": "tickets",
    "title": "Support tickets",
    "lead": "A member presses a button and a private conversation with your team opens. With a form, an assignee, a transcript and a rating.",
-   "plan": "free",
+   "plan": "mixed",
    "panel": {
     "path": [
      "Community",
@@ -3689,6 +3711,18 @@ const content: DocsContent = {
        ]
       }
      ]
+    },
+    {
+     "id": "plan",
+     "title": "Free and Premium",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "prem",
+       "b": "Premium",
+       "x": "Free: up to 3 topics, a form with up to 3 questions, claim, transcript and rating. Premium adds up to 25 topics and 5 questions, applications that give a role, auto-close, reminders, working hours, priority, saved replies and images in transcripts. When Premium ends, the settings are kept and this automation pauses."
+      }
+     ]
     }
    ]
   },
@@ -3696,7 +3730,7 @@ const content: DocsContent = {
    "slug": "giveaways",
    "title": "Giveaways",
    "lead": "Giveaways with requirements, bonus entries and automatic prize delivery. They start by hand, on a schedule, on every stream or when the server reaches a goal.",
-   "plan": "free",
+   "plan": "mixed",
    "panel": {
     "path": [
      "Community",
@@ -3891,6 +3925,18 @@ const content: DocsContent = {
        "x": "The roles that can start giveaways are set in \"Settings\". The owner and admins always can."
       }
      ]
+    },
+    {
+     "id": "plan",
+     "title": "Free and Premium",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "prem",
+       "b": "Premium",
+       "x": "Free: giveaways started by hand, 2 at a time, with conditions by role, level, account age and “joined before the start”. Premium adds automatic giveaways (every stream, weekly, when a goal is reached), the watch-time condition, bonus entries, codes in DMs and the claim button. Giveaway templates stay saved without Premium."
+      }
+     ]
     }
    ]
   },
@@ -3898,7 +3944,7 @@ const content: DocsContent = {
    "slug": "custom-commands",
    "title": "Custom commands and autoresponses",
    "lead": "Your server's own commands without code: /socials with your links, !lurk, hugs with a counter, a command that gives a role. Plus autoresponses to words in chat.",
-   "plan": "free",
+   "plan": "mixed",
    "panel": {
     "path": [
      "Community",
@@ -4078,6 +4124,18 @@ const content: DocsContent = {
          "who": "All members"
         }
        ]
+      }
+     ]
+    },
+    {
+     "id": "plan",
+     "title": "Free and Premium",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "prem",
+       "b": "Premium",
+       "x": "Free: up to 10 commands and 10 autoresponses, variables, ready packs and the “while live” condition. Premium adds up to 250 commands (100 slash), 100 autoresponses and role actions (give, take, toggle). If Premium ends, all saved commands keep working, just without role actions."
       }
      ]
     }

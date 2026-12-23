@@ -258,7 +258,7 @@
         "leveling": {
           "cat": "Engagement",
           "title": "Leveling & rank cards",
-          "desc": "XP for chat and voice, custom rank cards, leaderboards and level-up announcements. Premium unlocks role rewards that unlock automatically at a level.",
+          "desc": "XP for chat and voice, custom rank cards, leaderboards and level-up announcements. 3 role rewards are free; Premium removes the limit.",
           "bullets": [
             "Chat + voice XP",
             "Custom rank card images",
@@ -417,11 +417,11 @@
       "items": [
         {
           "q": "Is Level Up free?",
-          "a": "Yes. The free plan has no time limit and covers message templates, reaction roles, leveling, one welcome variant, server logs, one Twitch channel, panic mode, account-age filter and whitelist. Premium adds scheduling, more variants, custom images, role rewards, unlimited Twitch channels, watchdog alerts, anti-raid automation and bot personalization."
+          "a": "Yes. The free plan has no time limit: moderation, welcome messages, chat and voice levels with 3 role rewards, role picker, logs, up to 3 Twitch channels, tickets, giveaways, custom commands and one server goal. Premium adds stream automation (a giveaway on every stream, XP for watching, Stream Shield), goals with rewards, more Twitch channels, higher limits and your own bot name and avatar."
         },
         {
           "q": "How much does Premium cost?",
-          "a": "$4.99 per server per month at launch price. You can cancel anytime from the dashboard; your settings stay saved and come back if you resubscribe."
+          "a": "$5.99 per server per month, or $49 per year. Servers that already pay $4.99 keep that price while the subscription is active. A store template comes with 30 days of Premium as a gift, no card needed. You can cancel anytime; your settings stay saved and come back if you resubscribe."
         },
         {
           "q": "What permissions does the bot need?",
@@ -1549,7 +1549,9 @@
     "modalBody": "This feature is available on the Premium subscription.",
     "learnMore": "Learn more",
     "cancel": "Cancel",
-    "sidebarCta": "Get Premium"
+    "sidebarCta": "Get Premium",
+    "giftBanner": "🎁 Premium gift with your template: {{count}} days left. Nothing the template set up stops when it ends.",
+    "giftKeep": "Keep Premium"
   },
   "reactionRoles": {
     "title": "Reaction roles",
@@ -2092,9 +2094,15 @@
     "successBody": "Premium is being activated for your server — it usually takes a few seconds. Refresh the dashboard if the badge hasn't flipped yet.",
     "backToDashboard": "Back to dashboard",
     "features": {
-      "freeList": "Message templates · 1 Welcome message variant · Leveling (chat + voice XP) · Reaction roles · Server logs (7 preset groups) · 1 Twitch channel notification · Default welcome image templates · Live Role (1 configuration) · Panic Mode · Account Age Filter · Whitelist",
-      "premiumList": "Everything in Free · Unlimited Twitch channel notifications · Advanced Live Role (multiple configs + filters) · Custom event alerts (subs, bits, raids, follows, Hype Train) with image cards · Twitch schedule → Discord Events sync · Stream Shield · Watch Time XP · Server Alerts (Watchdog notifications) · Anti-Raid & Anti-Nuke auto-actions · Quarantine system · Action buttons in alerts · Snapshot & Restore · Post scheduler for message templates · Unlimited welcome message variants · Goodbye + returning members messages · Custom welcome images · Leveling role rewards · Bot personalization (custom name and avatar) · Priority support"
-    }
+      "freeList": "Moderation, cases and AutoMod · Welcome message and welcome ticket · Levels for chat and voice, 3 role rewards · Role picker and message templates · Server logs (7 groups) · Up to 3 Twitch channels, Twitch events as text · Live Role (1 setup) · Tickets: 3 topics, forms, transcripts · Giveaways: 2 at a time · 10 custom commands and 10 autoresponses · 1 server goal · Panic Mode, account-age filter, whitelist",
+      "premiumList": "Everything in Free · A giveaway on every stream, weekly or when a goal is reached · XP for watching your stream · Stream Shield · Up to 5 server goals with rewards · Up to 25 Twitch channels, your own alert look, “stream ended” · Twitch events as image cards · Twitch schedule → Discord events · Unlimited level role rewards · Tickets: 25 topics, auto-close, reminders, working hours, applications · Up to 250 custom commands, role actions · Welcome variants, returning members, goodbye · Your own bot name and avatar · Anti-raid and anti-nuke auto-actions, quarantine, snapshots · Scheduled posts · Alerts in DMs · Priority support"
+    },
+    "perYear": "/year per server",
+    "yearNote": "That's $4.08 a month — 32% less than paying monthly.",
+    "ctaMonth": "Monthly — $5.99",
+    "ctaYear": "Yearly — $49",
+    "gift": "Premium gift with your template until {{date}}. When it ends, everything the template set up keeps working.",
+    "legacy": "Already paying $4.99 a month? You keep that price for as long as your subscription is active."
   },
   "imageUpload": {
     "upload": "Upload image",
@@ -3176,7 +3184,12 @@
           "b": "Invite your community",
           "x": "Right-click the server in Discord → Invite People."
         }
-      }
+      },
+      "giftTitle": "🎁 30 days of Premium come with this template",
+      "giftText": "No card needed and nothing is charged. When the gift ends, everything the template set up keeps working.",
+      "giftOn": "Premium is on for {{count}} days.",
+      "giftDm": "Remind me in Discord DMs 3 days before it ends",
+      "giftDmHint": "Otherwise the bot reminds you only in the private #start-here channel and in the dashboard."
     }
   },
   "docs": {
@@ -3486,16 +3499,16 @@
       "forever": "forever",
       "free": [
         "Welcome messages with ready image cards",
-        "Levels for chat and voice",
-        "Reaction roles and message templates",
-        "1 Twitch channel alert and Live Role",
+        "Levels for chat and voice, 3 role rewards",
+        "Moderation, tickets, giveaways, custom commands",
+        "Up to 3 Twitch channels and Live Role",
         "7 log groups, Panic Mode, account-age filter"
       ],
       "premium": [
         "Everything in Free",
-        "Unlimited Twitch alerts, event cards, schedule sync",
-        "Watch-time XP and leveling role rewards",
-        "Anti-raid auto-actions, quarantine, snapshots",
+        "A giveaway on every stream, XP for watching, Stream Shield",
+        "Goals with rewards, unlimited role rewards",
+        "Up to 25 Twitch channels, event cards, schedule sync",
         "Your own bot name and avatar, priority support"
       ],
       "compare": "Compare all features"
@@ -3878,7 +3891,7 @@
       "premTitle": "{{days}} days of Premium, on us",
       "premLead": "Premium turns on for your server as soon as it's yours.",
       "prem": [
-        "Unlimited Twitch channels",
+        "Up to 25 Twitch channels",
         "Stream event alerts: subs, bits, raids, Hype Train",
         "Server goals",
         "Watch Time XP",

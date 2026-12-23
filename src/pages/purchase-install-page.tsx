@@ -24,6 +24,7 @@ import {
   getMyPurchases,
   getPurchaseInstall,
   getStoreProduct,
+  setInstallRemind,
   startPurchaseInstall,
   triggerPurchaseInstall,
   type PendingInstallInfo,
@@ -446,6 +447,10 @@ export function PurchaseInstallPage() {
             </Card>
           )}
 
+          {!starting && !error && info && info.giftEligible && !alreadyDone && (status === "waiting_server" || status === "deploying" || (status === "completed" && !!info.giftDays)) && (
+            <GiftCard info={info} onChange={setInfo} />
+          )}
+
           {!starting && !error && status === "failed" && info && (
             <Card tone="red">
               <h2 className={cn("mb-1 text-xl font-bold text-rose-200", DISP)}>
@@ -486,6 +491,35 @@ export function PurchaseInstallPage() {
       </main>
       <style>{`@keyframes lvlboom{from{transform:scale(.3) rotate(-8deg);opacity:0}}@keyframes lvlfall{to{transform:translateY(520px) rotate(720deg);opacity:.15}}@keyframes lvlshine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@media (prefers-reduced-motion:reduce){.lvl-anim{animation:none!important}}`}</style>
     </div>
+  )
+}
+
+/** The 30-day Premium gift + the opt-in DM reminder (off unless ticked — Discord Developer Policy). */
+function GiftCard({ info, onChange }: { info: PendingInstallInfo; onChange: (i: PendingInstallInfo) => void }) {
+  const { t } = useTranslation()
+  const [saving, setSaving] = useState(false)
+  async function toggle(on: boolean) {
+    setSaving(true)
+    try {
+      onChange(await setInstallRemind(info.id, on))
+    } catch {
+      /* keep the old value */
+    } finally {
+      setSaving(false)
+    }
+  }
+  return (
+    <Card>
+      <h3 className={cn("text-base font-bold text-[#FFF6E6]", DISP)}>{t("install.v2.giftTitle")}</h3>
+      <p className="mt-1 text-sm text-white/65">{info.giftDays ? `${t("install.v2.giftOn", { count: info.giftDays })} ` : ""}{t("install.v2.giftText")}</p>
+      <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-sm text-white/80">
+        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#FFDA78]" checked={!!info.remindDm} disabled={saving} onChange={(e) => void toggle(e.target.checked)} />
+        <span>
+          {t("install.v2.giftDm")}
+          <span className="block text-xs text-white/45">{t("install.v2.giftDmHint")}</span>
+        </span>
+      </label>
+    </Card>
   )
 }
 

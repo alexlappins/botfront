@@ -258,7 +258,7 @@
         "leveling": {
           "cat": "Envolvimento",
           "title": "Níveis e cartões de rank",
-          "desc": "XP por chat e voz, cartões de rank personalizados, rankings e anúncios de nível. O Premium desbloqueia recompensas de cargo automáticas.",
+          "desc": "XP por chat e voz, cards de rank próprios, rankings e avisos de novo nível. 3 cargos de prêmio são grátis; o Premium tira o limite.",
           "bullets": [
             "XP de chat e voz",
             "Cartões de rank próprios",
@@ -417,11 +417,11 @@
       "items": [
         {
           "q": "O Level Up é grátis?",
-          "a": "Sim. O plano grátis não expira e inclui modelos, cargos por reação, níveis, uma variante de boas-vindas, registos, um canal Twitch, modo pânico, filtro de idade e lista branca. O Premium adiciona agendamento, mais variantes, imagens próprias, recompensas de cargo, canais Twitch ilimitados, alertas Watchdog, automação anti-raid e personalização do bot."
+          "a": "Sim. O plano grátis não tem limite de tempo: moderação, boas-vindas, níveis por chat e voz com 3 cargos de prêmio, seletor de cargos, registros, até 3 canais da Twitch, tickets, sorteios, comandos próprios e uma meta do servidor. O Premium adiciona automação de lives (um sorteio em cada live, XP por assistir, Stream Shield), metas com prêmios, mais canais da Twitch, limites maiores e nome e avatar próprios do bot."
         },
         {
           "q": "Quanto custa o Premium?",
-          "a": "4,99 $ por servidor por mês no preço de lançamento. Cancele quando quiser no painel; as configurações ficam guardadas e voltam se subscrever de novo."
+          "a": "$5.99 por servidor por mês ou $49 por ano. Servidores que já pagam $4.99 mantêm esse preço enquanto a assinatura estiver ativa. Um template da loja vem com 30 dias de Premium de presente, sem cartão. Você pode cancelar quando quiser; as configurações ficam salvas e voltam se você assinar de novo."
         },
         {
           "q": "Que permissões o bot precisa?",
@@ -1549,7 +1549,9 @@
     "modalBody": "Este recurso está disponível na assinatura Premium.",
     "learnMore": "Saber mais",
     "cancel": "Cancelar",
-    "sidebarCta": "Obter Premium"
+    "sidebarCta": "Obter Premium",
+    "giftBanner": "🎁 Premium de presente com o seu template: faltam {{count}} dias. Nada do que o template configurou para quando acabar.",
+    "giftKeep": "Manter o Premium"
   },
   "reactionRoles": {
     "title": "Cargos por reação",
@@ -2092,9 +2094,15 @@
     "successBody": "O Premium está sendo ativado para o seu servidor — costuma levar alguns segundos. Atualize o painel se o selo ainda não mudou.",
     "backToDashboard": "Voltar ao painel",
     "features": {
-      "freeList": "Modelos de mensagens · 1 variante de boas-vindas · Níveis (XP de chat + voz) · Cargos por reação · Registros do servidor (7 grupos) · 1 canal da Twitch · Imagens de boas-vindas padrão · Live Role (1 configuração) · Panic Mode · Filtro de idade da conta · Lista branca",
-      "premiumList": "Tudo do Free · Canais da Twitch ilimitados · Live Role avançado (configs + filtros) · Alertas de eventos (subs, bits, raids, follows, Hype Train) com image cards · Agenda da Twitch → eventos do Discord · Stream Shield · Watch Time XP · Server Alerts (Watchdog) · Auto-ações Anti-Raid e Anti-Nuke · Sistema de quarentena · Botões de ação nos alertas · Snapshot & Restore · Agendador de posts · Variantes de boas-vindas ilimitadas · Mensagens de goodbye + returning · Imagens de boas-vindas personalizadas · Recompensas de cargo por nível · Personalização do bot (nome e avatar) · Suporte prioritário"
-    }
+      "freeList": "Moderação, casos e AutoMod · Mensagem e ticket de boas-vindas · Níveis por chat e voz, 3 cargos de prêmio · Seletor de cargos e modelos de mensagem · Registros do servidor (7 grupos) · Até 3 canais da Twitch, eventos da Twitch em texto · Live Role (1 configuração) · Tickets: 3 temas, formulários, transcrições · Sorteios: 2 ao mesmo tempo · 10 comandos próprios e 10 respostas automáticas · 1 meta do servidor · Modo pânico, filtro de idade da conta, lista branca",
+      "premiumList": "Tudo do Free · Um sorteio em cada live, toda semana ou quando uma meta é atingida · XP por assistir sua live · Stream Shield · Até 5 metas do servidor com prêmios · Até 25 canais da Twitch, visual próprio do alerta, “live encerrada” · Eventos da Twitch em cards · Agenda da Twitch → eventos do Discord · Cargos de prêmio sem limite · Tickets: 25 temas, fechamento automático, lembretes, horário de atendimento, candidaturas · Até 250 comandos próprios, ações com cargos · Variações de boas-vindas, membros que voltam, despedida · Nome e avatar próprios do bot · Ações automáticas anti-raid e anti-nuke, quarentena, cópias do servidor · Posts agendados · Alertas por DM · Suporte prioritário"
+    },
+    "perYear": "/ano por servidor",
+    "yearNote": "Dá $4.08 por mês — 32% a menos do que pagar todo mês.",
+    "ctaMonth": "Mensal — $5.99",
+    "ctaYear": "Anual — $49",
+    "gift": "Premium de presente com o seu template até {{date}}. Depois, tudo o que o template configurou continua funcionando.",
+    "legacy": "Já paga $4.99 por mês? Você mantém esse preço enquanto a assinatura estiver ativa."
   },
   "imageUpload": {
     "upload": "Enviar imagem",
@@ -3178,7 +3186,12 @@
           "b": "Convide sua comunidade",
           "x": "Clique direito no servidor no Discord → Convidar pessoas."
         }
-      }
+      },
+      "giftTitle": "🎁 30 dias de Premium de presente com este template",
+      "giftText": "Não precisa de cartão e nada é cobrado. Quando o presente acabar, tudo o que o template configurou continua funcionando.",
+      "giftOn": "Premium ativo: faltam {{count}} dias.",
+      "giftDm": "Me avisar por DM no Discord 3 dias antes de acabar",
+      "giftDmHint": "Senão, o bot só avisa no canal privado #start-here e no painel."
     }
   },
   "docs": {
@@ -3487,17 +3500,17 @@
       "title2": "Premium quando crescer.",
       "forever": "para sempre",
       "free": [
-        "Boas-vindas com cartões prontos",
-        "Níveis por chat e voz",
-        "Cargos por reação e modelos de mensagem",
-        "Alerta de 1 canal da Twitch e Live Role",
-        "7 grupos de logs, modo pânico, filtro de idade da conta"
+        "Boas-vindas com cards prontos",
+        "Níveis por chat e voz, 3 cargos de prêmio",
+        "Moderação, tickets, sorteios, comandos próprios",
+        "Até 3 canais da Twitch e Live Role",
+        "7 grupos de registros, modo pânico, filtro de idade da conta"
       ],
       "premium": [
-        "Tudo do plano grátis",
-        "Alertas da Twitch ilimitados, cartões de eventos, sincronização da agenda",
-        "XP por assistir e cargos de recompensa por nível",
-        "Ações automáticas anti-raid, quarentena, snapshots",
+        "Tudo do Free",
+        "Um sorteio em cada live, XP por assistir, Stream Shield",
+        "Metas com prêmios, cargos de prêmio sem limite",
+        "Até 25 canais da Twitch, cards de eventos, agenda sincronizada",
         "Nome e avatar próprios do bot, suporte prioritário"
       ],
       "compare": "Comparar todos os recursos"
@@ -3880,7 +3893,7 @@
       "premTitle": "{{days}} dias de Premium por nossa conta",
       "premLead": "O Premium é ativado no seu servidor assim que ele passa a ser seu.",
       "prem": [
-        "Canais da Twitch ilimitados",
+        "Até 25 canais da Twitch",
         "Alertas de eventos da live: subs, bits, raids, Hype Train",
         "Metas do servidor",
         "XP por assistir à live",

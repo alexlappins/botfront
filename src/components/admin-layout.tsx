@@ -131,7 +131,10 @@ function AdminLayoutInner({ children }: { children?: ReactNode }) {
       <div className="lc-body">
         {navOpen && <button type="button" aria-label="Close menu" onClick={() => setNavOpen(false)} className="lc-scrim" />}
         <Sidebar open={navOpen} onClose={() => setNavOpen(false)} />
-        <main className={cn("lc-main", pathname !== "/dashboard" && "lc-stage")}>{children ?? <Outlet />}</main>
+        <main className={cn("lc-main", pathname !== "/dashboard" && "lc-stage")}>
+          {pathname !== "/pricing" && <GiftBanner />}
+          {children ?? <Outlet />}
+        </main>
       </div>
     </div>
   )
@@ -348,6 +351,21 @@ function ServerSelector() {
           </div>
         </>
       )}
+    </div>
+  )
+}
+
+/** "Premium gift: N days left" — the reminder that needs no DM (Free/Premium plan, 22.12.2026). */
+function GiftBanner() {
+  const { t } = useTranslation()
+  const { trial, trialDaysLeft } = usePremium()
+  if (!trial || !trialDaysLeft) return null
+  return (
+    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-amber-300/25 bg-amber-300/[0.06] px-4 py-2.5 text-sm text-amber-100/90">
+      <span className="min-w-0 flex-1">{t("premium.giftBanner", { count: trialDaysLeft })}</span>
+      <Link to="/pricing" className="rounded-lg bg-amber-300/90 px-3 py-1 text-xs font-semibold text-black hover:bg-amber-200">
+        {t("premium.giftKeep")}
+      </Link>
     </div>
   )
 }
