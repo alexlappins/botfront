@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link, useSearchParams } from "react-router-dom"
 import { AlertTriangle, Check, Copy, ExternalLink, Loader2, Radio, Send, Trash2, Undo2, UserPlus, Wand2, X } from "lucide-react"
@@ -28,6 +28,8 @@ import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { cn } from "@/lib/utils"
 import { PremiumChip, usePremiumModal } from "@/components/premium"
 import { TikTokIcon } from "@/components/tiktok-icon"
+import { btnGhost, btnGold, compact, fieldCls } from "@/lib/platform-ui"
+import { ChannelPick, Row, Section, Seg, Toggle } from "@/components/platform-bits"
 
 /**
  * TikTok page. The connected accounts are always on top; below, one tab per
@@ -40,18 +42,8 @@ const TABS: Tab[] = ["videos", "live", "counter"]
 const VARS = ["{ping}", "{creator}", "{title}", "{link}"]
 const HOURS = [1, 2, 3, 4, 6, 8, 12]
 const PV_TAB: Record<Tab, TikTokPreviewKind[]> = { videos: ["video", "views", "followers", "recap"], live: ["live"], counter: [] }
-const fieldCls = "min-w-0 rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-amber-300/60 disabled:opacity-50"
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 const errText = (e: unknown) => (e instanceof Error ? e.message : "Error")
-
-/** 12 840 → 12.8K, the same rounding the bot uses (always down). */
-function compact(n: number): string {
-  const cut = (d: number, s: string) => {
-    const x = Math.floor((n / d) * 10) / 10
-    return `${x >= 100 ? Math.floor(x) : x}${s}`
-  }
-  return n >= 1e6 ? cut(1e6, "M") : n >= 1e3 ? cut(1e3, "K") : String(n)
-}
 
 export function TikTokPage() {
   const guildId = useCurrentGuildId()
@@ -613,8 +605,6 @@ function Editor({ guildId }: { guildId: string }) {
 
 // ── bits ──────────────────────────────────────────────────
 
-const btnGhost = "inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 disabled:opacity-40"
-const btnGold = "inline-flex items-center gap-2 rounded-xl bg-amber-300 px-4 py-2 text-sm font-semibold text-[#241f45] hover:bg-amber-200 disabled:opacity-40"
 
 function Account({ a, confirm, busy, onAsk, onRemove, connectUrl }: { a: TikTokAccountRow; confirm: boolean; busy: boolean; onAsk: () => void; onRemove: () => void; connectUrl: string }) {
   const { t } = useTranslation()
@@ -670,70 +660,6 @@ function Account({ a, confirm, busy, onAsk, onRemove, connectUrl }: { a: TikTokA
         </p>
       )}
     </div>
-  )
-}
-
-function Section({ title, sub, chip, children }: { title: string; sub?: string; chip?: boolean; children: ReactNode }) {
-  return (
-    <section className="space-y-3 rounded-2xl border border-white/5 bg-[#11111c] p-4">
-      <h2 className="flex flex-wrap items-center gap-x-2 text-base font-semibold text-white">
-        {title}
-        {chip && <PremiumChip />}
-        {sub && <span className="text-xs font-normal text-white/40">{sub}</span>}
-      </h2>
-      {children}
-    </section>
-  )
-}
-
-function Row({ children }: { children: ReactNode }) {
-  return <div className="flex flex-wrap items-center gap-2 text-sm text-white/75">{children}</div>
-}
-
-function Seg<V extends string>({ value, options, onChange }: { value: V; options: { v: V; label: ReactNode }[]; onChange: (v: V) => void }) {
-  return (
-    <div className="inline-flex flex-wrap rounded-xl border border-white/10 bg-black/30 p-1">
-      {options.map((o) => (
-        <button key={o.v} type="button" aria-pressed={value === o.v} onClick={() => onChange(o.v)} className={cn("whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors", value === o.v ? "bg-violet-500/80 text-white" : "text-white/60 hover:text-white")}>
-          {o.label}
-        </button>
-      ))}
-    </div>
-  )
-}
-
-function Toggle({ checked, onChange, label, hint, disabled, chip }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string; disabled?: boolean; chip?: boolean }) {
-  return (
-    <div className={cn("flex items-start gap-3 text-sm text-white/80", disabled && "opacity-50")}>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        disabled={disabled}
-        onClick={() => onChange(!checked)}
-        className={cn("relative mt-0.5 inline-flex h-5 w-9 shrink-0 rounded-full transition-colors", checked ? "bg-amber-300" : "bg-white/15")}
-      >
-        <span className={cn("absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform", checked && "translate-x-4")} />
-      </button>
-      <span>
-        {label} {chip && <PremiumChip />}
-        {hint && <span className="block text-xs text-white/40">{hint}</span>}
-      </span>
-    </div>
-  )
-}
-
-function ChannelPick({ value, onChange, list, none, label }: { value: string | null; onChange: (v: string | null) => void; list: Channel[]; none: string; label: string }) {
-  return (
-    <select aria-label={label} className={cn(fieldCls, "w-56")} value={value ?? ""} onChange={(e) => onChange(e.target.value || null)}>
-      <option value="">{none}</option>
-      {list.map((c) => (
-        <option key={c.id} value={c.id}>
-          # {c.name}
-        </option>
-      ))}
-    </select>
   )
 }
 

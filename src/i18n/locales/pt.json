@@ -61,7 +61,8 @@
     "tickets": "Tickets",
     "giveaways": "Sorteios",
     "customCommands": "Comandos próprios",
-    "tiktok": "TikTok"
+    "tiktok": "TikTok",
+    "youtube": "YouTube"
   },
   "guildSelector": {
     "loading": "Carregando servidores…",
@@ -5158,6 +5159,89 @@
       "limit": "Não há espaço para outra conta do TikTok neste servidor. Avise o dono do servidor.",
       "expired": "Este link já foi usado ou expirou. Peça um novo.",
       "error": "O TikTok não respondeu direito. Abra o link de novo em alguns minutos."
+    }
+  },
+  "youtube": {
+    "sub": "Vídeos novos, estreias e lives do YouTube. Uma live = uma mensagem que passa sozinha de «em breve» para «encerrada».",
+    "lastError": "A última publicação não saiu: {{text}}. Confira o canal e as permissões do bot; ele tenta de novo sozinho.",
+    "ch": {
+      "title": "Canais do YouTube",
+      "soon": "Em breve você poderá adicionar canais. O resto já dá para configurar.",
+      "input": "Link do canal ou @usuário",
+      "add": "Adicionar",
+      "added": "Canal adicionado. Vídeos antigos não são publicados, só os novos a partir de agora.",
+      "removed": "Canal removido",
+      "hint": "Dá para adicionar qualquer canal público, sem login no Google. Cada criador pode ter o próprio canal do Discord.",
+      "subs": "{{n}} inscritos",
+      "common": "canal comum",
+      "where": "Onde publicar {{name}}",
+      "remove": "Remover {{name}}",
+      "removeYes": "Sim, remover",
+      "paused": "Guardado, mas não publica: o plano grátis usa os 12 primeiros canais."
+    },
+    "tab": {
+      "videos": "Vídeos",
+      "streams": "Lives",
+      "counter": "Contador"
+    },
+    "v": {
+      "title": "Vídeo novo",
+      "videos": "Vídeos comuns",
+      "shortsHint": "Desligado por padrão, para não lotar o canal."
+    },
+    "wow": {
+      "pulseHint": "Visualizações, curtidas e comentários se atualizam na própria mensagem: 24 horas grátis, 72 horas com Premium.",
+      "milesHint": "Um cartão próprio quando um vídeo passa de 1K, 5K, 10K… visualizações ou o canal chega a um número redondo de inscritos."
+    },
+    "s": {
+      "title": "Lives e estreias",
+      "why": "O bot leva a live inteira em uma mensagem, então o canal fica limpo.",
+      "step": {
+        "upcoming": "Cada um vê o próprio horário, com botão de sino",
+        "live": "Com menção; os espectadores se atualizam a cada 5 minutos",
+        "ended": "Quanto durou e um botão para a gravação"
+      },
+      "streams": "Lives",
+      "premieres": "Estreias",
+      "upcoming": "Anunciar lives agendadas",
+      "upcomingHint": "Uma semana antes ou menos. Salas «free chat» agendadas para daqui a um ano não são anunciadas.",
+      "events": "Evento do servidor do Discord",
+      "eventsHint": "O bot cria um evento para cada live agendada, muda junto com ela e fecha no fim.",
+      "hint": "Este é o texto do início da live. Quem apertou 🔔 é mencionado à parte."
+    },
+    "c": {
+      "title": "Contador de inscritos",
+      "need": "Adicione primeiro um canal do YouTube.",
+      "hint": "Atualiza a cada 10 minutos. O próprio YouTube arredonda o número de inscritos. Vale o primeiro canal da lista."
+    },
+    "posts": "Últimas publicações no servidor",
+    "open": "Abrir no YouTube",
+    "kind": {
+      "video": "Vídeo",
+      "short": "Short",
+      "stream": "Gravação",
+      "premiere": "Estreia",
+      "upcoming": "Em breve",
+      "live": "Ao vivo"
+    },
+    "pv": {
+      "video": "Vídeo novo",
+      "short": "Short",
+      "views": "Recorde de vídeo",
+      "subscribers": "Recorde do canal",
+      "upcoming": "Em breve",
+      "live": "LIVE",
+      "ended": "Encerrada"
+    },
+    "hint": {
+      "video": "O cartão usa as cores e o fundo do cartão de nível do seu servidor.",
+      "short": "Sai se os Shorts estiverem ligados.",
+      "views": "Sai uma vez por marca. Premium.",
+      "subscribers": "Sai uma vez por marca. Premium.",
+      "upcoming": "Quem apertar o sino é mencionado na hora em que começar.",
+      "live": "O anúncio some e chega uma mensagem nova com a menção.",
+      "ended": "A mesma mensagem muda depois da live.",
+      "counter": "É assim que o contador fica acima dos canais."
     }
   }
 }

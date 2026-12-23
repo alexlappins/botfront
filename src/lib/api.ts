@@ -4993,3 +4993,65 @@ export async function getTikTokInvite(token: string): Promise<{ server: string; 
   return res.json()
 }
 export const tiktokInviteStartUrl = (token: string) => `${API_BASE}/tiktok/invites/${encodeURIComponent(token)}/start`
+
+// ─── YouTube ──────────────────────────────
+
+export type YouTubeSettingsWire = {
+  enabled: boolean
+  channelId: string | null
+  liveChannelId: string | null
+  ping: "none" | "here" | "everyone" | "role"
+  pingRoleId: string | null
+  videos: boolean
+  shorts: boolean
+  streams: boolean
+  premieres: boolean
+  upcoming: boolean
+  videoTemplate: string
+  liveTemplate: string
+  look: "card" | "text"
+  pulse: boolean
+  milestones: boolean
+  events: boolean
+  counterEnabled: boolean
+  counterFormat: string
+}
+export type YouTubeChannelRow = {
+  id: string
+  channelId: string
+  title: string
+  handle: string
+  avatarUrl: string | null
+  /** null = the creator hides it */
+  subscribers: number | null
+  /** Own Discord channel for this creator; null = the common one. */
+  discordChannelId: string | null
+  paused: boolean
+}
+export type YouTubeState = {
+  configured: boolean
+  premium: boolean
+  limit: number
+  lastError: string | null
+  settings: YouTubeSettingsWire
+  channels: YouTubeChannelRow[]
+  posts: { id: string; title: string; url: string; kind: "video" | "short" | "stream" | "premiere"; state: "upcoming" | "live" | "done"; views: number; viewers: number; startsAt: string | null; publishedAt: string }[]
+}
+export type YouTubePreviewKind = "video" | "short" | "upcoming" | "live" | "ended" | "views" | "subscribers"
+
+async function ytCall<R>(guildId: string, path = "", method = "GET", body?: unknown): Promise<R> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/youtube${path}`, { ...fetchOptions, method, body: body === undefined ? undefined : JSON.stringify(body) })
+  if (!res.ok) await throwApiError(res, "YouTube request failed")
+  return res.json()
+}
+export const getYouTube = (g: string) => ytCall<YouTubeState>(g)
+export const saveYouTube = (g: string, patch: Partial<YouTubeSettingsWire>) => ytCall<YouTubeState>(g, "", "PUT", patch)
+export const addYouTubeChannel = (g: string, channel: string) => ytCall<YouTubeState>(g, "/channels", "POST", { channel })
+export const moveYouTubeChannel = (g: string, id: string, discordChannelId: string | null) => ytCall<YouTubeState>(g, `/channels/${id}`, "PUT", { discordChannelId })
+export const removeYouTubeChannel = (g: string, id: string) => ytCall<YouTubeState>(g, `/channels/${id}`, "DELETE")
+export const testYouTube = (g: string) => ytCall<{ ok: boolean }>(g, "/test", "POST")
+export async function youtubePreview(g: string, kind: YouTubePreviewKind): Promise<{ blob: Blob; sample: boolean }> {
+  const res = await fetch(`${API_BASE}/guilds/${g}/youtube/preview/${kind}`, { credentials: "include" })
+  if (!res.ok) await throwApiError(res, "Preview failed")
+  return { blob: await res.blob(), sample: res.headers.get("X-Sample") === "1" }
+}

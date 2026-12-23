@@ -61,7 +61,8 @@
     "tickets": "Tickets",
     "giveaways": "Giveaways",
     "customCommands": "Custom commands",
-    "tiktok": "TikTok"
+    "tiktok": "TikTok",
+    "youtube": "YouTube"
   },
   "guildSelector": {
     "loading": "Loading servers…",
@@ -5143,6 +5144,89 @@
       "limit": "This server has no room for another TikTok account. Tell the server owner.",
       "expired": "This link was already used or has expired. Ask for a new one.",
       "error": "TikTok did not answer properly. Open the link again in a few minutes."
+    }
+  },
+  "youtube": {
+    "sub": "New YouTube videos, premieres and streams. One stream = one message that moves from \"soon\" to \"ended\" by itself.",
+    "lastError": "The last post did not go out: {{text}}. Check the channel and the bot's permissions; it tries again by itself.",
+    "ch": {
+      "title": "YouTube channels",
+      "soon": "Adding channels opens very soon. You can set up everything else now.",
+      "input": "Channel link or @handle",
+      "add": "Add",
+      "added": "Channel added. Old videos are not posted, only new ones from this moment.",
+      "removed": "Channel removed",
+      "hint": "Add any public channel, no Google sign-in needed. Each creator can have their own Discord channel.",
+      "subs": "{{n}} subscribers",
+      "common": "common channel",
+      "where": "Where to post {{name}}",
+      "remove": "Remove {{name}}",
+      "removeYes": "Yes, remove",
+      "paused": "Kept, but not posting: the free plan runs the first 12 channels."
+    },
+    "tab": {
+      "videos": "Videos",
+      "streams": "Streams",
+      "counter": "Counter"
+    },
+    "v": {
+      "title": "New video",
+      "videos": "Regular videos",
+      "shortsHint": "Off by default, so the channel does not get flooded."
+    },
+    "wow": {
+      "pulseHint": "Views, likes and comments update right inside the message: 24 hours free, 72 hours with Premium.",
+      "milesHint": "A card of its own when a video passes 1K, 5K, 10K… views or the channel reaches a round number of subscribers."
+    },
+    "s": {
+      "title": "Streams and premieres",
+      "why": "The bot runs the whole stream in one message, so your channel stays clean.",
+      "step": {
+        "upcoming": "Everyone sees their own time, plus a bell button",
+        "live": "A mention, viewers update every 5 minutes",
+        "ended": "How long it lasted and a button to the replay"
+      },
+      "streams": "Streams",
+      "premieres": "Premieres",
+      "upcoming": "Announce scheduled streams",
+      "upcomingHint": "A week ahead or closer. \"Free chat\" rooms scheduled a year ahead are not announced.",
+      "events": "Discord server event",
+      "eventsHint": "The bot makes an event for every scheduled stream, moves it together with the stream and closes it at the end.",
+      "hint": "This is the text for the start of a stream. Everyone who pressed 🔔 is mentioned separately."
+    },
+    "c": {
+      "title": "Subscriber counter",
+      "need": "Add a YouTube channel first.",
+      "hint": "Updates every 10 minutes. YouTube rounds the subscriber count itself. The first channel on the list is used."
+    },
+    "posts": "Latest posts on the server",
+    "open": "Open on YouTube",
+    "kind": {
+      "video": "Video",
+      "short": "Short",
+      "stream": "Replay",
+      "premiere": "Premiere",
+      "upcoming": "Soon",
+      "live": "Live"
+    },
+    "pv": {
+      "video": "New video",
+      "short": "Short",
+      "views": "Video milestone",
+      "subscribers": "Channel milestone",
+      "upcoming": "Soon",
+      "live": "LIVE",
+      "ended": "Ended"
+    },
+    "hint": {
+      "video": "The card uses the colors and background of your server's rank card.",
+      "short": "Goes out if Shorts are switched on.",
+      "views": "Posted once for each milestone. Premium.",
+      "subscribers": "Posted once for each milestone. Premium.",
+      "upcoming": "Whoever presses the bell is mentioned the moment it starts.",
+      "live": "The announcement goes away and a new message with the mention comes.",
+      "ended": "The same message changes after the stream.",
+      "counter": "How the counter looks above your channels."
     }
   }
 }

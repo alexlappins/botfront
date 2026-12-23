@@ -40,6 +40,7 @@ We collect the following data through the Discord API when you use Level Up:
 - Twitch account ID and username (only when a user or server admin connects Twitch integration)
 - Stream status events from Twitch
 - TikTok profile information (account ID, username, display name, avatar), account statistics (follower, like and video counts) and the list of public videos with their covers and view, like, comment and share counts (only when a creator connects their own TikTok account)
+- Public YouTube data of the channels a server admin chooses to follow: channel name, handle, avatar and subscriber count; titles, thumbnails, dates and public view, like and comment counts of their videos and streams
 - Access tokens for connected Twitch and TikTok accounts, stored encrypted
 
 ### Subscription and Payment Data
@@ -59,7 +60,7 @@ Payment card information is processed directly by Stripe, Inc. We do not store o
 
 We use collected data to:
 
-- Provide the Bot's features (welcome messages, moderation, leveling, message templates, reaction roles, Twitch and TikTok notifications, server logs)
+- Provide the Bot's features (welcome messages, moderation, leveling, message templates, reaction roles, Twitch, TikTok and YouTube notifications, server logs)
 - Process and manage subscriptions
 - Prevent abuse, spam, and security threats
 - Respond to support requests
@@ -86,6 +87,13 @@ We share limited data with the following third parties strictly to provide the B
 - Stripe, Inc. — https://stripe.com/privacy
 - Twitch Interactive, Inc. — https://www.twitch.tv/p/legal/privacy-notice/
 - TikTok — https://www.tiktok.com/legal/privacy-policy
+- YouTube (Google LLC) — https://policies.google.com/privacy
+
+### YouTube
+
+Level Up uses YouTube API Services to post new videos and streams of the channels a server admin adds. By using this feature you also agree to the YouTube Terms of Service: https://www.youtube.com/t/terms. Google's Privacy Policy applies as well: https://policies.google.com/privacy.
+
+We read only public data and never ask you to sign in to Google. YouTube statistics are refreshed regularly and never stored for more than 30 days. When no server follows a channel any more, its data is deleted. To have data about your channel removed, write to us at the email in Section 10.
 
 ### TikTok
 
@@ -139,7 +147,7 @@ Email: lvlup.studio.off@gmail.com
 
 Discord support server: https://discord.gg/c55pxXKAtp
 
-_Level Up is an independent service and is not affiliated with, endorsed by, or sponsored by Discord Inc., Twitch Interactive, TikTok, or Stripe, Inc._
+_Level Up is an independent service and is not affiliated with, endorsed by, or sponsored by Discord Inc., Twitch Interactive, TikTok, YouTube, Google LLC, or Stripe, Inc._
 `
 
 const TERMS_BODY = `
@@ -166,6 +174,7 @@ Level Up provides Discord server management features including but not limited t
 - Server logs
 - Twitch integration and stream notifications
 - TikTok integration: new video posts, statistics and live announcements
+- YouTube integration: new video, premiere and stream posts, reminders and a subscriber counter
 - Moderation tools
 
 Feature availability depends on your subscription tier (Free or Premium). Feature set may change over time.
@@ -222,7 +231,7 @@ Content you create within the Bot (message templates, welcome messages, custom c
 
 ## 7. Third-Party Services
 
-Level Up integrates with Discord, Stripe, Twitch, and TikTok. Your use of these integrations is also subject to their respective terms of service.
+Level Up integrates with Discord, Stripe, Twitch, TikTok, and YouTube. Level Up uses YouTube API Services: by using the YouTube features you agree to be bound by the YouTube Terms of Service, https://www.youtube.com/t/terms. Your use of these integrations is also subject to their respective terms of service.
 
 We are not responsible for the availability, functionality, or policies of these third-party services. Service interruptions caused by these platforms are outside our control.
 
@@ -260,7 +269,7 @@ We may update these Terms from time to time. Material changes will be announced 
 
 ## 14. Not Affiliated with Discord
 
-Level Up is an independent service and is not affiliated with, endorsed by, or sponsored by Discord Inc., Twitch Interactive, or Stripe, Inc.
+Level Up is an independent service and is not affiliated with, endorsed by, or sponsored by Discord Inc., Twitch Interactive, TikTok, YouTube, Google LLC, or Stripe, Inc.
 
 ## 15. Contact
 

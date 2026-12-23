@@ -8,6 +8,7 @@ import {
   getTikTok,
   getTwitchSubscriptions,
   getWelcomeConfig,
+  getYouTube,
 } from "@/lib/api"
 import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 
@@ -20,7 +21,7 @@ import { useCurrentGuildId } from "@/lib/use-current-guild-id"
  * nothing here can break a page. A module is re-read when the user leaves its
  * page, so a change made there shows up without a reload.
  */
-export type ModuleKey = "welcome" | "leveling" | "goals" | "twitch" | "tiktok" | "server-logs" | "personalization"
+export type ModuleKey = "welcome" | "leveling" | "goals" | "twitch" | "tiktok" | "youtube" | "server-logs" | "personalization"
 export type ModuleStatus = Partial<Record<ModuleKey, boolean>>
 
 const LOADERS: Record<ModuleKey, (guildId: string) => Promise<boolean>> = {
@@ -37,6 +38,10 @@ const LOADERS: Record<ModuleKey, (guildId: string) => Promise<boolean>> = {
   tiktok: async (g) => {
     const s = await getTikTok(g)
     return Boolean(s.settings.enabled && ((s.settings.channelId && s.accounts.length > 0) || s.settings.liveUsername))
+  },
+  youtube: async (g) => {
+    const s = await getYouTube(g)
+    return Boolean(s.settings.enabled && s.channels.length > 0 && (s.settings.channelId || s.channels.some((c) => c.discordChannelId)))
   },
   "server-logs": async (g) => {
     const s = await getLogPresetSettings(g)

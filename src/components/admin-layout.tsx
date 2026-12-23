@@ -27,6 +27,7 @@ import {
   Store,
   TrendingUp,
   Twitch,
+  Youtube,
   X, BookOpen,
   Wand2,
 } from "lucide-react"
@@ -78,6 +79,7 @@ const NAV_GROUPS: { labelKey: string | null; items: NavItem[] }[] = [
     items: [
       { to: "/twitch", labelKey: "nav.twitch", icon: Twitch },
       { to: "/tiktok", labelKey: "nav.tiktok", icon: TikTokIcon },
+      { to: "/youtube", labelKey: "nav.youtube", icon: Youtube },
       { to: "/stream-shield", labelKey: "nav.streamShield", icon: Radio, premium: true },
     ],
   },
