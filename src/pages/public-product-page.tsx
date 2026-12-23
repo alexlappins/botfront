@@ -66,15 +66,18 @@ export function PublicProductPage() {
     }
   }, [id])
 
+  // The API sends the summary as shortDescription; `description` only exists on legacy payloads.
+  const summary = product?.shortDescription ?? product?.description ?? null
+
   // SEO (TZ-1 §2) — SPA-level title/description/og.
   useEffect(() => {
     if (!product) return
     document.title = `${product.name} — Level Up Shop`
-    setMeta("description", product.description ?? `${product.name} — ready-made Discord server`)
+    setMeta("description", summary ?? `${product.name} — ready-made Discord server`)
     setMeta("og:title", `${product.name} — Level Up Shop`, true)
-    setMeta("og:description", product.description ?? "", true)
+    setMeta("og:description", summary ?? "", true)
     if (product.coverImageUrl) setMeta("og:image", product.coverImageUrl, true)
-  }, [product])
+  }, [product, summary])
 
   async function handleBuy() {
     if (!product || busy) return
@@ -149,8 +152,8 @@ export function PublicProductPage() {
                   {product.category ? product.category.toUpperCase() : "SERVER"}
                 </span>
                 <h1>{product.name}</h1>
-                {product.description && (
-                  <p className="product-desc">{product.description}</p>
+                {summary && (
+                  <p className="product-desc">{summary}</p>
                 )}
 
                 {(product.tags?.length ?? 0) > 0 && (
@@ -410,7 +413,8 @@ function WhatsInside({
     { icon: "🎟", i18nKey: "reactionRoles", count: contents.reactionRoles },
     { icon: "😺", i18nKey: "emojis", count: contents.emojis },
     { icon: "✦", i18nKey: "welcomeVariants", count: contents.welcomeVariants },
-  ].filter((c) => c.count > 0)
+    // One welcome text is not a "variant" — the "Welcome flow" chip already covers it.
+  ].filter((c) => c.count > (c.i18nKey === "welcomeVariants" ? 1 : 0))
   const modules: { i18nKey: string; on: boolean }[] = [
     { i18nKey: "serverStats", on: contents.serverStatsEnabled },
     { i18nKey: "welcome", on: contents.welcomeEnabled },
@@ -633,6 +637,7 @@ function ProductStyles() {
         display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
         width: 100%; max-width: 100%;
         -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin; scrollbar-color: rgba(201,187,255,.45) transparent;
       }
       .gallery-strip .thumb {
         flex-shrink: 0; width: 80px; height: 48px;
