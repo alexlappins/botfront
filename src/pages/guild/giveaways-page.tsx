@@ -31,6 +31,8 @@ import {
 } from "@/lib/api"
 import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { cn } from "@/lib/utils"
+import { usePremium } from "@/contexts/premium-context"
+import { PremiumChip, PremiumGate, usePremiumModal } from "@/components/premium"
 import { BOT_AVATAR } from "@/lib/bot-avatar"
 
 type Tab = "active" | "create" | "templates" | "history" | "settings"
@@ -1021,6 +1023,8 @@ function CreateTab({
   onReset: () => void
 }) {
   const { t } = useTranslation()
+  const { premium } = usePremium()
+  const openPremium = usePremiumModal()
   const [mode, setMode] = useState<"now" | "schedule">("now")
   const [at, setAt] = useState("")
   const [uploading, setUploading] = useState(false)
@@ -1045,6 +1049,11 @@ function CreateTab({
 
   return (
     <>
+      {!premium && (
+        <p className="flex flex-wrap items-center gap-2 text-xs text-white/50">
+          <PremiumChip /> {t("giveaways.freeLine")}
+        </p>
+      )}
       {tpl && (
         <Section title={tpl.id ? t("giveaways.tplEditing") : t("giveaways.tplNew")} sub={t("giveaways.tplSub")}>
           <Row>
@@ -1060,7 +1069,7 @@ function CreateTab({
           <Seg
             value={tpl.trigger}
             options={(["manual", "weekly", "stream", "goal"] as const).map((v) => ({ v, label: t(`giveaways.trigger.${v}`) }))}
-            onChange={(v) => setTpl({ ...tpl, trigger: v })}
+            onChange={(v) => (v !== "manual" && !premium ? openPremium() : setTpl({ ...tpl, trigger: v }))}
           />
           {tpl.trigger === "weekly" && (
             <Row>
@@ -1181,11 +1190,13 @@ function CreateTab({
           {t("giveaways.f.msgs7")}
           <Num value={r.msgs7} min={0} max={10000} label={t("giveaways.f.msgs7")} onChange={(v) => setReq({ msgs7: v })} />
         </Row>
-        <Row>
-          {t("giveaways.f.watch")}
-          <Num value={r.watchMin} min={0} max={100000} label={t("giveaways.f.watch")} onChange={(v) => setReq({ watchMin: v })} />
-          {t("giveaways.f.watchUnit")}
-        </Row>
+        <PremiumGate>
+          <Row>
+            {t("giveaways.f.watch")}
+            <Num value={r.watchMin} min={0} max={100000} label={t("giveaways.f.watch")} onChange={(v) => setReq({ watchMin: v })} />
+            {t("giveaways.f.watchUnit")}
+          </Row>
+        </PremiumGate>
         <Row>
           {t("giveaways.f.account")}
           <Num value={r.accountDays} min={0} max={3650} label={t("giveaways.f.account")} onChange={(v) => setReq({ accountDays: v })} />
@@ -1198,6 +1209,7 @@ function CreateTab({
       </Section>
 
       <Section title={t("giveaways.sec.bonus")} sub={t("giveaways.sec.bonusSub")} ours>
+        <PremiumGate className="space-y-3">
         {d.bonus.map((b, i) => (
           <Row key={i}>
             <Pick
@@ -1226,9 +1238,11 @@ function CreateTab({
           </Btn>
         )}
         <Toggle checked={d.levelBonus} onChange={(v) => setD({ levelBonus: v })} label={t("giveaways.f.levelBonus")} hint={t("giveaways.f.levelBonusHint")} />
+        </PremiumGate>
       </Section>
 
       <Section title={t("giveaways.sec.delivery")} sub={t("giveaways.sec.deliverySub")} ours>
+        <PremiumGate className="space-y-3">
         <Toggle checked={d.claim} onChange={(v) => setD({ claim: v })} label={t("giveaways.f.claim")} hint={t("giveaways.f.claimHint")} />
         {d.claim && (
           <Row>
@@ -1254,10 +1268,13 @@ function CreateTab({
           />
           <span className="block text-xs text-white/40">{t("giveaways.f.codesHint")}</span>
         </label>
+        </PremiumGate>
       </Section>
 
       <Section title={t("giveaways.sec.stream")} ours>
-        <Toggle checked={d.endWithStream} onChange={(v) => setD({ endWithStream: v })} label={t("giveaways.f.endWithStream")} hint={t("giveaways.f.endWithStreamHint")} />
+        <PremiumGate>
+          <Toggle checked={d.endWithStream} onChange={(v) => setD({ endWithStream: v })} label={t("giveaways.f.endWithStream")} hint={t("giveaways.f.endWithStreamHint")} />
+        </PremiumGate>
       </Section>
 
       <Section title={tpl ? t("giveaways.sec.saveTpl") : t("giveaways.sec.start")}>

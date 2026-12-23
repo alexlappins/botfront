@@ -430,7 +430,8 @@ export function LevelingPage() {
       const lv = f.rewards.map((r) => r.level)
       if (lv.some((l) => !Number.isFinite(l) || l < 1 || l > 1000)) problems.push({ tab: "ladder", text: t("leveling.v2.err.rewardLevel") })
       else if (new Set(lv).size !== lv.length) problems.push({ tab: "ladder", text: t("leveling.v2.err.rewardSame") })
-      if (raw && f.rewards.length > raw.limits.roleRewards) problems.push({ tab: "ladder", text: t("leveling.v2.err.rewardLimit", { n: raw.limits.roleRewards }) })
+      // A free server that already had more rewards (Premium ended) may keep them; it just can't add.
+      if (raw && f.rewards.length > Math.max(raw.limits.roleRewards, premium ? 0 : raw.rewards.length)) problems.push({ tab: "ladder", text: t("leveling.v2.err.rewardLimit", { n: raw.limits.roleRewards }) })
     }
   }
 
@@ -476,7 +477,7 @@ export function LevelingPage() {
         setForm((x) => (x ? { ...x, tiers: saved } : x))
       })
     }
-    if (rewardsDirty && premium) {
+    if (rewardsDirty) {
       await step(t("leveling.v2.steps.rewards"), async () => {
         const saved = toRewards(await replaceLevelingRoleRewards(guildId, rewardsPayload(snap.rewards)))
         commit({ rewards: saved })
@@ -1121,7 +1122,6 @@ function LadderTab({
   const [more, setMore] = useState<string | null>(null)
   const [confirmDefault, setConfirmDefault] = useState(false)
   const sorted = [...f.tiers].sort((a, b) => a.start - b.start)
-  const roleName = (id: string) => roles.find((r) => r.id === id)?.name ?? t("leveling.v2.gone")
 
   const patchTier = (k: string, p: Partial<Tier>) => set({ tiers: f.tiers.map((x) => (x.k === k ? { ...x, ...p } : x)) })
   const sortTiers = () => set({ tiers: [...f.tiers].sort((a, b) => a.start - b.start) })
@@ -1146,8 +1146,7 @@ function LadderTab({
   }
 
   function addReward(tier: Tier, end: number) {
-    if (!premium) return openPremium()
-    if (f.rewards.length >= limit) return
+    if (f.rewards.length >= limit) return premium ? undefined : openPremium()
     const used = new Set(f.rewards.map((r) => r.level))
     let lv = tier.start
     while (used.has(lv) && lv < Math.min(end, 1000)) lv++
@@ -1178,7 +1177,7 @@ function LadderTab({
       <Section title={t("leveling.v2.ladder.title")} aside={<span className="text-xs text-white/40">{t("leveling.v2.ladder.hint")}</span>}>
         {!premium && (
           <p className="mb-2 flex flex-wrap items-center gap-2 text-xs text-white/50">
-            <PremiumChip /> {t("leveling.v2.ladder.rewardsPremium")}
+            <PremiumChip /> {t(f.rewards.length > limit ? "leveling.v2.ladder.rewardsPaused" : "leveling.v2.ladder.rewardsPremium")}
           </p>
         )}
         <div className="@container divide-y divide-white/5">
@@ -1224,35 +1223,28 @@ function LadderTab({
                     {mine.map((r) => (
                       <div key={r.k} className={cn("flex items-center gap-1 rounded-lg border px-1.5 py-1", dupLevels.has(r.level) || !r.roleId ? "border-red-400/50" : "border-violet-400/25 bg-violet-400/[0.07]")}>
                         <span aria-hidden="true">🎁</span>
-                        {premium ? (
-                          <select value={r.roleId} onChange={(e) => patchReward(r.k, { roleId: e.target.value })} className="min-w-0 flex-1 truncate bg-transparent text-xs text-white outline-none" aria-label={t("leveling.v2.ladder.rewardRole")}>
-                            <option value="">{t("leveling.v2.ladder.pickRole")}</option>
-                            {r.roleId && !roles.some((x) => x.id === r.roleId) && <option value={r.roleId}>{t("leveling.v2.gone")}</option>}
-                            {roles.map((x) => (
-                              <option key={x.id} value={x.id}>
-                                @{x.name}
-                              </option>
-                            ))}
-                          </select>
-                        ) : (
-                          <span className="min-w-0 flex-1 truncate text-xs text-white/80">@{roleName(r.roleId)}</span>
-                        )}
+                        <select value={r.roleId} onChange={(e) => patchReward(r.k, { roleId: e.target.value })} className="min-w-0 flex-1 truncate bg-transparent text-xs text-white outline-none" aria-label={t("leveling.v2.ladder.rewardRole")}>
+                          <option value="">{t("leveling.v2.ladder.pickRole")}</option>
+                          {r.roleId && !roles.some((x) => x.id === r.roleId) && <option value={r.roleId}>{t("leveling.v2.gone")}</option>}
+                          {roles.map((x) => (
+                            <option key={x.id} value={x.id}>
+                              @{x.name}
+                            </option>
+                          ))}
+                        </select>
                         <span className="text-[10px] text-white/40">{t("leveling.v2.ladder.lv")}</span>
                         <input
                           type="number"
                           min={1}
                           max={1000}
-                          disabled={!premium}
                           value={Number.isFinite(r.level) ? String(r.level) : ""}
                           onChange={(e) => patchReward(r.k, { level: e.target.value === "" ? 0 : Math.round(Number(e.target.value)) })}
                           className="w-11 rounded bg-black/40 px-1 py-0.5 text-center text-xs text-white outline-none disabled:opacity-60"
                           aria-label={t("leveling.v2.ladder.rewardLevel")}
                         />
-                        {premium && (
-                          <button type="button" onClick={() => set({ rewards: f.rewards.filter((x) => x.k !== r.k) })} className="grid h-5 w-5 place-items-center rounded text-white/40 hover:text-red-300" aria-label={t("leveling.v2.remove")}>
-                            <X className="h-3 w-3" />
-                          </button>
-                        )}
+                        <button type="button" onClick={() => set({ rewards: f.rewards.filter((x) => x.k !== r.k) })} className="grid h-5 w-5 place-items-center rounded text-white/40 hover:text-red-300" aria-label={t("leveling.v2.remove")}>
+                          <X className="h-3 w-3" />
+                        </button>
                       </div>
                     ))}
                     <button type="button" onClick={() => addReward(tier, end)} disabled={premium && f.rewards.length >= limit} className="text-xs text-violet-200/80 underline underline-offset-2 hover:text-white disabled:opacity-40">
@@ -1308,7 +1300,7 @@ function LadderTab({
               {t("leveling.v2.ladder.defaults")}
             </button>
           )}
-          {premium && <span className="ml-auto text-xs text-white/35">{t("leveling.v2.ladder.rewardCount", { n: f.rewards.length, limit })}</span>}
+          <span className="ml-auto text-xs text-white/35">{t("leveling.v2.ladder.rewardCount", { n: f.rewards.length, limit })}</span>
         </div>
       </Section>
 
@@ -1316,7 +1308,7 @@ function LadderTab({
         <div className="flex flex-wrap items-center gap-3">
           <Seg<"stack" | "replace">
             value={f.stack ? "stack" : "replace"}
-            onChange={(v) => (premium ? set({ stack: v === "stack" }) : openPremium())}
+            onChange={(v) => set({ stack: v === "stack" })}
             options={[
               { v: "stack", label: t("leveling.rewards.stackTitle") },
               { v: "replace", label: t("leveling.rewards.replaceTitle") },

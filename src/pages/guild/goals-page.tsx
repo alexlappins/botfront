@@ -151,14 +151,11 @@ export function GoalsPage() {
         <h1 className="flex items-center gap-3 text-3xl font-bold">
           <Target className="h-7 w-7 text-violet-400" />
           {t("goals.title")}
-          <PremiumChip />
         </h1>
         <p className="mt-1 text-sm text-white/50">{t("goals.sub")}</p>
         <HelpLink to="goals" />
       </div>
-      <PremiumGate>
-        <GoalsEditor key={guildId} guildId={guildId} />
-      </PremiumGate>
+      <GoalsEditor key={guildId} guildId={guildId} />
     </div>
   )
 }
@@ -212,7 +209,9 @@ function GoalsEditor({ guildId }: { guildId: string }) {
 
   function open(d: GoalsResponse, id: string, preset?: GoalForm) {
     const g = d.goals.find((x) => x.id === id)
-    const f = g ? fromRow(g) : (preset ?? blank("members", d.current.members))
+    const fresh = preset ?? blank("members", d.current.members)
+    // Free plan: a new goal starts without Premium parts so nothing is promised that won't happen.
+    const f = g ? fromRow(g) : d.premium ? fresh : { ...fresh, rewardMultiplier: 1, rewardDays: 0, announceMilestones: false, boardEnabled: false, xpGift: 0, closerRoleId: null, topRoleId: null, rewardNote: null }
     setSelected(g ? id : "new")
     setForm(f)
     setBase(g ? f : null)
@@ -373,6 +372,11 @@ function GoalsEditor({ guildId }: { guildId: string }) {
               <p className="self-center text-xs text-white/45">{t("goals.limitHint", { n: data.limit })}</p>
             )}
           </div>
+          {!data.premium && (
+            <p className="flex flex-wrap items-center gap-2 text-xs text-white/50">
+              <PremiumChip /> {t(data.goals.length > data.limit ? "goals.v2.freePaused" : "goals.v2.freeLine")}
+            </p>
+          )}
 
           <div className="lc-msg-grid grid grid-cols-1 items-start gap-5">
             <Editor
@@ -755,6 +759,7 @@ function Editor({
       </Section>
 
       <Section title={t("goals.s3")}>
+        <PremiumGate className="space-y-3">
         <div className="flex flex-wrap items-center gap-2 text-sm text-white/70">
           {t("goals.v2.boost")}
           <Seg<number>
@@ -858,6 +863,7 @@ function Editor({
           </label>
           <p className="text-xs text-white/45">{t("goals.v2.noteHint")}</p>
         </div>
+        </PremiumGate>
       </Section>
 
       <Section title={t("goals.s4")}>
@@ -874,9 +880,9 @@ function Editor({
           </select>
         </div>
         <div>
-          {toggle(f.announceMilestones, (v) => set({ announceMilestones: v }), t("goals.annMilestones"), t("goals.v2.annMilestonesSub"), noCh, "half")}
+          <PremiumGate>{toggle(f.announceMilestones, (v) => set({ announceMilestones: v }), t("goals.annMilestones"), t("goals.v2.annMilestonesSub"), noCh, "half")}</PremiumGate>
           {toggle(f.announceReached, (v) => set({ announceReached: v }), t("goals.annReached"), t("goals.v2.annReachedSub"), noCh, "win")}
-          {toggle(f.boardEnabled, (v) => set({ boardEnabled: v }), t("goals.v2.board"), t("goals.v2.boardSub"), noCh, "board")}
+          <PremiumGate>{toggle(f.boardEnabled, (v) => set({ boardEnabled: v }), t("goals.v2.board"), t("goals.v2.boardSub"), noCh, "board")}</PremiumGate>
           {toggle(f.onTicket, (v) => set({ onTicket: v }), t("goals.onTicket"), t("goals.v2.ticketSub"), false, "ticket")}
         </div>
         {noCh && <p className="text-xs text-white/45">{t("goals.v2.pickChannel")}</p>}

@@ -605,13 +605,13 @@ function LiveTab({
   const [confirmRemove, setConfirmRemove] = useState(false)
   const [pv, setPv] = useState<"on" | "off">("on")
   const used = list.subscriptions.length
-  const limit = premium ? list.limit : Math.min(list.limit, 1)
+  const limit = list.limit // the server sends the plan limit: free 3, Premium 25
   const full = used >= limit
   const sub = list.subscriptions.find((s) => s.id === sel) ?? null
   const s = sub ? f.subs[sub.id] : null
 
   async function add() {
-    if (!premium && used >= 1) return openPremium()
+    if (!premium && used >= limit) return openPremium()
     if (!nick.trim()) return say(false, t("twitch.add.errors.username"))
     if (!addCh) return say(false, t("twitch.add.errors.channel"))
     setAdding(true)

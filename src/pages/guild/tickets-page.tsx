@@ -24,6 +24,8 @@ import {
 } from "@/lib/api"
 import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { cn } from "@/lib/utils"
+import { usePremium } from "@/contexts/premium-context"
+import { PremiumChip, PremiumGate, usePremiumModal } from "@/components/premium"
 import { BOT_AVATAR } from "@/lib/bot-avatar"
 
 type Tab = "overview" | "panel" | "categories" | "archive" | "automation" | "settings"
@@ -79,6 +81,7 @@ function TicketsEditor({ guildId }: { guildId: string }) {
   const [form, setForm] = useState<Form | null>(null)
   const [base, setBase] = useState<Form | null>(null)
   const [presets, setPresets] = useState<string[]>([])
+  const [limits, setLimits] = useState<{ topics: number; questions: number }>({ topics: 25, questions: 5 })
   const [ov, setOv] = useState<TicketOverview | null>(null)
   const [channels, setChannels] = useState<Channel[]>([])
   const [roles, setRoles] = useState<GuildRole[]>([])
@@ -102,6 +105,7 @@ function TicketsEditor({ guildId }: { guildId: string }) {
         setForm(f)
         setBase(f)
         setPresets(st.presets)
+        if (st.limits) setLimits(st.limits)
         setOv(o)
         setChannels(ch)
         setRoles(r.filter((x) => x.id !== guildId))
@@ -293,7 +297,7 @@ function TicketsEditor({ guildId }: { guildId: string }) {
             />
           )}
           {tab === "panel" && <PanelTab f={f} set={set} channels={textCh} panelCh={panelCh} setPanelCh={setPanelCh} onPublish={() => void publish()} busy={busy} presets={presets} onPreset={(k) => void preset(k)} />}
-          {tab === "categories" && <CategoriesTab f={f} setCats={setCats} setCat={setCat} sel={selCat} setSel={setSelCat} roles={roles} textCh={textCh} discordCats={discordCats} />}
+          {tab === "categories" && <CategoriesTab f={f} setCats={setCats} setCat={setCat} sel={selCat} setSel={setSelCat} roles={roles} textCh={textCh} discordCats={discordCats} limits={limits} />}
           {tab === "archive" && (
             <ArchiveTab
               guildId={guildId}
@@ -619,8 +623,10 @@ function CategoriesTab({
   roles,
   textCh,
   discordCats,
+  limits,
 }: {
   f: Form
+  limits: { topics: number; questions: number }
   setCats: (c: Cat[]) => void
   setCat: (key: string, p: Partial<Cat>) => void
   sel: string | null
@@ -630,6 +636,8 @@ function CategoriesTab({
   discordCats: Channel[]
 }) {
   const { t } = useTranslation()
+  const { premium } = usePremium()
+  const openPremium = usePremiumModal()
   const c = f.cats.find((x) => x.key === sel) ?? null
   function add() {
     const key = `new-${++keySeq}`
@@ -661,13 +669,20 @@ function CategoriesTab({
             </small>
           </button>
         ))}
-        {f.cats.length < 25 && (
+        {f.cats.length >= limits.topics && !premium && (
+          <button type="button" onClick={openPremium} className="flex min-h-[74px] flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-amber-300/25 text-xs text-white/60 hover:border-amber-300/50">
+            <PremiumChip />
+            {t("tickets.moreTopics")}
+          </button>
+        )}
+        {f.cats.length < limits.topics && (
           <button type="button" onClick={add} className="flex min-h-[74px] flex-col items-center justify-center rounded-xl border border-dashed border-white/15 text-sm text-white/60 hover:border-white/30">
             <Plus className="h-4 w-4" />
             {t("tickets.addCat")}
           </button>
         )}
       </div>
+      {!premium && <p className="flex flex-wrap items-center gap-2 text-xs text-white/50"><PremiumChip /> {t("tickets.freeTopics")}</p>}
       {!c && <p className="rounded-xl border border-white/5 bg-white/[0.02] px-4 py-6 text-center text-sm text-white/50">{t("tickets.noCats")}</p>}
       {c && (
         <>
@@ -767,7 +782,7 @@ function CategoriesTab({
                 </button>
               </div>
             ))}
-            {c.questions.length < 5 && (
+            {c.questions.length < limits.questions && (
               <button type="button" onClick={() => setCat(c.key, { questions: [...c.questions, ""] })} className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-white/15 px-3 py-2 text-sm text-white/70">
                 <Plus className="h-4 w-4" />
                 {t("tickets.addQ")}
@@ -776,6 +791,7 @@ function CategoriesTab({
             <p className="text-xs text-white/40">{t("tickets.formHint")}</p>
           </Section>
           <Section title={t("tickets.app")} sub={t("tickets.appSub")} ours>
+            <PremiumGate className="space-y-3">
             <Toggle checked={c.isApplication} onChange={(isApplication) => setCat(c.key, { isApplication })} label={t("tickets.appOn")} />
             {c.isApplication && (
               <>
@@ -786,6 +802,7 @@ function CategoriesTab({
                 <p className="text-xs text-white/40">{t("tickets.appHint")}</p>
               </>
             )}
+            </PremiumGate>
           </Section>
         </>
       )}
@@ -852,8 +869,11 @@ function AutomationTab({ f, set, roles }: { f: Form; set: (p: Partial<TicketSett
   const { t } = useTranslation()
   const s = f.s
   const tzs = Array.from(new Set([...TZS, Intl.DateTimeFormat().resolvedOptions().timeZone, s.hoursTz]))
+  const { premium } = usePremium()
   return (
     <>
+      {!premium && <p className="flex flex-wrap items-center gap-2 text-xs text-white/50"><PremiumChip /> {t("tickets.automationFree")}</p>}
+      <PremiumGate className="space-y-4">
       <Section title={t("tickets.inactive")}>
         <Toggle checked={s.autoClose} onChange={(autoClose) => set({ autoClose })} label={t("tickets.autoClose")} />
         {s.autoClose && (
@@ -923,6 +943,7 @@ function AutomationTab({ f, set, roles }: { f: Form; set: (p: Partial<TicketSett
           </button>
         )}
       </Section>
+      </PremiumGate>
     </>
   )
 }

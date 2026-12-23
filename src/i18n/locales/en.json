@@ -2004,12 +2004,13 @@
         "rewardRole": "Reward role",
         "rewardLevel": "Level the role is given at",
         "lv": "lvl",
-        "rewardsPremium": "Role rewards are a Premium feature. Existing rules are shown but can't be changed.",
+        "rewardsPremium": "The free plan includes 3 role rewards. Premium removes the limit.",
         "rewardCount": "Role rewards: {{n}} of {{limit}}",
         "belowFirst": "Levels 1–{{n}} have no rank.",
         "add": "Rank",
         "defaults": "Restore default ranks",
-        "defaultsAsk": "Replace all ranks with the defaults?"
+        "defaultsAsk": "Replace all ranks with the defaults?",
+        "rewardsPaused": "Only the 3 lowest-level rewards work on the free plan. The rest are saved and work again with Premium."
       },
       "mode": {
         "title": "How roles are given",
@@ -2946,7 +2947,9 @@
       "noteHint": "The bot hands nothing out, it only shows this on the cards and in the announcement. You deliver it.",
       "sumTop": "The top {{n}} most active get @{{role}}.",
       "sumGift": "Everyone active gets +{{n}} XP.",
-      "sumNote": "Own reward: {{note}}."
+      "sumNote": "Own reward: {{note}}.",
+      "freeLine": "The free plan runs 1 goal without rewards. Premium: up to 5 goals, rewards, 50% and 90% announcements and a pinned board.",
+      "freePaused": "Only the first goal runs on the free plan. The others are saved and run again with Premium."
     }
   },
   "purchases": {
@@ -4441,7 +4444,10 @@
         "transcript": "This is how the transcript looks on lvl-up.bot.",
         "rating": "Sent to the member's DMs after closing."
       }
-    }
+    },
+    "freeTopics": "The free plan includes 3 topics with up to 3 questions each. Premium: up to 25 topics and 5 questions.",
+    "moreTopics": "More topics with Premium",
+    "automationFree": "Auto-close, reminders, working hours, priority and saved replies are part of Premium. On the free plan they are saved but don't run."
   },
   "transcript": {
     "err": {
@@ -4737,7 +4743,8 @@
       },
       "ifOk": "If the requirements are met",
       "ifNot": "If something is missing"
-    }
+    },
+    "freeLine": "The free plan runs 2 giveaways at a time, started by hand. Premium adds automatic giveaways (every stream, weekly, when a goal is reached), watch time, bonus entries, codes in DMs and the claim button."
   },
   "cc": {
     "title": "Custom commands",
@@ -4966,6 +4973,7 @@
       "autoHint": "The bot answers once per pause in each channel, so it doesn't flood.",
       "empty": "Pick a command or create a new one."
     },
-    "add": "add"
+    "add": "add",
+    "freeLine": "The free plan includes {{commands}} commands and {{auto}} autoresponses. Premium: more commands and role actions (give, take, toggle)."
   }
 }

@@ -24,6 +24,8 @@ import {
 } from "@/lib/api"
 import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { cn } from "@/lib/utils"
+import { usePremium } from "@/contexts/premium-context"
+import { PremiumChip, PremiumGate, usePremiumModal } from "@/components/premium"
 import { BOT_AVATAR } from "@/lib/bot-avatar"
 
 type Tab = "commands" | "auto" | "packs" | "settings"
@@ -631,7 +633,10 @@ function CommandsTab({
   lang: string
 }) {
   const { t } = useTranslation()
+  const { premium } = usePremium()
+  const openPremium = usePremiumModal()
   const cmds = data.commands
+  const full = cmds.length >= data.limits.commands
   const top = [...cmds].sort((a, b) => (b.uses30 ?? 0) - (a.uses30 ?? 0))[0]
   const diff = data.stats.prev30 ? Math.round(((data.stats.uses30 - data.stats.prev30) / data.stats.prev30) * 100) : null
   const kpis = [
@@ -704,12 +709,17 @@ function CommandsTab({
         )}
         <button
           type="button"
-          onClick={onNew}
-          disabled={cmds.length >= data.limits.commands}
+          onClick={full && !premium ? openPremium : onNew}
+          disabled={full && premium}
           className="flex w-full items-center gap-2 rounded-xl border border-dashed border-white/15 px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/5 disabled:opacity-40"
         >
-          <Plus className="h-4 w-4" /> {t("cc.newCommand")}
+          <Plus className="h-4 w-4" /> {t("cc.newCommand")} {full && !premium && <PremiumChip />}
         </button>
+        {!premium && (
+          <p className="flex flex-wrap items-center gap-2 text-xs text-white/50">
+            <PremiumChip /> {t("cc.freeLine", { commands: data.limits.commands, auto: data.limits.autoresponses })}
+          </p>
+        )}
       </Section>
     </>
   )
@@ -924,6 +934,7 @@ function CommandEditor({
       </Section>
 
       <Section title={t("cc.sec.actions")}>
+        <PremiumGate>
         <Row>
           {t("cc.f.role")}
           <Pick value={d.action.roleId} onChange={(v) => setAct({ roleId: v })} options={roleOpts} none={t("cc.f.noRole")} label={t("cc.f.role")} w="w-48" />
@@ -940,6 +951,7 @@ function CommandEditor({
             ))}
           </select>
         </Row>
+        </PremiumGate>
         {roleTooHigh && <p className="text-xs text-orange-300">{t("cc.roleTooHigh")}</p>}
         <Toggle checked={d.action.deleteTrigger} onChange={(v) => setAct({ deleteTrigger: v })} label={t("cc.f.deleteTrigger")} hint={t("cc.f.deleteTriggerHint")} />
         <Row>

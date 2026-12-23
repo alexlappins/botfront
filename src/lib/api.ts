@@ -4682,7 +4682,7 @@ async function tkCall<T>(guildId: string, path: string, method = "GET", body?: u
   return res.json()
 }
 
-export const getTicketSettings = (g: string) => tkCall<{ settings: TicketSettingsWire; categories: TicketCategoryWire[]; presets: string[] }>(g, "/settings")
+export const getTicketSettings = (g: string) => tkCall<{ settings: TicketSettingsWire; categories: TicketCategoryWire[]; presets: string[]; premium?: boolean; limits?: { topics: number; questions: number } }>(g, "/settings")
 export const saveTicketSettings = (g: string, patch: Partial<TicketSettingsWire>) => tkCall<TicketSettingsWire>(g, "/settings", "PUT", patch)
 export const saveTicketCategories = (g: string, categories: TicketCategoryWire[]) => tkCall<TicketCategoryWire[]>(g, "/categories", "PUT", { categories })
 export const applyTicketPreset = (g: string, key: string) => tkCall<TicketCategoryWire[]>(g, `/presets/${key}`, "POST")

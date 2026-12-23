@@ -2004,12 +2004,13 @@
         "rewardRole": "Rol de premio",
         "rewardLevel": "Nivel en que se da el rol",
         "lv": "niv.",
-        "rewardsPremium": "Los roles de premio son Premium. Las reglas actuales se ven pero no se pueden cambiar.",
+        "rewardsPremium": "El plan gratis incluye 3 roles de premio. Premium quita el límite.",
         "rewardCount": "Roles de premio: {{n}} de {{limit}}",
         "belowFirst": "Los niveles 1–{{n}} no tienen rango.",
         "add": "Rango",
         "defaults": "Restaurar rangos por defecto",
-        "defaultsAsk": "¿Reemplazar todos los rangos por los de defecto?"
+        "defaultsAsk": "¿Reemplazar todos los rangos por los de defecto?",
+        "rewardsPaused": "En el plan gratis solo funcionan los 3 premios de nivel más bajo. Los demás quedan guardados y vuelven a funcionar con Premium."
       },
       "mode": {
         "title": "Cómo se dan los roles",
@@ -2948,7 +2949,9 @@
       "noteHint": "El bot no entrega nada, solo lo muestra en las tarjetas y en el anuncio. Lo cumples tú.",
       "sumTop": "Los {{n}} más activos reciben @{{role}}.",
       "sumGift": "Cada miembro activo recibe +{{n}} XP.",
-      "sumNote": "Premio propio: {{note}}."
+      "sumNote": "Premio propio: {{note}}.",
+      "freeLine": "El plan gratis tiene 1 meta sin premios. Premium: hasta 5 metas, premios, avisos al 50% y 90% y un tablero fijado.",
+      "freePaused": "En el plan gratis solo funciona la primera meta. Las demás quedan guardadas y vuelven a funcionar con Premium."
     }
   },
   "purchases": {
@@ -4443,7 +4446,10 @@
         "transcript": "Así se ve la transcripción en lvl-up.bot.",
         "rating": "Llega al MD del miembro tras cerrar."
       }
-    }
+    },
+    "freeTopics": "El plan gratis incluye 3 temas con hasta 3 preguntas cada uno. Premium: hasta 25 temas y 5 preguntas.",
+    "moreTopics": "Más temas con Premium",
+    "automationFree": "El cierre automático, los recordatorios, el horario, la prioridad y las respuestas guardadas son parte de Premium. En el plan gratis se guardan pero no funcionan."
   },
   "transcript": {
     "err": {
@@ -4751,7 +4757,8 @@
       },
       "ifOk": "Si cumple los requisitos",
       "ifNot": "Si falta algo"
-    }
+    },
+    "freeLine": "El plan gratis tiene 2 sorteos a la vez, iniciados a mano. Premium añade sorteos automáticos (cada stream, cada semana, al cumplir una meta), tiempo visto, entradas extra, códigos por MD y el botón para reclamar."
   },
   "cc": {
     "title": "Comandos propios",
@@ -4981,6 +4988,7 @@
       "autoHint": "El bot responde una vez por pausa en cada canal para no saturar.",
       "empty": "Elige un comando o crea uno nuevo."
     },
-    "add": "añadir"
+    "add": "añadir",
+    "freeLine": "El plan gratis incluye {{commands}} comandos y {{auto}} respuestas automáticas. Premium: más comandos y acciones con roles (dar, quitar, alternar)."
   }
 }
