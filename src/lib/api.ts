@@ -1022,6 +1022,7 @@ export async function adminUpsertStoreTemplate(body: {
   status?: ProductStatus
   shortDescription?: string | null
   coverImageUrl?: string | null
+  bannerImageUrl?: string | null
   isActive?: boolean
   longDescription?: string | null
   category?: StoreCategory | null

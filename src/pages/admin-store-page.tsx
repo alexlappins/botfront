@@ -21,6 +21,7 @@ import {
   type StoreTemplateProduct,
 } from "@/lib/api"
 import { cn } from "@/lib/utils"
+import { PackImport } from "@/components/admin/pack-import"
 import { centsToInput, formatCents, parsePriceToCents } from "@/lib/price"
 import { ExternalLink, Loader2, Pencil, Plus, RotateCcw, Star, Trash2, Upload, X } from "lucide-react"
 
@@ -63,6 +64,8 @@ export function AdminStorePage() {
   const [tags, setTags] = useState<string[]>([])
   const [tagDraft, setTagDraft] = useState("")
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(null)
+  const [bannerImageUrl, setBannerImageUrl] = useState<string | null>(null)
+  const [uploadingBanner, setUploadingBanner] = useState(false)
   const [screenshots, setScreenshots] = useState<string[]>([])
   const [featured, setFeatured] = useState(false)
   const [featuredOrder, setFeaturedOrder] = useState("0")
@@ -152,6 +155,7 @@ export function AdminStorePage() {
       setCategory((existing.category as StoreCategory | null) ?? "")
       setTags(existing.tags ?? [])
       setCoverImageUrl(existing.coverImageUrl ?? null)
+      setBannerImageUrl(existing.bannerImageUrl ?? null)
       setScreenshots(existing.screenshots ?? [])
       setFeatured(Boolean(existing.featured))
       setFeaturedOrder(String(existing.featuredOrder ?? 0))
@@ -166,6 +170,7 @@ export function AdminStorePage() {
       setCategory("")
       setTags([])
       setCoverImageUrl(null)
+      setBannerImageUrl(null)
       setScreenshots([])
       setFeatured(false)
       setFeaturedOrder("0")
@@ -186,6 +191,19 @@ export function AdminStorePage() {
       setError(e instanceof Error ? e.message : "Не вдалося завантажити файл")
     } finally {
       setUploadingShot(false)
+    }
+  }
+
+  async function uploadBanner(file: File) {
+    setUploadingBanner(true)
+    setError(null)
+    try {
+      const { url } = await uploadFile(file)
+      setBannerImageUrl(url)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Не вдалося завантажити файл")
+    } finally {
+      setUploadingBanner(false)
     }
   }
 
@@ -230,6 +248,7 @@ export function AdminStorePage() {
         category: category || null,
         tags,
         coverImageUrl,
+        bannerImageUrl,
         screenshots,
         featured,
         featuredOrder: Number(featuredOrder) || 0,
@@ -570,6 +589,10 @@ export function AdminStorePage() {
                   />
                 </div>
 
+                {templateId && (
+                  <PackImport templateId={templateId} onCover={setCoverImageUrl} onBanner={setBannerImageUrl} />
+                )}
+
                 <div className="grid gap-2">
                   <Label>Обкладинка (16:9)</Label>
                   <div className="flex flex-wrap items-center gap-3">
@@ -607,6 +630,47 @@ export function AdminStorePage() {
                       </div>
                     ) : (
                       <span className="text-xs text-[hsl(var(--muted-foreground))]">без неї береться перший скриншот</span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid gap-2">
+                  <Label>Банер (широка смуга на сторінці встановлення)</Label>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label
+                      className={cn(
+                        "inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/30 px-3 py-2 text-sm hover:border-[#FFDA78] hover:text-[#FFDA78]",
+                        uploadingBanner && "cursor-not-allowed opacity-50",
+                      )}
+                    >
+                      {uploadingBanner ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+                      {bannerImageUrl ? "Замінити" : "Завантажити"}
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        className="hidden"
+                        disabled={uploadingBanner}
+                        onChange={(e) => {
+                          const f = e.target.files?.[0]
+                          if (f) void uploadBanner(f)
+                          e.target.value = ""
+                        }}
+                      />
+                    </label>
+                    {bannerImageUrl ? (
+                      <div className="relative h-10 w-[136px] overflow-hidden rounded-md border border-[hsl(var(--border))]">
+                        <img src={bannerImageUrl} alt="Банер" className="h-full w-full object-cover" />
+                        <button
+                          type="button"
+                          onClick={() => setBannerImageUrl(null)}
+                          aria-label="Прибрати банер"
+                          className="absolute right-0.5 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-black/60 text-white hover:bg-red-500/80"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ) : (
+                      <span className="text-xs text-[hsl(var(--muted-foreground))]">без нього береться обкладинка; напис має бути по центру</span>
                     )}
                   </div>
                 </div>
