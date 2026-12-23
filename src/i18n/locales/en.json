@@ -1796,7 +1796,7 @@
       "title": "Rank card (visual)",
       "description": "Colors and background. The preview updates automatically.",
       "bgImage": "Background image (URL)",
-      "bgImageHint": "Optional. If empty, the background color is used.",
+      "bgImageHint": "Optional. If empty, the background color is used. An animated GIF makes the /rank, leaderboard and level-up cards move in Discord (the preview here shows one frame).",
       "bgColor": "Background color",
       "overlay": "Overlay darkness (%)",
       "primaryText": "Primary text",

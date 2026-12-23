@@ -1796,7 +1796,7 @@
       "title": "Rank card (visual)",
       "description": "Colores y fondo. La vista previa se actualiza automáticamente.",
       "bgImage": "Imagen de fondo (URL)",
-      "bgImageHint": "Opcional. Si está vacío, se usa el color de fondo.",
+      "bgImageHint": "Opcional. Si está vacío, se usa el color de fondo. Un GIF animado hace que las tarjetas de /rank, la clasificación y la subida de nivel se muevan en Discord (la vista previa muestra un fotograma).",
       "bgColor": "Color de fondo",
       "overlay": "Oscurecimiento overlay (%)",
       "primaryText": "Texto principal",
