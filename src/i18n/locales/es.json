@@ -1815,7 +1815,9 @@
       "font": "Fuente de las tarjetas",
       "fontHint": "Se usa en todas las tarjetas: rango, subida de nivel, clasificación, directo y billete de bienvenida.",
       "fontInter": "limpia, neutra",
-      "fontFredoka": "redondeada, amigable"
+      "fontFredoka": "redondeada, amigable",
+      "bgTallTitle": "Fondo de la clasificación",
+      "bgTallHint": "Opcional. La tarjeta de clasificación es más alta, así que una imagen más alta (unos 1024×600) mantiene marcos y bordes. Si está vacío, se usa el fondo principal."
     },
     "advanced": {
       "title": "Avanzado",

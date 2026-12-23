@@ -1815,7 +1815,9 @@
       "font": "Card font",
       "fontHint": "Used on every card: rank, level-up, leaderboard, stream and welcome ticket.",
       "fontInter": "clean, neutral",
-      "fontFredoka": "rounded, friendly"
+      "fontFredoka": "rounded, friendly",
+      "bgTallTitle": "Leaderboard background",
+      "bgTallHint": "Optional. The leaderboard card is taller, so a taller image (about 1024×600) keeps frames and edges intact. If empty, the main background is used."
     },
     "advanced": {
       "title": "Advanced",

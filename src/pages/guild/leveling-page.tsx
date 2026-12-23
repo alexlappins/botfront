@@ -81,6 +81,8 @@ type Reward = { k: string; id?: string; level: number; roleId: string }
 type Perm = { mode: LevelingPermMode; roles: string[] }
 type Card = {
   img: string | null
+  /** Leaderboard background (taller card); empty = same as img. */
+  imgTall: string | null
   bg: string
   overlay: number
   primary: string
@@ -201,6 +203,7 @@ function fromState(s: LevelingState, perms: LevelingPermissionsResponse | null):
     stack: st.roleRewardsMode !== "replace",
     card: {
       img: st.rankBgImageUrl,
+      imgTall: st.rankBgTallImageUrl ?? null,
       bg: st.rankBgColor,
       overlay: st.rankOverlayOpacity,
       primary: st.rankPrimaryTextColor,
@@ -246,6 +249,7 @@ function toSettings(f: Form): Partial<LevelingSettings> {
 function cardStyle(c: Card) {
   return {
     rankBgImageUrl: c.img,
+    rankBgTallImageUrl: c.imgTall,
     rankBgColor: c.bg,
     rankOverlayOpacity: c.overlay,
     rankPrimaryTextColor: c.primary,
@@ -1462,6 +1466,9 @@ function CardTab({ guildId, f, set, channels, cardDirty }: { guildId: string; f:
           </label>
         )}
         <p className="mt-2 text-xs text-white/40">{t("leveling.card.bgImageHint")}</p>
+        <p className="mb-2 mt-5 text-sm font-semibold text-white/80">{t("leveling.card.bgTallTitle")}</p>
+        <ImageUploadField value={c.imgTall} onChange={(imgTall) => setCard({ imgTall })} />
+        <p className="mt-2 text-xs text-white/40">{t("leveling.card.bgTallHint")}</p>
       </Section>
 
       <Section title={t("leveling.v2.card.font")}>

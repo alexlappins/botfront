@@ -980,6 +980,7 @@ function RankCardSubblock({
 }) {
   const [s, setS] = useState({
     rankBgImageUrl: initial.rankBgImageUrl,
+    rankBgTallImageUrl: initial.rankBgTallImageUrl ?? null,
     rankBgColor: initial.rankBgColor,
     rankOverlayOpacity: initial.rankOverlayOpacity,
     rankPrimaryTextColor: initial.rankPrimaryTextColor,
@@ -1008,6 +1009,9 @@ function RankCardSubblock({
     >
       <Field label="Фонове зображення">
         <ImageUploadField value={s.rankBgImageUrl} onChange={(url) => setS({ ...s, rankBgImageUrl: url })} />
+      </Field>
+      <Field label="Фон лідерборду (вища картка, необов'язково)">
+        <ImageUploadField value={s.rankBgTallImageUrl} onChange={(url) => setS({ ...s, rankBgTallImageUrl: url })} />
       </Field>
       <div className="grid grid-cols-2 gap-2">
         <Field label="Цвет фона">

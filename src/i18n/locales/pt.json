@@ -1815,7 +1815,9 @@
       "font": "Fonte dos cartões",
       "fontHint": "Usada em todos os cartões: rank, subida de nível, classificação, live e bilhete de boas-vindas.",
       "fontInter": "limpa, neutra",
-      "fontFredoka": "arredondada, amigável"
+      "fontFredoka": "arredondada, amigável",
+      "bgTallTitle": "Fundo do ranking",
+      "bgTallHint": "Opcional. O card do ranking é mais alto, então uma imagem mais alta (cerca de 1024×600) mantém molduras e bordas. Se vazio, usa o fundo principal."
     },
     "advanced": {
       "title": "Avançado",

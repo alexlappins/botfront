@@ -2464,6 +2464,8 @@ export type LevelingSettings = {
   watchXpDailyCap?: number
   roleRewardsMode: "stack" | "replace"
   rankBgImageUrl: string | null
+  /** Optional background for the taller leaderboard card. */
+  rankBgTallImageUrl?: string | null
   rankBgColor: string
   rankOverlayOpacity: number
   rankPrimaryTextColor: string
@@ -2830,6 +2832,7 @@ export async function toggleTwitchModule(
 export type RankCardStyleOverride = Partial<{
   rankCardFont: string
   rankBgImageUrl: string | null
+  rankBgTallImageUrl: string | null
   rankBgColor: string
   rankOverlayOpacity: number
   rankPrimaryTextColor: string
@@ -2888,6 +2891,8 @@ export type TemplateLevelingSettings = {
   voiceXpAfkMinutes: number
   roleRewardsMode: "stack" | "replace"
   rankBgImageUrl: string | null
+  /** Optional background for the taller leaderboard card. */
+  rankBgTallImageUrl?: string | null
   rankBgColor: string
   rankOverlayOpacity: number
   rankPrimaryTextColor: string
