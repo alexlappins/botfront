@@ -4988,5 +4988,11 @@
     },
     "add": "add",
     "freeLine": "The free plan includes {{commands}} commands and {{auto}} autoresponses. Premium: more commands and role actions (give, take, toggle)."
+  },
+  "botPerms": {
+    "banner": "The bot is missing some permissions on this server, so tickets, AutoMod, invite tracking and template installs may not work. Updating takes one click: the bot stays on the server and keeps all its settings.",
+    "fix": "Update bot permissions",
+    "installStopped": "The install stopped before changing anything: the bot doesn't have enough permissions on this server. Update its permissions, then try again.",
+    "thenRetry": "After you confirm in Discord, come back here and press “Try again”."
   }
 }

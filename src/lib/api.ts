@@ -1108,6 +1108,30 @@ export async function getPurchaseInstall(id: string): Promise<PendingInstallInfo
   return res.json()
 }
 
+export interface BotPermissionsInfo {
+  onServer: boolean
+  missing: string[]
+  reauthUrl: string
+}
+
+/** Bot permissions on a server — drives the "update the bot's permissions" banner. */
+export async function getBotPermissions(guildId: string): Promise<BotPermissionsInfo> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/bot-permissions`, fetchOptions)
+  if (!res.ok) await throwApiError(res, "Failed to load bot permissions")
+  return res.json()
+}
+
+/** Error prefix the backend uses when an install stopped because the bot lacks permissions. */
+export const MISSING_PERMISSIONS_PREFIX = "missing_permissions:"
+
+/** One-server re-authorize link built from the regular invite link. */
+export function reauthLink(inviteUrl: string, guildId: string): string {
+  const u = new URL(inviteUrl)
+  u.searchParams.set("guild_id", guildId)
+  u.searchParams.set("disable_guild_select", "true")
+  return u.toString()
+}
+
 export async function setInstallRemind(id: string, on: boolean): Promise<PendingInstallInfo> {
   const res = await fetch(`${API_BASE}/store/installs/${id}/remind`, { ...fetchOptions, method: "PUT", body: JSON.stringify({ on }) })
   if (!res.ok) await throwApiError(res, "Failed to save")

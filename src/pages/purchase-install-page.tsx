@@ -24,6 +24,8 @@ import {
   getMyPurchases,
   getPurchaseInstall,
   getStoreProduct,
+  MISSING_PERMISSIONS_PREFIX,
+  reauthLink,
   setInstallRemind,
   startPurchaseInstall,
   triggerPurchaseInstall,
@@ -458,10 +460,27 @@ export function PurchaseInstallPage() {
                   ? t("install.v2.failAt", { stage: t(`install.v2.st.${info.progress}`) })
                   : t("install.v2.failTitle")}
               </h2>
-              {info.error && (
-                <p className="mb-3 text-sm text-white/75">
-                  {t("install.v2.failReason")} <b className="text-white">{info.error}</b>
-                </p>
+              {info.error?.startsWith(MISSING_PERMISSIONS_PREFIX) ? (
+                <div className="mb-4">
+                  <p className="mb-3 text-sm text-white/75">{t("botPerms.installStopped")}</p>
+                  {info.botInviteUrl && info.guildId && (
+                    <a
+                      href={reauthLink(info.botInviteUrl, info.guildId)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={GOLD_BTN}
+                    >
+                      {t("botPerms.fix")}
+                    </a>
+                  )}
+                  <p className="mt-2 text-xs text-white/55">{t("botPerms.thenRetry")}</p>
+                </div>
+              ) : (
+                info.error && (
+                  <p className="mb-3 text-sm text-white/75">
+                    {t("install.v2.failReason")} <b className="text-white">{info.error}</b>
+                  </p>
+                )
               )}
               <p className="mb-1 text-sm font-semibold text-[#FFF6E6]">{t("install.v2.failWhat")}</p>
               <ul className="mb-4 list-disc space-y-1 pl-5 text-sm text-white/75">

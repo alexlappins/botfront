@@ -5003,5 +5003,11 @@
     },
     "add": "adicionar",
     "freeLine": "O plano grátis inclui {{commands}} comandos e {{auto}} respostas automáticas. Premium: mais comandos e ações com cargos (dar, tirar, alternar)."
+  },
+  "botPerms": {
+    "banner": "O bot está sem algumas permissões neste servidor, então tickets, AutoMod, rastreamento de convites e instalação de templates podem não funcionar. Atualizar leva um clique: o bot continua no servidor e mantém todas as configurações.",
+    "fix": "Atualizar permissões do bot",
+    "installStopped": "A instalação parou sem alterar nada: o bot não tem permissões suficientes neste servidor. Atualize as permissões dele e tente de novo.",
+    "thenRetry": "Depois de confirmar no Discord, volte aqui e clique em “Tentar novamente”."
   }
 }
