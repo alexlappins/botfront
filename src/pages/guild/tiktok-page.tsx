@@ -396,10 +396,10 @@ function Editor({ guildId }: { guildId: string }) {
                   {t("tiktok.test")}
                 </button>
               </Section>
-              <Section title={t("tiktok.wow.title")} chip={!premium}>
-                <Toggle checked={premium && s.pulse} disabled={s.look === "text"} onChange={gated((v) => set({ pulse: v }))} label={t("tiktok.wow.pulse")} hint={t("tiktok.wow.pulseHint")} />
-                <Toggle checked={premium && s.milestones} onChange={gated((v) => set({ milestones: v }))} label={t("tiktok.wow.miles")} hint={t("tiktok.wow.milesHint")} />
-                <Toggle checked={premium && s.recap} onChange={gated((v) => set({ recap: v }))} label={t("tiktok.wow.recap")} hint={t("tiktok.wow.recapHint")} />
+              <Section title={t("tiktok.wow.title")}>
+                <Toggle checked={s.pulse} disabled={s.look === "text"} onChange={(v) => set({ pulse: v })} label={t("tiktok.wow.pulse")} hint={t("tiktok.wow.pulseHint")} />
+                <Toggle checked={premium && s.milestones} onChange={gated((v) => set({ milestones: v }))} chip={!premium} label={t("tiktok.wow.miles")} hint={t("tiktok.wow.milesHint")} />
+                <Toggle checked={premium && s.recap} onChange={gated((v) => set({ recap: v }))} chip={!premium} label={t("tiktok.wow.recap")} hint={t("tiktok.wow.recapHint")} />
               </Section>
               {st.posts.length > 0 && (
                 <Section title={t("tiktok.posts")}>
@@ -702,7 +702,7 @@ function Seg<V extends string>({ value, options, onChange }: { value: V; options
   )
 }
 
-function Toggle({ checked, onChange, label, hint, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string; disabled?: boolean }) {
+function Toggle({ checked, onChange, label, hint, disabled, chip }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string; disabled?: boolean; chip?: boolean }) {
   return (
     <div className={cn("flex items-start gap-3 text-sm text-white/80", disabled && "opacity-50")}>
       <button
@@ -717,7 +717,7 @@ function Toggle({ checked, onChange, label, hint, disabled }: { checked: boolean
         <span className={cn("absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform", checked && "translate-x-4")} />
       </button>
       <span>
-        {label}
+        {label} {chip && <PremiumChip />}
         {hint && <span className="block text-xs text-white/40">{hint}</span>}
       </span>
     </div>

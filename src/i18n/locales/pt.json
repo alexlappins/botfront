@@ -5082,7 +5082,7 @@
       "removed": "Conta desconectada",
       "revoked": "O acesso ao TikTok expirou ou foi retirado. Vídeos novos não estão sendo publicados.",
       "again": "Conectar de novo",
-      "paused": "Guardada, mas não publica: o plano grátis usa 1 conta."
+      "paused": "Guardada, mas não publica: o plano grátis usa as 6 primeiras contas."
     },
     "v": {
       "title": "Quando sai um vídeo novo",
@@ -5091,7 +5091,7 @@
     "wow": {
       "title": "O vídeo continua vivo",
       "pulse": "Números ao vivo no cartão",
-      "pulseHint": "Visualizações, curtidas e a linha de crescimento se atualizam na própria mensagem por 72 horas.",
+      "pulseHint": "Visualizações, curtidas e a linha de crescimento se atualizam na própria mensagem: 24 horas grátis, 72 horas com Premium.",
       "miles": "Recordes",
       "milesHint": "Um cartão próprio quando um vídeo passa de 1K, 5K, 10K… visualizações ou a conta chega a um número redondo de seguidores.",
       "recap": "Resumo da semana",

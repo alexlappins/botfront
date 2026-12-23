@@ -5067,7 +5067,7 @@
       "removed": "Account disconnected",
       "revoked": "TikTok access expired or was withdrawn. New videos are not being posted.",
       "again": "Connect again",
-      "paused": "Kept, but not posting: the free plan runs 1 account."
+      "paused": "Kept, but not posting: the free plan runs the first 6 accounts."
     },
     "v": {
       "title": "When a new video comes out",
@@ -5076,7 +5076,7 @@
     "wow": {
       "title": "The video keeps living",
       "pulse": "Live numbers on the card",
-      "pulseHint": "Views, likes and the growth line update right inside the message for 72 hours.",
+      "pulseHint": "Views, likes and the growth line update right inside the message: 24 hours free, 72 hours with Premium.",
       "miles": "Milestones",
       "milesHint": "A card of its own when a video passes 1K, 5K, 10K… views or the account reaches a round number of followers.",
       "recap": "Weekly recap",
