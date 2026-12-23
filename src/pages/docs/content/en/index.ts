@@ -46,12 +46,15 @@ const content: DocsContent = {
    "id": "stream",
    "icon": "stream-scenes",
    "title": "Stream",
-   "desc": "Live alerts, Twitch events and Stream Shield",
+   "desc": "Twitch, TikTok, YouTube, Kick and Stream Shield",
    "slugs": [
     "stream-alerts",
     "twitch-events",
     "live-role",
     "stream-schedule",
+    "tiktok",
+    "youtube",
+    "kick",
     "stream-shield"
    ]
   },
@@ -359,7 +362,7 @@ const content: DocsContent = {
         ],
         [
          "Stream",
-         "[[Twitch]]"
+         "[[Twitch]] · [[TikTok]] · [[YouTube]] · [[Kick]]"
         ],
         [
          "Protection",
@@ -575,6 +578,21 @@ const content: DocsContent = {
          "Stream schedule",
          "—",
          "Sync with Discord events"
+        ],
+        [
+         "TikTok (soon)",
+         "Up to 6 accounts, live numbers for 24 hours",
+         "Up to 25 accounts, 72 hours, milestones, weekly recap, goal"
+        ],
+        [
+         "YouTube (soon)",
+         "Up to 12 channels, live numbers for 24 hours",
+         "Up to 50 channels, 72 hours, milestones, Discord events for streams"
+        ],
+        [
+         "Kick (soon)",
+         "Up to 15 streamers, stream story",
+         "Up to 50 streamers, announcements only for chosen games"
         ],
         [
          "Protection",
@@ -1470,6 +1488,10 @@ const content: DocsContent = {
          "How many boosts the server has."
         ],
         [
+         "TikTok followers · Premium",
+         "How many followers the connected [TikTok](/docs/tiktok) has."
+        ],
+        [
          "Messages",
          "Messages written since the goal started."
         ],
@@ -2068,6 +2090,452 @@ const content: DocsContent = {
        "k": "prem",
        "b": "Premium only",
        "x": "When Premium ends, syncing stops and events already created stay."
+      }
+     ]
+    }
+   ]
+  },
+  "tiktok": {
+   "slug": "tiktok",
+   "title": "TikTok",
+   "lead": "New TikTok videos appear in Discord by themselves as a card with live numbers, and you can tell the server you are live with one tap.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Stream",
+     "TikTok"
+    ],
+    "to": "/tiktok"
+   },
+   "keywords": [
+    "tiktok",
+    "tiktok videos",
+    "tiktok live",
+    "video",
+    "live",
+    "on air"
+   ],
+   "sections": [
+    {
+     "id": "live",
+     "title": "The “I'm live” post",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "TikTok does not tell bots when a stream starts, so you do it yourself: the `/tiktok live` command or the button on the “I'm live” tab. The bot posts a LIVE card with a button to your stream."
+      },
+      {
+       "t": "p",
+       "x": "To finish: `/tiktok end`. If you forget, the bot closes the post itself after the time you chose, 4 hours by default."
+      }
+     ]
+    },
+    {
+     "id": "videos",
+     "title": "New videos",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "Connecting accounts: soon",
+       "x": "We are waiting for TikTok's approval. The “I'm live” post is available now, nothing has to be connected for it."
+      },
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Connect TikTok",
+         "x": "[[TikTok]] → “Connect TikTok”. You sign in on TikTok's own site: the bot never sees the password and posts nothing there."
+        },
+        {
+         "b": "Pick a Discord channel",
+         "x": "Pick who to mention there too, and change the text."
+        },
+        {
+         "b": "Save and test",
+         "x": "“Save”, then “Send a test”."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The bot checks for new videos every 10 minutes. Videos older than a day are not posted."
+      },
+      {
+       "t": "p",
+       "x": "The bot sees only a TikTok whose owner gave access. To connect a teammate, send them a one-time link: the “Invite a creator” button."
+      }
+     ]
+    },
+    {
+     "id": "counter",
+     "title": "Counter and goal",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The counter shows your follower count in the name of a voice channel. The “TikTok followers” goal is created in [[Goals]] and is part of Premium."
+      }
+     ]
+    },
+    {
+     "id": "limits",
+     "title": "Free and Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Free",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "TikTok accounts",
+         "Up to 6",
+         "Up to 25"
+        ],
+        [
+         "Live numbers on the card",
+         "24 hours",
+         "72 hours"
+        ],
+        [
+         "Milestones, weekly recap, goal",
+         "—",
+         "Yes"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Commands",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/tiktok live",
+         "x": "Tell the server that you are live.",
+         "who": "People who can manage the server"
+        },
+        {
+         "c": "/tiktok end",
+         "x": "Close the stream post.",
+         "who": "People who can manage the server"
+        },
+        {
+         "c": "/tiktok week",
+         "x": "The last 7 days in one card.",
+         "who": "People who can manage the server"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "youtube": {
+   "slug": "youtube",
+   "title": "YouTube",
+   "lead": "New YouTube videos, premieres and streams come to Discord by themselves. No Google sign-in needed.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Stream",
+     "YouTube"
+    ],
+    "to": "/youtube"
+   },
+   "keywords": [
+    "youtube",
+    "yt",
+    "shorts",
+    "premiere",
+    "video",
+    "reminder"
+   ],
+   "sections": [
+    {
+     "id": "setup",
+     "title": "Customize",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "Soon",
+       "x": "Adding channels is not open yet. Settings and previews in the panel already work."
+      },
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Add a YouTube channel",
+         "x": "[[YouTube]] → paste a channel link or its @handle. Any public channel works."
+        },
+        {
+         "b": "Pick a Discord channel",
+         "x": "One common channel or a separate one for each creator."
+        },
+        {
+         "b": "Choose what to post",
+         "x": "Regular videos, Shorts, streams, premieres. Shorts are off by default."
+        },
+        {
+         "b": "Save and test",
+         "x": "“Save”, then “Send a test”."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The bot does not post old videos, only new ones from the moment you add the channel."
+      }
+     ]
+    },
+    {
+     "id": "streams",
+     "title": "Streams and premieres",
+     "blocks": [
+      {
+       "t": "ol",
+       "items": [
+        "**Soon.** If a stream is scheduled, the bot posts an announcement no earlier than a week ahead. Everyone sees their own local time.",
+        "**LIVE.** A new message with the mention replaces the announcement. Viewers update every 5 minutes.",
+        "**Ended.** The same message shows how long the stream lasted and has a button to the replay."
+       ]
+      },
+      {
+       "t": "call",
+       "k": "tip",
+       "b": "The “Remind me” button",
+       "x": "Whoever presses 🔔 under the announcement is mentioned the moment it starts. Pressing again cancels the reminder."
+      }
+     ]
+    },
+    {
+     "id": "counter",
+     "title": "Subscriber counter",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Shows the subscribers of the first channel on the list in the name of a voice channel. Updates every 10 minutes. YouTube rounds this number itself."
+      }
+     ]
+    },
+    {
+     "id": "limits",
+     "title": "Free and Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Free",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "YouTube channels",
+         "Up to 12",
+         "Up to 50"
+        ],
+        [
+         "Live numbers on the card",
+         "24 hours",
+         "72 hours"
+        ],
+        [
+         "View and subscriber milestones",
+         "—",
+         "Yes"
+        ],
+        [
+         "Discord event for a scheduled stream",
+         "—",
+         "Yes"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Commands",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/youtube add",
+         "x": "Add a YouTube channel.",
+         "who": "People who can manage the server"
+        },
+        {
+         "c": "/youtube remove",
+         "x": "Remove a channel from the list.",
+         "who": "People who can manage the server"
+        },
+        {
+         "c": "/youtube list",
+         "x": "Show the list of channels.",
+         "who": "People who can manage the server"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "kick": {
+   "slug": "kick",
+   "title": "Kick",
+   "lead": "A Kick stream announcement that lives with the stream: it shows a new game, and afterwards it turns into the story of the stream.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Stream",
+     "Kick"
+    ],
+    "to": "/kick"
+   },
+   "keywords": [
+    "kick",
+    "kick",
+    "kick.com",
+    "on air",
+    "stream",
+    "live"
+   ],
+   "sections": [
+    {
+     "id": "setup",
+     "title": "Customize",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "Soon",
+       "x": "Adding channels is not open yet. Settings and previews in the panel already work."
+      },
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Add a streamer",
+         "x": "[[Kick]] → paste a kick.com link or a name. No Kick sign-in needed."
+        },
+        {
+         "b": "Pick a Discord channel",
+         "x": "One common channel or a separate one for each streamer."
+        },
+        {
+         "b": "Save and test",
+         "x": "“Save”, then “Send a test”."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "If the streamer is already live when you add them, announcements start with the next stream."
+      }
+     ]
+    },
+    {
+     "id": "message",
+     "title": "One stream, one message",
+     "blocks": [
+      {
+       "t": "ol",
+       "items": [
+        "**Goes live.** The LIVE card with a mention.",
+        "**Changes the game.** The card updates within a minute, without a new mention.",
+        "**Ends.** The card shows how long the stream lasted, which games were on and the most viewers."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "If the stream drops and comes back within 5 minutes, the bot treats it as the same stream."
+      },
+      {
+       "t": "call",
+       "k": "tip",
+       "b": "The “Ping me next time” button",
+       "x": "Every member picks whose streams to be mentioned for. No roles needed."
+      }
+     ]
+    },
+    {
+     "id": "counter",
+     "title": "Subscription counter",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Shows paid and gifted subscriptions of the first streamer on the list. Kick does not give follower counts to bots."
+      }
+     ]
+    },
+    {
+     "id": "limits",
+     "title": "Free and Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Free",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "Kick streamers",
+         "Up to 15",
+         "Up to 50"
+        ],
+        [
+         "Announce only chosen games",
+         "—",
+         "Yes"
+        ],
+        [
+         "Stream story, mentions, counter",
+         "Yes",
+         "Yes"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Commands",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/kick-live add",
+         "x": "Add a streamer.",
+         "who": "People who can manage the server"
+        },
+        {
+         "c": "/kick-live remove",
+         "x": "Remove a streamer from the list.",
+         "who": "People who can manage the server"
+        },
+        {
+         "c": "/kick-live list",
+         "x": "The list of streamers and who is live now.",
+         "who": "People who can manage the server"
+        }
+       ]
+      },
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "Do not mix it up with /kick",
+       "x": "The `/kick` command removes a member from the server. For the Kick platform use `/kick-live`."
       }
      ]
     }
@@ -2997,6 +3465,21 @@ const content: DocsContent = {
         {
          "c": "/twitch add · remove · list",
          "x": "Twitch channels for stream alerts.",
+         "who": "People who can manage the server"
+        },
+        {
+         "c": "/tiktok live · end · week",
+         "x": "The [“I'm live” post for TikTok](/docs/tiktok) and the weekly recap.",
+         "who": "People who can manage the server"
+        },
+        {
+         "c": "/youtube add · remove · list",
+         "x": "[YouTube](/docs/youtube) channels.",
+         "who": "People who can manage the server"
+        },
+        {
+         "c": "/kick-live add · remove · list",
+         "x": "[Kick](/docs/kick) streamers.",
          "who": "People who can manage the server"
         },
         {

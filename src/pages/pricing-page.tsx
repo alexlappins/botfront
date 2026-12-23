@@ -89,6 +89,7 @@ export function PricingPage() {
                 </li>
               ))}
           </ul>
+          <Soon text={t("pricing.features.soonFree")} />
         </div>
 
         {/* Premium */}
@@ -119,6 +120,7 @@ export function PricingPage() {
               ))}
           </ul>
 
+          <Soon text={t("pricing.features.soonPremium")} />
           {premium && !trial ? (
             <div className="space-y-2">
               <p className="text-sm text-emerald-400">{t("pricing.alreadyPremium")}</p>
@@ -158,6 +160,21 @@ export function PricingPage() {
           {err && <p className="text-xs text-red-400">{err}</p>}
         </div>
       </div>
+    </div>
+  )
+}
+
+/** Platforms that are built but still wait for their keys: named apart, so nobody pays for them by mistake. */
+function Soon({ text }: { text: string }) {
+  const { t } = useTranslation()
+  return (
+    <div className="rounded-xl border border-dashed border-white/15 px-3 py-2.5 text-xs text-white/60">
+      <p className="mb-1 font-semibold text-white/80">{t("pricing.soon")}</p>
+      <ul className="space-y-1">
+        {text.split("·").map((f) => (
+          <li key={f}>{f.trim()}</li>
+        ))}
+      </ul>
     </div>
   )
 }

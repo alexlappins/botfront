@@ -25,6 +25,7 @@ import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { cn } from "@/lib/utils"
 import { btnGhost, btnGold, compact, fieldCls } from "@/lib/platform-ui"
 import { ChannelPick, Row, Section, Seg, Toggle } from "@/components/platform-bits"
+import { HelpLink } from "@/components/help-link"
 import { PremiumChip, usePremiumModal } from "@/components/premium"
 
 /**
@@ -35,6 +36,7 @@ import { PremiumChip, usePremiumModal } from "@/components/premium"
 
 type Tab = "streams" | "counter"
 const TABS: Tab[] = ["streams", "counter"]
+const HELP_TAB: Record<Tab, string> = { streams: "kick#message", counter: "kick#counter" }
 const KINDS: KickPreviewKind[] = ["live", "ended"]
 const VARS = ["{ping}", "{creator}", "{game}", "{title}", "{link}"]
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
@@ -216,6 +218,7 @@ function Editor({ guildId }: { guildId: string }) {
             Kick
           </h1>
           <p className="mt-1 text-sm text-white/50">{t("kick.sub")}</p>
+          <HelpLink to="kick" />
         </div>
         <Seg
           value={s.enabled ? "on" : "off"}
@@ -306,6 +309,7 @@ function Editor({ guildId }: { guildId: string }) {
             {t(`kick.tab.${k}`)}
           </button>
         ))}
+        <HelpLink variant="tab" to={HELP_TAB[tab]} className="ml-auto" />
       </div>
 
       <div className="lc-msg-grid grid grid-cols-1 items-start gap-5">

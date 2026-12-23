@@ -25,6 +25,7 @@ import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { cn } from "@/lib/utils"
 import { btnGhost, btnGold, compact, fieldCls } from "@/lib/platform-ui"
 import { ChannelPick, Row, Section, Seg, Toggle } from "@/components/platform-bits"
+import { HelpLink } from "@/components/help-link"
 import { PremiumChip, usePremiumModal } from "@/components/premium"
 
 /**
@@ -35,6 +36,7 @@ import { PremiumChip, usePremiumModal } from "@/components/premium"
 
 type Tab = "videos" | "streams" | "counter"
 const TABS: Tab[] = ["videos", "streams", "counter"]
+const HELP_TAB: Record<Tab, string> = { videos: "youtube#setup", streams: "youtube#streams", counter: "youtube#counter" }
 const VARS = ["{ping}", "{creator}", "{title}", "{link}"]
 const PV_TAB: Record<Tab, YouTubePreviewKind[]> = { videos: ["video", "short", "views", "subscribers"], streams: ["upcoming", "live", "ended"], counter: [] }
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
@@ -232,6 +234,7 @@ function Editor({ guildId }: { guildId: string }) {
             YouTube
           </h1>
           <p className="mt-1 text-sm text-white/50">{t("youtube.sub")}</p>
+          <HelpLink to="youtube" />
         </div>
         <Seg
           value={s.enabled ? "on" : "off"}
@@ -320,6 +323,7 @@ function Editor({ guildId }: { guildId: string }) {
             {t(`youtube.tab.${k}`)}
           </button>
         ))}
+        <HelpLink variant="tab" to={HELP_TAB[tab]} className="ml-auto" />
       </div>
 
       <div className="lc-msg-grid grid grid-cols-1 items-start gap-5">

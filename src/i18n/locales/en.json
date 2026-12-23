@@ -2100,14 +2100,17 @@
     "backToDashboard": "Back to dashboard",
     "features": {
       "freeList": "Moderation, cases and AutoMod · Welcome message and welcome ticket · Levels for chat and voice, 3 role rewards · Role picker and message templates · Server logs (7 groups) · Up to 3 Twitch channels, Twitch events as text · Live Role (1 setup) · Tickets: 3 topics, forms, transcripts · Giveaways: 2 at a time · 10 custom commands and 10 autoresponses · 1 server goal · Panic Mode, account-age filter, whitelist",
-      "premiumList": "Everything in Free · A giveaway on every stream, weekly or when a goal is reached · XP for watching your stream · Stream Shield · Up to 5 server goals with rewards · Up to 25 Twitch channels, your own alert look, “stream ended” · Twitch events as image cards · Twitch schedule → Discord events · Unlimited level role rewards · Tickets: 25 topics, auto-close, reminders, working hours, applications · Up to 250 custom commands, role actions · Welcome variants, returning members, goodbye · Your own bot name and avatar · Anti-raid and anti-nuke auto-actions, quarantine, snapshots · Scheduled posts · Alerts in DMs · Priority support"
+      "premiumList": "Everything in Free · A giveaway on every stream, weekly or when a goal is reached · XP for watching your stream · Stream Shield · Up to 5 server goals with rewards · Up to 25 Twitch channels, your own alert look, “stream ended” · Twitch events as image cards · Twitch schedule → Discord events · Unlimited level role rewards · Tickets: 25 topics, auto-close, reminders, working hours, applications · Up to 250 custom commands, role actions · Welcome variants, returning members, goodbye · Your own bot name and avatar · Anti-raid and anti-nuke auto-actions, quarantine, snapshots · Scheduled posts · Alerts in DMs · Priority support",
+      "soonFree": "TikTok: 6 accounts, the “I'm live” post · YouTube: 12 channels, streams, reminders · Kick: 15 streamers, stream story",
+      "soonPremium": "TikTok: 25 accounts, milestones, weekly recap, goal · YouTube: 50 channels, milestones, Discord events · Kick: 50 streamers, announcements only for chosen games"
     },
     "perYear": "/year per server",
     "yearNote": "That's $4.08 a month — 32% less than paying monthly.",
     "ctaMonth": "Monthly — $5.99",
     "ctaYear": "Yearly — $49",
     "gift": "Premium gift with your template until {{date}}. When it ends, everything the template set up keeps working.",
-    "legacy": "Already paying $4.99 a month? You keep that price for as long as your subscription is active."
+    "legacy": "Already paying $4.99 a month? You keep that price for as long as your subscription is active.",
+    "soon": "Soon, once the platforms are connected"
   },
   "imageUpload": {
     "upload": "Upload image",

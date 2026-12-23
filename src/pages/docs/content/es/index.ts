@@ -46,12 +46,15 @@ const content: DocsContent = {
    "id": "stream",
    "icon": "stream-scenes",
    "title": "Stream",
-   "desc": "Avisos de directo, eventos de Twitch y Stream Shield",
+   "desc": "Twitch, TikTok, YouTube, Kick y Stream Shield",
    "slugs": [
     "stream-alerts",
     "twitch-events",
     "live-role",
     "stream-schedule",
+    "tiktok",
+    "youtube",
+    "kick",
     "stream-shield"
    ]
   },
@@ -359,7 +362,7 @@ const content: DocsContent = {
         ],
         [
          "Stream",
-         "[[Twitch]]"
+         "[[Twitch]] · [[TikTok]] · [[YouTube]] · [[Kick]]"
         ],
         [
          "Protección",
@@ -575,6 +578,21 @@ const content: DocsContent = {
          "Horario de streams",
          "—",
          "Sincronización con eventos de Discord"
+        ],
+        [
+         "TikTok (pronto)",
+         "Hasta 6 cuentas, números en vivo 24 horas",
+         "Hasta 25 cuentas, 72 horas, récords, resumen semanal, meta"
+        ],
+        [
+         "YouTube (pronto)",
+         "Hasta 12 canales, números en vivo 24 horas",
+         "Hasta 50 canales, 72 horas, récords, eventos de Discord para los directos"
+        ],
+        [
+         "Kick (pronto)",
+         "Hasta 15 streamers, historia del directo",
+         "Hasta 50 streamers, anuncios solo de los juegos elegidos"
         ],
         [
          "Protección",
@@ -1470,6 +1488,10 @@ const content: DocsContent = {
          "Cuántas mejoras (boosts) tiene el servidor."
         ],
         [
+         "Seguidores de TikTok · Premium",
+         "Cuántos seguidores tiene el [TikTok](/docs/tiktok) conectado."
+        ],
+        [
          "Mensajes",
          "Mensajes escritos desde que empezó la meta."
         ],
@@ -2068,6 +2090,452 @@ const content: DocsContent = {
        "k": "prem",
        "b": "Solo Premium",
        "x": "Cuando termina Premium, la sincronización se detiene y los eventos ya creados se quedan."
+      }
+     ]
+    }
+   ]
+  },
+  "tiktok": {
+   "slug": "tiktok",
+   "title": "TikTok",
+   "lead": "Los vídeos nuevos de TikTok aparecen solos en Discord como una tarjeta con números en vivo, y puedes avisar de tu directo con un toque.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Stream",
+     "TikTok"
+    ],
+    "to": "/tiktok"
+   },
+   "keywords": [
+    "tiktok",
+    "vídeos de tiktok",
+    "tiktok live",
+    "vídeo",
+    "live",
+    "directo"
+   ],
+   "sections": [
+    {
+     "id": "live",
+     "title": "La publicación «Estoy en directo»",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "TikTok no avisa a los bots cuando empieza un directo, así que lo haces tú: el comando `/tiktok live` o el botón de la pestaña «Estoy en directo». El bot publica una tarjeta LIVE con un botón a tu directo."
+      },
+      {
+       "t": "p",
+       "x": "Para terminar: `/tiktok end`. Si se te olvida, el bot cierra la publicación solo tras el tiempo elegido, 4 horas por defecto."
+      }
+     ]
+    },
+    {
+     "id": "videos",
+     "title": "Vídeos nuevos",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "Conexión de cuentas: pronto",
+       "x": "Esperamos la aprobación de TikTok. La publicación «Estoy en directo» ya está disponible y no requiere conectar nada."
+      },
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Conecta TikTok",
+         "x": "[[TikTok]] → «Conectar TikTok». Inicias sesión en la web de TikTok: el bot no ve la contraseña ni publica nada allí."
+        },
+        {
+         "b": "Elige un canal de Discord",
+         "x": "Elige ahí también a quién mencionar y cambia el texto."
+        },
+        {
+         "b": "Guarda y prueba",
+         "x": "«Guardar» y luego «Enviar prueba»."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "El bot busca vídeos nuevos cada 10 minutos. Los vídeos de más de un día no se publican."
+      },
+      {
+       "t": "p",
+       "x": "El bot solo ve el TikTok cuyo dueño dio acceso. Para conectar a alguien del equipo, envíale un enlace de un solo uso: el botón «Invitar a un creador»."
+      }
+     ]
+    },
+    {
+     "id": "counter",
+     "title": "Contador y meta",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "El contador muestra tus seguidores en el nombre de un canal de voz. La meta «Seguidores de TikTok» se crea en [[Metas]] y es Premium."
+      }
+     ]
+    },
+    {
+     "id": "limits",
+     "title": "Gratis y Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Gratis",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "Cuentas de TikTok",
+         "Hasta 6",
+         "Hasta 25"
+        ],
+        [
+         "Números en vivo en la tarjeta",
+         "24 horas",
+         "72 horas"
+        ],
+        [
+         "Récords, resumen semanal, meta",
+         "—",
+         "Sí"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Comandos",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/tiktok live",
+         "x": "Decir al servidor que estás en directo.",
+         "who": "Quienes pueden gestionar el servidor"
+        },
+        {
+         "c": "/tiktok end",
+         "x": "Cerrar la publicación del directo.",
+         "who": "Quienes pueden gestionar el servidor"
+        },
+        {
+         "c": "/tiktok week",
+         "x": "Los últimos 7 días en una tarjeta.",
+         "who": "Quienes pueden gestionar el servidor"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "youtube": {
+   "slug": "youtube",
+   "title": "YouTube",
+   "lead": "Los vídeos nuevos, estrenos y directos de YouTube llegan solos a Discord. No hace falta iniciar sesión en Google.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Stream",
+     "YouTube"
+    ],
+    "to": "/youtube"
+   },
+   "keywords": [
+    "youtube",
+    "yt",
+    "shorts",
+    "estreno",
+    "vídeo",
+    "recordatorio"
+   ],
+   "sections": [
+    {
+     "id": "setup",
+     "title": "Configurar",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "Pronto",
+       "x": "Todavía no se pueden añadir canales. Los ajustes y las vistas previas del panel ya funcionan."
+      },
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Añade un canal de YouTube",
+         "x": "[[YouTube]] → pega el enlace del canal o su @usuario. Sirve cualquier canal público."
+        },
+        {
+         "b": "Elige un canal de Discord",
+         "x": "Uno común o uno aparte para cada creador."
+        },
+        {
+         "b": "Elige qué publicar",
+         "x": "Vídeos normales, Shorts, directos, estrenos. Los Shorts vienen desactivados."
+        },
+        {
+         "b": "Guarda y prueba",
+         "x": "«Guardar» y luego «Enviar prueba»."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "El bot no publica vídeos antiguos, solo los nuevos desde que añades el canal."
+      }
+     ]
+    },
+    {
+     "id": "streams",
+     "title": "Directos y estrenos",
+     "blocks": [
+      {
+       "t": "ol",
+       "items": [
+        "**Pronto.** Si hay un directo programado, el bot publica el anuncio como mucho una semana antes. Cada uno ve su hora local.",
+        "**LIVE.** Un mensaje nuevo con la mención sustituye al anuncio. Los espectadores se actualizan cada 5 minutos.",
+        "**Terminado.** El mismo mensaje muestra cuánto duró el directo y tiene un botón a la grabación."
+       ]
+      },
+      {
+       "t": "call",
+       "k": "tip",
+       "b": "El botón «Remind me»",
+       "x": "A quien pulse 🔔 bajo el anuncio se le menciona en el momento del inicio. Si lo pulsa otra vez, se cancela el recordatorio."
+      }
+     ]
+    },
+    {
+     "id": "counter",
+     "title": "Contador de suscriptores",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Muestra los suscriptores del primer canal de la lista en el nombre de un canal de voz. Se actualiza cada 10 minutos. YouTube redondea este número."
+      }
+     ]
+    },
+    {
+     "id": "limits",
+     "title": "Gratis y Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Gratis",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "Canales de YouTube",
+         "Hasta 12",
+         "Hasta 50"
+        ],
+        [
+         "Números en vivo en la tarjeta",
+         "24 horas",
+         "72 horas"
+        ],
+        [
+         "Récords de visualizaciones y suscriptores",
+         "—",
+         "Sí"
+        ],
+        [
+         "Evento de Discord para un directo programado",
+         "—",
+         "Sí"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Comandos",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/youtube add",
+         "x": "Añadir un canal de YouTube.",
+         "who": "Quienes pueden gestionar el servidor"
+        },
+        {
+         "c": "/youtube remove",
+         "x": "Quitar un canal de la lista.",
+         "who": "Quienes pueden gestionar el servidor"
+        },
+        {
+         "c": "/youtube list",
+         "x": "Ver la lista de canales.",
+         "who": "Quienes pueden gestionar el servidor"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "kick": {
+   "slug": "kick",
+   "title": "Kick",
+   "lead": "Un anuncio de directo de Kick que acompaña al stream: muestra el juego nuevo y, al terminar, se convierte en la historia del directo.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Stream",
+     "Kick"
+    ],
+    "to": "/kick"
+   },
+   "keywords": [
+    "kick",
+    "expulsar",
+    "kick.com",
+    "directo",
+    "stream",
+    "live"
+   ],
+   "sections": [
+    {
+     "id": "setup",
+     "title": "Configurar",
+     "blocks": [
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "Pronto",
+       "x": "Todavía no se pueden añadir canales. Los ajustes y las vistas previas del panel ya funcionan."
+      },
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Añade un streamer",
+         "x": "[[Kick]] → pega un enlace de kick.com o el nombre. No hace falta iniciar sesión en Kick."
+        },
+        {
+         "b": "Elige un canal de Discord",
+         "x": "Uno común o uno aparte para cada streamer."
+        },
+        {
+         "b": "Guarda y prueba",
+         "x": "«Guardar» y luego «Enviar prueba»."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Si el streamer ya está en directo cuando lo añades, los anuncios empiezan con el siguiente."
+      }
+     ]
+    },
+    {
+     "id": "message",
+     "title": "Un directo, un mensaje",
+     "blocks": [
+      {
+       "t": "ol",
+       "items": [
+        "**Empieza.** La tarjeta LIVE con una mención.",
+        "**Cambia de juego.** La tarjeta se actualiza en un minuto, sin otra mención.",
+        "**Termina.** La tarjeta muestra cuánto duró el directo, qué juegos hubo y el máximo de espectadores."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Si el directo se corta y vuelve en menos de 5 minutos, para el bot es el mismo."
+      },
+      {
+       "t": "call",
+       "k": "tip",
+       "b": "El botón «Ping me next time»",
+       "x": "Cada miembro elige de qué directos quiere que le avisen. No hacen falta roles."
+      }
+     ]
+    },
+    {
+     "id": "counter",
+     "title": "Contador de suscripciones",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Muestra las suscripciones de pago y regaladas del primer streamer de la lista. Kick no da a los bots el número de seguidores."
+      }
+     ]
+    },
+    {
+     "id": "limits",
+     "title": "Gratis y Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Gratis",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "Streamers de Kick",
+         "Hasta 15",
+         "Hasta 50"
+        ],
+        [
+         "Anunciar solo los juegos elegidos",
+         "—",
+         "Sí"
+        ],
+        [
+         "Historia del directo, menciones, contador",
+         "Sí",
+         "Sí"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Comandos",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/kick-live add",
+         "x": "Añadir un streamer.",
+         "who": "Quienes pueden gestionar el servidor"
+        },
+        {
+         "c": "/kick-live remove",
+         "x": "Quitar un streamer de la lista.",
+         "who": "Quienes pueden gestionar el servidor"
+        },
+        {
+         "c": "/kick-live list",
+         "x": "La lista de streamers y quién está en directo.",
+         "who": "Quienes pueden gestionar el servidor"
+        }
+       ]
+      },
+      {
+       "t": "call",
+       "k": "warn",
+       "b": "No lo confundas con /kick",
+       "x": "El comando `/kick` expulsa a un miembro del servidor. Para la plataforma Kick existe `/kick-live`."
       }
      ]
     }
@@ -2997,6 +3465,21 @@ const content: DocsContent = {
         {
          "c": "/twitch add · remove · list",
          "x": "Canales de Twitch para los avisos de directo.",
+         "who": "Quienes pueden gestionar el servidor"
+        },
+        {
+         "c": "/tiktok live · end · week",
+         "x": "La publicación [«Estoy en directo» de TikTok](/docs/tiktok) y el resumen semanal.",
+         "who": "Quienes pueden gestionar el servidor"
+        },
+        {
+         "c": "/youtube add · remove · list",
+         "x": "Canales de [YouTube](/docs/youtube).",
+         "who": "Quienes pueden gestionar el servidor"
+        },
+        {
+         "c": "/kick-live add · remove · list",
+         "x": "Streamers de [Kick](/docs/kick).",
          "who": "Quienes pueden gestionar el servidor"
         },
         {
