@@ -509,7 +509,7 @@
     "hiwTitle": "How it works",
     "hiw": {
       "buyTitle": "Buy",
-      "buyBody": "Secure Stripe checkout — Apple Pay, Google Pay and Link supported. No forms, no sign-ups.",
+      "buyBody": "Secure Stripe checkout — Apple Pay, Google Pay and Link supported. You only need to sign in with Discord.",
       "createTitle": "Create your server",
       "createBody": "One click opens the Discord template — a new server with the full skeleton is created instantly.",
       "autoTitle": "Bot sets up everything automatically",

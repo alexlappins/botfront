@@ -509,7 +509,7 @@
     "hiwTitle": "Як це працює",
     "hiw": {
       "buyTitle": "Купіть",
-      "buyBody": "Безпечна оплата через Stripe — підтримуються Apple Pay, Google Pay і Link. Без форм і реєстрацій.",
+      "buyBody": "Безпечна оплата через Stripe — підтримуються Apple Pay, Google Pay і Link. Потрібен лише вхід через Discord.",
       "createTitle": "Створіть сервер",
       "createBody": "Один клік відкриває Discord-шаблон — новий сервер з усією структурою створюється миттєво.",
       "autoTitle": "Бот налаштує все сам",

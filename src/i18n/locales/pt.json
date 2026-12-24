@@ -509,7 +509,7 @@
     "hiwTitle": "Como funciona",
     "hiw": {
       "buyTitle": "Compre",
-      "buyBody": "Pagamento seguro via Stripe — compatível com Apple Pay, Google Pay e Link. Sem formulários nem cadastros.",
+      "buyBody": "Pagamento seguro via Stripe — compatível com Apple Pay, Google Pay e Link. Só é preciso entrar com o Discord.",
       "createTitle": "Crie seu servidor",
       "createBody": "Um clique abre o modelo do Discord: um servidor novo com toda a estrutura é criado na hora.",
       "autoTitle": "O bot configura tudo",

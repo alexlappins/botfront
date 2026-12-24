@@ -70,7 +70,7 @@ export function PublicProductPage() {
   // SEO (TZ-1 §2) — SPA-level title/description/og.
   useSeo({
     title: product ? `${product.name} — Level Up Shop` : "Level Up Shop",
-    description: product?.description ?? `${product?.name ?? "Level Up"} — ready-made Discord server`,
+    description: product?.shortDescription ?? product?.description ?? `${product?.name ?? "Level Up"} — ready-made Discord server`,
     path: `/shop/${id ?? ""}`,
     image: product?.coverImageUrl ?? undefined,
   })
@@ -148,8 +148,8 @@ export function PublicProductPage() {
                   {product.category ? product.category.toUpperCase() : "SERVER"}
                 </span>
                 <h1>{product.name}</h1>
-                {product.description && (
-                  <p className="product-desc">{product.description}</p>
+                {(product.shortDescription ?? product.description) && (
+                  <p className="product-desc">{product.shortDescription ?? product.description}</p>
                 )}
 
                 {(product.tags?.length ?? 0) > 0 && (
