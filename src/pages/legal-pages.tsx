@@ -114,7 +114,8 @@ A creator can end access at any time: with "Disconnect" in the dashboard or in t
 
 We retain data only as long as necessary to provide the Service:
 
-- Server and user data (Discord IDs, XP, settings, templates, logs): deleted within 30 days after the Bot is removed from a server
+- Server and user data (Discord IDs, XP, settings, templates, logs): deleted within 30 days after the Bot is removed from a server. If a paid subscription for that server is still running, they are deleted after it ends
+- Database backups: up to 14 days
 - Subscription and transaction records: retained for 7 years to comply with US tax and accounting laws
 - Message content: not stored permanently, as described in Section 3
 
