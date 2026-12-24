@@ -217,7 +217,7 @@
     },
     "seo": {
       "title": "Level Up — Discord bot for streamers & communities: alerts, leveling, security",
-      "description": "Level Up is a Discord bot that turns a server into a community: Twitch live alerts and Live Role, leveling with rank cards, welcome images, server logs with watchdog alerts, anti-raid security, and ready-made server templates you install in one click. Free to start."
+      "description": "Level Up is a Discord bot that turns a server into a community: stream and video alerts for Twitch, YouTube and Kick, Live Role, leveling with rank cards, welcome images, server logs with watchdog alerts, anti-raid security, and ready-made server templates you install in one click. Free to start."
     },
     "statsStrip": {
       "aria": "Live numbers",
@@ -420,7 +420,7 @@
       "items": [
         {
           "q": "Is Level Up free?",
-          "a": "Yes. The free plan has no time limit: moderation, welcome messages, chat and voice levels with 3 role rewards, role picker, logs, up to 3 Twitch channels, tickets, giveaways, custom commands and one server goal. Premium adds stream automation (a giveaway on every stream, XP for watching, Stream Shield), goals with rewards, more Twitch channels, higher limits and your own bot name and avatar."
+          "a": "Yes. The free plan has no time limit: moderation, welcome messages, chat and voice levels with 3 role rewards, role picker, logs, up to 3 Twitch, 12 YouTube and 15 Kick channels, tickets, giveaways, custom commands and one server goal. Premium adds stream automation (a giveaway on every stream, XP for watching, Stream Shield), goals with rewards, more channels, higher limits and your own bot name and avatar."
         },
         {
           "q": "How much does Premium cost?",
@@ -432,7 +432,7 @@
         },
         {
           "q": "Does it replace MEE6 or ProBot?",
-          "a": "It covers the same ground — leveling, welcome, logs, reaction roles — and adds a full security suite, deep Twitch integration and ready-made server templates. Migration is manual, but every module has a live preview so you can set it up in minutes."
+          "a": "It covers the same ground — leveling, welcome, logs, reaction roles — and adds a full security suite, deep Twitch, YouTube and Kick integration and ready-made server templates. Migration is manual, but every module has a live preview so you can set it up in minutes."
         },
         {
           "q": "What is a ready-made server?",
@@ -3298,10 +3298,10 @@
     },
     "hero": {
       "pillTag": "NEW",
-      "pill": "Help center in 5 languages is live",
+      "pill": "YouTube and Kick are here",
       "title1": "Your Discord,",
       "title2": "leveled up.",
-      "sub": "Welcome cards, levels and ranks, live alerts for Twitch, raid protection and logs. One bot for streamers and their communities, set up in a few clicks from your browser.",
+      "sub": "Welcome cards, levels and ranks, alerts from Twitch, YouTube and Kick, raid protection and logs. One bot for streamers and their communities, set up in a few clicks from your browser.",
       "cta": "Add to Discord — free",
       "cta2": "Browse ready servers",
       "trust": [
@@ -3329,7 +3329,10 @@
     "marquee": [
       "Welcome cards",
       "Levels & ranks",
-      "Twitch alerts",
+      "Twitch",
+      "YouTube",
+      "Kick",
+      "TikTok",
       "Anti-raid",
       "Server goals",
       "Reaction roles",
@@ -3513,14 +3516,14 @@
         "Welcome messages with ready image cards",
         "Levels for chat and voice, 3 role rewards",
         "Moderation, tickets, giveaways, custom commands",
-        "Up to 3 Twitch channels and Live Role",
+        "Up to 3 Twitch, 12 YouTube and 15 Kick channels",
         "7 log groups, Panic Mode, account-age filter"
       ],
       "premium": [
         "Everything in Free",
         "A giveaway on every stream, XP for watching, Stream Shield",
         "Goals with rewards, unlimited role rewards",
-        "Up to 25 Twitch channels, event cards, schedule sync",
+        "Up to 25 Twitch, 50 YouTube and 50 Kick channels, event cards, schedule sync",
         "Your own bot name and avatar, priority support"
       ],
       "compare": "Compare all features"
@@ -3530,6 +3533,33 @@
       "title2": "level up?",
       "sub": "Add the bot in ten seconds. Your community will notice by tonight.",
       "cta2": "Open the dashboard"
+    },
+    "platforms": {
+      "eyebrow": "All your platforms",
+      "title1": "Wherever you stream,",
+      "title2": "your server knows",
+      "sub": "One bot instead of four. Every card comes in your colors, and the numbers on it update by themselves.",
+      "more": "How it works",
+      "soon": "Videos soon",
+      "alt": "{{name}} card drawn by the bot",
+      "items": {
+        "twitch": {
+          "d": "A live card, follows, subs and raids, plus a “Live now” role.",
+          "f": "3 channels free"
+        },
+        "youtube": {
+          "d": "New videos, upcoming streams and live ones. Views and likes grow right on the card.",
+          "f": "12 channels free"
+        },
+        "kick": {
+          "d": "One stream, one message: it shows each new game, then turns into the story of the stream.",
+          "f": "15 streamers free"
+        },
+        "tiktok": {
+          "d": "Tell your server “I'm live” with one tap today. New videos with live numbers open once TikTok approves our app.",
+          "f": "“I'm live” is free"
+        }
+      }
     }
   },
   "co": {

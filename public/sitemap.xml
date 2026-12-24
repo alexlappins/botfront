@@ -1,7 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- /docs/* = every slug of src/pages/docs/content/uk. Add new articles here. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>%VITE_SITE_URL%/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>%VITE_SITE_URL%/shop</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>%VITE_SITE_URL%/custom-server</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/overview</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/add-bot</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/dashboard</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/first-setup</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/free-premium</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/welcome</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/role-picker</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/messages</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/server-stats</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/leveling</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/goals</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/stream-alerts</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/twitch-events</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/live-role</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/stream-schedule</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/tiktok</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/youtube</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/kick</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/security</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/server-logs</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/alerts</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/personalization</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/buy-server</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/install-server</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/after-install</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/commands</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/bot-permissions</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/troubleshooting</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/moderation</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/stream-shield</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/tickets</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/giveaways</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/custom-commands</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>%VITE_SITE_URL%/terms</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>%VITE_SITE_URL%/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>%VITE_SITE_URL%/refund</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>

@@ -217,7 +217,7 @@
     },
     "seo": {
       "title": "Level Up — Bot de Discord para streamers e comunidades: alertas, níveis, segurança",
-      "description": "Level Up é um bot de Discord que transforma um servidor numa comunidade: alertas de live da Twitch e Live Role, níveis com cartões de rank, imagens de boas-vindas, registos do servidor com alertas, proteção anti-raid e servidores prontos instalados num clique. Comece grátis."
+      "description": "Level Up é um bot de Discord que transforma um servidor numa comunidade: avisos de lives e vídeos da Twitch, YouTube e Kick, Live Role, níveis com cartões de rank, imagens de boas-vindas, registos do servidor com alertas, proteção anti-raid e servidores prontos instalados num clique. Comece grátis."
     },
     "statsStrip": {
       "aria": "Números ao vivo",
@@ -420,7 +420,7 @@
       "items": [
         {
           "q": "O Level Up é grátis?",
-          "a": "Sim. O plano grátis não tem limite de tempo: moderação, boas-vindas, níveis por chat e voz com 3 cargos de prêmio, seletor de cargos, registros, até 3 canais da Twitch, tickets, sorteios, comandos próprios e uma meta do servidor. O Premium adiciona automação de lives (um sorteio em cada live, XP por assistir, Stream Shield), metas com prêmios, mais canais da Twitch, limites maiores e nome e avatar próprios do bot."
+          "a": "Sim. O plano grátis não tem limite de tempo: moderação, boas-vindas, níveis por chat e voz com 3 cargos de prêmio, seletor de cargos, registros, até 3 canais da Twitch, 12 do YouTube e 15 da Kick, tickets, sorteios, comandos próprios e uma meta do servidor. O Premium adiciona automação de lives (um sorteio em cada live, XP por assistir, Stream Shield), metas com prêmios, mais canais, limites maiores e nome e avatar próprios do bot."
         },
         {
           "q": "Quanto custa o Premium?",
@@ -432,7 +432,7 @@
         },
         {
           "q": "Substitui o MEE6 ou o ProBot?",
-          "a": "Cobre o mesmo — níveis, boas-vindas, registos, cargos por reação — e acrescenta uma suite de segurança completa, integração profunda com a Twitch e servidores prontos. A migração é manual, mas cada módulo tem pré-visualização e configura-se em minutos."
+          "a": "Cobre o mesmo — níveis, boas-vindas, registos, cargos por reação — e acrescenta uma suite de segurança completa, integração profunda com Twitch, YouTube e Kick e servidores prontos. A migração é manual, mas cada módulo tem pré-visualização e configura-se em minutos."
         },
         {
           "q": "O que é um servidor pronto?",
@@ -3300,10 +3300,10 @@
     },
     "hero": {
       "pillTag": "NOVO",
-      "pill": "Central de ajuda em 5 idiomas já no ar",
+      "pill": "YouTube e Kick já chegaram",
       "title1": "Seu Discord,",
       "title2": "no próximo nível.",
-      "sub": "Cartões de boas-vindas, níveis e patentes, alertas de live da Twitch, proteção contra raids e logs. Um só bot para streamers e suas comunidades, configurado em poucos cliques no navegador.",
+      "sub": "Cartões de boas-vindas, níveis e patentes, avisos da Twitch, YouTube e Kick, proteção contra raids e logs. Um só bot para streamers e suas comunidades, configurado em poucos cliques no navegador.",
       "cta": "Adicionar ao Discord — grátis",
       "cta2": "Ver servidores prontos",
       "trust": [
@@ -3331,7 +3331,10 @@
     "marquee": [
       "Cartões de boas-vindas",
       "Níveis e patentes",
-      "Alertas da Twitch",
+      "Twitch",
+      "YouTube",
+      "Kick",
+      "TikTok",
       "Anti-raid",
       "Metas do servidor",
       "Cargos por reação",
@@ -3515,14 +3518,14 @@
         "Boas-vindas com cards prontos",
         "Níveis por chat e voz, 3 cargos de prêmio",
         "Moderação, tickets, sorteios, comandos próprios",
-        "Até 3 canais da Twitch e Live Role",
+        "Até 3 canais da Twitch, 12 do YouTube e 15 da Kick",
         "7 grupos de registros, modo pânico, filtro de idade da conta"
       ],
       "premium": [
         "Tudo do Free",
         "Um sorteio em cada live, XP por assistir, Stream Shield",
         "Metas com prêmios, cargos de prêmio sem limite",
-        "Até 25 canais da Twitch, cards de eventos, agenda sincronizada",
+        "Até 25 canais da Twitch, 50 do YouTube e 50 da Kick, cards de eventos, agenda sincronizada",
         "Nome e avatar próprios do bot, suporte prioritário"
       ],
       "compare": "Comparar todos os recursos"
@@ -3532,6 +3535,33 @@
       "title2": "subir de nível?",
       "sub": "Adicione o bot em dez segundos. Sua comunidade vai notar ainda hoje.",
       "cta2": "Abrir o painel"
+    },
+    "platforms": {
+      "eyebrow": "Todas as suas plataformas",
+      "title1": "Onde quer que você transmita,",
+      "title2": "seu servidor fica sabendo",
+      "sub": "Um bot no lugar de quatro. Cada card nas suas cores, e os números se atualizam sozinhos.",
+      "more": "Como funciona",
+      "soon": "Vídeos em breve",
+      "alt": "Card da {{name}} desenhado pelo bot",
+      "items": {
+        "twitch": {
+          "d": "Card da live, seguidores, inscrições e raids, e o cargo «Ao vivo».",
+          "f": "3 canais grátis"
+        },
+        "youtube": {
+          "d": "Vídeos novos, próximas lives e transmissões. Visualizações e curtidas crescem no próprio card.",
+          "f": "12 canais grátis"
+        },
+        "kick": {
+          "d": "Uma live, uma mensagem: ela mostra cada jogo novo e no fim vira a história da live.",
+          "f": "15 streamers grátis"
+        },
+        "tiktok": {
+          "d": "Avise o servidor «Estou ao vivo» com um toque já hoje. Vídeos novos com números ao vivo chegam quando o TikTok aprovar nosso aplicativo.",
+          "f": "«Estou ao vivo» grátis"
+        }
+      }
     }
   },
   "co": {

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from "react"
 import { Link, useLocation } from "react-router-dom"
 import { useTranslation } from "react-i18next"
+import { MonitorPlay, Twitch, Youtube } from "lucide-react"
+import { TikTokIcon } from "@/components/tiktok-icon"
 import { useAuth } from "@/contexts/auth-context"
 import { PublicShell } from "@/components/public-shell"
 import { Starfield } from "@/components/starfield"
@@ -86,7 +88,7 @@ function Hero({ addHref, dashHref }: { addHref: string; dashHref: string | null 
       <Starfield />
       <div className="wrap">
         <div className="rv">
-          <Link to="/docs" className="pill">
+          <Link to="/#platforms" className="pill">
             <span className="tag">{t("lb.hero.pillTag")}</span> {t("lb.hero.pill")}
           </Link>
           <h1>
@@ -201,6 +203,9 @@ function Marquee() {
     "star-new",
     "star-goals-timers",
     "star-stream-scenes",
+    "star-new",
+    "star-stream-scenes",
+    "star-chat",
     "star-alerts",
     "star-reviews",
     "star-chat-games",
@@ -224,6 +229,61 @@ function Marquee() {
         {row("b")}
       </div>
     </div>
+  )
+}
+
+const PLATFORMS = [
+  { id: "twitch", name: "Twitch", icon: Twitch, img: "/brand/twitch-sample.jpg", doc: "stream-alerts" },
+  { id: "youtube", name: "YouTube", icon: Youtube, img: "/brand/youtube-sample.jpg", doc: "youtube" },
+  { id: "kick", name: "Kick", icon: MonitorPlay, img: "/brand/kick-sample.jpg", doc: "kick" },
+  { id: "tiktok", name: "TikTok", icon: TikTokIcon, img: "/brand/tiktok-sample.jpg", doc: "tiktok", soon: true },
+]
+
+/** Four platforms, each with a card the bot really draws. TikTok: drop `soon` once the app is approved. */
+function Platforms() {
+  const { t } = useTranslation()
+  return (
+    <section id="platforms">
+      <div className="wrap">
+        <div className="shead rv">
+          <div>
+            <span className="eyebrow">{t("lb.platforms.eyebrow")}</span>
+            <h2>
+              {t("lb.platforms.title1")}
+              <br />
+              <span className="gold">{t("lb.platforms.title2")}</span>
+            </h2>
+          </div>
+          <p className="lead">{t("lb.platforms.sub")}</p>
+        </div>
+        <div className="plats">
+          {PLATFORMS.map((p) => (
+            <Link key={p.id} to={`/docs/${p.doc}`} className={`plat rv ${p.id}`}>
+              <div className="shotbox">
+                <img src={p.img} alt={t("lb.platforms.alt", { name: p.name })} loading="lazy" decoding="async" />
+              </div>
+              <div className="hd">
+                <span className="logo">
+                  <p.icon className="ic" aria-hidden="true" />
+                </span>
+                <h3>{p.name}</h3>
+                {p.soon && <span className="soon">{t("lb.platforms.soon")}</span>}
+              </div>
+              <p>{t(`lb.platforms.items.${p.id}.d`)}</p>
+              <div className="ft">
+                <span className="free">
+                  <Check />
+                  {t(`lb.platforms.items.${p.id}.f`)}
+                </span>
+                <span className="more">
+                  {t("lb.platforms.more")} <Arrow />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -488,7 +548,7 @@ function Security() {
 function Dashboard({ lang }: { lang: string }) {
   const { t } = useTranslation()
   const stats = t("lb.dash.stats", { returnObjects: true }) as string[]
-  const nums = [13, 9, 24, 5]
+  const nums = [34, 9, 33, 5]
   const shot = LANGS.includes(lang) ? lang : "en"
   return (
     <section className="dash">
@@ -748,6 +808,7 @@ export function LandingPage() {
       <div className="lb">
         <Hero addHref={botInvite} dashHref={user ? dashboardHref : null} />
         <Marquee />
+        <Platforms />
         <Features />
         <Streamers />
         <Security />
