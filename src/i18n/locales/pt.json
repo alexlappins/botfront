@@ -63,7 +63,9 @@
     "customCommands": "Comandos próprios",
     "tiktok": "TikTok",
     "youtube": "YouTube",
-    "kick": "Kick"
+    "kick": "Kick",
+    "polls": "Enquetes",
+    "birthdays": "Aniversários"
   },
   "guildSelector": {
     "loading": "Carregando servidores…",
@@ -420,7 +422,7 @@
       "items": [
         {
           "q": "O Level Up é grátis?",
-          "a": "Sim. O plano grátis não tem limite de tempo: moderação, boas-vindas, níveis por chat e voz com 3 cargos de prêmio, seletor de cargos, registros, até 3 canais da Twitch, 12 do YouTube e 15 da Kick, tickets, sorteios, comandos próprios e uma meta do servidor. O Premium adiciona automação de lives (um sorteio em cada live, XP por assistir, Stream Shield), metas com prêmios, mais canais, limites maiores e nome e avatar próprios do bot."
+          "a": "Sim. O plano grátis não tem limite de tempo: moderação, boas-vindas, níveis por chat e voz com 3 cargos de prêmio, seletor de cargos, registros, até 3 canais da Twitch, 12 do YouTube e 15 da Kick, tickets, sorteios, enquetes, aniversários, comandos próprios e uma meta do servidor. O Premium adiciona automação de lives (um sorteio em cada live, XP por assistir, Stream Shield), metas com prêmios, mais canais, limites maiores e nome e avatar próprios do bot."
         },
         {
           "q": "Quanto custa o Premium?",
@@ -2103,8 +2105,8 @@
     "successBody": "O Premium está sendo ativado para o seu servidor — costuma levar alguns segundos. Atualize o painel se o selo ainda não mudou.",
     "backToDashboard": "Voltar ao painel",
     "features": {
-      "freeList": "Moderação, casos e AutoMod · Mensagem e ticket de boas-vindas · Níveis por chat e voz, 3 cargos de prêmio · Seletor de cargos e modelos de mensagem · Registros do servidor (7 grupos) · Até 3 canais da Twitch, eventos da Twitch em texto · YouTube: 12 canais, lives, lembretes · Kick: 15 streamers, história da live · TikTok: a publicação «Estou ao vivo» · Live Role (1 configuração) · Tickets: 3 temas, formulários, transcrições · Sorteios: 2 ao mesmo tempo · 10 comandos próprios e 10 respostas automáticas · 1 meta do servidor · Modo pânico, filtro de idade da conta, lista branca",
-      "premiumList": "Tudo do Free · Um sorteio em cada live, toda semana ou quando uma meta é atingida · XP por assistir sua live · Stream Shield · Até 5 metas do servidor com prêmios · Até 25 canais da Twitch, visual próprio do alerta, “live encerrada” · YouTube: 50 canais, recordes, eventos do Discord · Kick: 50 streamers, anúncio só dos jogos escolhidos · Eventos da Twitch em cards · Agenda da Twitch → eventos do Discord · Até 50 cargos de prêmio · Tickets: 25 temas, fechamento automático, lembretes, horário de atendimento, candidaturas · Até 250 comandos próprios, ações com cargos · Variações de boas-vindas, membros que voltam, despedida · Nome e avatar próprios do bot · Ações automáticas anti-raid e anti-nuke, quarentena, cópias do servidor · Posts agendados · Alertas por DM · Suporte prioritário",
+      "freeList": "Moderação, casos e AutoMod · Mensagem e ticket de boas-vindas · Níveis por chat e voz, 3 cargos de prêmio · Seletor de cargos e modelos de mensagem · Registros do servidor (7 grupos) · Até 3 canais da Twitch, eventos da Twitch em texto · YouTube: 12 canais, lives, lembretes · Kick: 15 streamers, história da live · TikTok: a publicação «Estou ao vivo» · Live Role (1 configuração) · Tickets: 3 temas, formulários, transcrições · Sorteios: 2 ao mesmo tempo · Enquetes: 2 ao mesmo tempo · Aniversários com card e cargo · 10 comandos próprios e 10 respostas automáticas · 1 meta do servidor · Modo pânico, filtro de idade da conta, lista branca",
+      "premiumList": "Tudo do Free · Um sorteio em cada live, toda semana ou quando uma meta é atingida · Uma enquete em cada live, votos que valem mais · Texto próprio e presente de XP nos aniversários · XP por assistir sua live · Stream Shield · Até 5 metas do servidor com prêmios · Até 25 canais da Twitch, visual próprio do alerta, “live encerrada” · YouTube: 50 canais, recordes, eventos do Discord · Kick: 50 streamers, anúncio só dos jogos escolhidos · Eventos da Twitch em cards · Agenda da Twitch → eventos do Discord · Até 50 cargos de prêmio · Tickets: 25 temas, fechamento automático, lembretes, horário de atendimento, candidaturas · Até 250 comandos próprios, ações com cargos · Variações de boas-vindas, membros que voltam, despedida · Nome e avatar próprios do bot · Ações automáticas anti-raid e anti-nuke, quarentena, cópias do servidor · Posts agendados · Alertas por DM · Suporte prioritário",
       "soonFree": "TikTok: 6 contas",
       "soonPremium": "TikTok: 25 contas, recordes, resumo da semana, meta"
     },
@@ -3524,7 +3526,7 @@
       "free": [
         "Boas-vindas com cards prontos",
         "Níveis por chat e voz, 3 cargos de prêmio",
-        "Moderação, tickets, sorteios, comandos próprios",
+        "Moderação, tickets, sorteios, enquetes, comandos próprios",
         "Até 3 canais da Twitch, 12 do YouTube e 15 da Kick",
         "7 grupos de registros, modo pânico, filtro de idade da conta"
       ],
@@ -5364,7 +5366,151 @@
       "twitch": "Avisos da Twitch",
       "youtube": "Posts do YouTube",
       "kick": "Avisos da Kick",
-      "scheduled": "Posts agendados"
+      "scheduled": "Posts agendados",
+      "birthdays": "Aniversários"
     }
+  },
+  "polls": {
+    "title": "Enquetes",
+    "sub": "Os membros votam com botões e as barras do card crescem na hora.",
+    "new": "Nova enquete",
+    "ready": "Prontas:",
+    "question": "Pergunta",
+    "answer": "Resposta {{n}}",
+    "removeAnswer": "Remover a resposta {{n}}",
+    "addAnswer": "Adicionar resposta",
+    "channel": "Canal",
+    "lasts": "Dura",
+    "ping": "Mencionar um cargo",
+    "noPing": "ninguém",
+    "multiple": "Dá para escolher várias respostas",
+    "anonymous": "Anônima",
+    "anonymousHint": "Os nomes e avatares de quem vota não aparecem nem são guardados.",
+    "secret": "Mostrar os resultados só no fim",
+    "secretHint": "Até lá o card mostra só quantas pessoas votaram.",
+    "start": "Começar a enquete",
+    "freeLine": "Grátis: até {{max}} ao mesmo tempo, agora há {{n}}.",
+    "started": "A enquete já está em #{{ch}}.",
+    "saved": "Salvo",
+    "err": {
+      "fill": "Escreva uma pergunta e pelo menos duas respostas diferentes.",
+      "channel": "Escolha um canal para a enquete."
+    },
+    "list": "Enquetes do servidor",
+    "none": "Ainda não há enquetes. Crie a primeira acima.",
+    "endsAt": "até {{when}}",
+    "endedAt": "terminou {{when}}",
+    "voters": "votaram: {{n}}",
+    "open": "Abrir no Discord",
+    "end": "Encerrar",
+    "ended": "A enquete foi encerrada.",
+    "delete": "Excluir",
+    "deleteYes": "Excluir também no Discord",
+    "deleted": "A enquete foi excluída.",
+    "stream": {
+      "title": "Uma enquete em cada live",
+      "text": "Quando sua live na Twitch começa, o bot publica esta enquete e a encerra junto com a live.",
+      "use": "Usar a enquete do formulário acima",
+      "replace": "Trocar pela enquete do formulário acima",
+      "on": "Publicar na live",
+      "onHint": "No máximo uma vez a cada 3 horas, mesmo que a live caia."
+    },
+    "weight": {
+      "title": "Votos que valem mais",
+      "text": "Por exemplo, o voto de um inscrito conta como dois. Se a pessoa tem vários desses cargos, vale o maior.",
+      "remove": "Remover o cargo"
+    },
+    "addRole": "+ adicionar um cargo",
+    "who": {
+      "title": "Quem pode criar enquetes",
+      "text": "Quem gerencia o servidor sempre pode. Aqui dá para adicionar outros cargos, por exemplo moderadores. O comando é /poll start."
+    },
+    "pvHint": "Os votos do exemplo são inventados. O card usa as cores e o fundo do seu card de nível.",
+    "dur": {
+      "m": "{{n}} min",
+      "h": "{{n}} h",
+      "d": "{{n}} d"
+    },
+    "preset": {
+      "game": {
+        "q": "O que vamos jogar hoje?",
+        "o": [
+          "Minecraft",
+          "Valorant",
+          "Algo novo",
+          "Só conversar"
+        ]
+      },
+      "time": {
+        "q": "Quando fazemos live?",
+        "o": [
+          "Dias úteis à noite",
+          "Fim de semana à tarde",
+          "Fim de semana à noite",
+          "De madrugada"
+        ]
+      },
+      "next": {
+        "q": "O que fazemos depois?",
+        "o": [
+          "Noite de jogos",
+          "Noite de filme",
+          "Concurso",
+          "Perguntas e respostas"
+        ]
+      },
+      "yesno": {
+        "q": "Sim ou não?",
+        "o": [
+          "Sim",
+          "Não"
+        ]
+      }
+    }
+  },
+  "birthdays": {
+    "title": "Aniversários",
+    "sub": "O membro informa o dia e o mês, e o bot dá os parabéns com um card e um cargo por 24 horas.",
+    "greet": {
+      "title": "Parabéns"
+    },
+    "channel": "Canal",
+    "hour": "Às",
+    "zone": "Fuso horário",
+    "role": "Cargo por 24 horas",
+    "noRole": "sem cargo",
+    "roleHint": "Cargos que gerenciam o servidor não podem ser escolhidos.",
+    "roleProblem": {
+      "managed": "de serviço",
+      "high": "acima do cargo do bot",
+      "power": "tem permissões de gestão"
+    },
+    "own": {
+      "title": "Seu próprio texto",
+      "hint": "{user} menciona a pessoa, {server} é o nome do servidor."
+    },
+    "xp": "Presente",
+    "xpHint": "0 significa sem presente. Funciona com os níveis ligados.",
+    "people": {
+      "title": "Membros",
+      "count": "adicionaram a data: {{n}}",
+      "text": "Só o próprio membro adiciona a data: com /birthday set ou com o botão no canal. O ano não é pedido. Para apagar: /birthday remove.",
+      "left": "Saiu do servidor"
+    },
+    "today": "hoje 🎂",
+    "invite": {
+      "go": "Publicar o botão «Adicionar meu aniversário»",
+      "first": "Primeiro ative e salve",
+      "ok": "A mensagem com o botão já está no canal."
+    },
+    "err": {
+      "channel": "Escolha um canal para os parabéns."
+    },
+    "problem": {
+      "gone": "O canal dos parabéns não existe mais. Escolha outro.",
+      "write": "O bot não consegue escrever neste canal. Permita ao cargo Level UP ver o canal e enviar mensagens.",
+      "files": "O bot não consegue enviar imagens neste canal. Permita ao cargo Level UP anexar arquivos."
+    },
+    "pvHint": "Assim ficaria o seu. Vários aniversariantes no mesmo dia recebem uma única mensagem."
   }
 }

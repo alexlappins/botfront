@@ -5138,3 +5138,88 @@ export async function kickPreview(g: string, kind: KickPreviewKind): Promise<{ b
   if (!res.ok) await throwApiError(res, "Preview failed")
   return { blob: await res.blob(), sample: res.headers.get("X-Sample") === "1" }
 }
+
+// ─── Polls ─────────────────────────────────
+
+export type PollDraft = {
+  question: string
+  options: string[]
+  durationMin: number
+  channelId: string | null
+  pingRoleId: string | null
+  anonymous: boolean
+  multiple: boolean
+  secret: boolean
+}
+export type PollRow = {
+  id: string
+  number: number
+  question: string
+  options: string[]
+  channelId: string
+  messageId: string | null
+  status: "live" | "ended"
+  anonymous: boolean
+  multiple: boolean
+  endsAt: string
+  endedAt: string | null
+  votes: number[]
+  voters: number
+}
+export type PollSettingsWire = {
+  managerRoleIds: string[]
+  weights: { roleId: string; weight: number }[]
+  streamEnabled: boolean
+  streamDraft: PollDraft | null
+}
+export type PollsState = { premium: boolean; limit: number; settings: PollSettingsWire; polls: PollRow[] }
+
+async function pollCall<R>(guildId: string, path = "", method = "GET", body?: unknown): Promise<R> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/polls${path}`, { ...fetchOptions, method, body: body === undefined ? undefined : JSON.stringify(body) })
+  if (!res.ok) await throwApiError(res, "Poll request failed")
+  return res.json()
+}
+export const getPolls = (g: string) => pollCall<PollsState>(g)
+export const startPoll = (g: string, d: PollDraft) => pollCall<PollsState>(g, "", "POST", d)
+export const endPoll = (g: string, id: string) => pollCall<PollsState>(g, `/${id}/end`, "POST")
+export const deletePoll = (g: string, id: string) => pollCall<PollsState>(g, `/${id}`, "DELETE")
+export const savePollSettings = (g: string, patch: Partial<PollSettingsWire>) => pollCall<PollsState>(g, "/settings", "PUT", patch)
+export async function pollPreview(g: string, d: PollDraft): Promise<Blob> {
+  const res = await fetch(`${API_BASE}/guilds/${g}/polls/preview`, { ...fetchOptions, method: "POST", body: JSON.stringify(d) })
+  if (!res.ok) await throwApiError(res, "Preview failed")
+  return res.blob()
+}
+
+// ─── Birthdays ─────────────────────────────────
+
+export type BirthdaySettingsWire = {
+  enabled: boolean
+  channelId: string | null
+  roleId: string | null
+  hour: number
+  tz: string
+  text: string
+  xpGift: number
+}
+export type BirthdaysState = {
+  premium: boolean
+  channelProblem: "gone" | "write" | "files" | null
+  settings: BirthdaySettingsWire
+  roles: { id: string; name: string; problem: "managed" | "high" | "power" | null }[]
+  count: number
+  next: { day: number; month: number; days: number; name: string | null; avatarUrl: string | null }[]
+}
+
+async function birthdayCall<R>(guildId: string, path = "", method = "GET", body?: unknown): Promise<R> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/birthdays${path}`, { ...fetchOptions, method, body: body === undefined ? undefined : JSON.stringify(body) })
+  if (!res.ok) await throwApiError(res, "Birthday request failed")
+  return res.json()
+}
+export const getBirthdays = (g: string) => birthdayCall<BirthdaysState>(g)
+export const saveBirthdays = (g: string, patch: Partial<BirthdaySettingsWire>) => birthdayCall<BirthdaysState>(g, "", "PUT", patch)
+export const inviteBirthdays = (g: string) => birthdayCall<{ ok: boolean }>(g, "/invite", "POST")
+export async function birthdayPreview(g: string): Promise<Blob> {
+  const res = await fetch(`${API_BASE}/guilds/${g}/birthdays/preview`, { credentials: "include" })
+  if (!res.ok) await throwApiError(res, "Preview failed")
+  return res.blob()
+}

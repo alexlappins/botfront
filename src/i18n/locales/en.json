@@ -63,7 +63,9 @@
     "customCommands": "Custom commands",
     "tiktok": "TikTok",
     "youtube": "YouTube",
-    "kick": "Kick"
+    "kick": "Kick",
+    "polls": "Polls",
+    "birthdays": "Birthdays"
   },
   "guildSelector": {
     "loading": "Loading servers…",
@@ -420,7 +422,7 @@
       "items": [
         {
           "q": "Is Level Up free?",
-          "a": "Yes. The free plan has no time limit: moderation, welcome messages, chat and voice levels with 3 role rewards, role picker, logs, up to 3 Twitch, 12 YouTube and 15 Kick channels, tickets, giveaways, custom commands and one server goal. Premium adds stream automation (a giveaway on every stream, XP for watching, Stream Shield), goals with rewards, more channels, higher limits and your own bot name and avatar."
+          "a": "Yes. The free plan has no time limit: moderation, welcome messages, chat and voice levels with 3 role rewards, role picker, logs, up to 3 Twitch, 12 YouTube and 15 Kick channels, tickets, giveaways, polls, birthdays, custom commands and one server goal. Premium adds stream automation (a giveaway on every stream, XP for watching, Stream Shield), goals with rewards, more channels, higher limits and your own bot name and avatar."
         },
         {
           "q": "How much does Premium cost?",
@@ -2103,8 +2105,8 @@
     "successBody": "Premium is being activated for your server — it usually takes a few seconds. Refresh the dashboard if the badge hasn't flipped yet.",
     "backToDashboard": "Back to dashboard",
     "features": {
-      "freeList": "Moderation, cases and AutoMod · Welcome message and welcome ticket · Levels for chat and voice, 3 role rewards · Role picker and message templates · Server logs (7 groups) · Up to 3 Twitch channels, Twitch events as text · YouTube: 12 channels, streams, reminders · Kick: 15 streamers, stream story · TikTok: “I'm live” post · Live Role (1 setup) · Tickets: 3 topics, forms, transcripts · Giveaways: 2 at a time · 10 custom commands and 10 autoresponses · 1 server goal · Panic Mode, account-age filter, whitelist",
-      "premiumList": "Everything in Free · A giveaway on every stream, weekly or when a goal is reached · XP for watching your stream · Stream Shield · Up to 5 server goals with rewards · Up to 25 Twitch channels, your own alert look, “stream ended” · YouTube: 50 channels, milestones, Discord events · Kick: 50 streamers, announcements only for chosen games · Twitch events as image cards · Twitch schedule → Discord events · Up to 50 level role rewards · Tickets: 25 topics, auto-close, reminders, working hours, applications · Up to 250 custom commands, role actions · Welcome variants, returning members, goodbye · Your own bot name and avatar · Anti-raid and anti-nuke auto-actions, quarantine, snapshots · Scheduled posts · Alerts in DMs · Priority support",
+      "freeList": "Moderation, cases and AutoMod · Welcome message and welcome ticket · Levels for chat and voice, 3 role rewards · Role picker and message templates · Server logs (7 groups) · Up to 3 Twitch channels, Twitch events as text · YouTube: 12 channels, streams, reminders · Kick: 15 streamers, stream story · TikTok: “I'm live” post · Live Role (1 setup) · Tickets: 3 topics, forms, transcripts · Giveaways: 2 at a time · Polls: 2 at a time · Birthdays with a card and a role · 10 custom commands and 10 autoresponses · 1 server goal · Panic Mode, account-age filter, whitelist",
+      "premiumList": "Everything in Free · A giveaway on every stream, weekly or when a goal is reached · A poll on every stream, votes that count more · Your own birthday text and XP present · XP for watching your stream · Stream Shield · Up to 5 server goals with rewards · Up to 25 Twitch channels, your own alert look, “stream ended” · YouTube: 50 channels, milestones, Discord events · Kick: 50 streamers, announcements only for chosen games · Twitch events as image cards · Twitch schedule → Discord events · Up to 50 level role rewards · Tickets: 25 topics, auto-close, reminders, working hours, applications · Up to 250 custom commands, role actions · Welcome variants, returning members, goodbye · Your own bot name and avatar · Anti-raid and anti-nuke auto-actions, quarantine, snapshots · Scheduled posts · Alerts in DMs · Priority support",
       "soonFree": "TikTok: 6 accounts",
       "soonPremium": "TikTok: 25 accounts, milestones, weekly recap, goal"
     },
@@ -3522,7 +3524,7 @@
       "free": [
         "Welcome messages with ready image cards",
         "Levels for chat and voice, 3 role rewards",
-        "Moderation, tickets, giveaways, custom commands",
+        "Moderation, tickets, giveaways, polls, custom commands",
         "Up to 3 Twitch, 12 YouTube and 15 Kick channels",
         "7 log groups, Panic Mode, account-age filter"
       ],
@@ -5349,7 +5351,151 @@
       "twitch": "Twitch alerts",
       "youtube": "YouTube posts",
       "kick": "Kick alerts",
-      "scheduled": "Scheduled posts"
+      "scheduled": "Scheduled posts",
+      "birthdays": "Birthdays"
     }
+  },
+  "polls": {
+    "title": "Polls",
+    "sub": "Members vote with buttons and the bars on the card grow as they do.",
+    "new": "New poll",
+    "ready": "Ready-made:",
+    "question": "Question",
+    "answer": "Answer {{n}}",
+    "removeAnswer": "Remove answer {{n}}",
+    "addAnswer": "Add an answer",
+    "channel": "Channel",
+    "lasts": "Runs for",
+    "ping": "Mention a role",
+    "noPing": "nobody",
+    "multiple": "People can pick several answers",
+    "anonymous": "Anonymous",
+    "anonymousHint": "Names and avatars of the voters are neither shown nor stored.",
+    "secret": "Show the results only at the end",
+    "secretHint": "Until then the card shows only how many people voted.",
+    "start": "Start the poll",
+    "freeLine": "Free: up to {{max}} at a time, {{n}} running now.",
+    "started": "The poll is live in #{{ch}}.",
+    "saved": "Saved",
+    "err": {
+      "fill": "Write a question and at least two different answers.",
+      "channel": "Pick a channel for the poll."
+    },
+    "list": "Polls on this server",
+    "none": "No polls yet. Write the first one above.",
+    "endsAt": "until {{when}}",
+    "endedAt": "ended {{when}}",
+    "voters": "voted: {{n}}",
+    "open": "Open in Discord",
+    "end": "End now",
+    "ended": "The poll is over.",
+    "delete": "Delete",
+    "deleteYes": "Delete, in Discord too",
+    "deleted": "The poll is deleted.",
+    "stream": {
+      "title": "A poll on every stream",
+      "text": "When your Twitch stream starts, the bot posts this poll by itself, and ends it together with the stream.",
+      "use": "Use the poll from the form above",
+      "replace": "Replace with the poll from the form above",
+      "on": "Start it on stream",
+      "onHint": "Once in 3 hours at most, even if the stream drops and comes back."
+    },
+    "weight": {
+      "title": "Votes that count more",
+      "text": "For example, a subscriber's vote counts as two. If a person has several of these roles, the biggest one is used.",
+      "remove": "Remove the role"
+    },
+    "addRole": "+ add a role",
+    "who": {
+      "title": "Who can start polls",
+      "text": "People who manage the server always can. Add more roles here, moderators for example. The command is /poll start."
+    },
+    "pvHint": "The votes here are made up. The card uses the colors and background of your rank card.",
+    "dur": {
+      "m": "{{n}} min",
+      "h": "{{n}} h",
+      "d": "{{n}} d"
+    },
+    "preset": {
+      "game": {
+        "q": "What do we play tonight?",
+        "o": [
+          "Minecraft",
+          "Valorant",
+          "Something new",
+          "Just chatting"
+        ]
+      },
+      "time": {
+        "q": "When should we stream?",
+        "o": [
+          "Weekday evenings",
+          "Weekend afternoons",
+          "Weekend evenings",
+          "Late at night"
+        ]
+      },
+      "next": {
+        "q": "What should we do next?",
+        "o": [
+          "Game night",
+          "Movie night",
+          "Contest",
+          "Q&A"
+        ]
+      },
+      "yesno": {
+        "q": "Yes or no?",
+        "o": [
+          "Yes",
+          "No"
+        ]
+      }
+    }
+  },
+  "birthdays": {
+    "title": "Birthdays",
+    "sub": "A member shares the day and the month, and the bot greets them with a card and a role for 24 hours.",
+    "greet": {
+      "title": "Greeting"
+    },
+    "channel": "Channel",
+    "hour": "At",
+    "zone": "Time zone",
+    "role": "Role for 24 hours",
+    "noRole": "no role",
+    "roleHint": "Roles that can manage the server can't be picked.",
+    "roleProblem": {
+      "managed": "service role",
+      "high": "above the bot's role",
+      "power": "has admin rights"
+    },
+    "own": {
+      "title": "Your own text",
+      "hint": "{user} mentions the person, {server} is the server name."
+    },
+    "xp": "Present",
+    "xpHint": "0 means no present. Works when levels are on.",
+    "people": {
+      "title": "Members",
+      "count": "added a date: {{n}}",
+      "text": "Only the member can add the date: with /birthday set or the button in the channel. The year is not asked. To delete it: /birthday remove.",
+      "left": "Left the server"
+    },
+    "today": "today 🎂",
+    "invite": {
+      "go": "Post the “Add my birthday” button",
+      "first": "Turn it on and save first",
+      "ok": "The message with the button is in the channel."
+    },
+    "err": {
+      "channel": "Pick a channel for the greetings."
+    },
+    "problem": {
+      "gone": "The channel for greetings is gone. Pick another one.",
+      "write": "The bot can't write in this channel. Allow the Level UP role to view the channel and send messages.",
+      "files": "The bot can't send pictures in this channel. Allow the Level UP role to attach files."
+    },
+    "pvHint": "This is how your own greeting would look. Several people on one day share one message."
   }
 }

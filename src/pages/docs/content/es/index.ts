@@ -21,13 +21,15 @@ const content: DocsContent = {
    "id": "community",
    "icon": "chat",
    "title": "Comunidad",
-   "desc": "Bienvenida, selector de roles, tickets, sorteos, comandos propios",
+   "desc": "Bienvenida, roles, tickets, sorteos, encuestas, cumpleaños",
    "slugs": [
     "welcome",
     "role-picker",
     "messages",
     "tickets",
     "giveaways",
+    "polls",
+    "birthdays",
     "custom-commands",
     "server-stats"
    ]
@@ -136,7 +138,7 @@ const content: DocsContent = {
        "rows": [
         [
          "Comunidad",
-         "[Bienvenida a los nuevos](/docs/welcome), [selección de roles con botones](/docs/role-picker), [mensajes y anuncios en nombre del bot](/docs/messages), [contadores de miembros](/docs/server-stats), [tickets](/docs/tickets), [sorteos](/docs/giveaways), [comandos propios](/docs/custom-commands)."
+         "[Bienvenida a los nuevos](/docs/welcome), [selección de roles con botones](/docs/role-picker), [mensajes y anuncios en nombre del bot](/docs/messages), [contadores de miembros](/docs/server-stats), [tickets](/docs/tickets), [sorteos](/docs/giveaways), [encuestas](/docs/polls), [cumpleaños](/docs/birthdays), [comandos propios](/docs/custom-commands)."
         ],
         [
          "Actividad",
@@ -548,6 +550,16 @@ const content: DocsContent = {
          "Sorteos",
          "A mano, 2 a la vez, condiciones: rol, nivel, antigüedad de la cuenta, «estaba antes del inicio»",
          "En cada stream, cada semana, al cumplir una meta; tiempo visto, entradas extra, códigos por MD, «reclamar el premio»"
+        ],
+        [
+         "Encuestas",
+         "Hasta 2 a la vez, anónimas, varias respuestas",
+         "Sin límite, en cada stream de Twitch, el voto de un rol vale más"
+        ],
+        [
+         "Cumpleaños",
+         "Tarjeta, rol durante 24 horas",
+         "Texto propio, XP de regalo"
         ],
         [
          "Comandos propios",
@@ -3418,6 +3430,11 @@ const content: DocsContent = {
          "c": "/goal",
          "x": "Progreso de la meta del servidor.",
          "who": "Todos los miembros"
+        },
+        {
+         "c": "/birthday set · remove · next",
+         "x": "Añadir o borrar tu [cumpleaños](/docs/birthdays), ver los próximos.",
+         "who": "Todos los miembros"
         }
        ]
       }
@@ -3468,6 +3485,11 @@ const content: DocsContent = {
         {
          "c": "/kick-live add · remove · list",
          "x": "Streamers de [Kick](/docs/kick).",
+         "who": "Quienes pueden gestionar el servidor"
+        },
+        {
+         "c": "/poll start · end · list",
+         "x": "[Encuestas](/docs/polls) con botones.",
          "who": "Quienes pueden gestionar el servidor"
         },
         {
@@ -4608,6 +4630,254 @@ const content: DocsContent = {
        "k": "prem",
        "b": "Premium",
        "x": "Gratis: hasta 10 comandos y 10 respuestas automáticas, variables, packs listos y la condición «en directo». Premium añade hasta 250 comandos (100 slash), 100 respuestas automáticas y acciones con roles (dar, quitar, alternar). Si Premium termina, todos los comandos guardados siguen funcionando, solo que sin acciones con roles."
+      }
+     ]
+    }
+   ]
+  },
+  "polls": {
+   "slug": "polls",
+   "title": "Encuestas",
+   "lead": "Los miembros votan con botones, y una tarjeta con el estilo de tu servidor muestra las barras y quién votó.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Comunidad",
+     "Encuestas"
+    ],
+    "to": "/polls"
+   },
+   "keywords": [
+    "encuesta",
+    "votación",
+    "poll",
+    "vote",
+    "voto"
+   ],
+   "sections": [
+    {
+     "id": "start",
+     "title": "Cómo empezar",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Escribe la pregunta",
+         "x": "[[Encuestas]] → «Nueva encuesta». Usa una lista o escribe la tuya, con 2 a 10 respuestas."
+        },
+        {
+         "b": "Elige el canal y la duración",
+         "x": "Una encuesta dura de 15 minutos a una semana. Con el comando, de 5 minutos a 30 días."
+        },
+        {
+         "b": "Empieza",
+         "x": "«Empezar la encuesta». A la derecha ves cómo quedará la tarjeta en Discord."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Para cambiar el voto, pulsa otra respuesta. Para retirarlo, pulsa la misma otra vez. La tarjeta se actualiza como mucho cada 5 segundos."
+      }
+     ]
+    },
+    {
+     "id": "options",
+     "title": "Más opciones",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**varias respuestas**: cada persona puede elegir más de una;",
+        "**anónima**: los nombres y avatares no se muestran ni se guardan. El bot guarda solo el ID de la persona, para que nadie vote dos veces, y no lo muestra en el panel;",
+        "**resultados al final**: hasta entonces solo se ve cuánta gente ha votado."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "30 días después del final, el bot borra los registros de quién votó qué. Los números finales se conservan."
+      }
+     ]
+    },
+    {
+     "id": "premium",
+     "title": "Gratis y Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Gratis",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "Encuestas a la vez",
+         "2",
+         "Sin límite"
+        ],
+        [
+         "La encuesta empieza sola en un stream de Twitch",
+         "—",
+         "Sí"
+        ],
+        [
+         "El voto de los roles elegidos vale más",
+         "—",
+         "De 2 a 5 votos"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Comandos",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/poll start",
+         "x": "Empezar una encuesta: pregunta, de 2 a 10 respuestas, duración (30m, 2h, 3d, 1w).",
+         "who": "Quien puede crear encuestas"
+        },
+        {
+         "c": "/poll end",
+         "x": "Terminar una encuesta por su número.",
+         "who": "Quien puede crear encuestas"
+        },
+        {
+         "c": "/poll list",
+         "x": "Encuestas en curso.",
+         "who": "Todos los miembros"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Pueden crear encuestas quienes gestionan el servidor y los roles elegidos en «Quién puede crear encuestas»."
+      }
+     ]
+    }
+   ]
+  },
+  "birthdays": {
+   "slug": "birthdays",
+   "title": "Cumpleaños",
+   "lead": "El miembro indica el día y el mes, y el bot lo felicita con una tarjeta en un canal y un rol durante 24 horas.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Comunidad",
+     "Cumpleaños"
+    ],
+    "to": "/birthdays"
+   },
+   "keywords": [
+    "cumpleaños",
+    "birthday",
+    "felicitación",
+    "cumpleañero",
+    "rol"
+   ],
+   "sections": [
+    {
+     "id": "setup",
+     "title": "Configuración",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Actívalo y elige un canal",
+         "x": "[[Cumpleaños]] → el interruptor de arriba, y luego el canal, la hora y la zona horaria."
+        },
+        {
+         "b": "Elige un rol",
+         "x": "Opcional. El bot lo da durante 24 horas y luego lo quita. El rol del bot debe estar por encima, y no se pueden elegir roles que gestionan el servidor."
+        },
+        {
+         "b": "Guarda y avisa a los miembros",
+         "x": "El botón «Publicar el botón» envía un mensaje donde cada uno puede añadir su cumpleaños."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Si hay varios cumpleaños, van en un solo mensaje. A quienes nacieron el 29 de febrero se les felicita el 28 en un año normal."
+      }
+     ]
+    },
+    {
+     "id": "privacy",
+     "title": "Qué datos se guardan",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Solo el día y el mes. No se pide el año, así que la edad nunca se muestra. Solo el propio miembro añade la fecha y puede borrarla cuando quiera. Si sale del servidor, la fecha se borra."
+      }
+     ]
+    },
+    {
+     "id": "premium",
+     "title": "Gratis y Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Gratis",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "Felicitación con tarjeta y rol de 24 horas",
+         "Sí",
+         "Sí"
+        ],
+        [
+         "Texto propio",
+         "—",
+         "Sí"
+        ],
+        [
+         "XP de regalo",
+         "—",
+         "Hasta 10 000"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "A cada persona se la felicita una vez al año, aunque cambie la fecha."
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Comandos",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/birthday set",
+         "x": "Guardar tu día y mes.",
+         "who": "Todos los miembros"
+        },
+        {
+         "c": "/birthday remove",
+         "x": "Borrar tu fecha.",
+         "who": "Todos los miembros"
+        },
+        {
+         "c": "/birthday next",
+         "x": "Los próximos cumpleaños del servidor.",
+         "who": "Todos los miembros"
+        }
+       ]
       }
      ]
     }

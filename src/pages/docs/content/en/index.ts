@@ -21,13 +21,15 @@ const content: DocsContent = {
    "id": "community",
    "icon": "chat",
    "title": "Community",
-   "desc": "Welcome, role picker, tickets, giveaways, custom commands",
+   "desc": "Welcome, roles, tickets, giveaways, polls, birthdays",
    "slugs": [
     "welcome",
     "role-picker",
     "messages",
     "tickets",
     "giveaways",
+    "polls",
+    "birthdays",
     "custom-commands",
     "server-stats"
    ]
@@ -136,7 +138,7 @@ const content: DocsContent = {
        "rows": [
         [
          "Community",
-         "[Welcome messages](/docs/welcome), [role picker with buttons](/docs/role-picker), [messages and announcements from the bot](/docs/messages), [member counters](/docs/server-stats), [tickets](/docs/tickets), [giveaways](/docs/giveaways), [custom commands](/docs/custom-commands)."
+         "[Welcome messages](/docs/welcome), [role picker with buttons](/docs/role-picker), [messages and announcements from the bot](/docs/messages), [member counters](/docs/server-stats), [tickets](/docs/tickets), [giveaways](/docs/giveaways), [polls](/docs/polls), [birthdays](/docs/birthdays), [custom commands](/docs/custom-commands)."
         ],
         [
          "Activity",
@@ -548,6 +550,16 @@ const content: DocsContent = {
          "Giveaways",
          "By hand, 2 at a time, conditions: role, level, account age, “joined before the start”",
          "On every stream, weekly, when a goal is reached; watch time, bonus entries, codes in DMs, “claim the prize”"
+        ],
+        [
+         "Polls",
+         "Up to 2 at a time, anonymous, several answers",
+         "No limit, on every Twitch stream, votes of a role count more"
+        ],
+        [
+         "Birthdays",
+         "Card, role for 24 hours",
+         "Your own text, XP as a present"
         ],
         [
          "Custom commands",
@@ -3418,6 +3430,11 @@ const content: DocsContent = {
          "c": "/goal",
          "x": "Server goal progress.",
          "who": "All members"
+        },
+        {
+         "c": "/birthday set · remove · next",
+         "x": "Add or delete your [birthday](/docs/birthdays), see the next ones.",
+         "who": "All members"
         }
        ]
       }
@@ -3468,6 +3485,11 @@ const content: DocsContent = {
         {
          "c": "/kick-live add · remove · list",
          "x": "[Kick](/docs/kick) streamers.",
+         "who": "People who can manage the server"
+        },
+        {
+         "c": "/poll start · end · list",
+         "x": "[Polls](/docs/polls) with buttons.",
          "who": "People who can manage the server"
         },
         {
@@ -4608,6 +4630,254 @@ const content: DocsContent = {
        "k": "prem",
        "b": "Premium",
        "x": "Free: up to 10 commands and 10 autoresponses, variables, ready packs and the “while live” condition. Premium adds up to 250 commands (100 slash), 100 autoresponses and role actions (give, take, toggle). If Premium ends, all saved commands keep working, just without role actions."
+      }
+     ]
+    }
+   ]
+  },
+  "polls": {
+   "slug": "polls",
+   "title": "Polls",
+   "lead": "Members vote with buttons, and a card in your server's style shows the bars and who voted.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Community",
+     "Polls"
+    ],
+    "to": "/polls"
+   },
+   "keywords": [
+    "poll",
+    "voting",
+    "poll",
+    "vote",
+    "vote count"
+   ],
+   "sections": [
+    {
+     "id": "start",
+     "title": "How to start",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Write the question",
+         "x": "[[Polls]] → “New poll”. Take a ready-made one or write your own, with 2 to 10 answers."
+        },
+        {
+         "b": "Pick the channel and time",
+         "x": "A poll runs from 15 minutes to a week. With the command, from 5 minutes to 30 days."
+        },
+        {
+         "b": "Start",
+         "x": "“Start the poll”. The preview on the right shows how the card will look in Discord."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "To change a vote, press another answer. To take it back, press the same one again. The card updates once in 5 seconds at most."
+      }
+     ]
+    },
+    {
+     "id": "options",
+     "title": "More options",
+     "blocks": [
+      {
+       "t": "ul",
+       "items": [
+        "**several answers**: a person can pick more than one;",
+        "**anonymous**: names and avatars are neither shown nor stored. The bot keeps only the person's ID, so nobody votes twice, and never shows it in the dashboard;",
+        "**results at the end**: until then only the number of voters is visible."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "30 days after a poll ends, the bot deletes the records of who voted for what. The final numbers stay."
+      }
+     ]
+    },
+    {
+     "id": "premium",
+     "title": "Free and Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Free",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "Polls at a time",
+         "2",
+         "No limit"
+        ],
+        [
+         "A poll starts by itself on a Twitch stream",
+         "—",
+         "Yes"
+        ],
+        [
+         "Votes of chosen roles count more",
+         "—",
+         "From 2 to 5 votes"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Commands",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/poll start",
+         "x": "Start a poll: a question, 2 to 10 answers, a duration (30m, 2h, 3d, 1w).",
+         "who": "People who can start polls"
+        },
+        {
+         "c": "/poll end",
+         "x": "End a poll by its number.",
+         "who": "People who can start polls"
+        },
+        {
+         "c": "/poll list",
+         "x": "Polls running now.",
+         "who": "All members"
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Polls can be started by people who manage the server and by the roles picked under “Who can start polls”."
+      }
+     ]
+    }
+   ]
+  },
+  "birthdays": {
+   "slug": "birthdays",
+   "title": "Birthdays",
+   "lead": "A member shares the day and the month, and the bot greets them with a card in a channel and a role for 24 hours.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Community",
+     "Birthdays"
+    ],
+    "to": "/birthdays"
+   },
+   "keywords": [
+    "birthday date",
+    "birthday",
+    "greeting",
+    "birthday person",
+    "role"
+   ],
+   "sections": [
+    {
+     "id": "setup",
+     "title": "Setup",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Turn it on and pick a channel",
+         "x": "[[Birthdays]] → the switch at the top, then the channel, the hour and the time zone."
+        },
+        {
+         "b": "Pick a role",
+         "x": "Optional. The bot gives it for 24 hours and then takes it back. The bot's role must be above it, and roles that can manage the server can't be picked."
+        },
+        {
+         "b": "Save and tell the members",
+         "x": "The “Post the button” button publishes a message where anyone can add their birthday."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "If several people have a birthday, they share one message. Those born on 29 February are greeted on the 28th in a common year."
+      }
+     ]
+    },
+    {
+     "id": "privacy",
+     "title": "What is stored",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Only the day and the month. The year is not asked, so the age is never shown. Only the member can add the date, and can delete it at any time. When a person leaves the server, the date is deleted."
+      }
+     ]
+    },
+    {
+     "id": "premium",
+     "title": "Free and Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Free",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "Card greeting and a role for 24 hours",
+         "Yes",
+         "Yes"
+        ],
+        [
+         "Your own text",
+         "—",
+         "Yes"
+        ],
+        [
+         "XP as a present",
+         "—",
+         "Up to 10,000"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Everyone is greeted once a year, even if they change the date."
+      }
+     ]
+    },
+    {
+     "id": "commands",
+     "title": "Commands",
+     "blocks": [
+      {
+       "t": "cmds",
+       "items": [
+        {
+         "c": "/birthday set",
+         "x": "Save your day and month.",
+         "who": "All members"
+        },
+        {
+         "c": "/birthday remove",
+         "x": "Delete your date.",
+         "who": "All members"
+        },
+        {
+         "c": "/birthday next",
+         "x": "The next birthdays on the server.",
+         "who": "All members"
+        }
+       ]
       }
      ]
     }

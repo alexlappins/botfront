@@ -1,6 +1,8 @@
 import type { ReactNode } from "react"
+import { Loader2 } from "lucide-react"
 
 import type { Channel } from "@/lib/api"
+import { BOT_AVATAR } from "@/lib/bot-avatar"
 import { fieldCls } from "@/lib/platform-ui"
 import { cn } from "@/lib/utils"
 import { PremiumChip } from "@/components/premium"
@@ -68,5 +70,48 @@ export function ChannelPick({ value, onChange, list, none, label }: { value: str
         </option>
       ))}
     </select>
+  )
+}
+
+/** A message as Discord shows it: the bot's name, a text, a card and buttons. */
+export function DiscordPreview({ channel, text, img, alt, failed, buttons }: { channel: string; text: ReactNode; img: string | null; alt: string; failed: string | null; buttons: string[] }) {
+  return (
+    <div className="rounded-2xl p-4" style={{ background: "#313338", border: "1px solid #1e1f22", fontFamily: "'gg sans','Noto Sans',system-ui,'Segoe UI',sans-serif" }}>
+      <div className="mb-3 truncate pb-2.5 text-[13px] font-semibold" style={{ color: "#949ba4", borderBottom: "1px solid #3f4147" }}>
+        # {channel}
+      </div>
+      <div className="flex gap-3">
+        <img src={BOT_AVATAR} alt="Level UP" className="h-10 w-10 shrink-0 rounded-full object-cover" />
+        <div className="min-w-0 flex-1 space-y-2">
+          <div className="flex items-center gap-1.5 text-[15px] font-semibold" style={{ color: "#f2f3f5" }}>
+            Level UP
+            <span className="rounded px-1 text-[10px] font-bold" style={{ background: "#5865f2", color: "#fff" }}>
+              APP
+            </span>
+          </div>
+          <div className="whitespace-pre-wrap break-words text-[14px]" style={{ color: "#dbdee1" }}>
+            {text}
+          </div>
+          {failed ? (
+            <p className="text-xs text-white/50">{failed}</p>
+          ) : img ? (
+            <img src={img} alt={alt} className="w-full rounded-lg" />
+          ) : (
+            <div className="grid aspect-[2/1] w-full place-items-center rounded-lg bg-black/20">
+              <Loader2 className="h-5 w-5 animate-spin text-white/40" />
+            </div>
+          )}
+          {buttons.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {buttons.map((b, i) => (
+                <span key={i} className="max-w-full truncate rounded px-3 py-1.5 text-[13px] font-medium" style={{ background: "#4e5058", color: "#fff" }}>
+                  {b}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
   )
 }

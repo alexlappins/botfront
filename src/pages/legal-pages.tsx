@@ -35,6 +35,8 @@ We collect the following data through the Discord API when you use Level Up:
 - Reactions added to messages (for reaction roles)
 - Voice channel join and leave events (for voice XP)
 - Member join and leave events
+- Poll votes (Discord user ID and answers; display name and avatar link unless the poll is anonymous)
+- Birthday, day and month only, if a member enters it themselves. We never ask for the year
 
 ### Third-Party Integration Data
 
@@ -116,6 +118,8 @@ A creator can end access at any time: with "Disconnect" in the dashboard or in t
 We retain data only as long as necessary to provide the Service:
 
 - Server and user data (Discord IDs, XP, settings, templates, logs): deleted within 30 days after the Bot is removed from a server. If a paid subscription for that server is still running, they are deleted after it ends
+- Poll votes: deleted 30 days after the poll ends, only the totals stay
+- Birthdays: deleted when the member removes the date or leaves the server
 - Database backups: up to 14 days
 - Subscription and transaction records: retained for 7 years to comply with US tax and accounting laws
 - Message content: not stored permanently, as described in Section 3

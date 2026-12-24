@@ -3,6 +3,8 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import {
   Bot,
+  Cake,
+  ChartNoAxesColumn,
   ChevronDown,
   Crown,
   HandHeart,
@@ -65,6 +67,8 @@ const NAV_GROUPS: { labelKey: string | null; items: NavItem[] }[] = [
       { to: "/server-messages", labelKey: "nav.serverMessages", icon: MessageSquareText },
       { to: "/tickets", labelKey: "nav.tickets", icon: Ticket },
       { to: "/giveaways", labelKey: "nav.giveaways", icon: Gift },
+      { to: "/polls", labelKey: "nav.polls", icon: ChartNoAxesColumn },
+      { to: "/birthdays", labelKey: "nav.birthdays", icon: Cake },
       { to: "/custom-commands", labelKey: "nav.customCommands", icon: SquareSlash },
     ],
   },

@@ -38,6 +38,8 @@
   <url><loc>%VITE_SITE_URL%/docs/stream-shield</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>%VITE_SITE_URL%/docs/tickets</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>%VITE_SITE_URL%/docs/giveaways</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/polls</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>%VITE_SITE_URL%/docs/birthdays</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>%VITE_SITE_URL%/docs/custom-commands</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>%VITE_SITE_URL%/terms</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>%VITE_SITE_URL%/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>

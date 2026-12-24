@@ -24,6 +24,8 @@ import { GoalsPage } from "@/pages/guild/goals-page"
 import { LevelingPage } from "@/pages/guild/leveling-page"
 import { TwitchPage } from "@/pages/guild/twitch-page"
 import { TikTokPage } from "@/pages/guild/tiktok-page"
+import { PollsPage } from "@/pages/guild/polls-page"
+import { BirthdaysPage } from "@/pages/guild/birthdays-page"
 import { KickPage } from "@/pages/guild/kick-page"
 import { YouTubePage } from "@/pages/guild/youtube-page"
 import { TikTokConnectPage } from "@/pages/tiktok-connect-page"
@@ -245,6 +247,8 @@ function App() {
             <Route path="/twitch" element={<TwitchPage />} />
             <Route path="/tiktok" element={<TikTokPage />} />
             <Route path="/youtube" element={<YouTubePage />} />
+            <Route path="/polls" element={<PollsPage />} />
+            <Route path="/birthdays" element={<BirthdaysPage />} />
             <Route path="/kick" element={<KickPage />} />
             <Route path="/reaction-roles" element={<GuildAutoRolesPage />} />
             <Route path="/server-logs" element={<ServerLogsPage />} />
