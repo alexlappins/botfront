@@ -1,7 +1,6 @@
 import type { Article, Block } from "../types"
 
-/** TikTok, YouTube, Kick. Remove SOON / SOON_TT when the platform keys are live on the bot. */
-const SOON: Block = { t: "call", k: "warn", b: "Скоро", x: "Додавання каналів ще не відкрите. Налаштування і прев'ю в панелі вже працюють." }
+/** TikTok, YouTube, Kick. Remove SOON_TT when TikTok approves the app. */
 const SOON_TT: Block = { t: "call", k: "warn", b: "Підключення акаунтів — скоро", x: "Чекаємо схвалення TikTok. Допис «Я в ефірі» доступний уже зараз, підключати для нього нічого не треба." }
 const ADMINS = "Ті, хто може керувати сервером"
 
@@ -79,7 +78,6 @@ export const platforms: Article[] = [
         id: "setup",
         title: "Налаштувати",
         blocks: [
-          SOON,
           { t: "steps", items: [
             { b: "Додай канал YouTube", x: "[[YouTube]] → встав посилання на канал або його @нік. Підійде будь-який публічний канал." },
             { b: "Вибери канал Discord", x: "Один спільний або окремий для кожного креатора." },
@@ -145,7 +143,6 @@ export const platforms: Article[] = [
         id: "setup",
         title: "Налаштувати",
         blocks: [
-          SOON,
           { t: "steps", items: [
             { b: "Додай стрімера", x: "[[Kick]] → встав посилання kick.com або нік. Входити в Kick не потрібно." },
             { b: "Вибери канал Discord", x: "Один спільний або окремий для кожного стрімера." },

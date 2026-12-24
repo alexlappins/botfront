@@ -585,12 +585,12 @@ const content: DocsContent = {
          "Até 25 contas, 72 horas, recordes, resumo da semana, meta"
         ],
         [
-         "YouTube (em breve)",
+         "YouTube",
          "Até 12 canais, números ao vivo por 24 horas",
          "Até 50 canais, 72 horas, recordes, eventos do Discord para lives"
         ],
         [
-         "Kick (em breve)",
+         "Kick",
          "Até 15 streamers, história da live",
          "Até 50 streamers, anúncio só dos jogos escolhidos"
         ],
@@ -2262,12 +2262,6 @@ const content: DocsContent = {
      "title": "Configurar",
      "blocks": [
       {
-       "t": "call",
-       "k": "warn",
-       "b": "Em breve",
-       "x": "Ainda não dá para adicionar canais. As configurações e prévias no painel já funcionam."
-      },
-      {
        "t": "steps",
        "items": [
         {
@@ -2413,12 +2407,6 @@ const content: DocsContent = {
      "id": "setup",
      "title": "Configurar",
      "blocks": [
-      {
-       "t": "call",
-       "k": "warn",
-       "b": "Em breve",
-       "x": "Ainda não dá para adicionar canais. As configurações e prévias no painel já funcionam."
-      },
       {
        "t": "steps",
        "items": [

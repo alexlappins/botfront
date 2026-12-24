@@ -585,12 +585,12 @@ const content: DocsContent = {
          "Hasta 25 cuentas, 72 horas, récords, resumen semanal, meta"
         ],
         [
-         "YouTube (pronto)",
+         "YouTube",
          "Hasta 12 canales, números en vivo 24 horas",
          "Hasta 50 canales, 72 horas, récords, eventos de Discord para los directos"
         ],
         [
-         "Kick (pronto)",
+         "Kick",
          "Hasta 15 streamers, historia del directo",
          "Hasta 50 streamers, anuncios solo de los juegos elegidos"
         ],
@@ -2262,12 +2262,6 @@ const content: DocsContent = {
      "title": "Configurar",
      "blocks": [
       {
-       "t": "call",
-       "k": "warn",
-       "b": "Pronto",
-       "x": "Todavía no se pueden añadir canales. Los ajustes y las vistas previas del panel ya funcionan."
-      },
-      {
        "t": "steps",
        "items": [
         {
@@ -2413,12 +2407,6 @@ const content: DocsContent = {
      "id": "setup",
      "title": "Configurar",
      "blocks": [
-      {
-       "t": "call",
-       "k": "warn",
-       "b": "Pronto",
-       "x": "Todavía no se pueden añadir canales. Los ajustes y las vistas previas del panel ya funcionan."
-      },
       {
        "t": "steps",
        "items": [

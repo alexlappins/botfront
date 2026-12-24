@@ -585,12 +585,12 @@ const content: DocsContent = {
          "Up to 25 accounts, 72 hours, milestones, weekly recap, goal"
         ],
         [
-         "YouTube (soon)",
+         "YouTube",
          "Up to 12 channels, live numbers for 24 hours",
          "Up to 50 channels, 72 hours, milestones, Discord events for streams"
         ],
         [
-         "Kick (soon)",
+         "Kick",
          "Up to 15 streamers, stream story",
          "Up to 50 streamers, announcements only for chosen games"
         ],
@@ -2262,12 +2262,6 @@ const content: DocsContent = {
      "title": "Customize",
      "blocks": [
       {
-       "t": "call",
-       "k": "warn",
-       "b": "Soon",
-       "x": "Adding channels is not open yet. Settings and previews in the panel already work."
-      },
-      {
        "t": "steps",
        "items": [
         {
@@ -2413,12 +2407,6 @@ const content: DocsContent = {
      "id": "setup",
      "title": "Customize",
      "blocks": [
-      {
-       "t": "call",
-       "k": "warn",
-       "b": "Soon",
-       "x": "Adding channels is not open yet. Settings and previews in the panel already work."
-      },
       {
        "t": "steps",
        "items": [
