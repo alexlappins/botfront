@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next"
 import {
   Bot,
   Cake,
+  CalendarRange,
   ChartNoAxesColumn,
   ChevronDown,
   Crown,
@@ -76,6 +77,7 @@ const NAV_GROUPS: { labelKey: string | null; items: NavItem[] }[] = [
     labelKey: "nav.groupActivity",
     items: [
       { to: "/leveling", labelKey: "nav.leveling", icon: TrendingUp },
+      { to: "/recap", labelKey: "nav.recap", icon: CalendarRange },
       { to: "/goals", labelKey: "nav.goals", icon: Target, premium: true },
     ],
   },

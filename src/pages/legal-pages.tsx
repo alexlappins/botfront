@@ -41,7 +41,7 @@ We collect the following data through the Discord API when you use Level Up:
 ### Third-Party Integration Data
 
 - Twitch account ID and username (only when a user or server admin connects Twitch integration)
-- Stream status events from Twitch
+- Stream status events from Twitch, including when the followed streams started and ended
 - TikTok profile information (account ID, username, display name, avatar), account statistics (follower, like and video counts) and the list of public videos with their covers and view, like, comment and share counts (only when a creator connects their own TikTok account)
 - Public YouTube data of the channels a server admin chooses to follow: channel name, handle, avatar and subscriber count; titles, thumbnails, dates and public view, like and comment counts of their videos and streams
 - Public Kick data of the channels a server admin chooses to follow: channel name, picture and subscriber count; title, category, preview image, start time and viewer count of the current stream
@@ -118,6 +118,7 @@ A creator can end access at any time: with "Disconnect" in the dashboard or in t
 We retain data only as long as necessary to provide the Service:
 
 - Server and user data (Discord IDs, XP, settings, templates, logs): deleted within 30 days after the Bot is removed from a server. If a paid subscription for that server is still running, they are deleted after it ends
+- Start and end times of Twitch streams: up to 60 days
 - Poll votes: deleted 30 days after the poll ends, only the totals stay
 - Birthdays: deleted when the member removes the date or leaves the server
 - Database backups: up to 14 days

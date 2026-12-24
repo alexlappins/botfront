@@ -5223,3 +5223,22 @@ export async function birthdayPreview(g: string): Promise<Blob> {
   if (!res.ok) await throwApiError(res, "Preview failed")
   return res.blob()
 }
+
+// ─── Weekly recap ─────────────────────────────────
+
+export type RecapSettingsWire = { enabled: boolean; channelId: string | null; tz: string; weekday: number; hour: number }
+export type RecapState = { premium: boolean; channelProblem: "gone" | "write" | "files" | null; settings: RecapSettingsWire }
+
+async function recapCall<R>(guildId: string, path = "", method = "GET", body?: unknown): Promise<R> {
+  const res = await fetch(`${API_BASE}/guilds/${guildId}/recap${path}`, { ...fetchOptions, method, body: body === undefined ? undefined : JSON.stringify(body) })
+  if (!res.ok) await throwApiError(res, "Recap request failed")
+  return res.json()
+}
+export const getRecap = (g: string) => recapCall<RecapState>(g)
+export const saveRecap = (g: string, patch: Partial<RecapSettingsWire>) => recapCall<RecapState>(g, "", "PUT", patch)
+export const sendRecap = (g: string) => recapCall<{ ok: boolean }>(g, "/send", "POST")
+export async function recapPreview(g: string): Promise<{ blob: Blob; sample: boolean }> {
+  const res = await fetch(`${API_BASE}/guilds/${g}/recap/preview`, { credentials: "include" })
+  if (!res.ok) await throwApiError(res, "Preview failed")
+  return { blob: await res.blob(), sample: res.headers.get("X-Sample") === "1" }
+}

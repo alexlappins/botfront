@@ -41,7 +41,8 @@ const content: DocsContent = {
    "desc": "Niveles, XP, rangos y metas comunes del servidor",
    "slugs": [
     "leveling",
-    "goals"
+    "goals",
+    "weekly-recap"
    ]
   },
   {
@@ -142,7 +143,7 @@ const content: DocsContent = {
         ],
         [
          "Actividad",
-         "[Niveles y XP](/docs/leveling) por chat, voz y ver streams, rangos, roles de recompensa, [metas comunes del servidor](/docs/goals)."
+         "[Niveles y XP](/docs/leveling) por chat, voz y ver streams, rangos, roles de recompensa, [metas comunes del servidor](/docs/goals), [resumen semanal](/docs/weekly-recap)."
         ],
         [
          "Stream",
@@ -555,6 +556,11 @@ const content: DocsContent = {
          "Encuestas",
          "Hasta 2 a la vez, anónimas, varias respuestas",
          "Sin límite, en cada stream de Twitch, el voto de un rol vale más"
+        ],
+        [
+         "Resumen semanal",
+         "Una tarjeta cada lunes",
+         "Día y hora propios, comparación con la semana anterior"
         ],
         [
          "Cumpleaños",
@@ -4877,6 +4883,117 @@ const content: DocsContent = {
          "x": "Los próximos cumpleaños del servidor.",
          "who": "Todos los miembros"
         }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "weekly-recap": {
+   "slug": "weekly-recap",
+   "title": "Resumen semanal",
+   "lead": "Una vez por semana el bot publica una tarjeta: streams, el mejor vídeo, miembros nuevos y la gente más activa.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Actividad",
+     "Resumen semanal"
+    ],
+    "to": "/recap"
+   },
+   "keywords": [
+    "resumen",
+    "semana",
+    "recap",
+    "estadísticas",
+    "informe"
+   ],
+   "sections": [
+    {
+     "id": "setup",
+     "title": "Configuración",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Actívalo y elige un canal",
+         "x": "[[Resumen semanal]] → el interruptor de arriba, y luego el canal y la zona horaria."
+        },
+        {
+         "b": "Mira la vista previa",
+         "x": "A la derecha ves la tarjeta con datos reales de los últimos siete días. «Enviar ahora» la publica al momento en el canal."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "La tarjeta sale el lunes a las 10:00 y abarca los siete días completos anteriores, de lunes a domingo."
+      }
+     ]
+    },
+    {
+     "id": "data",
+     "title": "De dónde salen los números",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "En la tarjeta",
+        "Origen"
+       ],
+       "rows": [
+        [
+         "Streams y horas en directo",
+         "Los canales de Twitch que añadiste. Un corte de hasta 20 minutos cuenta como el mismo stream"
+        ],
+        [
+         "Más activos",
+         "XP ganado en la semana por chat, voz y ver streams"
+        ],
+        [
+         "Mejor vídeo",
+         "El más visto de los vídeos de YouTube que el bot publicó esa semana"
+        ],
+        [
+         "Miembros nuevos",
+         "Quienes entraron al servidor por primera vez"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Kick no aparece: sus reglas solo permiten guardar datos 24 horas. Si en la semana no hubo streams ni vídeos, el bot no publica nada."
+      }
+     ]
+    },
+    {
+     "id": "premium",
+     "title": "Gratis y Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Gratis",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "Una tarjeta cada semana",
+         "Sí",
+         "Sí"
+        ],
+        [
+         "Día y hora propios",
+         "—",
+         "Sí"
+        ],
+        [
+         "Comparación con la semana anterior",
+         "—",
+         "Sí"
+        ]
        ]
       }
      ]

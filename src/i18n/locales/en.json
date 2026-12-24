@@ -65,7 +65,8 @@
     "youtube": "YouTube",
     "kick": "Kick",
     "polls": "Polls",
-    "birthdays": "Birthdays"
+    "birthdays": "Birthdays",
+    "recap": "Weekly recap"
   },
   "guildSelector": {
     "loading": "Loading servers…",
@@ -2105,8 +2106,8 @@
     "successBody": "Premium is being activated for your server — it usually takes a few seconds. Refresh the dashboard if the badge hasn't flipped yet.",
     "backToDashboard": "Back to dashboard",
     "features": {
-      "freeList": "Moderation, cases and AutoMod · Welcome message and welcome ticket · Levels for chat and voice, 3 role rewards · Role picker and message templates · Server logs (7 groups) · Up to 3 Twitch channels, Twitch events as text · YouTube: 12 channels, streams, reminders · Kick: 15 streamers, stream story · TikTok: “I'm live” post · Live Role (1 setup) · Tickets: 3 topics, forms, transcripts · Giveaways: 2 at a time · Polls: 2 at a time · Birthdays with a card and a role · 10 custom commands and 10 autoresponses · 1 server goal · Panic Mode, account-age filter, whitelist",
-      "premiumList": "Everything in Free · A giveaway on every stream, weekly or when a goal is reached · A poll on every stream, votes that count more · Your own birthday text and XP present · XP for watching your stream · Stream Shield · Up to 5 server goals with rewards · Up to 25 Twitch channels, your own alert look, “stream ended” · YouTube: 50 channels, milestones, Discord events · Kick: 50 streamers, announcements only for chosen games · Twitch events as image cards · Twitch schedule → Discord events · Up to 50 level role rewards · Tickets: 25 topics, auto-close, reminders, working hours, applications · Up to 250 custom commands, role actions · Welcome variants, returning members, goodbye · Your own bot name and avatar · Anti-raid and anti-nuke auto-actions, quarantine, snapshots · Scheduled posts · Alerts in DMs · Priority support",
+      "freeList": "Moderation, cases and AutoMod · Welcome message and welcome ticket · Levels for chat and voice, 3 role rewards · Role picker and message templates · Server logs (7 groups) · Up to 3 Twitch channels, Twitch events as text · YouTube: 12 channels, streams, reminders · Kick: 15 streamers, stream story · TikTok: “I'm live” post · Live Role (1 setup) · Tickets: 3 topics, forms, transcripts · Giveaways: 2 at a time · Polls: 2 at a time · Birthdays with a card and a role · Weekly recap card · 10 custom commands and 10 autoresponses · 1 server goal · Panic Mode, account-age filter, whitelist",
+      "premiumList": "Everything in Free · A giveaway on every stream, weekly or when a goal is reached · A poll on every stream, votes that count more · Your own birthday text and XP present · Weekly recap: comparison, your own day and hour · XP for watching your stream · Stream Shield · Up to 5 server goals with rewards · Up to 25 Twitch channels, your own alert look, “stream ended” · YouTube: 50 channels, milestones, Discord events · Kick: 50 streamers, announcements only for chosen games · Twitch events as image cards · Twitch schedule → Discord events · Up to 50 level role rewards · Tickets: 25 topics, auto-close, reminders, working hours, applications · Up to 250 custom commands, role actions · Welcome variants, returning members, goodbye · Your own bot name and avatar · Anti-raid and anti-nuke auto-actions, quarantine, snapshots · Scheduled posts · Alerts in DMs · Priority support",
       "soonFree": "TikTok: 6 accounts",
       "soonPremium": "TikTok: 25 accounts, milestones, weekly recap, goal"
     },
@@ -5352,7 +5353,8 @@
       "youtube": "YouTube posts",
       "kick": "Kick alerts",
       "scheduled": "Scheduled posts",
-      "birthdays": "Birthdays"
+      "birthdays": "Birthdays",
+      "recap": "Weekly recap"
     }
   },
   "polls": {
@@ -5497,5 +5499,32 @@
       "files": "The bot can't send pictures in this channel. Allow the Level UP role to attach files."
     },
     "pvHint": "This is how your own greeting would look. Several people on one day share one message."
+  },
+  "recap": {
+    "title": "Weekly recap",
+    "sub": "Once a week the bot posts one card: streams, the best video and the most active members.",
+    "where": "Where and when",
+    "when": "When",
+    "day": "Day of the week",
+    "freeWhen": "Goes out: {{day}}, 10:00. Your own day and hour",
+    "whenHint": "The card covers the seven full days before the day it is posted.",
+    "send": "Send now",
+    "sent": "The recap is in #{{ch}}.",
+    "saveFirst": "Pick a channel and save first",
+    "what": "What is on the card",
+    "row": {
+      "twitch": "Twitch: streams and hours on air, day by day. It counts the channels added on the Twitch page.",
+      "top": "The three most active members: who earned the most XP in the week.",
+      "youtube": "YouTube: the most viewed of the videos the bot posted that week.",
+      "server": "New members and the number of messages.",
+      "compare": "Comparison with the week before, in percent."
+    },
+    "quiet": "If there were no streams and no videos, the bot posts nothing.",
+    "pvSample": "This is an example: there were no streams or videos in the last seven days.",
+    "pvReal": "Real data of your server for the last seven days. Colors and background come from the rank card.",
+    "err": {
+      "channel": "Pick a channel for the recap."
+    },
+    "gone": "The channel for the recap is gone. Pick another one."
   }
 }

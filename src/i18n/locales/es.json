@@ -65,7 +65,8 @@
     "youtube": "YouTube",
     "kick": "Kick",
     "polls": "Encuestas",
-    "birthdays": "Cumpleaños"
+    "birthdays": "Cumpleaños",
+    "recap": "Resumen semanal"
   },
   "guildSelector": {
     "loading": "Cargando servidores…",
@@ -2105,8 +2106,8 @@
     "successBody": "Premium se está activando para tu servidor — suele tardar unos segundos. Actualiza el panel si la insignia aún no cambió.",
     "backToDashboard": "Volver al panel",
     "features": {
-      "freeList": "Moderación, casos y AutoMod · Mensaje y ticket de bienvenida · Niveles por chat y voz, 3 roles de premio · Selector de roles y plantillas de mensajes · Registros del servidor (7 grupos) · Hasta 3 canales de Twitch, eventos de Twitch como texto · YouTube: 12 canales, directos, recordatorios · Kick: 15 streamers, historia del directo · TikTok: la publicación «Estoy en directo» · Live Role (1 configuración) · Tickets: 3 temas, formularios, transcripciones · Sorteos: 2 a la vez · Encuestas: 2 a la vez · Cumpleaños con tarjeta y rol · 10 comandos propios y 10 respuestas automáticas · 1 meta del servidor · Modo pánico, filtro de antigüedad de cuenta, lista blanca",
-      "premiumList": "Todo lo de Free · Un sorteo en cada stream, cada semana o al cumplir una meta · Una encuesta en cada stream, votos que valen más · Texto propio y regalo de XP en los cumpleaños · XP por ver tu stream · Stream Shield · Hasta 5 metas del servidor con premios · Hasta 25 canales de Twitch, aspecto propio del aviso, «stream terminado» · YouTube: 50 canales, récords, eventos de Discord · Kick: 50 streamers, anuncios solo de los juegos elegidos · Eventos de Twitch como tarjetas · Horario de Twitch → eventos de Discord · Hasta 50 roles de premio · Tickets: 25 temas, cierre automático, recordatorios, horario, solicitudes · Hasta 250 comandos propios, acciones con roles · Variantes de bienvenida, miembros que vuelven, despedida · Nombre y avatar propios del bot · Acciones automáticas anti-raid y anti-nuke, cuarentena, copias del servidor · Publicaciones programadas · Alertas por MD · Soporte prioritario",
+      "freeList": "Moderación, casos y AutoMod · Mensaje y ticket de bienvenida · Niveles por chat y voz, 3 roles de premio · Selector de roles y plantillas de mensajes · Registros del servidor (7 grupos) · Hasta 3 canales de Twitch, eventos de Twitch como texto · YouTube: 12 canales, directos, recordatorios · Kick: 15 streamers, historia del directo · TikTok: la publicación «Estoy en directo» · Live Role (1 configuración) · Tickets: 3 temas, formularios, transcripciones · Sorteos: 2 a la vez · Encuestas: 2 a la vez · Cumpleaños con tarjeta y rol · Tarjeta con el resumen semanal · 10 comandos propios y 10 respuestas automáticas · 1 meta del servidor · Modo pánico, filtro de antigüedad de cuenta, lista blanca",
+      "premiumList": "Todo lo de Free · Un sorteo en cada stream, cada semana o al cumplir una meta · Una encuesta en cada stream, votos que valen más · Texto propio y regalo de XP en los cumpleaños · Resumen semanal: comparación, día y hora propios · XP por ver tu stream · Stream Shield · Hasta 5 metas del servidor con premios · Hasta 25 canales de Twitch, aspecto propio del aviso, «stream terminado» · YouTube: 50 canales, récords, eventos de Discord · Kick: 50 streamers, anuncios solo de los juegos elegidos · Eventos de Twitch como tarjetas · Horario de Twitch → eventos de Discord · Hasta 50 roles de premio · Tickets: 25 temas, cierre automático, recordatorios, horario, solicitudes · Hasta 250 comandos propios, acciones con roles · Variantes de bienvenida, miembros que vuelven, despedida · Nombre y avatar propios del bot · Acciones automáticas anti-raid y anti-nuke, cuarentena, copias del servidor · Publicaciones programadas · Alertas por MD · Soporte prioritario",
       "soonFree": "TikTok: 6 cuentas",
       "soonPremium": "TikTok: 25 cuentas, récords, resumen semanal, meta"
     },
@@ -5367,7 +5368,8 @@
       "youtube": "Publicaciones de YouTube",
       "kick": "Avisos de Kick",
       "scheduled": "Publicaciones programadas",
-      "birthdays": "Cumpleaños"
+      "birthdays": "Cumpleaños",
+      "recap": "Resumen semanal"
     }
   },
   "polls": {
@@ -5512,5 +5514,32 @@
       "files": "El bot no puede enviar imágenes en este canal. Permite al rol Level UP adjuntar archivos."
     },
     "pvHint": "Así se vería tu felicitación. Si hay varios cumpleaños el mismo día, van en un solo mensaje."
+  },
+  "recap": {
+    "title": "Resumen semanal",
+    "sub": "Una vez por semana el bot publica una tarjeta: streams, el mejor vídeo y los miembros más activos.",
+    "where": "Dónde y cuándo",
+    "when": "Cuándo",
+    "day": "Día de la semana",
+    "freeWhen": "Se publica: {{day}}, 10:00. Día y hora propios",
+    "whenHint": "La tarjeta abarca los siete días completos anteriores a la publicación.",
+    "send": "Enviar ahora",
+    "sent": "El resumen ya está en #{{ch}}.",
+    "saveFirst": "Primero elige un canal y guarda",
+    "what": "Qué incluye la tarjeta",
+    "row": {
+      "twitch": "Twitch: streams y horas en directo, día por día. Cuentan los canales añadidos en la página de Twitch.",
+      "top": "Los tres miembros más activos: quién ganó más XP en la semana.",
+      "youtube": "YouTube: el vídeo más visto de los que el bot publicó esa semana.",
+      "server": "Miembros nuevos y número de mensajes.",
+      "compare": "Comparación con la semana anterior, en porcentaje."
+    },
+    "quiet": "Si no hubo streams ni vídeos, el bot no publica nada.",
+    "pvSample": "Es un ejemplo: no hubo streams ni vídeos en los últimos siete días.",
+    "pvReal": "Datos reales de tu servidor en los últimos siete días. Los colores y el fondo son los de la tarjeta de nivel.",
+    "err": {
+      "channel": "Elige un canal para el resumen."
+    },
+    "gone": "El canal del resumen ya no existe. Elige otro."
   }
 }

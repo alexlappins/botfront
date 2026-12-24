@@ -41,7 +41,8 @@ const content: DocsContent = {
    "desc": "Levels, XP, ranks and shared server goals",
    "slugs": [
     "leveling",
-    "goals"
+    "goals",
+    "weekly-recap"
    ]
   },
   {
@@ -142,7 +143,7 @@ const content: DocsContent = {
         ],
         [
          "Activity",
-         "[Levels and XP](/docs/leveling) for chat, voice and watching streams, ranks, reward roles, [shared server goals](/docs/goals)."
+         "[Levels and XP](/docs/leveling) for chat, voice and watching streams, ranks, reward roles, [shared server goals](/docs/goals), [weekly recap](/docs/weekly-recap)."
         ],
         [
          "Stream",
@@ -555,6 +556,11 @@ const content: DocsContent = {
          "Polls",
          "Up to 2 at a time, anonymous, several answers",
          "No limit, on every Twitch stream, votes of a role count more"
+        ],
+        [
+         "Weekly recap",
+         "A card every Monday",
+         "Your own day and hour, comparison with the week before"
         ],
         [
          "Birthdays",
@@ -4877,6 +4883,117 @@ const content: DocsContent = {
          "x": "The next birthdays on the server.",
          "who": "All members"
         }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "weekly-recap": {
+   "slug": "weekly-recap",
+   "title": "Weekly recap",
+   "lead": "Once a week the bot posts one card: streams, the best video, new members and the most active people.",
+   "plan": "mixed",
+   "panel": {
+    "path": [
+     "Activity",
+     "Weekly recap"
+    ],
+    "to": "/recap"
+   },
+   "keywords": [
+    "recap",
+    "week",
+    "recap",
+    "statistics",
+    "report"
+   ],
+   "sections": [
+    {
+     "id": "setup",
+     "title": "Setup",
+     "blocks": [
+      {
+       "t": "steps",
+       "items": [
+        {
+         "b": "Turn it on and pick a channel",
+         "x": "[[Weekly recap]] → the switch at the top, then the channel and the time zone."
+        },
+        {
+         "b": "Look at the preview",
+         "x": "On the right you see the card with real data for the last seven days. “Send now” posts it to the channel at once."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": "The card goes out on Monday at 10:00 and covers the seven full days before it, Monday to Sunday."
+      }
+     ]
+    },
+    {
+     "id": "data",
+     "title": "Where the numbers come from",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "On the card",
+        "Source"
+       ],
+       "rows": [
+        [
+         "Streams and hours on air",
+         "The Twitch channels you added. A break of up to 20 minutes counts as the same stream"
+        ],
+        [
+         "Most active",
+         "XP earned in the week for chat, voice and watching streams"
+        ],
+        [
+         "Best video",
+         "The most views among the YouTube videos the bot posted that week"
+        ],
+        [
+         "New members",
+         "People who joined the server for the first time"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Kick is not in the recap: its rules allow keeping data for only 24 hours. If there were no streams and no videos in the week, the bot posts nothing."
+      }
+     ]
+    },
+    {
+     "id": "premium",
+     "title": "Free and Premium",
+     "blocks": [
+      {
+       "t": "table",
+       "head": [
+        "",
+        "Free",
+        "Premium"
+       ],
+       "rows": [
+        [
+         "A card every week",
+         "Yes",
+         "Yes"
+        ],
+        [
+         "Your own day and hour",
+         "—",
+         "Yes"
+        ],
+        [
+         "Comparison with the week before",
+         "—",
+         "Yes"
+        ]
        ]
       }
      ]
