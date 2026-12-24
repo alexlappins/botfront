@@ -1556,7 +1556,9 @@
     "cancel": "Cancel",
     "sidebarCta": "Get Premium",
     "giftBanner": "🎁 Premium gift with your template: {{count}} days left. Nothing the template set up stops when it ends.",
-    "giftKeep": "Keep Premium"
+    "giftKeep": "Keep Premium",
+    "payFailed": "The Premium payment did not go through. Premium works until {{date}}: update the card and nothing changes.",
+    "payFix": "Update card"
   },
   "reactionRoles": {
     "title": "Reaction roles",
@@ -5336,5 +5338,18 @@
     "sub": "Sign in with Discord to manage your servers.",
     "cta": "Sign in with Discord",
     "note": "Discord will show that the dashboard can see your username and server list."
+  },
+  "delivery": {
+    "title": "The bot can't post in some channels",
+    "fix": "How to fix: channel settings → Permissions → the Level UP role → allow View Channel and Send Messages. Or click the feature and pick another channel.",
+    "kind": {
+      "levels": "New levels",
+      "welcome": "Welcome messages",
+      "goodbye": "Goodbye messages",
+      "twitch": "Twitch alerts",
+      "youtube": "YouTube posts",
+      "kick": "Kick alerts",
+      "scheduled": "Scheduled posts"
+    }
   }
 }

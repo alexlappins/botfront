@@ -32,7 +32,7 @@ import {
   X, BookOpen,
   Wand2,
 } from "lucide-react"
-import { LOGOUT_URL, getBotPermissions, type BotPermissionsInfo } from "@/lib/api"
+import { LOGOUT_URL, getBotPermissions, type BotPermissionsInfo, createPremiumPortal, getGuildNotices, type DeliveryIssue } from "@/lib/api"
 import { ActiveGuildProvider, useActiveGuild } from "@/contexts/active-guild-context"
 import { PremiumProvider, usePremium } from "@/contexts/premium-context"
 import { ModuleStatusProvider, useModuleStatus, type ModuleKey } from "@/contexts/module-status-context"
@@ -138,7 +138,9 @@ function AdminLayoutInner({ children }: { children?: ReactNode }) {
         {navOpen && <button type="button" aria-label="Close menu" onClick={() => setNavOpen(false)} className="lc-scrim" />}
         <Sidebar open={navOpen} onClose={() => setNavOpen(false)} />
         <main className={cn("lc-main", pathname !== "/dashboard" && "lc-stage")}>
+          <PaymentBanner />
           <BotPermsBanner />
+          <DeliveryBanner />
           {pathname !== "/pricing" && <GiftBanner />}
           {children ?? <Outlet />}
         </main>
@@ -402,6 +404,66 @@ function BotPermsBanner() {
       >
         {t("botPerms.fix")}
       </a>
+    </div>
+  )
+}
+
+/** The renewal charge failed: say it here, before Premium stops. */
+function PaymentBanner() {
+  const { t } = useTranslation()
+  const { paymentFailed, until } = usePremium()
+  const { activeGuildId } = useActiveGuild()
+  const [busy, setBusy] = useState(false)
+  if (!paymentFailed || !activeGuildId) return null
+  const fix = () => {
+    setBusy(true)
+    createPremiumPortal(activeGuildId)
+      .then(({ url }) => {
+        window.location.href = url
+      })
+      .catch(() => setBusy(false))
+  }
+  return (
+    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-rose-300/30 bg-rose-400/[0.07] px-4 py-2.5 text-sm text-rose-100/90">
+      <span className="min-w-0 flex-1">{t("premium.payFailed", { date: until ? new Date(until).toLocaleDateString() : "" })}</span>
+      <button type="button" disabled={busy} onClick={fix} className="rounded-lg bg-rose-300/90 px-3 py-1 text-xs font-semibold text-black hover:bg-rose-200 disabled:opacity-60">
+        {t("premium.payFix")}
+      </button>
+    </div>
+  )
+}
+
+/** Messages that did not arrive because a channel does not let the bot write. */
+function DeliveryBanner() {
+  const { t } = useTranslation()
+  const { activeGuildId } = useActiveGuild()
+  const [state, setState] = useState<{ guildId: string; issues: DeliveryIssue[] } | null>(null)
+  useEffect(() => {
+    if (!activeGuildId) return
+    let alive = true
+    getGuildNotices(activeGuildId)
+      .then((r) => alive && setState({ guildId: activeGuildId, issues: r.issues ?? [] }))
+      .catch(() => null)
+    return () => {
+      alive = false
+    }
+  }, [activeGuildId])
+  const issues = state && state.guildId === activeGuildId ? state.issues : []
+  if (!issues.length) return null
+  return (
+    <div className="mb-4 rounded-xl border border-amber-300/30 bg-amber-300/[0.07] px-4 py-2.5 text-sm text-amber-100/90">
+      <p className="font-semibold">{t("delivery.title")}</p>
+      <ul className="mt-1 space-y-0.5">
+        {issues.slice(0, 5).map((i) => (
+          <li key={i.kind + i.channelName}>
+            <Link to={i.path} className="underline decoration-amber-200/40 underline-offset-2 hover:decoration-amber-200">
+              {t(`delivery.kind.${i.kind}`)}
+            </Link>{" "}
+            → #{i.channelName}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 text-xs text-amber-100/70">{t("delivery.fix")}</p>
     </div>
   )
 }

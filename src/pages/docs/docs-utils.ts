@@ -1,3 +1,4 @@
+import { BOT_INVITE_HREF } from "@/lib/source"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { hasDocsLang, loadDocs, SOURCE_LANG } from "./content"
@@ -5,8 +6,7 @@ import type { Article, Block, Category, DocsContent } from "./content/types"
 
 export const starSrc = (name: string) => `/brand/icons/star-${name}.svg`
 
-export const BOT_INVITE =
-  (import.meta.env.VITE_BOT_INVITE_URL as string | undefined) ?? "https://discord.com/oauth2/authorize"
+export const BOT_INVITE = BOT_INVITE_HREF
 export const SUPPORT_URL = "https://discord.gg/c55pxXKAtp"
 
 /** Loads the docs content for the UI language (falls back to the source language). */

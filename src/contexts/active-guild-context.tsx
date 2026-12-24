@@ -24,6 +24,9 @@ export function ActiveGuildProvider({ children }: { children: ReactNode }) {
   const [guilds, setGuilds] = useState<Guild[]>([])
   const [activeGuildId, setActiveGuildIdState] = useState<string | null>(() => {
     try {
+      // Links from the bot's messages name the server: /welcome?guild=…
+      const linked = new URLSearchParams(window.location.search).get("guild")
+      if (linked && /^\d{17,20}$/.test(linked)) return linked
       return localStorage.getItem(STORAGE_KEY)
     } catch {
       return null
@@ -51,7 +54,14 @@ export function ActiveGuildProvider({ children }: { children: ReactNode }) {
         setGuilds(list)
         // If previous selection no longer exists or never set — pick first
         setActiveGuildIdState((prev) => {
-          if (prev && list.some((g) => g.id === prev)) return prev
+          if (prev && list.some((g) => g.id === prev)) {
+            try {
+              localStorage.setItem(STORAGE_KEY, prev)
+            } catch {
+              // ignore
+            }
+            return prev
+          }
           if (list.length > 0) {
             try {
               localStorage.setItem(STORAGE_KEY, list[0].id)

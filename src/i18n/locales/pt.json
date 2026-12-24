@@ -1556,7 +1556,9 @@
     "cancel": "Cancelar",
     "sidebarCta": "Obter Premium",
     "giftBanner": "🎁 Premium de presente com o seu template: faltam {{count}} dias. Nada do que o template configurou para quando acabar.",
-    "giftKeep": "Manter o Premium"
+    "giftKeep": "Manter o Premium",
+    "payFailed": "O pagamento do Premium não passou. O Premium funciona até {{date}}: atualize o cartão e nada muda.",
+    "payFix": "Atualizar cartão"
   },
   "reactionRoles": {
     "title": "Cargos por reação",
@@ -5351,5 +5353,18 @@
     "sub": "Entre com o Discord para gerenciar seus servidores.",
     "cta": "Entrar com o Discord",
     "note": "O Discord vai mostrar que o painel pode ver seu nome e sua lista de servidores."
+  },
+  "delivery": {
+    "title": "O bot não consegue escrever em alguns canais",
+    "fix": "Como resolver: configurações do canal → Permissões → cargo Level UP → permita ver o canal e enviar mensagens. Ou clique na função e escolha outro canal.",
+    "kind": {
+      "levels": "Novos níveis",
+      "welcome": "Boas-vindas",
+      "goodbye": "Despedidas",
+      "twitch": "Avisos da Twitch",
+      "youtube": "Posts do YouTube",
+      "kick": "Avisos da Kick",
+      "scheduled": "Posts agendados"
+    }
   }
 }

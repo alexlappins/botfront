@@ -1556,7 +1556,9 @@
     "cancel": "Cancelar",
     "sidebarCta": "Obtener Premium",
     "giftBanner": "🎁 Premium de regalo con tu plantilla: quedan {{count}} días. Nada de lo que puso la plantilla se detiene al terminar.",
-    "giftKeep": "Mantener Premium"
+    "giftKeep": "Mantener Premium",
+    "payFailed": "El pago de Premium no se completó. Premium sigue activo hasta el {{date}}: actualiza la tarjeta y no cambia nada.",
+    "payFix": "Actualizar tarjeta"
   },
   "reactionRoles": {
     "title": "Roles por reacción",
@@ -5351,5 +5353,18 @@
     "sub": "Entra con Discord para gestionar tus servidores.",
     "cta": "Entrar con Discord",
     "note": "Discord mostrará que el panel puede ver tu nombre y tu lista de servidores."
+  },
+  "delivery": {
+    "title": "El bot no puede escribir en algunos canales",
+    "fix": "Cómo arreglarlo: ajustes del canal → Permisos → rol Level UP → permite ver el canal y enviar mensajes. O pulsa la función y elige otro canal.",
+    "kind": {
+      "levels": "Nuevos niveles",
+      "welcome": "Bienvenidas",
+      "goodbye": "Despedidas",
+      "twitch": "Avisos de Twitch",
+      "youtube": "Publicaciones de YouTube",
+      "kick": "Avisos de Kick",
+      "scheduled": "Publicaciones programadas"
+    }
   }
 }

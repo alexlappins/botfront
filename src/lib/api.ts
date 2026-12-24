@@ -3049,6 +3049,8 @@ export interface PremiumStatus {
   trialDaysLeft?: number | null
   /** The yearly plan can be bought. */
   yearly?: boolean
+  /** The renewal charge failed; Premium works until `until` unless the card is updated. */
+  paymentFailed?: boolean
 }
 
 export async function getPremiumStatus(guildId: string): Promise<PremiumStatus> {
@@ -3371,6 +3373,32 @@ export async function devAuditLog(params: { limit?: number; actorId?: string; ac
   if (params.action) q.set("action", params.action)
   const res = await fetch(`${DEV_BASE}/audit?${q}`, { ...fetchOptions, method: "GET" })
   if (!res.ok) await throwApiError(res, "Failed to load audit log")
+  return res.json()
+}
+
+export interface SourcesReport {
+  days: number
+  sources: { source: string; visits: number; clicks: number; installs: number }[]
+  pages: { path: string; visits: number }[]
+  funnel: { installed: number; left_hour: number; left_day: number; left_any: number }
+}
+
+export async function devSources(days: number): Promise<SourcesReport> {
+  const res = await fetch(`${DEV_BASE}/sources?days=${days}`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load sources")
+  return res.json()
+}
+
+/** Things the bot could not post because a channel does not let it. */
+export interface DeliveryIssue {
+  kind: string
+  channelName: string
+  path: string
+}
+
+export async function getGuildNotices(guildId: string): Promise<{ issues: DeliveryIssue[] }> {
+  const res = await fetch(`${API_BASE}/guilds/${encodeURIComponent(guildId)}/notices`, { ...fetchOptions, method: "GET" })
+  if (!res.ok) await throwApiError(res, "Failed to load notices")
   return res.json()
 }
 

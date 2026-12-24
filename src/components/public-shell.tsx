@@ -1,3 +1,4 @@
+import { BOT_INVITE_HREF, countAddClick } from "@/lib/source"
 import { useEffect, useState, type ReactNode } from "react"
 import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
@@ -88,8 +89,7 @@ export function SiteHeader({
     return () => window.removeEventListener("scroll", on)
   }, [])
 
-  const botInvite =
-    (import.meta.env.VITE_BOT_INVITE_URL as string | undefined) ?? "https://discord.com/oauth2/authorize"
+  const botInvite = BOT_INVITE_HREF
   // OAuth login is started by hitting /api/auth/discord (server returns a 302).
   const loginHref = `/api/auth/discord`
   const dashboardHref = user?.role === "admin" ? "/server-templates" : "/dashboard"
@@ -123,7 +123,7 @@ export function SiteHeader({
               <a href={loginHref} className="public-ghost">
                 {t("common.signIn")}
               </a>
-              <a href={botInvite} target="_blank" rel="noopener noreferrer" className="pb-btn sm">
+              <a href={botInvite} onClick={countAddClick} target="_blank" rel="noopener noreferrer" className="pb-btn sm">
                 {t("common.addToDiscord")}
               </a>
             </>
@@ -171,8 +171,7 @@ export function PublicShell({
 export function SiteFooter() {
   const { user } = useAuth()
   const { t } = useTranslation()
-  const botInvite =
-    (import.meta.env.VITE_BOT_INVITE_URL as string | undefined) ?? "https://discord.com/oauth2/authorize"
+  const botInvite = BOT_INVITE_HREF
   const loginHref = `/api/auth/discord`
   const dashboardHref = user?.role === "admin" ? "/server-templates" : "/dashboard"
   return (
@@ -200,7 +199,7 @@ export function SiteFooter() {
           ) : (
             <a href={loginHref}>{t("common.signIn")}</a>
           )}
-          <a href={botInvite} target="_blank" rel="noopener noreferrer">
+          <a href={botInvite} onClick={countAddClick} target="_blank" rel="noopener noreferrer">
             {t("common.addToDiscord")}
           </a>
           <Link to="/docs/commands">{t("docs.navCommands")}</Link>

@@ -8,6 +8,9 @@ import './customer-brand.css'
 // useTranslation(), otherwise the first render misses the locale.
 import './i18n'
 import App from './App.tsx'
+import { countVisit } from './lib/source'
+
+countVisit()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

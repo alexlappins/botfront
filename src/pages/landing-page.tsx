@@ -1,3 +1,4 @@
+import { BOT_INVITE_HREF, countAddClick } from "@/lib/source"
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from "react"
 import { Link, useLocation } from "react-router-dom"
 import { useTranslation } from "react-i18next"
@@ -98,7 +99,7 @@ function Hero({ addHref, dashHref }: { addHref: string; dashHref: string | null 
           </h1>
           <p className="lead">{t("lb.hero.sub")}</p>
           <div className="cta">
-            <a className="pb-btn" href={addHref} target="_blank" rel="noopener noreferrer">
+            <a className="pb-btn" href={addHref} onClick={countAddClick} target="_blank" rel="noopener noreferrer">
               {t("lb.hero.cta")} <Arrow />
             </a>
             <Link className="pb-ghost" to={dashHref ?? "/shop"}>
@@ -715,7 +716,7 @@ function Plans({ addHref }: { addHref: string }) {
                   </li>
                 ))}
             </ul>
-            <a className="pb-ghost" href={addHref} target="_blank" rel="noopener noreferrer">
+            <a className="pb-ghost" href={addHref} onClick={countAddClick} target="_blank" rel="noopener noreferrer">
               {t("common.addToDiscord")}
             </a>
           </div>
@@ -798,8 +799,7 @@ export function LandingPage() {
     return () => window.clearTimeout(id)
   }, [hash])
 
-  const botInvite =
-    (import.meta.env.VITE_BOT_INVITE_URL as string | undefined) ?? "https://discord.com/oauth2/authorize"
+  const botInvite = BOT_INVITE_HREF
   const loginHref = "/api/auth/discord"
   const dashboardHref = user?.role === "admin" ? "/server-templates" : "/dashboard"
 
@@ -825,7 +825,7 @@ export function LandingPage() {
             </h2>
             <p className="lead">{t("lb.final.sub")}</p>
             <div className="cta">
-              <a className="pb-btn" href={botInvite} target="_blank" rel="noopener noreferrer">
+              <a className="pb-btn" href={botInvite} onClick={countAddClick} target="_blank" rel="noopener noreferrer">
                 {t("lb.hero.cta")}
               </a>
               {user ? (

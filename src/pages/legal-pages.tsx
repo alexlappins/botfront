@@ -58,6 +58,7 @@ Payment card information is processed directly by Stripe, Inc. We do not store o
 - IP addresses (for security and abuse prevention)
 - Timestamps of interactions with the Bot
 - Cookies used to keep you logged in to the dashboard
+- Daily counts of visits to our website and the site that linked to it. They are plain totals: no cookies, IP addresses or other data about you are kept for this
 
 ## 2. How We Use Your Information
 

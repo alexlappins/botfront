@@ -46,6 +46,7 @@ import { DevServersPage } from "@/pages/dev/dev-servers-page"
 import { DevSubscriptionsPage } from "@/pages/dev/dev-subscriptions-page"
 import { DevTemplatesPage } from "@/pages/dev/dev-templates-page"
 import { DevShopPage } from "@/pages/dev/dev-shop-page"
+import { DevSourcesPage } from "@/pages/dev/dev-sources-page"
 import { DevLogsPage } from "@/pages/dev/dev-logs-page"
 import { DevTemplateEditorPage } from "@/pages/dev/dev-template-editor"
 import { AdminLayout } from "@/components/admin-layout"
@@ -215,17 +216,7 @@ function App() {
                 />
               }
             />
-            <Route
-              path="analytics"
-              element={
-                <DevPlaceholder
-                  title="Аналітика й джерела"
-                  stage="stage 8"
-                  summary="Посилання для установки, UTM, партнери, воронка, утримання."
-                  existingAt={{ to: "/admin/sales", label: "Продажі" }}
-                />
-              }
-            />
+            <Route path="analytics" element={<DevSourcesPage />} />
             <Route path="audit" element={<DevAuditPage />} />
           </Route>
 

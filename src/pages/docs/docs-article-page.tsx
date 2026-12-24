@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Link, useLocation, useParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { useSeo } from "@/lib/seo"
+import { countAddClick } from "@/lib/source"
 import { ArrowLeft, ArrowRight, ExternalLink, Link2, MessageCircle, Plus } from "lucide-react"
 import { BlockView, DocsShell, Inline, WhereBox } from "./docs-ui"
 import { BOT_INVITE, categoryOf, orderedSlugs, readingMinutes, starSrc, SUPPORT_URL, useDocs } from "./docs-utils"
@@ -145,7 +146,7 @@ export default function DocsArticlePage() {
                 )}
                 <span className="tag plain">{t("docs.minRead", { count: readingMinutes(article) })}</span>
                 {article.cta === "invite" && (
-                  <a className="btn sm" href={BOT_INVITE} target="_blank" rel="noopener noreferrer"><Plus className="ic" />{t("docs.addToDiscord")}</a>
+                  <a className="btn sm" href={BOT_INVITE} onClick={countAddClick} target="_blank" rel="noopener noreferrer"><Plus className="ic" />{t("docs.addToDiscord")}</a>
                 )}
               </div>
             </div>
