@@ -3,6 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>%VITE_SITE_URL%/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>%VITE_SITE_URL%/shop</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>%VITE_SITE_URL%/pricing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>%VITE_SITE_URL%/custom-server</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>%VITE_SITE_URL%/docs</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>%VITE_SITE_URL%/docs/overview</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>

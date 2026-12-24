@@ -136,7 +136,7 @@ const content: DocsContent = {
        "rows": [
         [
          "Community",
-         "[Welcome messages](/docs/welcome), [role picker with buttons](/docs/role-picker), [messages and announcements from the bot](/docs/messages), [member counters](/docs/server-stats)."
+         "[Welcome messages](/docs/welcome), [role picker with buttons](/docs/role-picker), [messages and announcements from the bot](/docs/messages), [member counters](/docs/server-stats), [tickets](/docs/tickets), [giveaways](/docs/giveaways), [custom commands](/docs/custom-commands)."
         ],
         [
          "Activity",
@@ -144,11 +144,11 @@ const content: DocsContent = {
         ],
         [
          "Stream",
-         "[Live alerts](/docs/stream-alerts), [followers, subs and raids](/docs/twitch-events), [the “Live” role](/docs/live-role), [stream schedule in Discord events](/docs/stream-schedule)."
+         "[Live alerts](/docs/stream-alerts), [followers, subs and raids](/docs/twitch-events), [the “Live” role](/docs/live-role), [stream schedule in Discord events](/docs/stream-schedule), [YouTube](/docs/youtube), [Kick](/docs/kick), [TikTok (soon)](/docs/tiktok)."
         ],
         [
          "Protection",
-         "[Anti-raid, new-account filter, quarantine, server snapshots](/docs/security), [logs](/docs/server-logs), [DM alerts](/docs/alerts)."
+         "[Moderation and AutoMod](/docs/moderation), [anti-raid, new-account filter, quarantine, server snapshots](/docs/security), [logs](/docs/server-logs), [DM alerts](/docs/alerts), [Stream Shield](/docs/stream-shield)."
         ],
         [
          "Bot",
@@ -354,7 +354,7 @@ const content: DocsContent = {
         ],
         [
          "Community",
-         "[[Welcome flow]] · [[Role picker]] · [[Messages]]"
+         "[[Welcome flow]] · [[Role picker]] · [[Messages]] · [[Tickets]] · [[Giveaways]] · [[Custom commands]]"
         ],
         [
          "Activity",
@@ -362,11 +362,11 @@ const content: DocsContent = {
         ],
         [
          "Stream",
-         "[[Twitch]] · [[TikTok]] · [[YouTube]] · [[Kick]]"
+         "[[Twitch]] · [[TikTok]] · [[YouTube]] · [[Kick]] · [[Stream Shield]]"
         ],
         [
          "Protection",
-         "[[Security]] · [[Server logs]]"
+         "[[Moderation]] · [[Security]] · [[Server logs]]"
         ],
         [
          "Bot",
@@ -374,7 +374,7 @@ const content: DocsContent = {
         ],
         [
          "Store",
-         "[[Shop]] · [[Purchases]]"
+         "[[Shop]] · [[Purchases]] · [[Made to order]]"
         ]
        ]
       },
@@ -527,7 +527,7 @@ const content: DocsContent = {
         [
          "Levels",
          "XP for chat and voice, ranks, rank card, up to 3 role rewards",
-         "XP for watching streams, unlimited role rewards"
+         "XP for watching streams, up to 50 role rewards"
         ],
         [
          "Server goals",
@@ -946,12 +946,12 @@ const content: DocsContent = {
         {
          "c": "/reaction-role",
          "x": "Creates a message with a button that gives or removes a role.",
-         "who": "Administrators"
+         "who": "People who can manage roles"
         },
         {
          "c": "/reaction-role-emoji",
          "x": "Binds an emoji reaction on a message to a role.",
-         "who": "Administrators"
+         "who": "People who can manage roles"
         }
        ]
       }
@@ -1073,7 +1073,7 @@ const content: DocsContent = {
         {
          "c": "/post",
          "x": "Post a formatted message from the bot straight from Discord.",
-         "who": "Administrators"
+         "who": "People who can manage the server"
         }
        ]
       }
@@ -1342,7 +1342,7 @@ const content: DocsContent = {
        "t": "call",
        "k": "prem",
        "b": "Premium",
-       "x": "Up to 3 role rewards are free. Premium removes the limit. If Premium ends, the 3 lowest-level rewards keep working and the rest are kept."
+       "x": "Up to 3 role rewards are free. Premium allows up to 50. If Premium ends, the 3 lowest-level rewards keep working and the rest are kept."
       }
      ]
     },
@@ -3333,7 +3333,7 @@ const content: DocsContent = {
        "t": "ul",
        "items": [
         "Categories, channels and permissions",
-        "Colored roles, role picker via reactions",
+        "Colored roles, role picker with buttons",
         "Welcome for new members with a card",
         "Leveling system with ranks",
         "Texts for rules, announcements and info channels",
@@ -3626,7 +3626,7 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "Even with Administrator, a channel's own permissions can deny the bot's role. If the bot posts in other channels but not in one, open that channel's settings → Permissions and check the Level UP role."
+       "x": "With Administrator the bot can post in every channel. If you removed it and the bot is silent in just one channel, open that channel's settings → Permissions and check the Level UP role."
       }
      ]
     }
@@ -4102,14 +4102,14 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "Each topic is a button on the panel. Up to 25 topics. In a topic you set:"
+       "x": "Each topic is a button on the panel. Up to 3 topics for free, up to 25 with Premium. In a topic you set:"
       },
       {
        "t": "ul",
        "items": [
         "where the ticket opens: a **private channel** or a **private thread** in a channel;",
         "staff roles — only they see the ticket;",
-        "a welcome text and up to 5 form questions — the answers appear in the ticket's first message;",
+        "a welcome text and up to 3 form questions (5 with Premium) — the answers appear in the ticket's first message;",
         "an **application**: the **Approve** button gives a role and DMs the person, **Deny** explains the refusal."
        ]
       }

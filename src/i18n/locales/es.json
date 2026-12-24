@@ -146,7 +146,7 @@
       "title": "Choose your plan",
       "perMonth": "/mes por servidor",
       "launchPrice": "Precio de lanzamiento",
-      "getPremium": "Get Premium",
+      "getPremium": "Obtener Premium",
       "footnote": "Cancela cuando quieras · Sin cargos ocultos",
       "freeFeatures": [
         "Plantillas de mensajes",
@@ -428,7 +428,7 @@
         },
         {
           "q": "¿Qué permisos necesita el bot?",
-          "a": "La invitación estándar pide los permisos que usan los módulos: gestionar roles y canales, leer el historial para registros y enviar mensajes. El bot solo actúa donde está configurado."
+          "a": "La invitación estándar añade el bot con Administrador: así puede crear canales, dar roles y proteger el servidor durante un raid. Puedes quitarlo y dejar solo los permisos necesarios; la lista está en el centro de ayuda. Los módulos que no has activado no hacen nada."
         },
         {
           "q": "¿Sustituye a MEE6 o ProBot?",
@@ -470,7 +470,9 @@
       "priceAsc": "Precio ↑",
       "priceDesc": "Precio ↓"
     },
-    "buy": "Comprar"
+    "buy": "Comprar",
+    "seoTitle": "Servidores de Discord listos · Level UP",
+    "seoDesc": "Servidores de Discord listos para streamers y comunidades: canales, roles, permisos, textos y diseño. El bot lo instala todo en minutos."
   },
   "product": {
     "backToShop": "Volver a la Tienda",
@@ -2100,7 +2102,7 @@
     "backToDashboard": "Volver al panel",
     "features": {
       "freeList": "Moderación, casos y AutoMod · Mensaje y ticket de bienvenida · Niveles por chat y voz, 3 roles de premio · Selector de roles y plantillas de mensajes · Registros del servidor (7 grupos) · Hasta 3 canales de Twitch, eventos de Twitch como texto · YouTube: 12 canales, directos, recordatorios · Kick: 15 streamers, historia del directo · TikTok: la publicación «Estoy en directo» · Live Role (1 configuración) · Tickets: 3 temas, formularios, transcripciones · Sorteos: 2 a la vez · 10 comandos propios y 10 respuestas automáticas · 1 meta del servidor · Modo pánico, filtro de antigüedad de cuenta, lista blanca",
-      "premiumList": "Todo lo de Free · Un sorteo en cada stream, cada semana o al cumplir una meta · XP por ver tu stream · Stream Shield · Hasta 5 metas del servidor con premios · Hasta 25 canales de Twitch, aspecto propio del aviso, «stream terminado» · YouTube: 50 canales, récords, eventos de Discord · Kick: 50 streamers, anuncios solo de los juegos elegidos · Eventos de Twitch como tarjetas · Horario de Twitch → eventos de Discord · Roles de premio sin límite · Tickets: 25 temas, cierre automático, recordatorios, horario, solicitudes · Hasta 250 comandos propios, acciones con roles · Variantes de bienvenida, miembros que vuelven, despedida · Nombre y avatar propios del bot · Acciones automáticas anti-raid y anti-nuke, cuarentena, copias del servidor · Publicaciones programadas · Alertas por MD · Soporte prioritario",
+      "premiumList": "Todo lo de Free · Un sorteo en cada stream, cada semana o al cumplir una meta · XP por ver tu stream · Stream Shield · Hasta 5 metas del servidor con premios · Hasta 25 canales de Twitch, aspecto propio del aviso, «stream terminado» · YouTube: 50 canales, récords, eventos de Discord · Kick: 50 streamers, anuncios solo de los juegos elegidos · Eventos de Twitch como tarjetas · Horario de Twitch → eventos de Discord · Hasta 50 roles de premio · Tickets: 25 temas, cierre automático, recordatorios, horario, solicitudes · Hasta 250 comandos propios, acciones con roles · Variantes de bienvenida, miembros que vuelven, despedida · Nombre y avatar propios del bot · Acciones automáticas anti-raid y anti-nuke, cuarentena, copias del servidor · Publicaciones programadas · Alertas por MD · Soporte prioritario",
       "soonFree": "TikTok: 6 cuentas",
       "soonPremium": "TikTok: 25 cuentas, récords, resumen semanal, meta"
     },
@@ -2110,7 +2112,10 @@
     "ctaYear": "Anual — $49",
     "gift": "Premium de regalo con tu plantilla hasta el {{date}}. Después, todo lo que puso la plantilla sigue funcionando.",
     "legacy": "¿Ya pagas $4.99 al mes? Mantienes ese precio mientras tu suscripción esté activa.",
-    "soon": "Pronto, cuando TikTok apruebe nuestra aplicación"
+    "soon": "Pronto, cuando TikTok apruebe nuestra aplicación",
+    "seoTitle": "Free y Premium: precios y funciones · Level UP",
+    "seoDesc": "Qué hace gratis el bot de Discord Level UP y qué añade Premium. $5.99 al mes o $49 al año por servidor, cancela cuando quieras.",
+    "guestNote": "Primero entra con Discord y elige un servidor. No se cobra nada antes del pago."
   },
   "imageUpload": {
     "upload": "Subir imagen",
@@ -3524,7 +3529,7 @@
       "premium": [
         "Todo lo de Free",
         "Un sorteo en cada stream, XP por ver, Stream Shield",
-        "Metas con premios, roles de premio sin límite",
+        "Metas con premios, hasta 50 roles de premio",
         "Hasta 25 canales de Twitch, 50 de YouTube y 50 de Kick, tarjetas de eventos, sincronizar horario",
         "Nombre y avatar propios del bot, soporte prioritario"
       ],
@@ -5340,5 +5345,11 @@
       "ended": "El mismo mensaje se convierte en esta tarjeta cuando termina el directo.",
       "counter": "Así se ve el contador encima de los canales."
     }
+  },
+  "loginPage": {
+    "title": "Entrar al panel",
+    "sub": "Entra con Discord para gestionar tus servidores.",
+    "cta": "Entrar con Discord",
+    "note": "Discord mostrará que el panel puede ver tu nombre y tu lista de servidores."
   }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
+import { useSeo } from "@/lib/seo"
 import { useTranslation } from "react-i18next"
 import { PublicShell } from "@/components/public-shell"
 import {
@@ -58,18 +59,7 @@ export function PublicShopPage() {
   const [page, setPage] = useState(0)
 
   // SEO (TZ-1 §2).
-  useEffect(() => {
-    document.title = "Shop — ready-made Discord servers | Level Up"
-    const el =
-      document.head.querySelector<HTMLMetaElement>('meta[name="description"]') ??
-      (() => {
-        const m = document.createElement("meta")
-        m.name = "description"
-        document.head.appendChild(m)
-        return m
-      })()
-    el.content = "Ready-made Discord servers: buy, create a server, and the bot sets up everything automatically."
-  }, [])
+  useSeo({ title: t("shop.seoTitle"), description: t("shop.seoDesc"), path: "/shop" })
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedQuery(query.trim()), 250)

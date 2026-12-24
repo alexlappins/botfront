@@ -428,7 +428,7 @@
         },
         {
           "q": "What permissions does the bot need?",
-          "a": "The standard bot invite asks for the permissions its modules use: manage roles and channels for reaction roles and templates, read message history for logs, and send messages. You can remove modules you don't use — the bot only acts where it is configured."
+          "a": "The standard invite adds the bot with Administrator, so it can create channels, give roles and protect the server during a raid. You can remove it and keep only the permissions you need: the list is in the help center. Modules you haven't turned on do nothing."
         },
         {
           "q": "Does it replace MEE6 or ProBot?",
@@ -470,7 +470,9 @@
       "priceAsc": "Price ↑",
       "priceDesc": "Price ↓"
     },
-    "buy": "Buy"
+    "buy": "Buy",
+    "seoTitle": "Ready-made Discord servers · Level UP",
+    "seoDesc": "Ready-made Discord servers for streamers and communities: channels, roles, permissions, texts and design. The bot sets everything up in minutes."
   },
   "product": {
     "backToShop": "Back to the Shop",
@@ -2100,7 +2102,7 @@
     "backToDashboard": "Back to dashboard",
     "features": {
       "freeList": "Moderation, cases and AutoMod · Welcome message and welcome ticket · Levels for chat and voice, 3 role rewards · Role picker and message templates · Server logs (7 groups) · Up to 3 Twitch channels, Twitch events as text · YouTube: 12 channels, streams, reminders · Kick: 15 streamers, stream story · TikTok: “I'm live” post · Live Role (1 setup) · Tickets: 3 topics, forms, transcripts · Giveaways: 2 at a time · 10 custom commands and 10 autoresponses · 1 server goal · Panic Mode, account-age filter, whitelist",
-      "premiumList": "Everything in Free · A giveaway on every stream, weekly or when a goal is reached · XP for watching your stream · Stream Shield · Up to 5 server goals with rewards · Up to 25 Twitch channels, your own alert look, “stream ended” · YouTube: 50 channels, milestones, Discord events · Kick: 50 streamers, announcements only for chosen games · Twitch events as image cards · Twitch schedule → Discord events · Unlimited level role rewards · Tickets: 25 topics, auto-close, reminders, working hours, applications · Up to 250 custom commands, role actions · Welcome variants, returning members, goodbye · Your own bot name and avatar · Anti-raid and anti-nuke auto-actions, quarantine, snapshots · Scheduled posts · Alerts in DMs · Priority support",
+      "premiumList": "Everything in Free · A giveaway on every stream, weekly or when a goal is reached · XP for watching your stream · Stream Shield · Up to 5 server goals with rewards · Up to 25 Twitch channels, your own alert look, “stream ended” · YouTube: 50 channels, milestones, Discord events · Kick: 50 streamers, announcements only for chosen games · Twitch events as image cards · Twitch schedule → Discord events · Up to 50 level role rewards · Tickets: 25 topics, auto-close, reminders, working hours, applications · Up to 250 custom commands, role actions · Welcome variants, returning members, goodbye · Your own bot name and avatar · Anti-raid and anti-nuke auto-actions, quarantine, snapshots · Scheduled posts · Alerts in DMs · Priority support",
       "soonFree": "TikTok: 6 accounts",
       "soonPremium": "TikTok: 25 accounts, milestones, weekly recap, goal"
     },
@@ -2110,7 +2112,10 @@
     "ctaYear": "Yearly — $49",
     "gift": "Premium gift with your template until {{date}}. When it ends, everything the template set up keeps working.",
     "legacy": "Already paying $4.99 a month? You keep that price for as long as your subscription is active.",
-    "soon": "Soon, once TikTok approves our app"
+    "soon": "Soon, once TikTok approves our app",
+    "seoTitle": "Free and Premium: pricing and features · Level UP",
+    "seoDesc": "What the Level UP Discord bot does for free and what Premium adds. $5.99 a month or $49 a year per server, cancel anytime.",
+    "guestNote": "Sign in with Discord first and pick a server. Nothing is charged before checkout."
   },
   "imageUpload": {
     "upload": "Upload image",
@@ -3522,7 +3527,7 @@
       "premium": [
         "Everything in Free",
         "A giveaway on every stream, XP for watching, Stream Shield",
-        "Goals with rewards, unlimited role rewards",
+        "Goals with rewards, up to 50 role rewards",
         "Up to 25 Twitch, 50 YouTube and 50 Kick channels, event cards, schedule sync",
         "Your own bot name and avatar, priority support"
       ],
@@ -5325,5 +5330,11 @@
       "ended": "The same message turns into this card when the stream ends.",
       "counter": "How the counter looks above your channels."
     }
+  },
+  "loginPage": {
+    "title": "Dashboard sign-in",
+    "sub": "Sign in with Discord to manage your servers.",
+    "cta": "Sign in with Discord",
+    "note": "Discord will show that the dashboard can see your username and server list."
   }
 }

@@ -1310,5 +1310,18 @@
  "прем'єра": "estreno",
  "тікток": "vídeos de tiktok",
  "тікток лайв": "tiktok live",
- "ютуб": "yt"
+ "ютуб": "yt",
+ "XP за перегляд стрімів, до 50 ролей-нагород": "XP por ver streams, hasta 50 roles de premio",
+ "Безкоштовно — до 3 ролей-нагород. У Premium — до 50. Якщо Premium закінчився, працюють 3 нагороди з найнижчих рівнів, решта зберігаються.": "Hasta 3 roles de premio son gratis. Con Premium, hasta 50. Si Premium termina, siguen funcionando los 3 premios de nivel más bajo y los demás se guardan.",
+ "Ролі з кольорами, вибір ролей кнопками": "Roles con colores, selector de roles con botones",
+ "привітальний текст і анкета до 3 питань (у Premium — до 5): відповіді з'являються в першому повідомленні тікета;": "un texto de bienvenida y hasta 3 preguntas (5 con Premium): las respuestas aparecen en el primer mensaje del ticket;",
+ "Кожна тема — це кнопка на панелі. Безкоштовно — до 3 тем, у Premium — до 25. У темі налаштовуєш:": "Cada tema es un botón del panel. Gratis, hasta 3 temas; con Premium, hasta 25. En cada tema configuras:",
+ "[Привітання новачків](/docs/welcome), [вибір ролей кнопками](/docs/role-picker), [повідомлення й оголошення від імені бота](/docs/messages), [лічильники учасників](/docs/server-stats), [тікети](/docs/tickets), [розіграші](/docs/giveaways), [свої команди](/docs/custom-commands).": "[Bienvenida a los nuevos](/docs/welcome), [selección de roles con botones](/docs/role-picker), [mensajes y anuncios en nombre del bot](/docs/messages), [contadores de miembros](/docs/server-stats), [tickets](/docs/tickets), [sorteos](/docs/giveaways), [comandos propios](/docs/custom-commands).",
+ "[Сповіщення про ефір](/docs/stream-alerts), [фоловери, підписки й рейди](/docs/twitch-events), [роль «В ефірі»](/docs/live-role), [розклад стрімів у подіях Discord](/docs/stream-schedule), [YouTube](/docs/youtube), [Kick](/docs/kick), [TikTok (скоро)](/docs/tiktok).": "[Avisos de directo](/docs/stream-alerts), [seguidores, suscripciones y raids](/docs/twitch-events), [el rol «en directo»](/docs/live-role), [horario de streams en eventos de Discord](/docs/stream-schedule), [YouTube](/docs/youtube), [Kick](/docs/kick), [TikTok (pronto)](/docs/tiktok).",
+ "[Модерація й автомод](/docs/moderation), [антирейд, фільтр нових акаунтів, карантин, знімки сервера](/docs/security), [логи](/docs/server-logs), [тривоги в особисті](/docs/alerts), [Stream Shield](/docs/stream-shield).": "[Moderación y AutoMod](/docs/moderation), [antiraid, filtro de cuentas nuevas, cuarentena, copias del servidor](/docs/security), [registros](/docs/server-logs), [alertas por mensaje privado](/docs/alerts), [Stream Shield](/docs/stream-shield).",
+ "[[Привітання]] · [[Вибір ролей]] · [[Повідомлення]] · [[Тікети]] · [[Розіграші]] · [[Свої команди]]": "[[Bienvenida]] · [[Selección de roles]] · [[Mensajes]] · [[Tickets]] · [[Sorteos]] · [[Comandos propios]]",
+ "[[Twitch]] · [[TikTok]] · [[YouTube]] · [[Kick]] · [[Stream Shield]]": "[[Twitch]] · [[TikTok]] · [[YouTube]] · [[Kick]] · [[Stream Shield]]",
+ "[[Модерація]] · [[Безпека]] · [[Логи сервера]]": "[[Moderación]] · [[Seguridad]] · [[Registros del servidor]]",
+ "[[Магазин]] · [[Покупки]] · [[На замовлення]]": "[[Tienda]] · [[Compras]] · [[A medida]]",
+ "З правом «Адміністратор» бот пише в усіх каналах. Якщо ти прибрав це право, а бот мовчить лише в одному каналі, відкрий налаштування цього каналу → Дозволи і перевір роль Level UP.": "Con Administrador, el bot puede escribir en todos los canales. Si se lo quitaste y el bot calla solo en un canal, abre los ajustes de ese canal → Permisos y revisa el rol Level UP."
 }

@@ -1,4 +1,5 @@
 import { Fragment } from "react"
+import { useSeo } from "@/lib/seo"
 import { PublicShell } from "@/components/public-shell"
 
 /**
@@ -9,7 +10,7 @@ import { PublicShell } from "@/components/public-shell"
  */
 
 const PRIVACY_BODY = `
-Last updated: December 23, 2026
+Last updated: December 24, 2026
 
 This Privacy Policy explains how Level Up ("we", "us", "the Bot") collects, uses, and protects information when you use our Discord bot service.
 
@@ -78,6 +79,8 @@ Message content is processed in real time and is not stored permanently in our d
 
 - Message templates you explicitly save through the dashboard
 - Server logs, if enabled by a server administrator
+- Messages written inside a ticket, so that its transcript can be shown to the ticket's author and the server's staff
+- A message that a member reports to moderators, so that they can review the report
 
 We do not read private direct messages. We do not use message content to train AI models. We do not share message content with third parties.
 
@@ -157,7 +160,7 @@ _Level Up is an independent service and is not affiliated with, endorsed by, or 
 `
 
 const TERMS_BODY = `
-Last updated: December 23, 2026
+Last updated: December 24, 2026
 
 These Terms of Service ("Terms") govern your use of Level Up ("Bot", "Service", "we", "us"). By adding the Bot to a Discord server or using its features, you agree to these Terms.
 
@@ -208,15 +211,15 @@ Basic features of Level Up are available at no cost. We commit to never moving c
 
 ### 4.2 Premium Subscription
 
-Premium features are available via monthly subscription at the current advertised price. Subscriptions are per-server: each Discord server requires its own subscription.
+Premium features are available via a monthly or yearly subscription at the current advertised price. Subscriptions are per-server: each Discord server requires its own subscription.
 
 ### 4.3 Billing
 
-Payments are processed by Stripe, Inc. Subscriptions auto-renew at the end of each billing period until cancelled.
+Payments made on our website are processed by Stripe, Inc. Premium bought inside Discord is billed and managed by Discord. Subscriptions auto-renew at the end of each billing period until cancelled.
 
 ### 4.4 Cancellation
 
-You may cancel your subscription at any time through the Bot's dashboard. Cancellation takes effect at the end of the current billing period, and you will retain Premium access until that date.
+You may cancel your subscription at any time through the Bot's dashboard, or in Discord's settings if you bought it in Discord. Cancellation takes effect at the end of the current billing period, and you will retain Premium access until that date.
 
 ### 4.5 Price Changes
 
@@ -452,7 +455,8 @@ function LegalBlock({ block }: { block: string }) {
   )
 }
 
-function LegalPage({ title, body }: { title: string; body: string }) {
+function LegalPage({ title, body, path }: { title: string; body: string; path: string }) {
+  useSeo({ title: `${title} · Level UP`, description: `${title} of the Level UP Discord bot.`, path })
   const blocks = body.trim() ? body.trim().split(/\n{2,}/) : [PLACEHOLDER]
   return (
     <PublicShell>
@@ -487,13 +491,13 @@ function LegalPage({ title, body }: { title: string; body: string }) {
 }
 
 export function PrivacyPage() {
-  return <LegalPage title="Privacy Policy" body={PRIVACY_BODY} />
+  return <LegalPage title="Privacy Policy" path="/privacy" body={PRIVACY_BODY} />
 }
 
 export function TermsPage() {
-  return <LegalPage title="Terms of Service" body={TERMS_BODY} />
+  return <LegalPage title="Terms of Service" path="/terms" body={TERMS_BODY} />
 }
 
 export function RefundPage() {
-  return <LegalPage title="Refund Policy" body={REFUND_BODY} />
+  return <LegalPage title="Refund Policy" path="/refund" body={REFUND_BODY} />
 }

@@ -136,7 +136,7 @@ const content: DocsContent = {
        "rows": [
         [
          "Comunidade",
-         "[Boas-vindas aos novatos](/docs/welcome), [escolha de cargos com botões](/docs/role-picker), [mensagens e anúncios em nome do bot](/docs/messages), [contadores de membros](/docs/server-stats)."
+         "[Boas-vindas aos novatos](/docs/welcome), [escolha de cargos com botões](/docs/role-picker), [mensagens e anúncios em nome do bot](/docs/messages), [contadores de membros](/docs/server-stats), [tickets](/docs/tickets), [sorteios](/docs/giveaways), [comandos próprios](/docs/custom-commands)."
         ],
         [
          "Atividade",
@@ -144,11 +144,11 @@ const content: DocsContent = {
         ],
         [
          "Stream",
-         "[Avisos de live](/docs/stream-alerts), [seguidores, inscrições e raids](/docs/twitch-events), [o cargo «ao vivo»](/docs/live-role), [agenda de lives nos eventos do Discord](/docs/stream-schedule)."
+         "[Avisos de live](/docs/stream-alerts), [seguidores, inscrições e raids](/docs/twitch-events), [o cargo «ao vivo»](/docs/live-role), [agenda de lives nos eventos do Discord](/docs/stream-schedule), [YouTube](/docs/youtube), [Kick](/docs/kick), [TikTok (em breve)](/docs/tiktok)."
         ],
         [
          "Proteção",
-         "[Anti-raid, filtro de contas novas, quarentena, cópias do servidor](/docs/security), [registros](/docs/server-logs), [alertas por mensagem direta](/docs/alerts)."
+         "[Moderação e AutoMod](/docs/moderation), [anti-raid, filtro de contas novas, quarentena, cópias do servidor](/docs/security), [registros](/docs/server-logs), [alertas por mensagem direta](/docs/alerts), [Stream Shield](/docs/stream-shield)."
         ],
         [
          "Bot",
@@ -354,7 +354,7 @@ const content: DocsContent = {
         ],
         [
          "Comunidade",
-         "[[Boas-vindas]] · [[Escolha de cargos]] · [[Mensagens]]"
+         "[[Boas-vindas]] · [[Escolha de cargos]] · [[Mensagens]] · [[Tickets]] · [[Sorteios]] · [[Comandos próprios]]"
         ],
         [
          "Atividade",
@@ -362,11 +362,11 @@ const content: DocsContent = {
         ],
         [
          "Stream",
-         "[[Twitch]] · [[TikTok]] · [[YouTube]] · [[Kick]]"
+         "[[Twitch]] · [[TikTok]] · [[YouTube]] · [[Kick]] · [[Stream Shield]]"
         ],
         [
          "Proteção",
-         "[[Segurança]] · [[Registros do servidor]]"
+         "[[Moderação]] · [[Segurança]] · [[Registros do servidor]]"
         ],
         [
          "Bot",
@@ -374,7 +374,7 @@ const content: DocsContent = {
         ],
         [
          "Loja",
-         "[[Loja]] · [[Compras]]"
+         "[[Loja]] · [[Compras]] · [[Sob encomenda]]"
         ]
        ]
       },
@@ -527,7 +527,7 @@ const content: DocsContent = {
         [
          "Níveis",
          "XP por chat e voz, patentes, card de rank, até 3 cargos de prêmio",
-         "XP por assistir lives, cargos de prêmio sem limite"
+         "XP por assistir lives, até 50 cargos de prêmio"
         ],
         [
          "Metas do servidor",
@@ -946,12 +946,12 @@ const content: DocsContent = {
         {
          "c": "/reaction-role",
          "x": "Cria uma mensagem com um botão que dá ou tira um cargo.",
-         "who": "Administradores"
+         "who": "Quem pode gerenciar cargos"
         },
         {
          "c": "/reaction-role-emoji",
          "x": "Liga uma reação com emoji numa mensagem a um cargo.",
-         "who": "Administradores"
+         "who": "Quem pode gerenciar cargos"
         }
        ]
       }
@@ -1073,7 +1073,7 @@ const content: DocsContent = {
         {
          "c": "/post",
          "x": "Publica uma mensagem formatada em nome do bot direto do Discord.",
-         "who": "Administradores"
+         "who": "Quem pode gerenciar o servidor"
         }
        ]
       }
@@ -1342,7 +1342,7 @@ const content: DocsContent = {
        "t": "call",
        "k": "prem",
        "b": "Premium",
-       "x": "Até 3 cargos de prêmio são grátis. O Premium tira o limite. Se o Premium acabar, os 3 prêmios dos níveis mais baixos continuam e os outros ficam salvos."
+       "x": "Até 3 cargos de prêmio são grátis. No Premium, até 50. Se o Premium acabar, os 3 prêmios dos níveis mais baixos continuam e os outros ficam salvos."
       }
      ]
     },
@@ -3333,7 +3333,7 @@ const content: DocsContent = {
        "t": "ul",
        "items": [
         "Categorias, canais e permissões",
-        "Cargos coloridos, seletor de cargos por reações",
+        "Cargos coloridos, seletor de cargos com botões",
         "Boas-vindas para novos membros com card",
         "Sistema de níveis com ranks",
         "Textos de regras, anúncios e canais de informação",
@@ -3626,7 +3626,7 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "Mesmo com Administrador, as permissões de um canal podem bloquear o cargo do bot. Se o bot escreve em outros canais mas não em um, abra as configurações desse canal → Permissões e confira o cargo Level UP."
+       "x": "Com Administrador, o bot escreve em todos os canais. Se você tirou essa permissão e o bot fica quieto só em um canal, abra as configurações desse canal → Permissões e confira o cargo Level UP."
       }
      ]
     }
@@ -4102,14 +4102,14 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "Cada tema é um botão no painel. Até 25 temas. Em cada tema você define:"
+       "x": "Cada tema é um botão no painel. Grátis, até 3 temas; no Premium, até 25. Em cada tema você define:"
       },
       {
        "t": "ul",
        "items": [
         "onde o ticket abre: um **canal privado** ou um **tópico privado** num canal;",
         "os cargos da equipe: só eles veem o ticket;",
-        "um texto de boas-vindas e até 5 perguntas: as respostas aparecem na primeira mensagem do ticket;",
+        "um texto de boas-vindas e até 3 perguntas (5 no Premium): as respostas aparecem na primeira mensagem do ticket;",
         "uma **candidatura**: o botão **Approve** dá um cargo e avisa a pessoa no privado, **Deny** explica a recusa."
        ]
       }

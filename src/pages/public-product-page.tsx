@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useParams, useSearchParams } from "react-router-dom"
+import { useSeo } from "@/lib/seo"
 import { useTranslation } from "react-i18next"
 import { PublicShell } from "@/components/public-shell"
 import {
@@ -67,14 +68,12 @@ export function PublicProductPage() {
   }, [id])
 
   // SEO (TZ-1 §2) — SPA-level title/description/og.
-  useEffect(() => {
-    if (!product) return
-    document.title = `${product.name} — Level Up Shop`
-    setMeta("description", product.description ?? `${product.name} — ready-made Discord server`)
-    setMeta("og:title", `${product.name} — Level Up Shop`, true)
-    setMeta("og:description", product.description ?? "", true)
-    if (product.coverImageUrl) setMeta("og:image", product.coverImageUrl, true)
-  }, [product])
+  useSeo({
+    title: product ? `${product.name} — Level Up Shop` : "Level Up Shop",
+    description: product?.description ?? `${product?.name ?? "Level Up"} — ready-made Discord server`,
+    path: `/shop/${id ?? ""}`,
+    image: product?.coverImageUrl ?? undefined,
+  })
 
   async function handleBuy() {
     if (!product || busy) return
@@ -296,17 +295,6 @@ export function PublicProductPage() {
       </div>
     </PublicShell>
   )
-}
-
-function setMeta(name: string, content: string, og = false): void {
-  const attr = og ? "property" : "name"
-  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${name}"]`)
-  if (!el) {
-    el = document.createElement("meta")
-    el.setAttribute(attr, name)
-    document.head.appendChild(el)
-  }
-  el.setAttribute("content", content)
 }
 
 function ProductGallery({

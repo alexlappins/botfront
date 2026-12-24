@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useLocation, useParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
+import { useSeo } from "@/lib/seo"
 import { ArrowLeft, ArrowRight, ExternalLink, Link2, MessageCircle, Plus } from "lucide-react"
 import { BlockView, DocsShell, Inline, WhereBox } from "./docs-ui"
 import { BOT_INVITE, categoryOf, orderedSlugs, readingMinutes, starSrc, SUPPORT_URL, useDocs } from "./docs-utils"
@@ -19,9 +20,11 @@ export default function DocsArticlePage() {
   const article = content?.articles[slug]
   const cat = content && article ? categoryOf(content, slug) : undefined
 
-  useEffect(() => {
-    if (article) document.title = `${article.title} · Level UP`
-  }, [article])
+  useSeo({
+    title: article ? `${article.title} · Level UP` : "Level UP",
+    description: (article?.lead ?? "").replace(/\[+([^\]]*)\]+(\([^)]*\))?/g, "$1").replace(/[*`]/g, ""),
+    path: `/docs/${slug}`,
+  })
 
   // New article: jump to the requested section, or to the top.
   useEffect(() => {

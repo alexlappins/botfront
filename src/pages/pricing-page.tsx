@@ -2,7 +2,8 @@ import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import { Check, Gem, Loader2 } from "lucide-react"
-import { createPremiumCheckout, createPremiumPortal } from "@/lib/api"
+import { createPremiumCheckout, createPremiumPortal, LOGIN_URL } from "@/lib/api"
+import { useSeo } from "@/lib/seo"
 import { useCurrentGuildId } from "@/lib/use-current-guild-id"
 import { useActiveGuildOptional } from "@/contexts/active-guild-context"
 import { usePremium } from "@/contexts/premium-context"
@@ -15,10 +16,12 @@ import { HelpLink } from "@/components/help-link"
  * Checkout goes through POST /premium/checkout → redirect to Stripe-hosted page;
  * activation happens via the Stripe webhook, no client-side confirmation logic.
  */
-export function PricingPage() {
+export function PricingPage({ guest = false }: { guest?: boolean }) {
   const { t } = useTranslation()
   const guildId = useCurrentGuildId()
-  const { premium, refresh, trial, until, yearly } = usePremium()
+  const status = usePremium()
+  const { premium, refresh, trial, until } = status
+  const yearly = guest || status.yearly
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const [params] = useSearchParams()
@@ -32,7 +35,13 @@ export function PricingPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params])
 
+  useSeo({ title: t("pricing.seoTitle"), description: t("pricing.seoDesc"), path: "/pricing" })
+
   async function upgrade(plan: "month" | "year") {
+    if (guest) {
+      window.location.href = `${LOGIN_URL}?returnTo=${encodeURIComponent(`/pricing?plan=${plan}`)}`
+      return
+    }
     if (!guildId) {
       setErr(t("pricing.selectServer"))
       return
@@ -64,7 +73,7 @@ export function PricingPage() {
   void refresh // context refreshes on guild change; nothing extra needed here
 
   return (
-    <div className="space-y-8 max-w-4xl">
+    <div className={cn("space-y-8 max-w-4xl", guest && "mx-auto")}>
       <div>
         <h1 className="text-3xl font-bold flex items-center gap-3">
           <Gem className="h-7 w-7 text-amber-400" />
@@ -156,7 +165,8 @@ export function PricingPage() {
               })}
             </div>
           )}
-          <p className="text-[11px] text-white/40">{t("pricing.legacy")}</p>
+          {guest && <p className="text-xs text-white/60">{t("pricing.guestNote")}</p>}
+          {!guest && <p className="text-[11px] text-white/40">{t("pricing.legacy")}</p>}
           {err && <p className="text-xs text-red-400">{err}</p>}
         </div>
       </div>

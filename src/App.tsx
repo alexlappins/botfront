@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom"
 import { lazy, Suspense, type ReactElement } from "react"
 import { AuthProvider } from "@/contexts/auth-context"
 import { useAuth } from "@/contexts/auth-context"
@@ -49,6 +49,7 @@ import { DevShopPage } from "@/pages/dev/dev-shop-page"
 import { DevLogsPage } from "@/pages/dev/dev-logs-page"
 import { DevTemplateEditorPage } from "@/pages/dev/dev-template-editor"
 import { AdminLayout } from "@/components/admin-layout"
+import { PublicShell } from "@/components/public-shell"
 import { AdminShell } from "@/components/admin-shell"
 import { ServerLogsPage } from "@/pages/server-logs-page"
 import { PersonalizationPage } from "@/pages/guild/personalization-page"
@@ -81,11 +82,34 @@ function AdminRoute({ children }: { children: ReactElement }) {
  */
 function RequireRole({ role, children }: { role: ("admin" | "customer")[] | "admin" | "customer"; children: ReactElement }) {
   const { user, loading } = useAuth()
+  const { pathname, search } = useLocation()
   if (loading) return null
-  if (!user) return <Navigate to="/login" replace />
+  // Keep the page they came for (links from the bot's messages, install pages).
+  if (!user) return <Navigate to={`/login?returnTo=${encodeURIComponent(pathname + search)}`} replace />
   const allowed = Array.isArray(role) ? role : [role]
   if (!user.role || !allowed.includes(user.role)) return <Navigate to="/" replace />
   return children
+}
+
+/** /pricing is public: guests read the plans first, signed-in owners get it inside the panel. */
+function PricingRoute() {
+  const { user, loading } = useAuth()
+  if (loading) return null
+  if (user)
+    return (
+      <RequireRole role={["customer", "admin"]}>
+        <AdminLayout>
+          <PricingPage />
+        </AdminLayout>
+      </RequireRole>
+    )
+  return (
+    <PublicShell>
+      <div className="public-wrap" style={{ paddingTop: 72, paddingBottom: 72 }}>
+        <PricingPage guest />
+      </div>
+    </PublicShell>
+  )
 }
 
 function App() {
@@ -110,6 +134,7 @@ function App() {
           <Route path="/refund" element={<RefundPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/custom-server" element={<CustomServerPage />} />
+          <Route path="/pricing" element={<PricingRoute />} />
 
           <Route
             path="/server-templates"
@@ -239,7 +264,6 @@ function App() {
             <Route path="/custom-commands" element={<CustomCommandsPage />} />
             <Route path="/security" element={<SecurityPage />} />
             <Route path="/personalization" element={<PersonalizationPage />} />
-            <Route path="/pricing" element={<PricingPage />} />
             <Route path="/premium/success" element={<PremiumSuccessPage />} />
           </Route>
 

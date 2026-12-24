@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
+import { useSeo } from "@/lib/seo"
 import { ArrowRight, MessageCircle, Search } from "lucide-react"
 import { DocsShell } from "./docs-ui"
 import { starSrc, SUPPORT_URL, useDocs } from "./docs-utils"
@@ -18,9 +19,7 @@ export default function DocsHomePage() {
   const { content } = useDocs()
   const [pal, setPal] = useState({ open: false, q: "" })
 
-  useEffect(() => {
-    document.title = `${t("docs.navKb")} · Level UP`
-  }, [t])
+  useSeo({ title: `${t("docs.navKb")} · Level UP`, description: t("docs.heroSub"), path: "/docs" })
 
   const total = content ? Object.keys(content.articles).length : 0
 

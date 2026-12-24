@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 Allow: /shop
+Allow: /docs
+Allow: /pricing
+Allow: /custom-server
 Allow: /privacy
 Allow: /terms
 Allow: /refund

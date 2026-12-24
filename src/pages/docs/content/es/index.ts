@@ -136,7 +136,7 @@ const content: DocsContent = {
        "rows": [
         [
          "Comunidad",
-         "[Bienvenida a los nuevos](/docs/welcome), [selección de roles con botones](/docs/role-picker), [mensajes y anuncios en nombre del bot](/docs/messages), [contadores de miembros](/docs/server-stats)."
+         "[Bienvenida a los nuevos](/docs/welcome), [selección de roles con botones](/docs/role-picker), [mensajes y anuncios en nombre del bot](/docs/messages), [contadores de miembros](/docs/server-stats), [tickets](/docs/tickets), [sorteos](/docs/giveaways), [comandos propios](/docs/custom-commands)."
         ],
         [
          "Actividad",
@@ -144,11 +144,11 @@ const content: DocsContent = {
         ],
         [
          "Stream",
-         "[Avisos de directo](/docs/stream-alerts), [seguidores, suscripciones y raids](/docs/twitch-events), [el rol «en directo»](/docs/live-role), [horario de streams en eventos de Discord](/docs/stream-schedule)."
+         "[Avisos de directo](/docs/stream-alerts), [seguidores, suscripciones y raids](/docs/twitch-events), [el rol «en directo»](/docs/live-role), [horario de streams en eventos de Discord](/docs/stream-schedule), [YouTube](/docs/youtube), [Kick](/docs/kick), [TikTok (pronto)](/docs/tiktok)."
         ],
         [
          "Protección",
-         "[Antiraid, filtro de cuentas nuevas, cuarentena, copias del servidor](/docs/security), [registros](/docs/server-logs), [alertas por mensaje privado](/docs/alerts)."
+         "[Moderación y AutoMod](/docs/moderation), [antiraid, filtro de cuentas nuevas, cuarentena, copias del servidor](/docs/security), [registros](/docs/server-logs), [alertas por mensaje privado](/docs/alerts), [Stream Shield](/docs/stream-shield)."
         ],
         [
          "Bot",
@@ -354,7 +354,7 @@ const content: DocsContent = {
         ],
         [
          "Comunidad",
-         "[[Bienvenida]] · [[Selección de roles]] · [[Mensajes]]"
+         "[[Bienvenida]] · [[Selección de roles]] · [[Mensajes]] · [[Tickets]] · [[Sorteos]] · [[Comandos propios]]"
         ],
         [
          "Actividad",
@@ -362,11 +362,11 @@ const content: DocsContent = {
         ],
         [
          "Stream",
-         "[[Twitch]] · [[TikTok]] · [[YouTube]] · [[Kick]]"
+         "[[Twitch]] · [[TikTok]] · [[YouTube]] · [[Kick]] · [[Stream Shield]]"
         ],
         [
          "Protección",
-         "[[Seguridad]] · [[Registros del servidor]]"
+         "[[Moderación]] · [[Seguridad]] · [[Registros del servidor]]"
         ],
         [
          "Bot",
@@ -374,7 +374,7 @@ const content: DocsContent = {
         ],
         [
          "Tienda",
-         "[[Tienda]] · [[Compras]]"
+         "[[Tienda]] · [[Compras]] · [[A medida]]"
         ]
        ]
       },
@@ -527,7 +527,7 @@ const content: DocsContent = {
         [
          "Niveles",
          "XP por chat y voz, rangos, tarjeta de rango, hasta 3 roles de premio",
-         "XP por ver streams, roles de premio sin límite"
+         "XP por ver streams, hasta 50 roles de premio"
         ],
         [
          "Metas del servidor",
@@ -946,12 +946,12 @@ const content: DocsContent = {
         {
          "c": "/reaction-role",
          "x": "Crea un mensaje con un botón que da o quita un rol.",
-         "who": "Administradores"
+         "who": "Quienes pueden gestionar roles"
         },
         {
          "c": "/reaction-role-emoji",
          "x": "Vincula una reacción con emoji en un mensaje a un rol.",
-         "who": "Administradores"
+         "who": "Quienes pueden gestionar roles"
         }
        ]
       }
@@ -1073,7 +1073,7 @@ const content: DocsContent = {
         {
          "c": "/post",
          "x": "Publica un mensaje con formato en nombre del bot directamente desde Discord.",
-         "who": "Administradores"
+         "who": "Quienes pueden gestionar el servidor"
         }
        ]
       }
@@ -1342,7 +1342,7 @@ const content: DocsContent = {
        "t": "call",
        "k": "prem",
        "b": "Premium",
-       "x": "Hasta 3 roles de premio son gratis. Premium quita el límite. Si Premium termina, siguen funcionando los 3 premios de nivel más bajo y los demás se guardan."
+       "x": "Hasta 3 roles de premio son gratis. Con Premium, hasta 50. Si Premium termina, siguen funcionando los 3 premios de nivel más bajo y los demás se guardan."
       }
      ]
     },
@@ -3333,7 +3333,7 @@ const content: DocsContent = {
        "t": "ul",
        "items": [
         "Categorías, canales y permisos",
-        "Roles con colores, selector de roles por reacciones",
+        "Roles con colores, selector de roles con botones",
         "Bienvenida a nuevos miembros con tarjeta",
         "Sistema de niveles con rangos",
         "Textos de reglas, anuncios y canales de información",
@@ -3626,7 +3626,7 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "Incluso con Administrador, los permisos de un canal pueden denegar al rol del bot. Si el bot escribe en otros canales pero no en uno, abre los ajustes de ese canal → Permisos y revisa el rol Level UP."
+       "x": "Con Administrador, el bot puede escribir en todos los canales. Si se lo quitaste y el bot calla solo en un canal, abre los ajustes de ese canal → Permisos y revisa el rol Level UP."
       }
      ]
     }
@@ -4102,14 +4102,14 @@ const content: DocsContent = {
      "blocks": [
       {
        "t": "p",
-       "x": "Cada tema es un botón del panel. Hasta 25 temas. En cada tema configuras:"
+       "x": "Cada tema es un botón del panel. Gratis, hasta 3 temas; con Premium, hasta 25. En cada tema configuras:"
       },
       {
        "t": "ul",
        "items": [
         "dónde se abre el ticket: un **canal privado** o un **hilo privado** en un canal;",
         "los roles del equipo: solo ellos ven el ticket;",
-        "un texto de bienvenida y hasta 5 preguntas: las respuestas aparecen en el primer mensaje del ticket;",
+        "un texto de bienvenida y hasta 3 preguntas (5 con Premium): las respuestas aparecen en el primer mensaje del ticket;",
         "una **solicitud**: el botón **Approve** da un rol y avisa a la persona por privado, **Deny** explica el rechazo."
        ]
       }

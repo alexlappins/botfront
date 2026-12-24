@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
+import { useSeo } from "@/lib/seo"
 import { useTranslation } from "react-i18next"
 import { Check, Loader2, X } from "lucide-react"
 import { PublicShell } from "@/components/public-shell"
@@ -30,8 +31,8 @@ export function CustomServerPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  useSeo({ title: t("co.offer.metaTitle"), description: t("co.offer.lead"), path: "/custom-server" })
   useEffect(() => {
-    document.title = t("co.offer.metaTitle")
     getCustomOrderOffer().then(setOffer).catch(() => null)
   }, [t])
 
